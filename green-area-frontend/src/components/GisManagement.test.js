@@ -243,9 +243,38 @@ test('LDD upload requires backend local-storage capability and opens bounded fil
   const input = screen.getByLabelText('ไฟล์ LDD Shapefile ZIP');
   expect(input).toHaveAttribute('type', 'file');
   expect(input).toHaveAttribute('accept', '.zip,application/zip');
-  expect(screen.getByLabelText('CRS ที่คาดว่าใช้ในไฟล์')).toHaveValue('EPSG:32647');
+  expect(screen.getByLabelText('CRS ที่คาดว่าใช้ในไฟล์')).toHaveValue('auto');
   expect(screen.getByLabelText('Encoding ภาษาไทย')).toHaveValue('auto');
   expect(writes()).toHaveLength(0);
+});
+
+async function submitLdd(crs) {
+  show({ ...officer, ldd_upload_enabled: true });
+  await openDataset();
+  fireEvent.click(screen.getByRole('button', { name: 'อัปโหลด LDD ZIP', exact: true }));
+  const file = new File(['PK mock'], 'LU_x_2568.zip', { type: 'application/zip' });
+  fireEvent.change(screen.getByLabelText('ไฟล์ LDD Shapefile ZIP'), { target: { files: [file] } });
+  fireEvent.change(screen.getByLabelText('แหล่งที่มาของข้อมูล'), { target: { value: 'LDD 2568' } });
+  if (crs) fireEvent.change(screen.getByLabelText('CRS ที่คาดว่าใช้ในไฟล์'), { target: { value: crs } });
+  const NativeFormData = globalThis.FormData;
+  const spy = vi.spyOn(globalThis, 'FormData').mockImplementation(function(form) {
+    const data = new NativeFormData(form); data.set('file', file); return data;
+  });
+  fireEvent.submit(screen.getByRole('dialog').querySelector('form'));
+  spy.mockRestore(); await confirm();
+  return file;
+}
+
+test('LDD upload sends crs=auto by default and keeps encoding auto', async () => {
+  const file = await submitLdd();
+  expect(writes()[0][0]).toBe(`/datasets/${ds.id}/ldd-uploads`);
+  expect(writes()[0][1].body).toBe(file);
+  expect(writes()[0][1].query).toEqual({ expected_revision: 3, crs: 'auto', encoding: 'auto', source_label: 'LDD 2568' });
+});
+
+test('LDD upload sends the explicit CRS when the officer chooses one', async () => {
+  await submitLdd('EPSG:32648');
+  expect(writes()[0][1].query.crs).toBe('EPSG:32648');
 });
 
 test('LDD upload hidden when backend has no approved local storage', async () => {

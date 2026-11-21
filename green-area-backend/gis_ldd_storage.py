@@ -351,6 +351,13 @@ class LocalLddStore:
     def _usage(self):
         return self.disk.used_space()
 
+    def open_object(self, sha256):
+        """Read a stored package by its checksum (only names this store itself produced)."""
+        if not re.fullmatch(r'[0-9a-f]{64}', sha256 or ''):
+            raise storage_error('GIS_LDD_INTEGRITY')
+        self.attest()
+        return self.disk.open_read(self.objects / (sha256 + self.OBJECT_SUFFIX))
+
     def checksum(self, path):
         digest = hashlib.sha256()
         with self.disk.open_read(path) as stream:

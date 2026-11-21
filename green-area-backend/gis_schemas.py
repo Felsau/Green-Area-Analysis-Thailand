@@ -181,7 +181,8 @@ class PageQuery(GisInput):
 
 class LddUploadQuery(GisInput):
     expected_revision: Annotated[int, Field(ge=1, le=2147483647)]
-    crs: Literal['EPSG:32647', 'EPSG:32648', 'EPSG:4326'] = 'EPSG:32647'
+    # 'auto' = read from the package's .prj in the API (gis_ldd_declare); never stored as 'auto'
+    crs: Literal['auto', 'EPSG:32647', 'EPSG:32648', 'EPSG:4326'] = 'EPSG:32647'
     encoding: Literal['auto', 'utf-8', 'cp874', 'tis-620'] = 'auto'
     source_label: SourceLabel
 
