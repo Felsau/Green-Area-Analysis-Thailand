@@ -63,14 +63,22 @@ def test_valid_claims_still_require_trusted_auth_response():
     assert auth.user_calls == 1
 
 
+# Times are offsets from the moment the test runs, not from collection: a full suite run
+# takes longer than 300 s, which turned a "future" iat/nbf into a past one.
 @pytest.mark.parametrize('change',[
     {"iss":"https://unknown.invalid/auth/v1"},{"aud":"service_role"},{"role":"admin"},
-    {"exp":1},{"iat":int(time.time())+300},{"nbf":int(time.time())+300},
-    {"sub":"not-a-uuid"},{"is_anonymous":True},{"exp":True},{"exp":str(int(time.time())+60)}])
+    {"exp":1},{"iat":("now",300)},{"nbf":("now",300)},
+    {"sub":"not-a-uuid"},{"is_anonymous":True},{"exp":True},{"exp":("now-str",60)}])
 def test_invalid_claims_rejected_before_auth(change):
+    def resolve(value):
+        if isinstance(value, tuple) and value[0] == "now":
+            return int(time.time()) + value[1]
+        if isinstance(value, tuple) and value[0] == "now-str":
+            return str(int(time.time()) + value[1])
+        return value
     instance, auth, _ = runtime()
     with pytest.raises(HTTPException) as error:
-        instance.verify_user_token(token(**change))
+        instance.verify_user_token(token(**{k: resolve(v) for k, v in change.items()}))
     assert error.value.status_code == 401 and auth.user_calls == 0
 
 
