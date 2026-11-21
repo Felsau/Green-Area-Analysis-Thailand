@@ -156,8 +156,8 @@ function LddUploadFields({ dataset }) {
     <Field label="ไฟล์ LDD Shapefile ZIP" name="file" type="file" accept=".zip,application/zip" required />
     <Field label="แหล่งที่มาของข้อมูล" name="source_label" required maxLength={255} />
     <Field label="CRS ที่คาดว่าใช้ในไฟล์"><select name="crs"><option value="EPSG:32647">UTM 47N / WGS84 (EPSG:32647)</option><option value="EPSG:32648">UTM 48N / WGS84 (EPSG:32648)</option><option value="EPSG:4326">WGS84 (EPSG:4326)</option></select></Field>
-    <Field label="Encoding ภาษาไทย"><select name="encoding"><option value="auto">อ่านจาก .cpg (ต้องมี)</option><option value="utf-8">UTF-8</option><option value="cp874">Windows-874</option><option value="tis-620">TIS-620</option></select></Field>
-    <p>ต้องมี .shp .shx .dbf .prj และ Attributes LUL1_CODE, LU_CODE, Shape_Area ปีข้อมูลอ้างอิงจาก Dataset ไม่ได้เดาจากชื่อไฟล์</p>
+    <Field label="Encoding ภาษาไทย"><select name="encoding"><option value="auto">อ่านจากไฟล์ .cpg (ถ้าในไฟล์ไม่มี .cpg ให้เลือก Windows-874)</option><option value="utf-8">UTF-8</option><option value="cp874">Windows-874</option><option value="tis-620">TIS-620</option></select></Field>
+    <p>ไฟล์ ZIP ต้องมี .shp .shx .dbf .prj ของชั้นการใช้ที่ดิน (ไฟล์ชื่อ LU_…) ระบบรับรูปแบบตารางของกรมพัฒนาที่ดินปี 2566–2568 ซึ่งมีรหัส LU_CODE ประเภทหลัก (LUL1_CODE หรือ LU_ID_L1) และพื้นที่ (Shape_Area หรือ AREA_SQM) ไม่ต้องแก้ชื่อคอลัมน์เอง CRS ดูได้จากไฟล์ .prj จังหวัดส่วนใหญ่เป็น UTM 47N ที่เหลือเป็น 48N ถ้าเลือกไม่ตรง ระบบจะแจ้งกลับ ปีข้อมูลอ้างอิงจากชุดข้อมูล ไม่ได้เดาจากชื่อไฟล์</p>
   </>;
 }
 
