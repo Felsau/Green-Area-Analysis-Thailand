@@ -230,12 +230,36 @@ async def upload_ldd(dataset_id: UUID, request: Request, actor: Actor, service: 
     # Stable, server-generated identity for a retried upload; no client path or
     # arbitrary object name ever enters storage or the native worker.
     upload_id = uuid5(UUID('3ab9bdd7-4f76-42d8-a092-b3bb55154187'), f'{actor}:{dataset_id}:{key}')
+    crs, encoding = _ldd_declarations(store, stored['sha256'], query.crs, query.encoding)
     payload = {'dataset_id': str(dataset_id), 'expected_revision': query.expected_revision,
-        'upload_id': str(upload_id), **stored, 'crs': query.crs, 'encoding': query.encoding,
+        'upload_id': str(upload_id), **stored, 'crs': crs, 'encoding': encoding,
         'source_label': query.source_label}
     if query.set_part is not None:
         payload['set_part'] = query.set_part
     return service.ldd_command(actor, key, 'upload', payload)
+
+
+def _ldd_declarations(store, sha256, crs, encoding):
+    """Fill CRS/encoding left as 'auto' from the stored package (gis_ldd_declare).
+
+    CRS 'auto' must resolve or the request fails with a message asking for a manual choice.
+    Encoding 'auto' stays 'auto' when the package has a .cpg (the worker reads it, aliases
+    included); without one, the encoding the whole .dbf decodes in is sent instead of
+    letting the worker fail with ENCODING_UNSPECIFIED. The worker re-checks both.
+    """
+    if crs != 'auto' and encoding != 'auto':
+        return crs, encoding
+    from gis_ldd_declare import declarations
+    with store.open_object(sha256) as source:
+        found = declarations(source)
+    if crs == 'auto':
+        if found.crs is None:
+            raise gis_error(422, 'GIS_LDD_CRS_UNDETECTED',
+                            'อ่าน CRS จากไฟล์ .prj ไม่ได้ กรุณาเลือก CRS เอง')
+        crs = found.crs
+    if encoding == 'auto' and not found.has_cpg and found.encoding:
+        encoding = found.encoding
+    return crs, encoding
 
 
 @router.get('/ldd-uploads/{upload_id}')
