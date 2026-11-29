@@ -1,0 +1,4 @@
+url,status,elapsed_s,fetched_at,raw_file
+https://green-area-backend.onrender.com/analysis/ranking?year=2025,200,0.672,2026-11-29T22:26:03+07:00,raw/ranking-2025.json
+https://green-area-backend.onrender.com/timelapse/lst/provinces?start_year=2025&end_year=2025,200,0.906,2026-11-29T22:26:04+07:00,raw/timelapse-lst-2025.json
+https://green-area-backend.onrender.com/timelapse/ndvi/provinces?start_year=2025&end_year=2025,200,0.5,2026-11-29T22:26:06+07:00,raw/timelapse-ndvi-2025.json

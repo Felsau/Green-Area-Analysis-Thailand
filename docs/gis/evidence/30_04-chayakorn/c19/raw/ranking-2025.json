@@ -1,0 +1,785 @@
+{
+ "fetched_at": "2026-11-29T22:26:03+07:00",
+ "method": "GET",
+ "url": "https://green-area-backend.onrender.com/analysis/ranking?year=2025",
+ "status": 200,
+ "elapsed_s": 0.672,
+ "body": {
+  "year": 2025,
+  "total_cached": 77,
+  "above_who_reference_count": 77,
+  "below_who_reference_count": 0,
+  "data": [
+   {
+    "province": "Bangkok Metropolis",
+    "rank": 1,
+    "ndvi_mean_urban": 0.2404,
+    "green_share_in_urban_pct": 32.2,
+    "green_in_urban_km2": 246.63,
+    "urban_area_km2": 764.93,
+    "population_urban": 6903739,
+    "m2_per_person_urban": 35.72
+   },
+   {
+    "province": "Samut Prakan",
+    "rank": 2,
+    "ndvi_mean_urban": 0.2012,
+    "green_share_in_urban_pct": 26.4,
+    "green_in_urban_km2": 75.01,
+    "urban_area_km2": 284.56,
+    "population_urban": 1677197,
+    "m2_per_person_urban": 44.72
+   },
+   {
+    "province": "Nonthaburi",
+    "rank": 3,
+    "ndvi_mean_urban": 0.2658,
+    "green_share_in_urban_pct": 38.1,
+    "green_in_urban_km2": 84.02,
+    "urban_area_km2": 220.49,
+    "population_urban": 1143761,
+    "m2_per_person_urban": 73.46
+   },
+   {
+    "province": "Phuket",
+    "rank": 4,
+    "ndvi_mean_urban": 0.2659,
+    "green_share_in_urban_pct": 37.6,
+    "green_in_urban_km2": 31.04,
+    "urban_area_km2": 82.54,
+    "population_urban": 378210,
+    "m2_per_person_urban": 82.08
+   },
+   {
+    "province": "Samut Sakhon",
+    "rank": 5,
+    "ndvi_mean_urban": 0.2478,
+    "green_share_in_urban_pct": 35.7,
+    "green_in_urban_km2": 60.46,
+    "urban_area_km2": 169.33,
+    "population_urban": 621300,
+    "m2_per_person_urban": 97.32
+   },
+   {
+    "province": "Pathum Thani",
+    "rank": 6,
+    "ndvi_mean_urban": 0.2648,
+    "green_share_in_urban_pct": 39.2,
+    "green_in_urban_km2": 108.0,
+    "urban_area_km2": 275.53,
+    "population_urban": 932703,
+    "m2_per_person_urban": 115.79
+   },
+   {
+    "province": "Chon Buri",
+    "rank": 7,
+    "ndvi_mean_urban": 0.2525,
+    "green_share_in_urban_pct": 37.2,
+    "green_in_urban_km2": 216.22,
+    "urban_area_km2": 580.55,
+    "population_urban": 841410,
+    "m2_per_person_urban": 256.97
+   },
+   {
+    "province": "Songkhla",
+    "rank": 8,
+    "ndvi_mean_urban": 0.3169,
+    "green_share_in_urban_pct": 51.1,
+    "green_in_urban_km2": 95.06,
+    "urban_area_km2": 186.12,
+    "population_urban": 323032,
+    "m2_per_person_urban": 294.27
+   },
+   {
+    "province": "Rayong",
+    "rank": 9,
+    "ndvi_mean_urban": 0.2486,
+    "green_share_in_urban_pct": 36.2,
+    "green_in_urban_km2": 109.95,
+    "urban_area_km2": 303.95,
+    "population_urban": 334703,
+    "m2_per_person_urban": 328.49
+   },
+   {
+    "province": "Ranong",
+    "rank": 10,
+    "ndvi_mean_urban": 0.3583,
+    "green_share_in_urban_pct": 60.6,
+    "green_in_urban_km2": 16.33,
+    "urban_area_km2": 26.97,
+    "population_urban": 45073,
+    "m2_per_person_urban": 362.32
+   },
+   {
+    "province": "Yala",
+    "rank": 11,
+    "ndvi_mean_urban": 0.3547,
+    "green_share_in_urban_pct": 57.4,
+    "green_in_urban_km2": 26.23,
+    "urban_area_km2": 45.65,
+    "population_urban": 64439,
+    "m2_per_person_urban": 406.99
+   },
+   {
+    "province": "Saraburi",
+    "rank": 12,
+    "ndvi_mean_urban": 0.2711,
+    "green_share_in_urban_pct": 42.0,
+    "green_in_urban_km2": 85.33,
+    "urban_area_km2": 203.23,
+    "population_urban": 185421,
+    "m2_per_person_urban": 460.2
+   },
+   {
+    "province": "Nakhon Pathom",
+    "rank": 13,
+    "ndvi_mean_urban": 0.3186,
+    "green_share_in_urban_pct": 53.6,
+    "green_in_urban_km2": 153.53,
+    "urban_area_km2": 286.24,
+    "population_urban": 299484,
+    "m2_per_person_urban": 512.66
+   },
+   {
+    "province": "Samut Songkhram",
+    "rank": 14,
+    "ndvi_mean_urban": 0.3208,
+    "green_share_in_urban_pct": 50.1,
+    "green_in_urban_km2": 19.61,
+    "urban_area_km2": 39.15,
+    "population_urban": 36727,
+    "m2_per_person_urban": 533.94
+   },
+   {
+    "province": "Khon Kaen",
+    "rank": 15,
+    "ndvi_mean_urban": 0.2761,
+    "green_share_in_urban_pct": 41.6,
+    "green_in_urban_km2": 143.92,
+    "urban_area_km2": 346.03,
+    "population_urban": 259321,
+    "m2_per_person_urban": 555.0
+   },
+   {
+    "province": "Chiang Mai",
+    "rank": 16,
+    "ndvi_mean_urban": 0.344,
+    "green_share_in_urban_pct": 60.2,
+    "green_in_urban_km2": 223.54,
+    "urban_area_km2": 371.16,
+    "population_urban": 394344,
+    "m2_per_person_urban": 566.87
+   },
+   {
+    "province": "Pattani",
+    "rank": 17,
+    "ndvi_mean_urban": 0.3661,
+    "green_share_in_urban_pct": 61.5,
+    "green_in_urban_km2": 41.36,
+    "urban_area_km2": 67.29,
+    "population_urban": 72732,
+    "m2_per_person_urban": 568.64
+   },
+   {
+    "province": "Narathiwat",
+    "rank": 18,
+    "ndvi_mean_urban": 0.3814,
+    "green_share_in_urban_pct": 64.7,
+    "green_in_urban_km2": 35.0,
+    "urban_area_km2": 54.09,
+    "population_urban": 56579,
+    "m2_per_person_urban": 618.66
+   },
+   {
+    "province": "Phra Nakhon Si Ayutthaya",
+    "rank": 19,
+    "ndvi_mean_urban": 0.285,
+    "green_share_in_urban_pct": 46.0,
+    "green_in_urban_km2": 103.41,
+    "urban_area_km2": 224.68,
+    "population_urban": 157569,
+    "m2_per_person_urban": 656.28
+   },
+   {
+    "province": "Prachin Buri",
+    "rank": 20,
+    "ndvi_mean_urban": 0.2868,
+    "green_share_in_urban_pct": 45.9,
+    "green_in_urban_km2": 57.77,
+    "urban_area_km2": 125.81,
+    "population_urban": 83848,
+    "m2_per_person_urban": 688.99
+   },
+   {
+    "province": "Trang",
+    "rank": 21,
+    "ndvi_mean_urban": 0.3803,
+    "green_share_in_urban_pct": 63.8,
+    "green_in_urban_km2": 38.77,
+    "urban_area_km2": 60.81,
+    "population_urban": 54095,
+    "m2_per_person_urban": 716.72
+   },
+   {
+    "province": "Satun",
+    "rank": 22,
+    "ndvi_mean_urban": 0.3101,
+    "green_share_in_urban_pct": 52.6,
+    "green_in_urban_km2": 16.84,
+    "urban_area_km2": 32.01,
+    "population_urban": 21766,
+    "m2_per_person_urban": 773.74
+   },
+   {
+    "province": "Phitsanulok",
+    "rank": 23,
+    "ndvi_mean_urban": 0.3263,
+    "green_share_in_urban_pct": 55.9,
+    "green_in_urban_km2": 105.76,
+    "urban_area_km2": 189.33,
+    "population_urban": 136521,
+    "m2_per_person_urban": 774.65
+   },
+   {
+    "province": "Udon Thani",
+    "rank": 24,
+    "ndvi_mean_urban": 0.2901,
+    "green_share_in_urban_pct": 45.0,
+    "green_in_urban_km2": 122.27,
+    "urban_area_km2": 271.49,
+    "population_urban": 157563,
+    "m2_per_person_urban": 775.99
+   },
+   {
+    "province": "Phrae",
+    "rank": 25,
+    "ndvi_mean_urban": 0.3349,
+    "green_share_in_urban_pct": 58.1,
+    "green_in_urban_km2": 50.58,
+    "urban_area_km2": 87.06,
+    "population_urban": 64123,
+    "m2_per_person_urban": 788.8
+   },
+   {
+    "province": "Nong Khai",
+    "rank": 26,
+    "ndvi_mean_urban": 0.3055,
+    "green_share_in_urban_pct": 49.5,
+    "green_in_urban_km2": 43.78,
+    "urban_area_km2": 88.44,
+    "population_urban": 55372,
+    "m2_per_person_urban": 790.65
+   },
+   {
+    "province": "Mukdahan",
+    "rank": 27,
+    "ndvi_mean_urban": 0.2983,
+    "green_share_in_urban_pct": 47.4,
+    "green_in_urban_km2": 29.02,
+    "urban_area_km2": 61.18,
+    "population_urban": 35930,
+    "m2_per_person_urban": 807.61
+   },
+   {
+    "province": "Ubon Ratchathani",
+    "rank": 28,
+    "ndvi_mean_urban": 0.3081,
+    "green_share_in_urban_pct": 51.5,
+    "green_in_urban_km2": 167.88,
+    "urban_area_km2": 325.75,
+    "population_urban": 206757,
+    "m2_per_person_urban": 811.97
+   },
+   {
+    "province": "Nakhon Si Thammarat",
+    "rank": 29,
+    "ndvi_mean_urban": 0.3842,
+    "green_share_in_urban_pct": 65.0,
+    "green_in_urban_km2": 121.28,
+    "urban_area_km2": 186.53,
+    "population_urban": 148064,
+    "m2_per_person_urban": 819.08
+   },
+   {
+    "province": "Nakhon Ratchasima",
+    "rank": 30,
+    "ndvi_mean_urban": 0.2932,
+    "green_share_in_urban_pct": 47.1,
+    "green_in_urban_km2": 292.81,
+    "urban_area_km2": 621.96,
+    "population_urban": 352832,
+    "m2_per_person_urban": 829.89
+   },
+   {
+    "province": "Lop Buri",
+    "rank": 31,
+    "ndvi_mean_urban": 0.299,
+    "green_share_in_urban_pct": 49.2,
+    "green_in_urban_km2": 95.62,
+    "urban_area_km2": 194.33,
+    "population_urban": 114945,
+    "m2_per_person_urban": 831.91
+   },
+   {
+    "province": "Surat Thani",
+    "rank": 32,
+    "ndvi_mean_urban": 0.3669,
+    "green_share_in_urban_pct": 60.4,
+    "green_in_urban_km2": 112.63,
+    "urban_area_km2": 186.43,
+    "population_urban": 134967,
+    "m2_per_person_urban": 834.53
+   },
+   {
+    "province": "Chachoengsao",
+    "rank": 33,
+    "ndvi_mean_urban": 0.2959,
+    "green_share_in_urban_pct": 48.9,
+    "green_in_urban_km2": 105.94,
+    "urban_area_km2": 216.8,
+    "population_urban": 126539,
+    "m2_per_person_urban": 837.23
+   },
+   {
+    "province": "Ratchaburi",
+    "rank": 34,
+    "ndvi_mean_urban": 0.3384,
+    "green_share_in_urban_pct": 59.2,
+    "green_in_urban_km2": 133.03,
+    "urban_area_km2": 224.75,
+    "population_urban": 154410,
+    "m2_per_person_urban": 861.54
+   },
+   {
+    "province": "Maha Sarakham",
+    "rank": 35,
+    "ndvi_mean_urban": 0.2811,
+    "green_share_in_urban_pct": 42.4,
+    "green_in_urban_km2": 76.52,
+    "urban_area_km2": 180.32,
+    "population_urban": 87811,
+    "m2_per_person_urban": 871.41
+   },
+   {
+    "province": "Kamphaeng Phet",
+    "rank": 36,
+    "ndvi_mean_urban": 0.3009,
+    "green_share_in_urban_pct": 48.2,
+    "green_in_urban_km2": 87.94,
+    "urban_area_km2": 182.52,
+    "population_urban": 98433,
+    "m2_per_person_urban": 893.36
+   },
+   {
+    "province": "Trat",
+    "rank": 37,
+    "ndvi_mean_urban": 0.335,
+    "green_share_in_urban_pct": 56.8,
+    "green_in_urban_km2": 19.68,
+    "urban_area_km2": 34.61,
+    "population_urban": 21938,
+    "m2_per_person_urban": 896.87
+   },
+   {
+    "province": "Kalasin",
+    "rank": 38,
+    "ndvi_mean_urban": 0.2897,
+    "green_share_in_urban_pct": 44.2,
+    "green_in_urban_km2": 74.71,
+    "urban_area_km2": 168.85,
+    "population_urban": 78797,
+    "m2_per_person_urban": 948.08
+   },
+   {
+    "province": "Yasothon",
+    "rank": 39,
+    "ndvi_mean_urban": 0.2867,
+    "green_share_in_urban_pct": 44.3,
+    "green_in_urban_km2": 40.19,
+    "urban_area_km2": 90.8,
+    "population_urban": 42335,
+    "m2_per_person_urban": 949.29
+   },
+   {
+    "province": "Chanthaburi",
+    "rank": 40,
+    "ndvi_mean_urban": 0.3283,
+    "green_share_in_urban_pct": 54.5,
+    "green_in_urban_km2": 54.7,
+    "urban_area_km2": 100.43,
+    "population_urban": 57238,
+    "m2_per_person_urban": 955.71
+   },
+   {
+    "province": "Nong Bua Lam Phu",
+    "rank": 41,
+    "ndvi_mean_urban": 0.2944,
+    "green_share_in_urban_pct": 46.5,
+    "green_in_urban_km2": 42.13,
+    "urban_area_km2": 90.69,
+    "population_urban": 43527,
+    "m2_per_person_urban": 967.86
+   },
+   {
+    "province": "Phatthalung",
+    "rank": 42,
+    "ndvi_mean_urban": 0.3836,
+    "green_share_in_urban_pct": 65.7,
+    "green_in_urban_km2": 34.21,
+    "urban_area_km2": 52.08,
+    "population_urban": 33715,
+    "m2_per_person_urban": 1014.82
+   },
+   {
+    "province": "Phetchaburi",
+    "rank": 43,
+    "ndvi_mean_urban": 0.3399,
+    "green_share_in_urban_pct": 59.5,
+    "green_in_urban_km2": 87.3,
+    "urban_area_km2": 146.66,
+    "population_urban": 85562,
+    "m2_per_person_urban": 1020.35
+   },
+   {
+    "province": "Chiang Rai",
+    "rank": 44,
+    "ndvi_mean_urban": 0.3365,
+    "green_share_in_urban_pct": 59.2,
+    "green_in_urban_km2": 155.63,
+    "urban_area_km2": 263.02,
+    "population_urban": 151764,
+    "m2_per_person_urban": 1025.45
+   },
+   {
+    "province": "Sukhothai",
+    "rank": 45,
+    "ndvi_mean_urban": 0.3257,
+    "green_share_in_urban_pct": 55.7,
+    "green_in_urban_km2": 70.83,
+    "urban_area_km2": 127.21,
+    "population_urban": 67577,
+    "m2_per_person_urban": 1048.14
+   },
+   {
+    "province": "Nakhon Phanom",
+    "rank": 46,
+    "ndvi_mean_urban": 0.2942,
+    "green_share_in_urban_pct": 46.0,
+    "green_in_urban_km2": 52.41,
+    "urban_area_km2": 113.81,
+    "population_urban": 49946,
+    "m2_per_person_urban": 1049.29
+   },
+   {
+    "province": "Tak",
+    "rank": 47,
+    "ndvi_mean_urban": 0.3124,
+    "green_share_in_urban_pct": 51.6,
+    "green_in_urban_km2": 63.45,
+    "urban_area_km2": 122.9,
+    "population_urban": 60022,
+    "m2_per_person_urban": 1057.19
+   },
+   {
+    "province": "Roi Et",
+    "rank": 48,
+    "ndvi_mean_urban": 0.2913,
+    "green_share_in_urban_pct": 45.9,
+    "green_in_urban_km2": 117.54,
+    "urban_area_km2": 255.95,
+    "population_urban": 109853,
+    "m2_per_person_urban": 1070.0
+   },
+   {
+    "province": "Nakhon Sawan",
+    "rank": 49,
+    "ndvi_mean_urban": 0.3152,
+    "green_share_in_urban_pct": 52.9,
+    "green_in_urban_km2": 142.66,
+    "urban_area_km2": 269.7,
+    "population_urban": 128942,
+    "m2_per_person_urban": 1106.38
+   },
+   {
+    "province": "Sakon Nakhon",
+    "rank": 50,
+    "ndvi_mean_urban": 0.2991,
+    "green_share_in_urban_pct": 47.9,
+    "green_in_urban_km2": 85.36,
+    "urban_area_km2": 178.09,
+    "population_urban": 76074,
+    "m2_per_person_urban": 1122.01
+   },
+   {
+    "province": "Kanchanaburi",
+    "rank": 51,
+    "ndvi_mean_urban": 0.3216,
+    "green_share_in_urban_pct": 55.6,
+    "green_in_urban_km2": 116.2,
+    "urban_area_km2": 209.15,
+    "population_urban": 102683,
+    "m2_per_person_urban": 1131.64
+   },
+   {
+    "province": "Suphan Buri",
+    "rank": 52,
+    "ndvi_mean_urban": 0.321,
+    "green_share_in_urban_pct": 55.1,
+    "green_in_urban_km2": 139.09,
+    "urban_area_km2": 252.6,
+    "population_urban": 122109,
+    "m2_per_person_urban": 1139.03
+   },
+   {
+    "province": "Lamphun",
+    "rank": 53,
+    "ndvi_mean_urban": 0.3463,
+    "green_share_in_urban_pct": 62.0,
+    "green_in_urban_km2": 68.54,
+    "urban_area_km2": 110.54,
+    "population_urban": 58811,
+    "m2_per_person_urban": 1165.35
+   },
+   {
+    "province": "Chaiyaphum",
+    "rank": 54,
+    "ndvi_mean_urban": 0.2857,
+    "green_share_in_urban_pct": 43.5,
+    "green_in_urban_km2": 102.47,
+    "urban_area_km2": 235.66,
+    "population_urban": 87295,
+    "m2_per_person_urban": 1173.82
+   },
+   {
+    "province": "Lampang",
+    "rank": 55,
+    "ndvi_mean_urban": 0.3588,
+    "green_share_in_urban_pct": 65.4,
+    "green_in_urban_km2": 107.58,
+    "urban_area_km2": 164.52,
+    "population_urban": 90104,
+    "m2_per_person_urban": 1193.9
+   },
+   {
+    "province": "Phetchabun",
+    "rank": 56,
+    "ndvi_mean_urban": 0.3097,
+    "green_share_in_urban_pct": 51.8,
+    "green_in_urban_km2": 109.93,
+    "urban_area_km2": 212.25,
+    "population_urban": 89605,
+    "m2_per_person_urban": 1226.82
+   },
+   {
+    "province": "Sa Kaeo",
+    "rank": 57,
+    "ndvi_mean_urban": 0.3158,
+    "green_share_in_urban_pct": 55.2,
+    "green_in_urban_km2": 67.53,
+    "urban_area_km2": 122.29,
+    "population_urban": 53755,
+    "m2_per_person_urban": 1256.17
+   },
+   {
+    "province": "Ang Thong",
+    "rank": 58,
+    "ndvi_mean_urban": 0.3485,
+    "green_share_in_urban_pct": 62.6,
+    "green_in_urban_km2": 40.88,
+    "urban_area_km2": 65.31,
+    "population_urban": 32410,
+    "m2_per_person_urban": 1261.37
+   },
+   {
+    "province": "Buri Ram",
+    "rank": 59,
+    "ndvi_mean_urban": 0.2993,
+    "green_share_in_urban_pct": 49.3,
+    "green_in_urban_km2": 152.51,
+    "urban_area_km2": 309.24,
+    "population_urban": 119260,
+    "m2_per_person_urban": 1278.79
+   },
+   {
+    "province": "Loei",
+    "rank": 60,
+    "ndvi_mean_urban": 0.2841,
+    "green_share_in_urban_pct": 42.4,
+    "green_in_urban_km2": 55.35,
+    "urban_area_km2": 130.63,
+    "population_urban": 42632,
+    "m2_per_person_urban": 1298.37
+   },
+   {
+    "province": "Uttaradit",
+    "rank": 61,
+    "ndvi_mean_urban": 0.3352,
+    "green_share_in_urban_pct": 58.7,
+    "green_in_urban_km2": 55.28,
+    "urban_area_km2": 94.21,
+    "population_urban": 42169,
+    "m2_per_person_urban": 1311.0
+   },
+   {
+    "province": "Chumphon",
+    "rank": 62,
+    "ndvi_mean_urban": 0.3893,
+    "green_share_in_urban_pct": 66.7,
+    "green_in_urban_km2": 56.99,
+    "urban_area_km2": 85.44,
+    "population_urban": 43020,
+    "m2_per_person_urban": 1324.8
+   },
+   {
+    "province": "Prachuap Khiri Khan",
+    "rank": 63,
+    "ndvi_mean_urban": 0.343,
+    "green_share_in_urban_pct": 59.4,
+    "green_in_urban_km2": 94.78,
+    "urban_area_km2": 159.58,
+    "population_urban": 71018,
+    "m2_per_person_urban": 1334.6
+   },
+   {
+    "province": "Krabi",
+    "rank": 64,
+    "ndvi_mean_urban": 0.3614,
+    "green_share_in_urban_pct": 59.4,
+    "green_in_urban_km2": 37.35,
+    "urban_area_km2": 62.91,
+    "population_urban": 27902,
+    "m2_per_person_urban": 1338.7
+   },
+   {
+    "province": "Phangnga",
+    "rank": 65,
+    "ndvi_mean_urban": 0.3636,
+    "green_share_in_urban_pct": 62.2,
+    "green_in_urban_km2": 22.02,
+    "urban_area_km2": 35.39,
+    "population_urban": 16317,
+    "m2_per_person_urban": 1349.3
+   },
+   {
+    "province": "Bueng Kan",
+    "rank": 66,
+    "ndvi_mean_urban": 0.3104,
+    "green_share_in_urban_pct": 50.4,
+    "green_in_urban_km2": 33.81,
+    "urban_area_km2": 67.03,
+    "population_urban": 24130,
+    "m2_per_person_urban": 1401.01
+   },
+   {
+    "province": "Phichit",
+    "rank": 67,
+    "ndvi_mean_urban": 0.3384,
+    "green_share_in_urban_pct": 59.9,
+    "green_in_urban_km2": 70.6,
+    "urban_area_km2": 117.81,
+    "population_urban": 49751,
+    "m2_per_person_urban": 1419.07
+   },
+   {
+    "province": "Sing Buri",
+    "rank": 68,
+    "ndvi_mean_urban": 0.3443,
+    "green_share_in_urban_pct": 60.7,
+    "green_in_urban_km2": 31.02,
+    "urban_area_km2": 51.08,
+    "population_urban": 21690,
+    "m2_per_person_urban": 1430.18
+   },
+   {
+    "province": "Surin",
+    "rank": 69,
+    "ndvi_mean_urban": 0.3051,
+    "green_share_in_urban_pct": 51.5,
+    "green_in_urban_km2": 134.19,
+    "urban_area_km2": 260.61,
+    "population_urban": 93325,
+    "m2_per_person_urban": 1437.85
+   },
+   {
+    "province": "Si Sa Ket",
+    "rank": 70,
+    "ndvi_mean_urban": 0.3028,
+    "green_share_in_urban_pct": 49.9,
+    "green_in_urban_km2": 123.47,
+    "urban_area_km2": 247.46,
+    "population_urban": 85509,
+    "m2_per_person_urban": 1443.97
+   },
+   {
+    "province": "Nan",
+    "rank": 71,
+    "ndvi_mean_urban": 0.3457,
+    "green_share_in_urban_pct": 61.0,
+    "green_in_urban_km2": 49.03,
+    "urban_area_km2": 80.44,
+    "population_urban": 33644,
+    "m2_per_person_urban": 1457.34
+   },
+   {
+    "province": "Amnat Charoen",
+    "rank": 72,
+    "ndvi_mean_urban": 0.2939,
+    "green_share_in_urban_pct": 46.5,
+    "green_in_urban_km2": 29.94,
+    "urban_area_km2": 64.36,
+    "population_urban": 19161,
+    "m2_per_person_urban": 1562.79
+   },
+   {
+    "province": "Nakhon Nayok",
+    "rank": 73,
+    "ndvi_mean_urban": 0.3589,
+    "green_share_in_urban_pct": 63.2,
+    "green_in_urban_km2": 34.35,
+    "urban_area_km2": 54.37,
+    "population_urban": 20726,
+    "m2_per_person_urban": 1657.51
+   },
+   {
+    "province": "Phayao",
+    "rank": 74,
+    "ndvi_mean_urban": 0.3431,
+    "green_share_in_urban_pct": 62.5,
+    "green_in_urban_km2": 62.34,
+    "urban_area_km2": 99.76,
+    "population_urban": 36952,
+    "m2_per_person_urban": 1687.18
+   },
+   {
+    "province": "Chai Nat",
+    "rank": 75,
+    "ndvi_mean_urban": 0.3398,
+    "green_share_in_urban_pct": 60.4,
+    "green_in_urban_km2": 51.96,
+    "urban_area_km2": 86.01,
+    "population_urban": 29549,
+    "m2_per_person_urban": 1758.58
+   },
+   {
+    "province": "Uthai Thani",
+    "rank": 76,
+    "ndvi_mean_urban": 0.3242,
+    "green_share_in_urban_pct": 56.4,
+    "green_in_urban_km2": 42.0,
+    "urban_area_km2": 74.5,
+    "population_urban": 23612,
+    "m2_per_person_urban": 1778.77
+   },
+   {
+    "province": "Mae Hong Son",
+    "rank": 77,
+    "ndvi_mean_urban": 0.3905,
+    "green_share_in_urban_pct": 73.4,
+    "green_in_urban_km2": 21.91,
+    "urban_area_km2": 29.84,
+    "population_urban": 5897,
+    "m2_per_person_urban": 3716.24
+   }
+  ]
+ }
+}

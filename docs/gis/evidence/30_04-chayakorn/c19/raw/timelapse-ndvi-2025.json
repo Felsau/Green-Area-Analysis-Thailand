@@ -1,0 +1,248 @@
+{
+ "fetched_at": "2026-11-29T22:26:06+07:00",
+ "method": "GET",
+ "url": "https://green-area-backend.onrender.com/timelapse/ndvi/provinces?start_year=2025&end_year=2025",
+ "status": 200,
+ "elapsed_s": 0.5,
+ "body": {
+  "start_year": 2025,
+  "end_year": 2025,
+  "years": [
+   2025
+  ],
+  "province_count": 77,
+  "data": {
+   "Pattani": {
+    "2025": 0.7279
+   },
+   "Trat": {
+    "2025": 0.7034
+   },
+   "Phangnga": {
+    "2025": 0.8058
+   },
+   "Phatthalung": {
+    "2025": 0.7458
+   },
+   "Phayao": {
+    "2025": 0.6239
+   },
+   "Phetchabun": {
+    "2025": 0.5484
+   },
+   "Phetchaburi": {
+    "2025": 0.6611
+   },
+   "Phichit": {
+    "2025": 0.4605
+   },
+   "Phitsanulok": {
+    "2025": 0.6058
+   },
+   "Phra Nakhon Si Ayutthaya": {
+    "2025": 0.482
+   },
+   "Ubon Ratchathani": {
+    "2025": 0.4511
+   },
+   "Phrae": {
+    "2025": 0.6977
+   },
+   "Prachin Buri": {
+    "2025": 0.5965
+   },
+   "Prachuap Khiri Khan": {
+    "2025": 0.6847
+   },
+   "Udon Thani": {
+    "2025": 0.4304
+   },
+   "Uthai Thani": {
+    "2025": 0.5835
+   },
+   "Ranong": {
+    "2025": 0.8209
+   },
+   "Uttaradit": {
+    "2025": 0.635
+   },
+   "Yala": {
+    "2025": 0.8211
+   },
+   "Yasothon": {
+    "2025": 0.3806
+   },
+   "Ratchaburi": {
+    "2025": 0.5934
+   },
+   "Rayong": {
+    "2025": 0.5902
+   },
+   "Roi Et": {
+    "2025": 0.3546
+   },
+   "Sa Kaeo": {
+    "2025": 0.5176
+   },
+   "Sakon Nakhon": {
+    "2025": 0.4384
+   },
+   "Samut Prakan": {
+    "2025": 0.3423
+   },
+   "Samut Sakhon": {
+    "2025": 0.4349
+   },
+   "Samut Songkhram": {
+    "2025": 0.5384
+   },
+   "Saraburi": {
+    "2025": 0.4879
+   },
+   "Satun": {
+    "2025": 0.7958
+   },
+   "Si Sa Ket": {
+    "2025": 0.4331
+   },
+   "Sing Buri": {
+    "2025": 0.5377
+   },
+   "Songkhla": {
+    "2025": 0.7358
+   },
+   "Sukhothai": {
+    "2025": 0.5406
+   },
+   "Suphan Buri": {
+    "2025": 0.4811
+   },
+   "Surat Thani": {
+    "2025": 0.7908
+   },
+   "Surin": {
+    "2025": 0.3797
+   },
+   "Phuket": {
+    "2025": 0.6319
+   },
+   "Amnat Charoen": {
+    "2025": 0.3872
+   },
+   "Ang Thong": {
+    "2025": 0.5059
+   },
+   "Bangkok Metropolis": {
+    "2025": 0.3963
+   },
+   "Bueng Kan": {
+    "2025": 0.5571
+   },
+   "Buri Ram": {
+    "2025": 0.3808
+   },
+   "Chachoengsao": {
+    "2025": 0.5959
+   },
+   "Chai Nat": {
+    "2025": 0.4804
+   },
+   "Chaiyaphum": {
+    "2025": 0.4888
+   },
+   "Chanthaburi": {
+    "2025": 0.6881
+   },
+   "Chiang Mai": {
+    "2025": 0.704
+   },
+   "Chiang Rai": {
+    "2025": 0.6438
+   },
+   "Chon Buri": {
+    "2025": 0.5274
+   },
+   "Chumphon": {
+    "2025": 0.7934
+   },
+   "Kalasin": {
+    "2025": 0.3914
+   },
+   "Kamphaeng Phet": {
+    "2025": 0.4773
+   },
+   "Kanchanaburi": {
+    "2025": 0.639
+   },
+   "Khon Kaen": {
+    "2025": 0.3887
+   },
+   "Krabi": {
+    "2025": 0.8107
+   },
+   "Lampang": {
+    "2025": 0.671
+   },
+   "Lamphun": {
+    "2025": 0.615
+   },
+   "Loei": {
+    "2025": 0.6101
+   },
+   "Lop Buri": {
+    "2025": 0.4341
+   },
+   "Mae Hong Son": {
+    "2025": 0.776
+   },
+   "Maha Sarakham": {
+    "2025": 0.337
+   },
+   "Mukdahan": {
+    "2025": 0.5038
+   },
+   "Nakhon Nayok": {
+    "2025": 0.6246
+   },
+   "Nakhon Pathom": {
+    "2025": 0.4959
+   },
+   "Nakhon Phanom": {
+    "2025": 0.4365
+   },
+   "Nakhon Ratchasima": {
+    "2025": 0.4175
+   },
+   "Nakhon Sawan": {
+    "2025": 0.4376
+   },
+   "Nakhon Si Thammarat": {
+    "2025": 0.7662
+   },
+   "Nan": {
+    "2025": 0.7466
+   },
+   "Narathiwat": {
+    "2025": 0.8101
+   },
+   "Nong Bua Lam Phu": {
+    "2025": 0.4214
+   },
+   "Nong Khai": {
+    "2025": 0.5035
+   },
+   "Nonthaburi": {
+    "2025": 0.4528
+   },
+   "Pathum Thani": {
+    "2025": 0.5214
+   },
+   "Tak": {
+    "2025": 0.6395
+   },
+   "Trang": {
+    "2025": 0.7884
+   }
+  }
+ }
+}
