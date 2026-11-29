@@ -1,0 +1,125 @@
+{
+ "fetched_at": "2026-11-29T22:47:18+07:00",
+ "method": "GET",
+ "url": "https://green-area-backend.onrender.com/ndvi/Phayao?year=2025",
+ "status": 200,
+ "elapsed_s": 0.453,
+ "body": {
+  "province": "Phayao",
+  "year": 2025,
+  "ndvi_mean": 0.6239,
+  "ndvi_min": 0.0037,
+  "ndvi_max": 0.9054,
+  "green_area_pct": 92.9,
+  "green_area_km2": 5678.4,
+  "dense_area_pct": 58.9,
+  "dense_area_km2": 3601.75,
+  "total_area_km2": 6114.11,
+  "green_area_m2_per_person": 12227.4,
+  "population": 464400,
+  "population_year": 2023,
+  "data_quality": {
+   "image_count": 106,
+   "cloud_filter_pct": 20,
+   "clear_obs_mean": 26.1,
+   "clear_obs_min": 11,
+   "ndvi_sd_mean": 0.107,
+   "uncertainty": 0.0262,
+   "uncertainty_2sigma_pct": 8.4,
+   "first_date": "2025-01-03",
+   "last_date": "2025-12-29",
+   "months_covered": 8,
+   "months_missing": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "seasons_covered": [
+    "ฤดูร้อน",
+    "ฤดูหนาว"
+   ],
+   "seasons_missing": [
+    "ฤดูฝน"
+   ],
+   "seasonally_representative": false,
+   "level": "threshold",
+   "label": "ผ่านเกณฑ์ Threshold (GCOS)",
+   "note": "median composite จากภาพ Sentinel-2 106 ภาพ (เมฆทั้งภาพ < 20%) · เฉลี่ย 26.1 ภาพปลอดเมฆต่อ pixel · ความไม่แน่นอนของค่ากลางรายปี ±0.052 NDVI ที่ 2σ (8% ของค่า — GCOS Goal ≤ 5% · Threshold ≤ 10%) · ไม่มีภาพในฤดู: ฤดูฝน (ค่ารายปีจึงเอนไปทางฤดูที่มีภาพ)"
+  },
+  "canopy": {
+   "available": true,
+   "canopy_pct": 66.6,
+   "canopy_km2": 4071.75,
+   "target_pct": 30.0,
+   "meets_target": true,
+   "gap_pct": 0.0,
+   "source": "ESA WorldCover v200",
+   "epoch_year": 2021,
+   "epoch_offset_years": 4,
+   "trend": {
+    "source": "Dynamic World V1",
+    "year": 2025,
+    "baseline_year": 2021,
+    "canopy_pct": 44.3,
+    "baseline_pct": 41.8,
+    "change_pp": 2.5,
+    "direction": "increase",
+    "coverage_pct": 100.0,
+    "note": "Dynamic World วัดเรือนยอดปี 2025 ได้ 44.3% เทียบปีฐาน 2021 ที่ 41.8% → เพิ่มขึ้น 2.5 จุด% · ตัวเลขของ DW ต่ำกว่าความจริงในพื้นที่เมือง (pixel ที่ปนอาคารถูกจำแนกเป็นสิ่งปลูกสร้าง) จึงใช้อ่านเฉพาะ *ทิศทางการเปลี่ยนแปลง* ไม่ใช่ระดับ"
+   },
+   "label": "ผ่านเกณฑ์ 30% ✅ (66.6%)",
+   "note": "เรือนยอดไม้ปกคลุม 66.6% ของพื้นที่ (ESA WorldCover v200 ข้อมูลปี 2021) · เป็นข้อมูล epoch เดียว ไม่ใช่รายปี — ปีที่เลือก (2025) ห่างจากปีข้อมูล 4 ปี · Dynamic World วัดเรือนยอดปี 2025 ได้ 44.3% เทียบปีฐาน 2021 ที่ 41.8% → เพิ่มขึ้น 2.5 จุด% · ตัวเลขของ DW ต่ำกว่าความจริงในพื้นที่เมือง (pixel ที่ปนอาคารถูกจำแนกเป็นสิ่งปลูกสร้าง) จึงใช้อ่านเฉพาะ *ทิศทางการเปลี่ยนแปลง* ไม่ใช่ระดับ · เกณฑ์ 30% ตามกฎ 3-30-300 (Konijnendijk 2023)"
+  },
+  "validation": {
+   "available": true,
+   "ndvi_green_pct": 92.9,
+   "worldcover_green_pct": 97.7,
+   "error_pp": -4.8,
+   "target_pp": 10.0,
+   "within_target": true,
+   "year": 2025,
+   "worldcover_epoch_year": 2021,
+   "breakdown": {
+    "false_negative_pp": 6.6,
+    "false_positive_pp": 1.5,
+    "net_pp": -5.1,
+    "reference_scale_delta_pp": 0.3,
+    "by_class": [
+     {
+      "code": 40,
+      "name": "พื้นที่เกษตร (Cropland)",
+      "kind": "false_negative",
+      "pp": 6.4
+     },
+     {
+      "code": 50,
+      "name": "สิ่งปลูกสร้าง (Built-up)",
+      "kind": "false_positive",
+      "pp": 1.3
+     },
+     {
+      "code": 10,
+      "name": "ไม้ยืนต้น (Tree cover)",
+      "kind": "false_negative",
+      "pp": 0.2
+     },
+     {
+      "code": 80,
+      "name": "แหล่งน้ำถาวร (Permanent water)",
+      "kind": "false_positive",
+      "pp": 0.1
+     }
+    ],
+    "dominant": {
+     "code": 40,
+     "name": "พื้นที่เกษตร (Cropland)",
+     "kind": "false_negative",
+     "pp": 6.4
+    }
+   },
+   "note": "NDVI (green_area_pct 92.9%) ต่ำกว่า ESA WorldCover (97.7%) อยู่ 4.8 จุด% — เป้าหมาย NFR-08 คือ ±10 จุด% (ผ่าน) · WorldCover เป็นข้อมูล epoch เดียว (ปี 2021) ส่วน NDVI คำนวณปี 2025 — ส่วนต่างบางส่วนอาจมาจากการเปลี่ยนแปลงพื้นที่ระหว่างปี ไม่ใช่ความคลาดเคลื่อนของวิธีวัดล้วนๆ · ต้นเหตุหลักคือคลาส พื้นที่เกษตร (Cropland) 6.4 จุด% (WorldCover นับเป็นสีเขียวแต่ NDVI ไม่นับ)"
+  },
+  "from_cache": true
+ }
+}

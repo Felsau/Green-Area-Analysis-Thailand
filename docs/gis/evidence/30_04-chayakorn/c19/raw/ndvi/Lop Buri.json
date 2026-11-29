@@ -1,0 +1,130 @@
+{
+ "fetched_at": "2026-11-29T22:46:14+07:00",
+ "method": "GET",
+ "url": "https://green-area-backend.onrender.com/ndvi/Lop%20Buri?year=2025",
+ "status": 200,
+ "elapsed_s": 0.437,
+ "body": {
+  "province": "Lop Buri",
+  "year": 2025,
+  "ndvi_mean": 0.4341,
+  "ndvi_min": 0.0,
+  "ndvi_max": 0.851,
+  "green_area_pct": 87.0,
+  "green_area_km2": 5441.01,
+  "dense_area_pct": 9.3,
+  "dense_area_km2": 583.76,
+  "total_area_km2": 6253.78,
+  "green_area_m2_per_person": 7228.66,
+  "population": 752700,
+  "population_year": 2023,
+  "data_quality": {
+   "image_count": 79,
+   "cloud_filter_pct": 20,
+   "clear_obs_mean": 23.6,
+   "clear_obs_min": 14,
+   "ndvi_sd_mean": 0.1422,
+   "uncertainty": 0.0367,
+   "uncertainty_2sigma_pct": 16.9,
+   "first_date": "2025-01-05",
+   "last_date": "2025-12-31",
+   "months_covered": 8,
+   "months_missing": [
+    5,
+    7,
+    9,
+    10
+   ],
+   "seasons_covered": [
+    "ฤดูร้อน",
+    "ฤดูฝน",
+    "ฤดูหนาว"
+   ],
+   "seasons_missing": [],
+   "seasonally_representative": true,
+   "level": "below",
+   "label": "ต่ำกว่าเกณฑ์ GCOS",
+   "note": "median composite จากภาพ Sentinel-2 79 ภาพ (เมฆทั้งภาพ < 20%) · เฉลี่ย 23.6 ภาพปลอดเมฆต่อ pixel · ความไม่แน่นอนของค่ากลางรายปี ±0.073 NDVI ที่ 2σ (17% ของค่า — GCOS Goal ≤ 5% · Threshold ≤ 10%) · มีภาพครบทั้ง 3 ฤดูตามนิยามกรมอุตุนิยมวิทยา"
+  },
+  "canopy": {
+   "available": true,
+   "canopy_pct": 24.3,
+   "canopy_km2": 1522.02,
+   "target_pct": 30.0,
+   "meets_target": false,
+   "gap_pct": 5.7,
+   "source": "ESA WorldCover v200",
+   "epoch_year": 2021,
+   "epoch_offset_years": 4,
+   "trend": {
+    "source": "Dynamic World V1",
+    "year": 2025,
+    "baseline_year": 2021,
+    "canopy_pct": 16.4,
+    "baseline_pct": 16.2,
+    "change_pp": 0.2,
+    "direction": "stable",
+    "coverage_pct": 100.0,
+    "note": "Dynamic World วัดเรือนยอดปี 2025 ได้ 16.4% เทียบปีฐาน 2021 ที่ 16.2% → ทรงตัว · ตัวเลขของ DW ต่ำกว่าความจริงในพื้นที่เมือง (pixel ที่ปนอาคารถูกจำแนกเป็นสิ่งปลูกสร้าง) จึงใช้อ่านเฉพาะ *ทิศทางการเปลี่ยนแปลง* ไม่ใช่ระดับ"
+   },
+   "label": "ต่ำกว่าเกณฑ์ 30% ⚠️ (24.3% — ขาดอีก 5.7 จุด%)",
+   "note": "เรือนยอดไม้ปกคลุม 24.3% ของพื้นที่ (ESA WorldCover v200 ข้อมูลปี 2021) · เป็นข้อมูล epoch เดียว ไม่ใช่รายปี — ปีที่เลือก (2025) ห่างจากปีข้อมูล 4 ปี · Dynamic World วัดเรือนยอดปี 2025 ได้ 16.4% เทียบปีฐาน 2021 ที่ 16.2% → ทรงตัว · ตัวเลขของ DW ต่ำกว่าความจริงในพื้นที่เมือง (pixel ที่ปนอาคารถูกจำแนกเป็นสิ่งปลูกสร้าง) จึงใช้อ่านเฉพาะ *ทิศทางการเปลี่ยนแปลง* ไม่ใช่ระดับ · เกณฑ์ 30% ตามกฎ 3-30-300 (Konijnendijk 2023)"
+  },
+  "validation": {
+   "available": true,
+   "ndvi_green_pct": 87.0,
+   "worldcover_green_pct": 95.2,
+   "error_pp": -8.2,
+   "target_pp": 10.0,
+   "within_target": true,
+   "year": 2025,
+   "worldcover_epoch_year": 2021,
+   "breakdown": {
+    "false_negative_pp": 11.3,
+    "false_positive_pp": 2.0,
+    "net_pp": -9.4,
+    "reference_scale_delta_pp": 1.1,
+    "by_class": [
+     {
+      "code": 40,
+      "name": "พื้นที่เกษตร (Cropland)",
+      "kind": "false_negative",
+      "pp": 10.1
+     },
+     {
+      "code": 50,
+      "name": "สิ่งปลูกสร้าง (Built-up)",
+      "kind": "false_positive",
+      "pp": 1.7
+     },
+     {
+      "code": 30,
+      "name": "ทุ่งหญ้า (Grassland)",
+      "kind": "false_negative",
+      "pp": 0.7
+     },
+     {
+      "code": 10,
+      "name": "ไม้ยืนต้น (Tree cover)",
+      "kind": "false_negative",
+      "pp": 0.5
+     },
+     {
+      "code": 80,
+      "name": "แหล่งน้ำถาวร (Permanent water)",
+      "kind": "false_positive",
+      "pp": 0.2
+     }
+    ],
+    "dominant": {
+     "code": 40,
+     "name": "พื้นที่เกษตร (Cropland)",
+     "kind": "false_negative",
+     "pp": 10.1
+    }
+   },
+   "note": "NDVI (green_area_pct 87.0%) ต่ำกว่า ESA WorldCover (95.2%) อยู่ 8.2 จุด% — เป้าหมาย NFR-08 คือ ±10 จุด% (ผ่าน) · WorldCover เป็นข้อมูล epoch เดียว (ปี 2021) ส่วน NDVI คำนวณปี 2025 — ส่วนต่างบางส่วนอาจมาจากการเปลี่ยนแปลงพื้นที่ระหว่างปี ไม่ใช่ความคลาดเคลื่อนของวิธีวัดล้วนๆ · ต้นเหตุหลักคือคลาส พื้นที่เกษตร (Cropland) 10.1 จุด% (WorldCover นับเป็นสีเขียวแต่ NDVI ไม่นับ)"
+  },
+  "from_cache": true
+ }
+}

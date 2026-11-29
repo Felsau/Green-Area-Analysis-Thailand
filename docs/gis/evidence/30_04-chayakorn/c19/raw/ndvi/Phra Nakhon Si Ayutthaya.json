@@ -1,0 +1,137 @@
+{
+ "fetched_at": "2026-11-29T22:45:57+07:00",
+ "method": "GET",
+ "url": "https://green-area-backend.onrender.com/ndvi/Phra%20Nakhon%20Si%20Ayutthaya?year=2025",
+ "status": 200,
+ "elapsed_s": 0.469,
+ "body": {
+  "province": "Phra Nakhon Si Ayutthaya",
+  "year": 2025,
+  "ndvi_mean": 0.482,
+  "ndvi_min": 0.0,
+  "ndvi_max": 0.8942,
+  "green_area_pct": 87.6,
+  "green_area_km2": 2231.87,
+  "dense_area_pct": 18.5,
+  "dense_area_km2": 471.97,
+  "total_area_km2": 2547.32,
+  "green_area_m2_per_person": 2730.45,
+  "population": 817400,
+  "population_year": 2023,
+  "data_quality": {
+   "image_count": 36,
+   "cloud_filter_pct": 20,
+   "clear_obs_mean": 19.6,
+   "clear_obs_min": 13,
+   "ndvi_sd_mean": 0.1944,
+   "uncertainty": 0.055,
+   "uncertainty_2sigma_pct": 22.8,
+   "first_date": "2025-01-05",
+   "last_date": "2025-12-31",
+   "months_covered": 7,
+   "months_missing": [
+    5,
+    7,
+    8,
+    9,
+    10
+   ],
+   "seasons_covered": [
+    "ฤดูร้อน",
+    "ฤดูฝน",
+    "ฤดูหนาว"
+   ],
+   "seasons_missing": [],
+   "seasonally_representative": true,
+   "level": "below",
+   "label": "ต่ำกว่าเกณฑ์ GCOS",
+   "note": "median composite จากภาพ Sentinel-2 36 ภาพ (เมฆทั้งภาพ < 20%) · เฉลี่ย 19.6 ภาพปลอดเมฆต่อ pixel · ความไม่แน่นอนของค่ากลางรายปี ±0.110 NDVI ที่ 2σ (23% ของค่า — GCOS Goal ≤ 5% · Threshold ≤ 10%) · มีภาพครบทั้ง 3 ฤดูตามนิยามกรมอุตุนิยมวิทยา"
+  },
+  "canopy": {
+   "available": true,
+   "canopy_pct": 15.5,
+   "canopy_km2": 395.34,
+   "target_pct": 30.0,
+   "meets_target": false,
+   "gap_pct": 14.5,
+   "source": "ESA WorldCover v200",
+   "epoch_year": 2021,
+   "epoch_offset_years": 4,
+   "trend": {
+    "source": "Dynamic World V1",
+    "year": 2025,
+    "baseline_year": 2021,
+    "canopy_pct": 11.0,
+    "baseline_pct": 10.0,
+    "change_pp": 1.0,
+    "direction": "increase",
+    "coverage_pct": 100.0,
+    "note": "Dynamic World วัดเรือนยอดปี 2025 ได้ 11.0% เทียบปีฐาน 2021 ที่ 10.0% → เพิ่มขึ้น 1.0 จุด% · ตัวเลขของ DW ต่ำกว่าความจริงในพื้นที่เมือง (pixel ที่ปนอาคารถูกจำแนกเป็นสิ่งปลูกสร้าง) จึงใช้อ่านเฉพาะ *ทิศทางการเปลี่ยนแปลง* ไม่ใช่ระดับ"
+   },
+   "label": "ต่ำกว่าเกณฑ์ 30% ⚠️ (15.5% — ขาดอีก 14.5 จุด%)",
+   "note": "เรือนยอดไม้ปกคลุม 15.5% ของพื้นที่ (ESA WorldCover v200 ข้อมูลปี 2021) · เป็นข้อมูล epoch เดียว ไม่ใช่รายปี — ปีที่เลือก (2025) ห่างจากปีข้อมูล 4 ปี · Dynamic World วัดเรือนยอดปี 2025 ได้ 11.0% เทียบปีฐาน 2021 ที่ 10.0% → เพิ่มขึ้น 1.0 จุด% · ตัวเลขของ DW ต่ำกว่าความจริงในพื้นที่เมือง (pixel ที่ปนอาคารถูกจำแนกเป็นสิ่งปลูกสร้าง) จึงใช้อ่านเฉพาะ *ทิศทางการเปลี่ยนแปลง* ไม่ใช่ระดับ · เกณฑ์ 30% ตามกฎ 3-30-300 (Konijnendijk 2023)"
+  },
+  "validation": {
+   "available": true,
+   "ndvi_green_pct": 87.6,
+   "worldcover_green_pct": 87.2,
+   "error_pp": 0.4,
+   "target_pp": 10.0,
+   "within_target": true,
+   "year": 2025,
+   "worldcover_epoch_year": 2021,
+   "breakdown": {
+    "false_negative_pp": 8.5,
+    "false_positive_pp": 6.7,
+    "net_pp": -1.8,
+    "reference_scale_delta_pp": 2.3,
+    "by_class": [
+     {
+      "code": 40,
+      "name": "พื้นที่เกษตร (Cropland)",
+      "kind": "false_negative",
+      "pp": 7.1
+     },
+     {
+      "code": 50,
+      "name": "สิ่งปลูกสร้าง (Built-up)",
+      "kind": "false_positive",
+      "pp": 5.1
+     },
+     {
+      "code": 80,
+      "name": "แหล่งน้ำถาวร (Permanent water)",
+      "kind": "false_positive",
+      "pp": 1.4
+     },
+     {
+      "code": 30,
+      "name": "ทุ่งหญ้า (Grassland)",
+      "kind": "false_negative",
+      "pp": 0.8
+     },
+     {
+      "code": 10,
+      "name": "ไม้ยืนต้น (Tree cover)",
+      "kind": "false_negative",
+      "pp": 0.6
+     },
+     {
+      "code": 60,
+      "name": "พื้นที่โล่ง/พืชเบาบาง (Bare/sparse)",
+      "kind": "false_positive",
+      "pp": 0.2
+     }
+    ],
+    "dominant": {
+     "code": 40,
+     "name": "พื้นที่เกษตร (Cropland)",
+     "kind": "false_negative",
+     "pp": 7.1
+    }
+   },
+   "note": "NDVI (green_area_pct 87.6%) สูงกว่า ESA WorldCover (87.2%) อยู่ 0.4 จุด% — เป้าหมาย NFR-08 คือ ±10 จุด% (ผ่าน) · WorldCover เป็นข้อมูล epoch เดียว (ปี 2021) ส่วน NDVI คำนวณปี 2025 — ส่วนต่างบางส่วนอาจมาจากการเปลี่ยนแปลงพื้นที่ระหว่างปี ไม่ใช่ความคลาดเคลื่อนของวิธีวัดล้วนๆ · ต้นเหตุหลักคือคลาส พื้นที่เกษตร (Cropland) 7.1 จุด% (WorldCover นับเป็นสีเขียวแต่ NDVI ไม่นับ)"
+  },
+  "from_cache": true
+ }
+}

@@ -1,6 +1,6 @@
 """C19 round 1: build c19-provinces.csv and c19-lists.md from the raw responses in raw/ only.
 
-Inputs (raw/): ranking-2025.json, timelapse-lst-2025.json, timelapse-ndvi-2025.json, and ndvi-<province>.json if present.
+Inputs (raw/): ranking-2025.json, timelapse-lst-2025.json, timelapse-ndvi-2025.json, and ndvi/<province>.json if present.
 No value is taken from any other source; a missing value stays empty.
 
 CSV columns (UTF-8 with BOM, one row per province, sorted by province):
@@ -10,8 +10,8 @@ CSV columns (UTF-8 with BOM, one row per province, sorted by province):
   urban_area_km2           ranking body.data[].urban_area_km2
   m2_per_person_urban      ranking body.data[].m2_per_person_urban   (green area per capita, urban, m2/person)
   ndvi_mean_urban          ranking body.data[].ndvi_mean_urban       (urban NDVI)
-  population               /ndvi/{province} body.population          (empty: not fetched in round 1)
-  population_year          /ndvi/{province} body.population_year     (empty: not fetched in round 1)
+  population               /ndvi/{province} body.population          (empty if not fetched)
+  population_year          /ndvi/{province} body.population_year     (empty if not fetched)
   lst_2025_c               timelapse/lst  body.data[province]["2025"] (province mean land surface temperature, deg C)
   ndvi_2025                timelapse/ndvi body.data[province]["2025"] (province mean NDVI)
   urban_density_per_km2    population_urban / urban_area_km2, 2 decimals (empty if urban_area_km2 is 0 or empty)
@@ -76,8 +76,8 @@ def main():
     rows, notes = [], []
     for d in rk['data']:
         p = d['province']
-        nd = raw / f'ndvi-{p}.json'
-        nb = body(raw, nd.name) if nd.exists() else {}
+        nd = raw / 'ndvi' / f'{p}.json'
+        nb = body(raw / 'ndvi', nd.name) if nd.exists() else {}
         if nb and ('population' not in nb or 'population_year' not in nb):
             sys.exit(f'STOP: /ndvi body for {p} has no population/population_year · keys {sorted(nb)}')
         pu, ua = d['population_urban'], d['urban_area_km2']

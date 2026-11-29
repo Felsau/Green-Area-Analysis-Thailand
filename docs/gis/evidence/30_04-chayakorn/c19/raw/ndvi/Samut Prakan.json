@@ -1,0 +1,151 @@
+{
+ "fetched_at": "2026-11-29T22:45:31+07:00",
+ "method": "GET",
+ "url": "https://green-area-backend.onrender.com/ndvi/Samut%20Prakan?year=2025",
+ "status": 200,
+ "elapsed_s": 0.562,
+ "body": {
+  "province": "Samut Prakan",
+  "year": 2025,
+  "ndvi_mean": 0.3423,
+  "ndvi_min": 0.0,
+  "ndvi_max": 0.8965,
+  "green_area_pct": 54.9,
+  "green_area_km2": 516.59,
+  "dense_area_pct": 7.7,
+  "dense_area_km2": 72.31,
+  "total_area_km2": 940.14,
+  "green_area_m2_per_person": 377.68,
+  "population": 1367800,
+  "population_year": 2023,
+  "data_quality": {
+   "image_count": 61,
+   "cloud_filter_pct": 20,
+   "clear_obs_mean": 20.9,
+   "clear_obs_min": 11,
+   "ndvi_sd_mean": 0.067,
+   "uncertainty": 0.0184,
+   "uncertainty_2sigma_pct": 10.7,
+   "first_date": "2025-01-05",
+   "last_date": "2025-12-31",
+   "months_covered": 6,
+   "months_missing": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "seasons_covered": [
+    "ฤดูร้อน",
+    "ฤดูหนาว"
+   ],
+   "seasons_missing": [
+    "ฤดูฝน"
+   ],
+   "seasonally_representative": false,
+   "level": "below",
+   "label": "ต่ำกว่าเกณฑ์ GCOS",
+   "note": "median composite จากภาพ Sentinel-2 61 ภาพ (เมฆทั้งภาพ < 20%) · เฉลี่ย 20.9 ภาพปลอดเมฆต่อ pixel · ความไม่แน่นอนของค่ากลางรายปี ±0.037 NDVI ที่ 2σ (11% ของค่า — GCOS Goal ≤ 5% · Threshold ≤ 10%) · ไม่มีภาพในฤดู: ฤดูฝน (ค่ารายปีจึงเอนไปทางฤดูที่มีภาพ)"
+  },
+  "canopy": {
+   "available": true,
+   "canopy_pct": 14.3,
+   "canopy_km2": 134.05,
+   "target_pct": 30.0,
+   "meets_target": false,
+   "gap_pct": 15.7,
+   "source": "ESA WorldCover v200",
+   "epoch_year": 2021,
+   "epoch_offset_years": 4,
+   "trend": {
+    "source": "Dynamic World V1",
+    "year": 2025,
+    "baseline_year": 2021,
+    "canopy_pct": 7.7,
+    "baseline_pct": 7.6,
+    "change_pp": 0.1,
+    "direction": "stable",
+    "coverage_pct": 100.0,
+    "note": "Dynamic World วัดเรือนยอดปี 2025 ได้ 7.7% เทียบปีฐาน 2021 ที่ 7.6% → ทรงตัว · ตัวเลขของ DW ต่ำกว่าความจริงในพื้นที่เมือง (pixel ที่ปนอาคารถูกจำแนกเป็นสิ่งปลูกสร้าง) จึงใช้อ่านเฉพาะ *ทิศทางการเปลี่ยนแปลง* ไม่ใช่ระดับ"
+   },
+   "label": "ต่ำกว่าเกณฑ์ 30% ⚠️ (14.3% — ขาดอีก 15.7 จุด%)",
+   "note": "เรือนยอดไม้ปกคลุม 14.3% ของพื้นที่ (ESA WorldCover v200 ข้อมูลปี 2021) · เป็นข้อมูล epoch เดียว ไม่ใช่รายปี — ปีที่เลือก (2025) ห่างจากปีข้อมูล 4 ปี · Dynamic World วัดเรือนยอดปี 2025 ได้ 7.7% เทียบปีฐาน 2021 ที่ 7.6% → ทรงตัว · ตัวเลขของ DW ต่ำกว่าความจริงในพื้นที่เมือง (pixel ที่ปนอาคารถูกจำแนกเป็นสิ่งปลูกสร้าง) จึงใช้อ่านเฉพาะ *ทิศทางการเปลี่ยนแปลง* ไม่ใช่ระดับ · เกณฑ์ 30% ตามกฎ 3-30-300 (Konijnendijk 2023)"
+  },
+  "validation": {
+   "available": true,
+   "ndvi_green_pct": 54.9,
+   "worldcover_green_pct": 41.6,
+   "error_pp": 13.3,
+   "target_pp": 10.0,
+   "within_target": false,
+   "year": 2025,
+   "worldcover_epoch_year": 2021,
+   "breakdown": {
+    "false_negative_pp": 6.4,
+    "false_positive_pp": 28.1,
+    "net_pp": 21.8,
+    "reference_scale_delta_pp": -8.5,
+    "by_class": [
+     {
+      "code": 80,
+      "name": "แหล่งน้ำถาวร (Permanent water)",
+      "kind": "false_positive",
+      "pp": 14.2
+     },
+     {
+      "code": 50,
+      "name": "สิ่งปลูกสร้าง (Built-up)",
+      "kind": "false_positive",
+      "pp": 13.6
+     },
+     {
+      "code": 30,
+      "name": "ทุ่งหญ้า (Grassland)",
+      "kind": "false_negative",
+      "pp": 2.8
+     },
+     {
+      "code": 10,
+      "name": "ไม้ยืนต้น (Tree cover)",
+      "kind": "false_negative",
+      "pp": 1.8
+     },
+     {
+      "code": 40,
+      "name": "พื้นที่เกษตร (Cropland)",
+      "kind": "false_negative",
+      "pp": 1.3
+     },
+     {
+      "code": 90,
+      "name": "พื้นที่ชุ่มน้ำไม้ล้มลุก (Herbaceous wetland)",
+      "kind": "false_negative",
+      "pp": 0.3
+     },
+     {
+      "code": 60,
+      "name": "พื้นที่โล่ง/พืชเบาบาง (Bare/sparse)",
+      "kind": "false_positive",
+      "pp": 0.3
+     },
+     {
+      "code": 95,
+      "name": "ป่าชายเลน (Mangroves)",
+      "kind": "false_negative",
+      "pp": 0.2
+     }
+    ],
+    "dominant": {
+     "code": 80,
+     "name": "แหล่งน้ำถาวร (Permanent water)",
+     "kind": "false_positive",
+     "pp": 14.2
+    }
+   },
+   "note": "NDVI (green_area_pct 54.9%) สูงกว่า ESA WorldCover (41.6%) อยู่ 13.3 จุด% — เป้าหมาย NFR-08 คือ ±10 จุด% (ไม่ผ่าน) · WorldCover เป็นข้อมูล epoch เดียว (ปี 2021) ส่วน NDVI คำนวณปี 2025 — ส่วนต่างบางส่วนอาจมาจากการเปลี่ยนแปลงพื้นที่ระหว่างปี ไม่ใช่ความคลาดเคลื่อนของวิธีวัดล้วนๆ · ต้นเหตุหลักคือคลาส แหล่งน้ำถาวร (Permanent water) 14.2 จุด% (NDVI นับเป็นสีเขียวแต่ WorldCover ไม่นับ)"
+  },
+  "from_cache": true
+ }
+}

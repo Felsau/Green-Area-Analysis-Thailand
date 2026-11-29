@@ -1,0 +1,119 @@
+{
+ "fetched_at": "2026-11-29T22:46:05+07:00",
+ "method": "GET",
+ "url": "https://green-area-backend.onrender.com/ndvi/Phrae?year=2025",
+ "status": 200,
+ "elapsed_s": 0.484,
+ "body": {
+  "province": "Phrae",
+  "year": 2025,
+  "ndvi_mean": 0.6977,
+  "ndvi_min": 0.086,
+  "ndvi_max": 0.9041,
+  "green_area_pct": 99.4,
+  "green_area_km2": 6439.09,
+  "dense_area_pct": 74.0,
+  "dense_area_km2": 4789.04,
+  "total_area_km2": 6475.94,
+  "green_area_m2_per_person": 14111.53,
+  "population": 456300,
+  "population_year": 2023,
+  "data_quality": {
+   "image_count": 112,
+   "cloud_filter_pct": 20,
+   "clear_obs_mean": 31.6,
+   "clear_obs_min": 15,
+   "ndvi_sd_mean": 0.1214,
+   "uncertainty": 0.0271,
+   "uncertainty_2sigma_pct": 7.8,
+   "first_date": "2025-01-03",
+   "last_date": "2025-12-29",
+   "months_covered": 8,
+   "months_missing": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "seasons_covered": [
+    "ฤดูร้อน",
+    "ฤดูหนาว"
+   ],
+   "seasons_missing": [
+    "ฤดูฝน"
+   ],
+   "seasonally_representative": false,
+   "level": "threshold",
+   "label": "ผ่านเกณฑ์ Threshold (GCOS)",
+   "note": "median composite จากภาพ Sentinel-2 112 ภาพ (เมฆทั้งภาพ < 20%) · เฉลี่ย 31.6 ภาพปลอดเมฆต่อ pixel · ความไม่แน่นอนของค่ากลางรายปี ±0.054 NDVI ที่ 2σ (8% ของค่า — GCOS Goal ≤ 5% · Threshold ≤ 10%) · ไม่มีภาพในฤดู: ฤดูฝน (ค่ารายปีจึงเอนไปทางฤดูที่มีภาพ)"
+  },
+  "canopy": {
+   "available": true,
+   "canopy_pct": 81.3,
+   "canopy_km2": 5266.77,
+   "target_pct": 30.0,
+   "meets_target": true,
+   "gap_pct": 0.0,
+   "source": "ESA WorldCover v200",
+   "epoch_year": 2021,
+   "epoch_offset_years": 4,
+   "trend": {
+    "source": "Dynamic World V1",
+    "year": 2025,
+    "baseline_year": 2021,
+    "canopy_pct": 51.8,
+    "baseline_pct": 49.3,
+    "change_pp": 2.5,
+    "direction": "increase",
+    "coverage_pct": 100.0,
+    "note": "Dynamic World วัดเรือนยอดปี 2025 ได้ 51.8% เทียบปีฐาน 2021 ที่ 49.3% → เพิ่มขึ้น 2.5 จุด% · ตัวเลขของ DW ต่ำกว่าความจริงในพื้นที่เมือง (pixel ที่ปนอาคารถูกจำแนกเป็นสิ่งปลูกสร้าง) จึงใช้อ่านเฉพาะ *ทิศทางการเปลี่ยนแปลง* ไม่ใช่ระดับ"
+   },
+   "label": "ผ่านเกณฑ์ 30% ✅ (81.3%)",
+   "note": "เรือนยอดไม้ปกคลุม 81.3% ของพื้นที่ (ESA WorldCover v200 ข้อมูลปี 2021) · เป็นข้อมูล epoch เดียว ไม่ใช่รายปี — ปีที่เลือก (2025) ห่างจากปีข้อมูล 4 ปี · Dynamic World วัดเรือนยอดปี 2025 ได้ 51.8% เทียบปีฐาน 2021 ที่ 49.3% → เพิ่มขึ้น 2.5 จุด% · ตัวเลขของ DW ต่ำกว่าความจริงในพื้นที่เมือง (pixel ที่ปนอาคารถูกจำแนกเป็นสิ่งปลูกสร้าง) จึงใช้อ่านเฉพาะ *ทิศทางการเปลี่ยนแปลง* ไม่ใช่ระดับ · เกณฑ์ 30% ตามกฎ 3-30-300 (Konijnendijk 2023)"
+  },
+  "validation": {
+   "available": true,
+   "ndvi_green_pct": 99.4,
+   "worldcover_green_pct": 98.2,
+   "error_pp": 1.2,
+   "target_pp": 10.0,
+   "within_target": true,
+   "year": 2025,
+   "worldcover_epoch_year": 2021,
+   "breakdown": {
+    "false_negative_pp": 0.4,
+    "false_positive_pp": 1.2,
+    "net_pp": 0.8,
+    "reference_scale_delta_pp": 0.4,
+    "by_class": [
+     {
+      "code": 50,
+      "name": "สิ่งปลูกสร้าง (Built-up)",
+      "kind": "false_positive",
+      "pp": 1.0
+     },
+     {
+      "code": 40,
+      "name": "พื้นที่เกษตร (Cropland)",
+      "kind": "false_negative",
+      "pp": 0.4
+     },
+     {
+      "code": 80,
+      "name": "แหล่งน้ำถาวร (Permanent water)",
+      "kind": "false_positive",
+      "pp": 0.2
+     }
+    ],
+    "dominant": {
+     "code": 50,
+     "name": "สิ่งปลูกสร้าง (Built-up)",
+     "kind": "false_positive",
+     "pp": 1.0
+    }
+   },
+   "note": "NDVI (green_area_pct 99.4%) สูงกว่า ESA WorldCover (98.2%) อยู่ 1.2 จุด% — เป้าหมาย NFR-08 คือ ±10 จุด% (ผ่าน) · WorldCover เป็นข้อมูล epoch เดียว (ปี 2021) ส่วน NDVI คำนวณปี 2025 — ส่วนต่างบางส่วนอาจมาจากการเปลี่ยนแปลงพื้นที่ระหว่างปี ไม่ใช่ความคลาดเคลื่อนของวิธีวัดล้วนๆ · ต้นเหตุหลักคือคลาส สิ่งปลูกสร้าง (Built-up) 1.0 จุด% (NDVI นับเป็นสีเขียวแต่ WorldCover ไม่นับ)"
+  },
+  "from_cache": true
+ }
+}

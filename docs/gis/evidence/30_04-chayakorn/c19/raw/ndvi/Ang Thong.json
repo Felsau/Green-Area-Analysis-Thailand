@@ -1,0 +1,131 @@
+{
+ "fetched_at": "2026-11-29T22:46:54+07:00",
+ "method": "GET",
+ "url": "https://green-area-backend.onrender.com/ndvi/Ang%20Thong?year=2025",
+ "status": 200,
+ "elapsed_s": 0.469,
+ "body": {
+  "province": "Ang Thong",
+  "year": 2025,
+  "ndvi_mean": 0.5059,
+  "ndvi_min": 0.0122,
+  "ndvi_max": 0.8129,
+  "green_area_pct": 95.2,
+  "green_area_km2": 905.35,
+  "dense_area_pct": 15.0,
+  "dense_area_km2": 142.22,
+  "total_area_km2": 951.0,
+  "green_area_m2_per_person": 3137.03,
+  "population": 288600,
+  "population_year": 2023,
+  "data_quality": {
+   "image_count": 36,
+   "cloud_filter_pct": 20,
+   "clear_obs_mean": 18.7,
+   "clear_obs_min": 16,
+   "ndvi_sd_mean": 0.1303,
+   "uncertainty": 0.0378,
+   "uncertainty_2sigma_pct": 14.9,
+   "first_date": "2025-01-05",
+   "last_date": "2025-12-31",
+   "months_covered": 7,
+   "months_missing": [
+    5,
+    7,
+    8,
+    9,
+    10
+   ],
+   "seasons_covered": [
+    "ฤดูร้อน",
+    "ฤดูฝน",
+    "ฤดูหนาว"
+   ],
+   "seasons_missing": [],
+   "seasonally_representative": true,
+   "level": "below",
+   "label": "ต่ำกว่าเกณฑ์ GCOS",
+   "note": "median composite จากภาพ Sentinel-2 36 ภาพ (เมฆทั้งภาพ < 20%) · เฉลี่ย 18.7 ภาพปลอดเมฆต่อ pixel · ความไม่แน่นอนของค่ากลางรายปี ±0.076 NDVI ที่ 2σ (15% ของค่า — GCOS Goal ≤ 5% · Threshold ≤ 10%) · มีภาพครบทั้ง 3 ฤดูตามนิยามกรมอุตุนิยมวิทยา"
+  },
+  "canopy": {
+   "available": true,
+   "canopy_pct": 18.2,
+   "canopy_km2": 173.46,
+   "target_pct": 30.0,
+   "meets_target": false,
+   "gap_pct": 11.8,
+   "source": "ESA WorldCover v200",
+   "epoch_year": 2021,
+   "epoch_offset_years": 4,
+   "trend": {
+    "source": "Dynamic World V1",
+    "year": 2025,
+    "baseline_year": 2021,
+    "canopy_pct": 10.5,
+    "baseline_pct": 9.6,
+    "change_pp": 0.9,
+    "direction": "increase",
+    "coverage_pct": 100.0,
+    "note": "Dynamic World วัดเรือนยอดปี 2025 ได้ 10.5% เทียบปีฐาน 2021 ที่ 9.6% → เพิ่มขึ้น 0.9 จุด% · ตัวเลขของ DW ต่ำกว่าความจริงในพื้นที่เมือง (pixel ที่ปนอาคารถูกจำแนกเป็นสิ่งปลูกสร้าง) จึงใช้อ่านเฉพาะ *ทิศทางการเปลี่ยนแปลง* ไม่ใช่ระดับ"
+   },
+   "label": "ต่ำกว่าเกณฑ์ 30% ⚠️ (18.2% — ขาดอีก 11.8 จุด%)",
+   "note": "เรือนยอดไม้ปกคลุม 18.2% ของพื้นที่ (ESA WorldCover v200 ข้อมูลปี 2021) · เป็นข้อมูล epoch เดียว ไม่ใช่รายปี — ปีที่เลือก (2025) ห่างจากปีข้อมูล 4 ปี · Dynamic World วัดเรือนยอดปี 2025 ได้ 10.5% เทียบปีฐาน 2021 ที่ 9.6% → เพิ่มขึ้น 0.9 จุด% · ตัวเลขของ DW ต่ำกว่าความจริงในพื้นที่เมือง (pixel ที่ปนอาคารถูกจำแนกเป็นสิ่งปลูกสร้าง) จึงใช้อ่านเฉพาะ *ทิศทางการเปลี่ยนแปลง* ไม่ใช่ระดับ · เกณฑ์ 30% ตามกฎ 3-30-300 (Konijnendijk 2023)"
+  },
+  "validation": {
+   "available": true,
+   "ndvi_green_pct": 95.2,
+   "worldcover_green_pct": 89.5,
+   "error_pp": 5.7,
+   "target_pp": 10.0,
+   "within_target": true,
+   "year": 2025,
+   "worldcover_epoch_year": 2021,
+   "breakdown": {
+    "false_negative_pp": 2.4,
+    "false_positive_pp": 5.0,
+    "net_pp": 2.6,
+    "reference_scale_delta_pp": 3.1,
+    "by_class": [
+     {
+      "code": 50,
+      "name": "สิ่งปลูกสร้าง (Built-up)",
+      "kind": "false_positive",
+      "pp": 3.5
+     },
+     {
+      "code": 80,
+      "name": "แหล่งน้ำถาวร (Permanent water)",
+      "kind": "false_positive",
+      "pp": 1.5
+     },
+     {
+      "code": 40,
+      "name": "พื้นที่เกษตร (Cropland)",
+      "kind": "false_negative",
+      "pp": 1.0
+     },
+     {
+      "code": 30,
+      "name": "ทุ่งหญ้า (Grassland)",
+      "kind": "false_negative",
+      "pp": 0.9
+     },
+     {
+      "code": 10,
+      "name": "ไม้ยืนต้น (Tree cover)",
+      "kind": "false_negative",
+      "pp": 0.6
+     }
+    ],
+    "dominant": {
+     "code": 50,
+     "name": "สิ่งปลูกสร้าง (Built-up)",
+     "kind": "false_positive",
+     "pp": 3.5
+    }
+   },
+   "note": "NDVI (green_area_pct 95.2%) สูงกว่า ESA WorldCover (89.5%) อยู่ 5.7 จุด% — เป้าหมาย NFR-08 คือ ±10 จุด% (ผ่าน) · WorldCover เป็นข้อมูล epoch เดียว (ปี 2021) ส่วน NDVI คำนวณปี 2025 — ส่วนต่างบางส่วนอาจมาจากการเปลี่ยนแปลงพื้นที่ระหว่างปี ไม่ใช่ความคลาดเคลื่อนของวิธีวัดล้วนๆ · ต้นเหตุหลักคือคลาส สิ่งปลูกสร้าง (Built-up) 3.5 จุด% (NDVI นับเป็นสีเขียวแต่ WorldCover ไม่นับ)"
+  },
+  "from_cache": true
+ }
+}
