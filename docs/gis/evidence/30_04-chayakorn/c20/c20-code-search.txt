@@ -1,0 +1,1282 @@
+C20 code search at origin/main = ccca287 (repo C:\Users\chaya\green-area-w5, branch 30_04-chayakorn, no checkout)
+Scope: green-area-backend, green-area-frontend/src, green-area-frontend/public; excludes green-area-backend/tests/** and *.test.js
+Run date: 2026-11-30
+
+=== git grep -n -I -F ee.ImageCollection ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 21 lines
+ccca287:green-area-backend/canopy.py:128:    return (ee.ImageCollection(DW_COLLECTION)
+ccca287:green-area-backend/canopy.py:148:    wc_trees = (ee.ImageCollection(WORLDCOVER_ASSET).first()
+ccca287:green-area-backend/gee_utils.py:26:        col = clean_s2_collection(ee.ImageCollection(...).filterBounds(geom)...)
+ccca287:green-area-backend/gee_utils.py:28:    return (s2_col.linkCollection(ee.ImageCollection(_CS_PLUS_ID), [_CS_BAND])
+ccca287:green-area-backend/gee_utils.py:60:    col = (ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
+ccca287:green-area-backend/gee_utils.py:82:    col = ee.ImageCollection(ee.Algorithms.If(
+ccca287:green-area-backend/gee_utils.py:123:        return (ee.ImageCollection(cid)
+ccca287:green-area-backend/gee_utils.py:141:    return (ee.ImageCollection('WorldPop/GP/100m/pop')
+ccca287:green-area-backend/gee_utils.py:155:    return (ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1')
+ccca287:green-area-backend/landuse.py:75:def _dw_collection(geom: ee.Geometry, year: int) -> ee.ImageCollection:
+ccca287:green-area-backend/landuse.py:77:    return (ee.ImageCollection(_DW_COLLECTION)
+ccca287:green-area-backend/routers/lst.py:28:            return (ee.ImageCollection(cid)
+ccca287:green-area-backend/routers/maps/analysis/access.py:41:    wc = ee.ImageCollection(WORLDCOVER_ASSET).first().clip(geom)
+ccca287:green-area-backend/routers/maps/analysis/urban.py:35:    wc = ee.ImageCollection("ESA/WorldCover/v200").first().clip(geom)
+ccca287:green-area-backend/routers/recommend/scoring.py:138:    wc = ee.ImageCollection(WORLDCOVER_ASSET).first().clip(geom)
+ccca287:green-area-backend/routers/recommend/scoring.py:157:    wc = ee.ImageCollection(WORLDCOVER_ASSET).first().clip(geom)
+ccca287:green-area-backend/routers/recommend/scoring.py:178:    wc = ee.ImageCollection(WORLDCOVER_ASSET).first().clip(geom)
+ccca287:green-area-backend/validate_recommend.py:126:    wc = ee.ImageCollection(WORLDCOVER_ASSET).first().rename("wc")
+ccca287:green-area-backend/validation.py:105:    wc = ee.ImageCollection(WORLDCOVER_ASSET).first()
+ccca287:green-area-backend/validation.py:122:    wc = ee.ImageCollection(WORLDCOVER_ASSET).first()
+ccca287:green-area-backend/validation.py:207:    wc = ee.ImageCollection(WORLDCOVER_ASSET).first().clip(geom)
+
+=== git grep -n -I -F ee.Image( ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 11 lines
+ccca287:green-area-backend/gee_utils.py:138:    ภาพสำหรับปีนี้ .first() = null → ee.Image(null) พังด้วย 'input may not be null'
+ccca287:green-area-backend/prototype_species_envelope.py:73:    bio = ee.Image("WORLDCLIM/V1/BIO").select(
+ccca287:green-area-backend/prototype_species_envelope.py:75:    elev = ee.Image("USGS/SRTMGL1_003").rename("elev")
+ccca287:green-area-backend/routers/maps/analysis/access.py:56:    pop = ee.Image(pop_col.first()).select('population')
+ccca287:green-area-backend/routers/maps/analysis/custom.py:45:    pop = (ee.Image(pop_col.first()).select('population')
+ccca287:green-area-backend/routers/maps/analysis/urban.py:85:    # ถ้าไม่มี image สำหรับ THA+ปีนี้ .first() = null → ee.Image(null) พังด้วย
+ccca287:green-area-backend/routers/maps/analysis/urban.py:94:    pop_urban = (ee.Image(pop_col.first()).select('population')
+ccca287:green-area-backend/routers/recommend/scoring.py:163:    slope_ok = ee.Terrain.slope(ee.Image('USGS/SRTMGL1_003')).lte(MAX_SLOPE_DEG)
+ccca287:green-area-backend/routers/recommend/scoring.py:182:    slope = ee.Terrain.slope(ee.Image('USGS/SRTMGL1_003'))
+ccca287:green-area-backend/routers/recommend/scoring.py:254:    pop_img = ee.Image(pop).select('population').unmask(0)
+ccca287:green-area-backend/validate_recommend.py:127:    slope = ee.Terrain.slope(ee.Image("USGS/SRTMGL1_003")).rename("slope")
+
+=== git grep -n -I -F ee.FeatureCollection ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 10 lines
+ccca287:green-area-backend/generate_districts.py:168:            ee.FeatureCollection("FAO/GAUL/2015/level2")
+ccca287:green-area-backend/generate_districts.py:186:            batch_fc = ee.FeatureCollection(features_list.slice(start, end))
+ccca287:green-area-backend/ldd.py:59:def _feature_collection() -> ee.FeatureCollection:
+ccca287:green-area-backend/ldd.py:60:    return ee.FeatureCollection(LDD_ASSET_ID)
+ccca287:green-area-backend/ldd.py:63:def _with_value(fc: ee.FeatureCollection) -> ee.FeatureCollection:
+ccca287:green-area-backend/prototype_species_envelope.py:108:        collection=ee.FeatureCollection(feats), scale=1000, geometries=False)
+ccca287:green-area-backend/routers/lst.py:49:    fc = ee.FeatureCollection(ee.List.sequence(1, 12).map(by_month))
+ccca287:green-area-backend/routers/ndvi/compute.py:398:    fc = ee.FeatureCollection(ee.List.sequence(1, 12).map(by_month))
+ccca287:green-area-backend/routers/recommend/scoring.py:392:    fc = ee.FeatureCollection([
+ccca287:green-area-backend/validate_recommend.py:123:    fc = ee.FeatureCollection([
+
+=== git grep -n -I -E "(COPERNICUS|GOOGLE|LANDSAT|ESA|WorldPop|FAO|USGS|MODIS|JRC|projects)/[A-Za-z0-9_/.-]+" ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 25 lines
+ccca287:green-area-backend/.env.example:30:# Default 2020 (ปีล่าสุดที่มีใน WorldPop/GP/100m/pop ของ GEE)
+ccca287:green-area-backend/.env.example:34:# เช่น projects/your-gee-project/assets/LU_BKK_2566 — ได้จากการอัปโหลด shapefile
+ccca287:green-area-backend/.env.example:36:# LDD_LANDUSE_ASSET=projects/your-gee-project/assets/LU_BKK_2566
+ccca287:green-area-backend/canopy.py:47:WORLDCOVER_ASSET = 'ESA/WorldCover/v200'
+ccca287:green-area-backend/canopy.py:53:DW_COLLECTION = 'GOOGLE/DYNAMICWORLD/V1'
+ccca287:green-area-backend/gee_utils.py:8:_CS_PLUS_ID = 'GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED'
+ccca287:green-area-backend/gee_utils.py:60:    col = (ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
+ccca287:green-area-backend/gee_utils.py:129:    return build('LANDSAT/LC08/C02/T1_L2').merge(
+ccca287:green-area-backend/gee_utils.py:130:           build('LANDSAT/LC09/C02/T1_L2'))
+ccca287:green-area-backend/gee_utils.py:141:    return (ee.ImageCollection('WorldPop/GP/100m/pop')
+ccca287:green-area-backend/gee_utils.py:149:    GOOGLE/DYNAMICWORLD/V1 เป็น land cover 10 m near-real-time (deep learning) ที่ mask
+ccca287:green-area-backend/gee_utils.py:155:    return (ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1')
+ccca287:green-area-backend/generate_districts.py:168:            ee.FeatureCollection("FAO/GAUL/2015/level2")
+ccca287:green-area-backend/impact.py:99:#   survival: 65–90% (FAO/restoration survival-to-maturity, กลาง 80%)
+ccca287:green-area-backend/landuse.py:72:_DW_COLLECTION = 'GOOGLE/DYNAMICWORLD/V1'
+ccca287:green-area-backend/ldd.py:26:# GEE FeatureCollection asset id (เช่น 'projects/xxx/assets/LU_BKK_2566') ที่ได้จาก
+ccca287:green-area-backend/prototype_species_envelope.py:75:    elev = ee.Image("USGS/SRTMGL1_003").rename("elev")
+ccca287:green-area-backend/routers/lst.py:34:        return per_sat('LANDSAT/LC08/C02/T1_L2').merge(
+ccca287:green-area-backend/routers/lst.py:35:               per_sat('LANDSAT/LC09/C02/T1_L2'))
+ccca287:green-area-backend/routers/maps/analysis/urban.py:35:    wc = ee.ImageCollection("ESA/WorldCover/v200").first().clip(geom)
+ccca287:green-area-backend/routers/recommend/scoring.py:163:    slope_ok = ee.Terrain.slope(ee.Image('USGS/SRTMGL1_003')).lte(MAX_SLOPE_DEG)
+ccca287:green-area-backend/routers/recommend/scoring.py:182:    slope = ee.Terrain.slope(ee.Image('USGS/SRTMGL1_003'))
+ccca287:green-area-backend/validate_recommend.py:127:    slope = ee.Terrain.slope(ee.Image("USGS/SRTMGL1_003")).rename("slope")
+ccca287:green-area-frontend/src/components/AboutModal.js:7:  ['Sentinel-2 (ESA Copernicus)', 'COPERNICUS/S2_SR_HARMONIZED — คำนวณ NDVI ความละเอียด 10 m'],
+ccca287:green-area-frontend/src/components/AboutModal.js:8:  ['Landsat 8/9 (USGS/NASA)', 'LC08 / LC09 C02/T1_L2 — อุณหภูมิผิวพื้น (LST) 30 m'],
+
+=== git grep -n -I -E '(COPERNICUS|GOOGLE|LANDSAT|ESA|WorldPop|FAO|USGS|MODIS|JRC|projects)/[A-Za-z0-9_/.-]+' ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 14 lines
+ccca287:green-area-backend/canopy.py:47:WORLDCOVER_ASSET = 'ESA/WorldCover/v200'
+ccca287:green-area-backend/canopy.py:53:DW_COLLECTION = 'GOOGLE/DYNAMICWORLD/V1'
+ccca287:green-area-backend/gee_utils.py:8:_CS_PLUS_ID = 'GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED'
+ccca287:green-area-backend/gee_utils.py:60:    col = (ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
+ccca287:green-area-backend/gee_utils.py:129:    return build('LANDSAT/LC08/C02/T1_L2').merge(
+ccca287:green-area-backend/gee_utils.py:130:           build('LANDSAT/LC09/C02/T1_L2'))
+ccca287:green-area-backend/gee_utils.py:141:    return (ee.ImageCollection('WorldPop/GP/100m/pop')
+ccca287:green-area-backend/gee_utils.py:155:    return (ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1')
+ccca287:green-area-backend/landuse.py:72:_DW_COLLECTION = 'GOOGLE/DYNAMICWORLD/V1'
+ccca287:green-area-backend/ldd.py:26:# GEE FeatureCollection asset id (เช่น 'projects/xxx/assets/LU_BKK_2566') ที่ได้จาก
+ccca287:green-area-backend/routers/lst.py:34:        return per_sat('LANDSAT/LC08/C02/T1_L2').merge(
+ccca287:green-area-backend/routers/lst.py:35:               per_sat('LANDSAT/LC09/C02/T1_L2'))
+ccca287:green-area-backend/routers/recommend/scoring.py:163:    slope_ok = ee.Terrain.slope(ee.Image('USGS/SRTMGL1_003')).lte(MAX_SLOPE_DEG)
+ccca287:green-area-backend/routers/recommend/scoring.py:182:    slope = ee.Terrain.slope(ee.Image('USGS/SRTMGL1_003'))
+
+=== git grep -n -I -F WORLDPOP ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 28 lines
+ccca287:green-area-backend/.env.example:31:# WORLDPOP_YEAR=2020
+ccca287:green-area-backend/dependencies.py:29:WORLDPOP_YEAR = int(os.getenv("WORLDPOP_YEAR", "2020"))
+ccca287:green-area-backend/dependencies.py:251:def worldpop_unavailable_error(year: int = WORLDPOP_YEAR):
+ccca287:green-area-backend/dependencies.py:255:    WorldPop ขาด = config issue ฝั่ง server (WORLDPOP_YEAR) ไม่ใช่เรื่องของปีที่ผู้ใช้ขอ
+ccca287:green-area-backend/dependencies.py:258:        f"WorldPop ปี {year} ไม่มีในระบบ — ตั้งค่า WORLDPOP_YEAR "
+ccca287:green-area-backend/routers/maps/analysis/access.py:21:                          WORLDPOP_YEAR, OptionalYearParam)
+ccca287:green-area-backend/routers/maps/analysis/access.py:53:    pop_col = worldpop_pop_collection(WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/maps/analysis/access.py:55:        raise worldpop_unavailable_error(WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/maps/analysis/access.py:67:        "worldpop_year": WORLDPOP_YEAR,
+ccca287:green-area-backend/routers/maps/analysis/custom.py:19:                          YEAR_MIN, YEAR_MAX, WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/maps/analysis/custom.py:37:    """รวมประชากร (WorldPop 100m, ปี WORLDPOP_YEAR) ภายใน geometry.
+ccca287:green-area-backend/routers/maps/analysis/custom.py:42:    pop_col = worldpop_pop_collection(WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/maps/analysis/custom.py:44:        raise worldpop_unavailable_error(WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/maps/analysis/custom.py:94:            "worldpop_year": WORLDPOP_YEAR,
+ccca287:green-area-backend/routers/maps/analysis/urban.py:15:                          WORLDPOP_YEAR, OptionalYearParam)
+ccca287:green-area-backend/routers/maps/analysis/urban.py:84:    # Population ภายใน built-up (WorldPop 100m, ปี WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/maps/analysis/urban.py:87:    # ก่อนเพื่อตอบ 503 ที่บอกวิธีแก้ (ตั้ง WORLDPOP_YEAR) เหมือนใน /recommend
+ccca287:green-area-backend/routers/maps/analysis/urban.py:88:    pop_col = worldpop_pop_collection(WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/maps/analysis/urban.py:90:        raise worldpop_unavailable_error(WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/maps/analysis/urban.py:110:        "worldcover_year": 2021, "worldpop_year": WORLDPOP_YEAR,
+ccca287:green-area-backend/routers/recommend/endpoints.py:26:                          WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/recommend/endpoints.py:157:                "worldpop_year": WORLDPOP_YEAR,
+ccca287:green-area-backend/routers/recommend/endpoints.py:324:            "worldpop_year": WORLDPOP_YEAR,
+ccca287:green-area-backend/routers/recommend/scoring.py:12:from dependencies import WORLDPOP_YEAR, worldpop_unavailable_error
+ccca287:green-area-backend/routers/recommend/scoring.py:202:    # WorldPop: .first() คืน null ถ้าไม่เจอ THA+WORLDPOP_YEAR — pop_need กลายเป็น null
+ccca287:green-area-backend/routers/recommend/scoring.py:205:    pop_size = worldpop_pop_collection(WORLDPOP_YEAR).size()
+ccca287:green-area-backend/routers/recommend/scoring.py:214:        raise worldpop_unavailable_error(WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/recommend/scoring.py:253:    pop = worldpop_pop_collection(WORLDPOP_YEAR).first()
+
+=== git grep -n -I -F worldpop ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 40 lines
+ccca287:green-area-backend/dependencies.py:251:def worldpop_unavailable_error(year: int = WORLDPOP_YEAR):
+ccca287:green-area-backend/dependencies.py:256:    คู่กับ gee_utils.worldpop_pop_collection ที่ build collection"""
+ccca287:green-area-backend/gee_utils.py:133:def worldpop_pop_collection(year: int):
+ccca287:green-area-backend/gee_utils.py:139:    (ดู worldpop_unavailable_error ใน dependencies สำหรับข้อความ 503 มาตรฐาน)
+ccca287:green-area-backend/migrations/000_initial_schema.sql:122:  worldpop_year INTEGER,      -- ปีล่าสุดของ WorldPop global = 2020
+ccca287:green-area-backend/migrations/022_access_300m.sql:20:  worldpop_year INTEGER,
+ccca287:green-area-backend/routers/maps/analysis/access.py:18:from dependencies import (supa_call, internal_error, worldpop_unavailable_error,
+ccca287:green-area-backend/routers/maps/analysis/access.py:22:from gee_utils import worldpop_pop_collection
+ccca287:green-area-backend/routers/maps/analysis/access.py:53:    pop_col = worldpop_pop_collection(WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/maps/analysis/access.py:55:        raise worldpop_unavailable_error(WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/maps/analysis/access.py:67:        "worldpop_year": WORLDPOP_YEAR,
+ccca287:green-area-backend/routers/maps/analysis/access.py:80:#     distance_m NUMERIC, worldpop_year INT,
+ccca287:green-area-backend/routers/maps/analysis/custom.py:18:from dependencies import (internal_error, worldpop_unavailable_error, resolve_year,
+ccca287:green-area-backend/routers/maps/analysis/custom.py:20:from gee_utils import get_lst_col, reduce_lst, worldpop_pop_collection
+ccca287:green-area-backend/routers/maps/analysis/custom.py:42:    pop_col = worldpop_pop_collection(WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/maps/analysis/custom.py:44:        raise worldpop_unavailable_error(WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/maps/analysis/custom.py:94:            "worldpop_year": WORLDPOP_YEAR,
+ccca287:green-area-backend/routers/maps/analysis/urban.py:12:from dependencies import (supa_call, internal_error, worldpop_unavailable_error,
+ccca287:green-area-backend/routers/maps/analysis/urban.py:17:from gee_utils import s2_clean_collection, worldpop_pop_collection
+ccca287:green-area-backend/routers/maps/analysis/urban.py:88:    pop_col = worldpop_pop_collection(WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/maps/analysis/urban.py:90:        raise worldpop_unavailable_error(WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/maps/analysis/urban.py:110:        "worldcover_year": 2021, "worldpop_year": WORLDPOP_YEAR,
+ccca287:green-area-backend/routers/maps/analysis/urban.py:135:#     worldcover_year INT, worldpop_year INT,
+ccca287:green-area-backend/routers/recommend/endpoints.py:157:                "worldpop_year": WORLDPOP_YEAR,
+ccca287:green-area-backend/routers/recommend/endpoints.py:324:            "worldpop_year": WORLDPOP_YEAR,
+ccca287:green-area-backend/routers/recommend/scoring.py:12:from dependencies import WORLDPOP_YEAR, worldpop_unavailable_error
+ccca287:green-area-backend/routers/recommend/scoring.py:13:from gee_utils import (get_lst_col, worldpop_pop_collection, dynamic_world_built,
+ccca287:green-area-backend/routers/recommend/scoring.py:205:    pop_size = worldpop_pop_collection(WORLDPOP_YEAR).size()
+ccca287:green-area-backend/routers/recommend/scoring.py:214:        raise worldpop_unavailable_error(WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/recommend/scoring.py:253:    pop = worldpop_pop_collection(WORLDPOP_YEAR).first()
+ccca287:green-area-backend/schemas.py:220:    worldpop_year: int
+ccca287:green-area-frontend/src/components/draw/DrawResultCard.js:50:          hint={`WorldPop ${result.worldpop_year}`}
+ccca287:green-area-frontend/src/components/tabs/RecommendTab.js:117:            {recommendData.worldpop_year && (
+ccca287:green-area-frontend/src/components/tabs/RecommendTab.js:118:              <div className="helper">ประชากรอ้างอิง WorldPop ปี {recommendData.worldpop_year}</div>
+ccca287:green-area-frontend/src/utils/export/csv.js:229:  if (recommendData.worldpop_year)
+ccca287:green-area-frontend/src/utils/export/csv.js:230:    rows.push(['ปีข้อมูลประชากร (WorldPop)', recommendData.worldpop_year]);
+ccca287:green-area-frontend/src/utils/reportPdf/recommend.js:26:  const popYearNote = recommendData.worldpop_year ? ` ปี ${recommendData.worldpop_year}` : '';
+ccca287:green-area-frontend/src/utils/reportPdf/stats/access300.js:24:    ['ประชากรทั้งหมด', fmtInt(a.population_total), `WorldPop ${a.worldpop_year}`],
+ccca287:green-area-frontend/src/utils/reportPdf/stats/urban.js:39:     'จาก WorldPop ' + u.worldpop_year + ' (mask ด้วย Built-up)'],
+ccca287:green-area-frontend/src/utils/reportPdf/stats/urban.js:73:    `(สิ่งปลูกสร้างเปลี่ยนแปลงน้อยใน timescale 2-5 ปี) · WorldPop ใช้ปี ${u.worldpop_year}`
+
+=== git grep -n -I -F WorldPop ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 47 lines
+ccca287:green-area-backend/.env.example:29:# Optional · ปี WorldPop ที่ใช้คำนวณ pop_need ใน /recommend
+ccca287:green-area-backend/.env.example:30:# Default 2020 (ปีล่าสุดที่มีใน WorldPop/GP/100m/pop ของ GEE)
+ccca287:green-area-backend/README.md:33:| GET | `/analysis/access-300m/{province}` | FR-18 — % ประชากรที่อยู่ในระยะ 300 ม. จากพืชพรรณ (`fastDistanceTransform` + WorldPop) · cache best-effort ลง `access_300m` |
+ccca287:green-area-backend/README.md:38:| POST | `/analysis/custom-area` | วิเคราะห์ polygon ที่วาดเอง — NDVI/green/ป่าทึบ + ประชากร (WorldPop จริง) + WHO m²/คน + LST |
+ccca287:green-area-backend/dependencies.py:26:# ปี WorldPop (GP/100m/pop) ที่ใช้คำนวณประชากร — coverage ใน GEE = 2000–2020
+ccca287:green-area-backend/dependencies.py:252:    """HTTPException 503 มาตรฐานเมื่อ WorldPop ไม่มีปีที่ตั้งไว้ใน GEE catalog.
+ccca287:green-area-backend/dependencies.py:255:    WorldPop ขาด = config issue ฝั่ง server (WORLDPOP_YEAR) ไม่ใช่เรื่องของปีที่ผู้ใช้ขอ
+ccca287:green-area-backend/dependencies.py:258:        f"WorldPop ปี {year} ไม่มีในระบบ — ตั้งค่า WORLDPOP_YEAR "
+ccca287:green-area-backend/gee_utils.py:134:    """WorldPop GP/100m/pop ของไทย (THA) ปีที่ระบุ — สร้าง filter country/year ที่เดียว.
+ccca287:green-area-backend/gee_utils.py:141:    return (ee.ImageCollection('WorldPop/GP/100m/pop')
+ccca287:green-area-backend/migrations/000_initial_schema.sql:8:--   Urban subset:   urban_ndvi_annual            (WorldCover + WorldPop)
+ccca287:green-area-backend/migrations/000_initial_schema.sql:115:-- Urban subset · พืชพรรณ/ประชากรเฉพาะเขต built-up (WorldCover + WorldPop)
+ccca287:green-area-backend/migrations/000_initial_schema.sql:122:  worldpop_year INTEGER,      -- ปีล่าสุดของ WorldPop global = 2020
+ccca287:green-area-backend/migrations/022_access_300m.sql:5:-- GET /analysis/access-300m/{province} คำนวณ fastDistanceTransform + WorldPop sum สด
+ccca287:green-area-backend/routers/maps/analysis/access.py:9:WorldCover + WorldPop เป็น epoch คงที่ (ไม่ผูกปีภาพดาวเทียมเหมือน NDVI/LST) — `year`
+ccca287:green-area-backend/routers/maps/analysis/custom.py:5:ไม่ซ้ำ) · ประชากรใช้ WorldPop sum *ภายในพื้นที่จริง* ทำให้ค่า m²/คน ตรงกับขอบเขต
+ccca287:green-area-backend/routers/maps/analysis/custom.py:37:    """รวมประชากร (WorldPop 100m, ปี WORLDPOP_YEAR) ภายใน geometry.
+ccca287:green-area-backend/routers/maps/analysis/custom.py:39:    เช็ค size ก่อนเหมือน urban.py — ถ้า WorldPop ไม่มีปีนี้ .first() = null →
+ccca287:green-area-backend/routers/maps/analysis/urban.py:32:    raise HTTPException (404/503) เมื่อภาพ/WorldPop ไม่ครอบคลุม — caller ปล่อยผ่าน
+ccca287:green-area-backend/routers/maps/analysis/urban.py:84:    # Population ภายใน built-up (WorldPop 100m, ปี WORLDPOP_YEAR)
+ccca287:green-area-backend/routers/maps/analysis/urban.py:91:    # คูณด้วย *สัดส่วน* สิ่งปลูกสร้าง ไม่ใช่ mask ทั้ง pixel — WorldPop เป็นจำนวนคน
+ccca287:green-area-backend/routers/recommend/endpoints.py:7:- pop_need     : ประชากรหนาแน่น (WorldPop) = คนเยอะต้องการพื้นที่สีเขียว
+ccca287:green-area-backend/routers/recommend/endpoints.py:155:                # ประชากรมาจาก WorldPop raster ปีคงที่ (ดู scoring.compute_priority) —
+ccca287:green-area-backend/routers/recommend/scoring.py:202:    # WorldPop: .first() คืน null ถ้าไม่เจอ THA+WORLDPOP_YEAR — pop_need กลายเป็น null
+ccca287:green-area-backend/routers/recommend/scoring.py:213:        # WorldPop ขาด = config issue ฝั่ง server ไม่ใช่เรื่องของปี → ข้อความต่างจาก S2/LST
+ccca287:green-area-backend/routers/recommend/scoring.py:252:    # 3. Population (WorldPop)
+ccca287:green-area-backend/schemas.py:203:    ประชากรมาจาก WorldPop sum ภายในพื้นที่จริง (ไม่ใช่ค่าทั้งจังหวัด)"""
+ccca287:green-area-frontend/src/components/AboutModal.js:10:  ['WorldPop (GP/100m)', 'ความหนาแน่นประชากร — คำนวณ m²/คน และ priority'],
+ccca287:green-area-frontend/src/components/Landing.js:35:    ['WorldPop', 'ประชากรรายตาราง สำหรับคำนวณ m²/คน'],
+ccca287:green-area-frontend/src/components/Landing.js:394:                WorldPop · ESA WorldCover
+ccca287:green-area-frontend/src/components/draw/DrawResultCard.js:50:          hint={`WorldPop ${result.worldpop_year}`}
+ccca287:green-area-frontend/src/components/draw/DrawResultCard.js:74:        WorldPop ภายในพื้นที่ที่วาด เทียบค่าอ้างอิง WHO 9 m²/คน
+ccca287:green-area-frontend/src/components/tabs/RecommendTab.js:48:        ความหนาแน่นของประชากร (WorldPop) และระยะถึงพื้นที่สีเขียวเดิม (การเข้าถึง)
+ccca287:green-area-frontend/src/components/tabs/RecommendTab.js:118:              <div className="helper">ประชากรอ้างอิง WorldPop ปี {recommendData.worldpop_year}</div>
+ccca287:green-area-frontend/src/components/tabs/RecommendTab.js:186:          ใช้สูตรถ่วงน้ำหนักจาก Sentinel-2 (NDVI), Landsat 8/9 (LST), WorldPop (ประชากร)
+ccca287:green-area-frontend/src/components/tabs/StatsTab.js:33:  // ประชากรในเขต built-up รวมได้ 0 — เขตเมืองเล็กมากหรือ WorldPop ไม่ครอบคลุม)
+ccca287:green-area-frontend/src/hooks/useProvinceData.js:21:  // เมื่อปีนั้นไม่มีภาพ S2 และ 422/503 เมื่อ GEE/WorldPop ไม่พร้อม) ผลคือป้าย
+ccca287:green-area-frontend/src/utils/export/csv.js:230:    rows.push(['ปีข้อมูลประชากร (WorldPop)', recommendData.worldpop_year]);
+ccca287:green-area-frontend/src/utils/reportPdf/recommend.js:28:    `ระบบวิเคราะห์จุดที่เหมาะสมในการปลูกต้นไม้โดยถ่วงน้ำหนัก 4 ปัจจัย: ดัชนีพืชพรรณ <b>NDVI</b> (พื้นที่ที่ขาดต้นไม้), อุณหภูมิผิวพื้น <b>LST</b> (พื้นที่ร้อน), ความหนาแน่นประชากร (WorldPop 100m${popYearNote}) และระยะถึงพื้นที่สีเขียวเด ...[truncated]
+ccca287:green-area-frontend/src/utils/reportPdf/sections.js:25:      // คนละแหล่งกับ WorldPop raster ที่ใช้เฉพาะ Urban Subset (population_urban) · ปีที่ใช้จริง
+ccca287:green-area-frontend/src/utils/reportPdf/sections.js:28:      ['ประชากรในเขตเมือง (Urban Subset)', 'WorldPop (ผ่าน Supabase cache)', '100 m', '—'],
+ccca287:green-area-frontend/src/utils/reportPdf/sections.js:120:        ${li(`<b>WorldPop</b> (ใช้เฉพาะ Urban Subset — population_urban) เป็น gridded population estimate ความละเอียด 100 m ที่ disaggregate มาจาก census ผ่าน covariates (สิ่งปลูกสร้าง, แสงไฟกลางคืน) — ไม่ใช่การสำรวจประชากรในตำแหน่งจริง ...[truncated]
+ccca287:green-area-frontend/src/utils/reportPdf/sections.js:141:          ${ref(`Tatem, A.J. (2017). <i>WorldPop, open data for spatial demography.</i> Scientific Data, 4, 170004. doi:10.1038/sdata.2017.4`)}
+ccca287:green-area-frontend/src/utils/reportPdf/stats/access300.js:24:    ['ประชากรทั้งหมด', fmtInt(a.population_total), `WorldPop ${a.worldpop_year}`],
+ccca287:green-area-frontend/src/utils/reportPdf/stats/ndvi.js:51:  ndviRows.push(['ประชากร', fmtInt(ndviStats.population), 'จาก WorldPop 100m']);
+ccca287:green-area-frontend/src/utils/reportPdf/stats/urban.js:39:     'จาก WorldPop ' + u.worldpop_year + ' (mask ด้วย Built-up)'],
+ccca287:green-area-frontend/src/utils/reportPdf/stats/urban.js:73:    `(สิ่งปลูกสร้างเปลี่ยนแปลงน้อยใน timescale 2-5 ปี) · WorldPop ใช้ปี ${u.worldpop_year}`
+
+=== git grep -n -I -F GADM ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 32 lines
+ccca287:green-area-backend/add_district_th_names.py:55:    1. Strip GADM's "K." (king-amphoe / กิ่งอำเภอ) marker BEFORE we lose the dot.
+ccca287:green-area-backend/add_district_th_names.py:108:    # "Chaloem Phra Kiat" — spelled "Chalermphrakiet" in GADM, appears in many provinces
+ccca287:green-area-backend/add_district_th_names.py:147:    # GADM spells it "NongBunnak"; kongvut has "Nong Bun Mak" — normalizers miss it.
+ccca287:green-area-backend/add_district_th_names.py:202:    # "SongkhlaLake" is actually the lake polygon in GADM, not an amphoe.
+ccca287:green-area-backend/data/.gitkeep:20:#   python generate_districts.py        # ดึงขอบเขตจาก GADM 4.1 (หรือ GEE GAUL 2015)
+ccca287:green-area-backend/dependencies.py:423:logger.info("✅ โหลดขอบเขต %d จังหวัดจาก GADM", len(PROVINCE_GEOMETRIES))
+ccca287:green-area-backend/generate_districts.py:5:  1. Download GADM 4.1 directly (latest, ~928 districts)
+ccca287:green-area-backend/generate_districts.py:52:# Load GADM province names from existing thailand.json for name matching
+ccca287:green-area-backend/generate_districts.py:106:# Strategy 1: Download GADM 4.1 directly (no GEE needed)
+ccca287:green-area-backend/generate_districts.py:109:    """Download Thailand GADM 4.1 level-2 GeoJSON from gadm.org."""
+ccca287:green-area-backend/generate_districts.py:111:    print("⏳ Downloading GADM 4.1 directly from geodata.ucdavis.edu ...")
+ccca287:green-area-backend/generate_districts.py:147:        print("  ✗ No features parsed from GADM download")
+ccca287:green-area-backend/generate_districts.py:151:    write_districts(geojson, "GADM 4.1")
+ccca287:green-area-backend/generate_districts.py:215:    # GADM/GAUL carry English names only — immediately patch in Thai district
+ccca287:green-area-backend/make_species_evidence_doc.py:226:     "GBIF Occurrence Records — การพบจริงในประเทศไทยรายจังหวัด (GADM ระดับ 1)"),
+ccca287:green-area-backend/make_species_evidence_doc.py:368:     "แต่ละรายการเข้ากับจังหวัดด้วยขอบเขตการปกครอง GADM ระดับ 1 ก่อนรวมเป็นภาคตาม"
+ccca287:green-area-backend/refresh_species_verification.py:62:GADM_ALIASES = {
+ccca287:green-area-backend/refresh_species_verification.py:136:        idx[s["id"]] = GADM_ALIASES.get(n) or s.get("name")
+ccca287:green-area-backend/validate_species.py:13:     จังหวัด (GADM level 1) แล้วรวมเป็นภาคตามตารางของระบบ · ปรับอคติความพยายาม
+ccca287:green-area-backend/validate_species.py:80:# ชื่อจังหวัดของ GADM ที่สะกดต่างจากตารางของระบบ (PROVINCE_REGION)
+ccca287:green-area-backend/validate_species.py:81:GADM_ALIASES = {
+ccca287:green-area-backend/validate_species.py:108:    """ชื่อจังหวัดของ GADM → ชื่อในตารางของระบบ (None ถ้าจับคู่ไม่ได้)"""
+ccca287:green-area-backend/validate_species.py:110:    return _PROVINCE_BY_NORM.get(n) or GADM_ALIASES.get(n)
+ccca287:green-area-backend/validate_species.py:176:    """{gid: ชื่อจังหวัดในระบบ} ของ GADM level 1 ประเทศไทย"""
+ccca287:green-area-backend/validate_species.py:523:            print("   (จับคู่ GADM ไม่ได้ %d รหัส)" % len(base_unmatched))
+ccca287:green-area-frontend/src/components/AboutModal.js:11:  ['GADM 4.1', 'ขอบเขตจังหวัด / อำเภอ'],
+ccca287:green-area-frontend/src/components/AboutModal.js:77:            (Copernicus, USGS public-domain, CC BY 4.0, GADM academic, OSM ODbL)
+ccca287:green-area-frontend/src/components/Landing.js:34:    ['GADM 4.1', 'ขอบเขตการปกครอง จังหวัด/อำเภอ/ตำบล'],
+ccca287:green-area-frontend/src/components/Landing.js:398:                GADM 4.1<br />
+ccca287:green-area-frontend/src/components/auth/legalContent.js:68:      'ชุดข้อมูลดาวเทียม/แผนที่พื้นแต่ละชุดเป็นไปตามสัญญาอนุญาตของเจ้าของ (Copernicus, USGS public-domain, GADM academic use, OpenStreetMap ODbL) — ดูรายละเอียดที่หน้า "ข้อมูลและระเบียบวิธี"',
+ccca287:green-area-frontend/src/utils/reportPdf/sections.js:29:      ['ขอบเขตจังหวัด/อำเภอ', 'GADM v4.1 (Database of Global Administrative Areas)', '—', '—'],
+ccca287:green-area-frontend/src/utils/reportPdf/sections.js:142:          ${ref(`Global Administrative Areas (2022). <i>GADM database of Global Administrative Areas, version 4.1.</i> https://gadm.org/`)}
+
+=== git grep -n -I -F gadm ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 34 lines
+ccca287:green-area-backend/data/thailand.json:1:{"type":"FeatureCollection","name":"gadm41_THA_1","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"GID_1":"THA.1_1","GID_0":"THA","COUNTRY":"Thailand","NAME_1":"AmnatCharoen","VARN ...[truncated]
+ccca287:green-area-backend/generate_districts.py:60:gadm_index = {
+ccca287:green-area-backend/generate_districts.py:68:    if norm in gadm_index:
+ccca287:green-area-backend/generate_districts.py:69:        return gadm_index[norm]
+ccca287:green-area-backend/generate_districts.py:70:    for key, matched in gadm_index.items():
+ccca287:green-area-backend/generate_districts.py:108:def try_gadm_direct() -> bool:
+ccca287:green-area-backend/generate_districts.py:109:    """Download Thailand GADM 4.1 level-2 GeoJSON from gadm.org."""
+ccca287:green-area-backend/generate_districts.py:110:    url = "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_THA_2.json"
+ccca287:green-area-backend/generate_districts.py:214:if try_gadm_direct() or try_gee_gaul():
+ccca287:green-area-backend/refresh_species_verification.py:129:def gadm_province_index():
+ccca287:green-area-backend/refresh_species_verification.py:132:    for s in _get(GBIF + "/geocode/gadm/THA/subdivisions"):
+ccca287:green-area-backend/refresh_species_verification.py:133:        if s.get("gadmLevel") != 1:
+ccca287:green-area-backend/refresh_species_verification.py:140:def gbif_records_by_region(scientific, gadm_idx, province_region):
+ccca287:green-area-backend/refresh_species_verification.py:143:             hasCoordinate="true", limit=0, facet="gadmGid", facetLimit=200,
+ccca287:green-area-backend/refresh_species_verification.py:149:        province = gadm_idx.get(c["name"])
+ccca287:green-area-backend/refresh_species_verification.py:188:    gadm_idx = gadm_province_index()
+ccca287:green-area-backend/refresh_species_verification.py:200:                total, by_region = gbif_records_by_region(sci, gadm_idx,
+ccca287:green-area-backend/validate_species.py:107:def _province_from_gadm(name):
+ccca287:green-area-backend/validate_species.py:175:def gadm_province_index():
+ccca287:green-area-backend/validate_species.py:177:    subs = _get("/geocode/gadm/THA/subdivisions")
+ccca287:green-area-backend/validate_species.py:180:        if s.get("gadmLevel") != 1:
+ccca287:green-area-backend/validate_species.py:182:        idx[s["id"]] = _province_from_gadm(s.get("name"))
+ccca287:green-area-backend/validate_species.py:186:def _facet_by_province(gadm_idx, **params):
+ccca287:green-area-backend/validate_species.py:187:    """นับ occurrence แยกรายภาคจาก facet gadmGid (เอาเฉพาะ level 1 = THA.N_1)"""
+ccca287:green-area-backend/validate_species.py:189:             facet="gadmGid", facetLimit=200, **params)
+ccca287:green-area-backend/validate_species.py:195:        if gid not in gadm_idx:          # ข้าม THA (ประเทศ) และ level 2/3
+ccca287:green-area-backend/validate_species.py:197:        province = gadm_idx[gid]
+ccca287:green-area-backend/validate_species.py:207:def check_regional_occurrence(scientific, regions, gadm_idx, baseline_share):
+ccca287:green-area-backend/validate_species.py:215:        gadm_idx, scientificName=scientific)
+ccca287:green-area-backend/validate_species.py:512:        gadm_idx = gadm_province_index()
+ccca287:green-area-backend/validate_species.py:514:            gadm_idx, kingdomKey=6)     # 6 = Plantae ใน GBIF backbone
+ccca287:green-area-backend/validate_species.py:526:                                            gadm_idx, baseline_share)
+ccca287:green-area-frontend/public/thailand.json:1:{"type":"FeatureCollection","name":"gadm41_THA_1","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"GID_1":"THA.1_1","GID_0":"THA","COUNTRY":"Thailand","NAME_1":"AmnatCharoen","V ...[truncated]
+ccca287:green-area-frontend/src/utils/reportPdf/sections.js:142:          ${ref(`Global Administrative Areas (2022). <i>GADM database of Global Administrative Areas, version 4.1.</i> https://gadm.org/`)}
+
+=== git grep -n -I -F thailand.json ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 16 lines
+ccca287:green-area-backend/.env.example:38:# Optional · path ไป thailand.json และ thailand_districts.json
+ccca287:green-area-backend/.env.example:43:# THAILAND_GEOJSON_PATH=/app/data/thailand.json
+ccca287:green-area-backend/data/.gitkeep:1:# thailand.json + thailand_districts.json อยู่ใน git แล้ว (ไม่ต้องวางเอง)
+ccca287:green-area-backend/data/.gitkeep:5:#   - thailand.json ไม่มี      → _load_province_geometries() raise RuntimeError ตอน
+ccca287:green-area-backend/dependencies.py:378:    path = _resolve_geojson_path('THAILAND_GEOJSON_PATH', 'thailand.json')
+ccca287:green-area-backend/dependencies.py:381:            "ไม่พบ thailand.json — วางที่ green-area-backend/data/thailand.json "
+ccca287:green-area-backend/dependencies.py:413:    """โหลด thailand.json ดิบ (ทั้ง FeatureCollection) — ใช้ใน maps.py สำหรับ render
+ccca287:green-area-backend/dependencies.py:415:    path = _resolve_geojson_path('THAILAND_GEOJSON_PATH', 'thailand.json')
+ccca287:green-area-backend/generate_districts.py:52:# Load GADM province names from existing thailand.json for name matching
+ccca287:green-area-backend/generate_districts.py:55:    os.path.dirname(__file__), '..', 'green-area-frontend', 'public', 'thailand.json'
+ccca287:green-area-backend/routers/maps/thumbs.py:126:        raise HTTPException(status_code=500, detail="thailand.json ไม่พบ")
+ccca287:green-area-backend/routers/recommend/species.py:71:    ไฟล์นี้เป็น asset ที่ระบบต้องมี (เหมือน data/thailand.json) — ถ้าหายให้ล้มทันที
+ccca287:green-area-frontend/src/App.js:54:    fetch('/thailand.json')
+ccca287:green-area-frontend/src/App.js:82:  // effect above already prefetches /thailand.json so entry feels instant.
+ccca287:green-area-frontend/src/Dashboard.js:7:// consent layer and the /thailand.json prefetch (so the fetch keeps starting
+ccca287:green-area-frontend/src/setupTests.js:13:// payload เดียวรองรับทั้ง /cache, /cache/ndvi-latest (data) และ /thailand.json
+
+=== git grep -n -I -F thailand_districts ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 21 lines
+ccca287:green-area-backend/.env.example:38:# Optional · path ไป thailand.json และ thailand_districts.json
+ccca287:green-area-backend/.env.example:44:# DISTRICTS_GEOJSON_PATH=/app/data/thailand_districts.json
+ccca287:green-area-backend/add_district_th_names.py:3:green-area-frontend/public/thailand_districts.json.
+ccca287:green-area-backend/add_district_th_names.py:26:                                  "thailand_districts.json")),
+ccca287:green-area-backend/add_district_th_names.py:27:    os.path.normpath(os.path.join(_HERE, "data", "thailand_districts.json")),
+ccca287:green-area-backend/data/.gitkeep:1:# thailand.json + thailand_districts.json อยู่ใน git แล้ว (ไม่ต้องวางเอง)
+ccca287:green-area-backend/data/.gitkeep:7:#   - thailand_districts.json  → DISTRICT_GEOMETRIES = {} = endpoint อำเภอ 404 ทุกตัว
+ccca287:green-area-backend/dependencies.py:390:    path = _resolve_geojson_path('DISTRICTS_GEOJSON_PATH', 'thailand_districts.json')
+ccca287:green-area-backend/dependencies.py:396:            "❌ ไม่พบ thailand_districts.json — endpoint ระดับอำเภอทุกตัวจะคืน 404 · "
+ccca287:green-area-backend/dependencies.py:397:            "ต้องมีที่ green-area-backend/data/thailand_districts.json (อยู่ใน git) "
+ccca287:green-area-backend/generate_districts.py:2:One-time script to generate thailand_districts.json.
+ccca287:green-area-backend/generate_districts.py:78:#   1) frontend/public/  → vite copy ลง build/ ให้ browser fetch('/thailand_districts.json')
+ccca287:green-area-backend/generate_districts.py:85:                 'thailand_districts.json'),
+ccca287:green-area-backend/generate_districts.py:86:    os.path.join(os.path.dirname(__file__), 'data', 'thailand_districts.json'),
+ccca287:green-area-backend/migrations/007_create_districts.sql:7:-- seed 928 อำเภอ generate จาก thailand_districts.json · name_th เว้นไว้ backfill
+ccca287:green-area-backend/migrations/007_create_districts.sql:951:-- ("Mae Sariang") ไม่ตรงกับ thailand_districts.json ปัจจุบัน ("MaeSariang") → FK reject
+ccca287:green-area-backend/migrations/021_district_fk_urban_recommend.sql:8:-- ผิดหรือเว้นวรรคต่างจาก thailand_districts.json จะเงียบ ไม่มีอะไรฟ้อง
+ccca287:green-area-frontend/src/Dashboard.js:141:  // district restore ต้องรอ thailand_districts.json โหลดเสร็จ (async หลัง
+ccca287:green-area-frontend/src/constants.js:124:// จำนวนอำเภอ/เขตทั้งประเทศ — ตรงกับ thailand_districts.json ที่ backend โหลด
+ccca287:green-area-frontend/src/hooks/useDistrictData.js:30:      const r = await fetch('/thailand_districts.json');
+ccca287:green-area-frontend/src/hooks/useDistrictData.js:34:      console.error('โหลด thailand_districts.json ไม่สำเร็จ:', err);
+
+=== git grep -n -I -F province_population ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 14 lines
+ccca287:green-area-backend/dependencies.py:305:    ถ้าปีที่ขอไม่มีใน province_population → fallback ไปปีล่าสุดที่มี แล้ว *คืนปีจริง*
+ccca287:green-area-backend/dependencies.py:310:    result = supa_call(lambda s: s.table("province_population")
+ccca287:green-area-backend/dependencies.py:317:    fallback = supa_call(lambda s: s.table("province_population")
+ccca287:green-area-backend/migrations/000_initial_schema.sql:10:--   Population:     province_population          (seed data)
+ccca287:green-area-backend/migrations/000_initial_schema.sql:150:CREATE TABLE IF NOT EXISTS province_population (
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:12:--   5. เพิ่ม FK soft link จาก ndvi_annual.province → province_population
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:62:    ALTER TABLE province_population ADD CONSTRAINT pop_year_range
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:99:    ALTER TABLE province_population ADD CONSTRAINT pop_nonneg
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:122:-- province_population: lookup population ตาม (province, year) ทำบ่อยใน get_ndvi
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:123:CREATE INDEX IF NOT EXISTS idx_pop_province_year      ON province_population(province, year);
+ccca287:green-area-backend/migrations/006_create_provinces.sql:109:    'province_population', 'saved_areas'
+ccca287:green-area-backend/migrations/009_add_population_year.sql:5:-- province_population (seed data มักมีถึงปีล่าสุดไม่กี่ปี) → green_area_m2_per_person
+ccca287:green-area-backend/migrations/018_enable_rls.sql:35:        'provinces', 'districts', 'province_population',
+ccca287:green-area-frontend/src/utils/reportPdf/sections.js:24:      // province_population เป็นตาราง seed จาก census/ทะเบียนราษฎร์ (ปีล่าสุดที่มี) —
+
+=== git grep -n -I -F LDD ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 93 lines
+ccca287:green-area-backend/.env.example:33:# Optional · GEE FeatureCollection asset ของข้อมูลการใช้ที่ดิน LDD (provider ที่สอง)
+ccca287:green-area-backend/.env.example:35:# LDD (ดู data/ldd/README.md) · ไม่ตั้ง = ปุ่ม "LDD ราชการ" ปิด, ระบบใช้ Dynamic World
+ccca287:green-area-backend/.env.example:36:# LDD_LANDUSE_ASSET=projects/your-gee-project/assets/LU_BKK_2566
+ccca287:green-area-backend/README.md:31:| GET | `/analysis/landuse/{province}?source=dynamic_world\|ldd` | สัดส่วนการใช้ที่ดิน 5 ประเภท (Dynamic World / LDD) |
+ccca287:green-area-backend/README.md:127:| `tests/test_landuse.py` · `test_ldd.py` | mapping Dynamic World 9 คลาส → 5 ประเภท LDD + ตาราง 96 ประเภท LDD 1:25,000 + guidance ต่อประเภท |
+ccca287:green-area-backend/data/ldd/README.md:1:# ข้อมูลการใช้ที่ดิน LDD → GEE asset (provider ที่สอง)
+ccca287:green-area-backend/data/ldd/README.md:4:polygon การใช้ประโยชน์ที่ดินของ **กรมพัฒนาที่ดิน (LDD) 1:25,000** จาก **GEE
+ccca287:green-area-backend/data/ldd/README.md:8:Backend จะเปิด provider นี้เมื่อ **ตั้ง env `LDD_LANDUSE_ASSET`** เท่านั้น — ไม่ตั้ง =
+ccca287:green-area-backend/data/ldd/README.md:9:ปุ่ม "LDD ราชการ" ในหน้า Stats จะไม่โผล่ ระบบใช้ Dynamic World ตามเดิม
+ccca287:green-area-backend/data/ldd/README.md:61:   LDD_LANDUSE_ASSET=projects/<your-project>/assets/LU_BKK_2566
+ccca287:green-area-backend/data/ldd/README.md:77:edition นี้เป็น **กทม.เท่านั้น** — UI โชว์ตัวเลือก LDD เฉพาะจังหวัดใน allow-list:
+ccca287:green-area-backend/data/ldd/README.md:80:2. `ldd.py` → เพิ่มชื่อจังหวัด (ชื่อ EN ตรงกับ `get_province_geom`) ใน `LDD_COVERAGE_PROVINCES`
+ccca287:green-area-backend/data/ldd/README.md:81:3. `green-area-frontend/src/constants.js` → เพิ่มชื่อเดียวกันใน `LDD_PROVINCES`
+ccca287:green-area-backend/data/ldd/generate_ldd_codes.py:1:"""Generate ../../ldd_codes.py จาก DBF ของ shapefile LDD (pure stdlib, ไม่มี dep).
+ccca287:green-area-backend/data/ldd/generate_ldd_codes.py:4:เพื่อกันพิมพ์ผิด — รันใหม่เมื่อชุดข้อมูล LDD เปลี่ยน
+ccca287:green-area-backend/data/ldd/generate_ldd_codes.py:57:        '"""LDD detailed land-use legend — 96 codes (LU_CODE) → main type + TH/EN name.',
+ccca287:green-area-backend/data/ldd/generate_ldd_codes.py:59:        "AUTO-GENERATED from LU_BKK_2566.dbf (LDD Bangkok 2566). Do not hand-edit;",
+ccca287:green-area-backend/data/ldd/generate_ldd_codes.py:64:        "LDD_LU_CODES = {",
+ccca287:green-area-backend/dependencies.py:69:# v6 → v7: top_locations ติดป้าย landuse (ประเภทการใช้ที่ดิน 5 ประเภทตาม LDD จาก
+ccca287:green-area-backend/landuse.py:1:"""Land use (การใช้ประโยชน์ที่ดิน) — provider layer + จัดกลุ่ม 5 ประเภทหลักตามนิยาม LDD.
+ccca287:green-area-backend/landuse.py:6:เสียบข้อมูลกรมพัฒนาที่ดิน (LDD 1:25,000 รายจังหวัด) เป็น provider ที่สองได้โดย
+ccca287:green-area-backend/landuse.py:9:การจำแนก: ยึด 5 ประเภทหลักของกรมพัฒนาที่ดิน (LDD) เป็น schema กลาง
+ccca287:green-area-backend/landuse.py:12:Dynamic World 9 คลาสถูก map เข้า 5 ประเภทนี้ (ดู DW_TO_LDD) → frontend ผูกกับ
+ccca287:green-area-backend/landuse.py:17:# Schema กลาง: 5 ประเภทหลักตาม LDD
+ccca287:green-area-backend/landuse.py:39:#   dynamic_world = provider นี้ (DW รายปี ทั้งประเทศ) · ldd = provider LDD (ดู ldd.py)
+ccca287:green-area-backend/landuse.py:56:# DW label (คลาสความน่าจะเป็นสูงสุดต่อ pixel) → ประเภทหลัก LDD
+ccca287:green-area-backend/landuse.py:58:# (ทุ่งหญ้า ไม้พุ่ม พื้นที่ลุ่ม ดินโล่ง หิมะ) เข้าประเภทเบ็ดเตล็ด (M) ตามแนว LDD
+ccca287:green-area-backend/landuse.py:60:DW_TO_LDD = {
+ccca287:green-area-backend/landuse.py:84:    """ee.Image band 'landuse' ค่า 1–5 (ประเภทหลัก LDD) — lazy, ไม่มี roundtrip.
+ccca287:green-area-backend/landuse.py:91:    keys = sorted(DW_TO_LDD)
+ccca287:green-area-backend/landuse.py:92:    return (label.remap(keys, [DW_TO_LDD[k] for k in keys])
+ccca287:green-area-backend/landuse.py:110:    data_year = year ที่ขอตรงๆ เพราะ DW มีรายปี · provider LDD ในอนาคตจะคืนปีชุด
+ccca287:green-area-backend/ldd.py:1:"""Provider LDD — การใช้ประโยชน์ที่ดินกรมพัฒนาที่ดิน (LDD 1:25,000) เป็น provider ที่สอง.
+ccca287:green-area-backend/ldd.py:4:'landuse' ค่า 1–5 (ประเภทหลัก LDD) เข้าชั้นสรุป/tiles ชุดเดิม — schema กลางตัวเดียวกัน
+ccca287:green-area-backend/ldd.py:8:    LDD           : ข้อมูลราชการ land *use* สำรวจภาคสนาม รายจังหวัด (แม่นแต่คงที่ราย edition)
+ccca287:green-area-backend/ldd.py:11:แล้วชี้ผ่าน env LDD_LANDUSE_ASSET (ดู data/ldd/README.md) · asset ยังไม่ตั้งค่า →
+ccca287:green-area-backend/ldd.py:15:ระดับ 1:25,000) ไม่ใช่ประมาณจาก pixel — แม่นกว่าและได้ตัวเลขไร่/ตร.กม.ตรงกับเอกสาร LDD
+ccca287:green-area-backend/ldd.py:23:from ldd_codes import LDD_LU_CODES
+ccca287:green-area-backend/ldd.py:27:# earthengine upload table ของ shapefile LDD · ไม่ตั้ง = provider ปิด (ดู README)
+ccca287:green-area-backend/ldd.py:28:LDD_ASSET_ID = os.getenv("LDD_LANDUSE_ASSET")
+ccca287:green-area-backend/ldd.py:32:LDD_COVERAGE_PROVINCES = ("Bangkok Metropolis",)
+ccca287:green-area-backend/ldd.py:45:_CODE_TO_ID = {code: i for i, code in enumerate(sorted(LDD_LU_CODES), start=1)}
+ccca287:green-area-backend/ldd.py:51:    return bool(LDD_ASSET_ID)
+ccca287:green-area-backend/ldd.py:56:    return province_name in LDD_COVERAGE_PROVINCES
+ccca287:green-area-backend/ldd.py:60:    return ee.FeatureCollection(LDD_ASSET_ID)
+ccca287:green-area-backend/ldd.py:70:    """ee.Image band 'landuse' ค่า 1–5 จาก polygon LDD — lazy (สำหรับ tiles).
+ccca287:green-area-backend/ldd.py:72:    year รับไว้ให้ signature ตรงกับ provider DW แต่ไม่ใช้ (LDD เป็น snapshot เดียว) ·
+ccca287:green-area-backend/ldd.py:127:        value = LDD_LU_CODES[code][0]
+ccca287:green-area-backend/ldd.py:133:    """รหัสละเอียด LDD ที่พื้นที่มากสุด → แถวพร้อมแสดง (pure, test ได้) — additive.
+ccca287:green-area-backend/ldd.py:143:        l1_value, name_th, name_en = LDD_LU_CODES[code]
+ccca287:green-area-backend/ldd.py:155:    """metadata แหล่งข้อมูล LDD — แนบทุก response ให้ UI/รายงานบอกที่มาได้เสมอ.
+ccca287:green-area-backend/ldd.py:161:            "source_label": "กรมพัฒนาที่ดิน (LDD) 1:25,000",
+ccca287:green-area-backend/ldd_codes.py:1:"""LDD detailed land-use legend — 96 codes (LU_CODE) → main type + TH/EN name.
+ccca287:green-area-backend/ldd_codes.py:3:AUTO-GENERATED from LU_BKK_2566.dbf (LDD Bangkok 2566). Do not hand-edit;
+ccca287:green-area-backend/ldd_codes.py:8:LDD_LU_CODES = {
+ccca287:green-area-backend/routers/maps/analysis/landuse.py:1:"""Land use composition — สัดส่วนการใช้ที่ดิน 5 ประเภทหลัก (นิยาม LDD) ต่อจังหวัด/อำเภอ.
+ccca287:green-area-backend/routers/maps/analysis/landuse.py:18:                 build_detail, LDD_COVERAGE_PROVINCES)
+ccca287:green-area-backend/routers/maps/analysis/landuse.py:58:    """สัดส่วนจาก polygon LDD จริง → response dict (มี detail รหัสละเอียด).
+ccca287:green-area-backend/routers/maps/analysis/landuse.py:65:            f"ข้อมูล LDD มีเฉพาะ {', '.join(LDD_COVERAGE_PROVINCES)} — "
+ccca287:green-area-backend/routers/maps/analysis/landuse.py:71:            detail=f"ไม่พบ polygon การใช้ที่ดิน LDD ในพื้นที่ {scope}")
+ccca287:green-area-backend/routers/maps/analysis/landuse.py:86:      ldd                         : ข้อมูลราชการ LDD 1:25,000 รายจังหวัด (พื้นที่ทางการ
+ccca287:green-area-backend/routers/maps/analysis/landuse.py:96:            detail="ยังไม่ได้ตั้งค่าข้อมูล LDD (LDD_LANDUSE_ASSET) ในระบบ")
+ccca287:green-area-backend/routers/maps/tiles.py:19:                 ldd_meta, LDD_COVERAGE_PROVINCES)
+ccca287:green-area-backend/routers/maps/tiles.py:80:    # LDD ที่ kind เดียวกัน) — response ยังใช้ kind เดิมให้ frontend รู้จัก layer
+ccca287:green-area-backend/routers/maps/tiles.py:139:    """XYZ tile URL การใช้ที่ดิน 5 ประเภทหลัก (นิยาม LDD) — raster ทับ basemap.
+ccca287:green-area-backend/routers/maps/tiles.py:154:                detail="ยังไม่ได้ตั้งค่าข้อมูล LDD (LDD_LANDUSE_ASSET) ในระบบ")
+ccca287:green-area-backend/routers/maps/tiles.py:157:                f"ข้อมูล LDD มีเฉพาะ {', '.join(LDD_COVERAGE_PROVINCES)} — "
+ccca287:green-area-backend/routers/maps/tiles.py:161:                            f"ไม่พบ polygon การใช้ที่ดิน LDD ใน {province_name}",
+ccca287:green-area-backend/routers/recommend/scoring.py:294:    # ประเภทการใช้ที่ดิน 1–5 (นิยาม LDD จาก Dynamic World — ดู landuse.py) sample
+ccca287:green-area-backend/routers/recommend/species.py:126:# LDD (landuse.LANDUSE_CATEGORIES) · additive ต่อสัญญาณ LST/NDVI เดิม — ไม่แทนที่
+ccca287:green-area-frontend/src/components/MapLegend.js:19:  // Land use overlay is categorical (5 ประเภทหลักตามนิยาม LDD) — swatch rows per
+ccca287:green-area-frontend/src/components/MapLegend.js:35:            จัดกลุ่มตามนิยาม LDD · {tileInfo.source_label || 'Dynamic World'} · {tileInfo.data_year}
+ccca287:green-area-frontend/src/components/tabs/RecommendTab.js:154:                  {/* ประเภทการใช้ที่ดินที่จุดนี้ (5 ประเภทหลักตามนิยาม LDD) — จุดจาก
+ccca287:green-area-frontend/src/components/tabs/StatsTab.js:267:      {/* Land use composition — 5 ประเภทหลักตามนิยาม LDD (Dynamic World หรือ LDD ราชการ) */}
+ccca287:green-area-frontend/src/components/tabs/recommend/ImpactSection.js:15:  // Breakdown พื้นที่ควรปลูกตามประเภทการใช้ที่ดิน (LDD 5 ประเภท) — impact จาก
+ccca287:green-area-frontend/src/components/tabs/stats/LandusePanel.js:2:import { AVAILABLE_YEARS, LANDUSE_SOURCES, LDD_PROVINCES } from '../../../constants';
+ccca287:green-area-frontend/src/components/tabs/stats/LandusePanel.js:8:// สลับแหล่งข้อมูล Dynamic World ↔ LDD ได้ที่ toggle (โผล่เฉพาะจังหวัดที่มีข้อมูล LDD)
+ccca287:green-area-frontend/src/components/tabs/stats/LandusePanel.js:9:// แหล่ง LDD แนบ `detail` รหัสละเอียด 96 ประเภท → แสดงต่อท้าย 5 ประเภทหลัก
+ccca287:green-area-frontend/src/components/tabs/stats/LandusePanel.js:18:  const canUseLdd = LDD_PROVINCES.includes(provinceEN);
+ccca287:green-area-frontend/src/components/tabs/stats/LandusePanel.js:23:               meta={isLdd ? 'LDD 1:25,000' : 'Dynamic World / 10m'}
+ccca287:green-area-frontend/src/components/tabs/stats/LandusePanel.js:25:      {/* Source toggle — โผล่เฉพาะจังหวัดที่มีข้อมูล LDD (ไม่งั้นคงไว้ที่ Dynamic World) */}
+ccca287:green-area-frontend/src/components/tabs/stats/LandusePanel.js:53:          // LDD เป็น edition เดียว (พ.ศ. 2566) ไม่มีรายปี → แสดงป้ายปีคงที่แทน dropdown
+ccca287:green-area-frontend/src/components/tabs/stats/LandusePanel.js:54:          <div className="field" title="ข้อมูล LDD ฉบับปี พ.ศ. 2566"
+ccca287:green-area-frontend/src/components/tabs/stats/LandusePanel.js:86:          จัดกลุ่มตามนิยามกรมพัฒนาที่ดิน (LDD)
+ccca287:green-area-frontend/src/components/tabs/stats/LandusePanel.js:124:          {/* รายละเอียดประเภทที่ดิน (เฉพาะ LDD) — สิ่งที่ Dynamic World ให้ไม่ได้ */}
+ccca287:green-area-frontend/src/components/tabs/stats/LandusePanel.js:156:              : `ปี ${landuseData.data_year} · จัดกลุ่ม 5 ประเภทหลักตามนิยาม LDD`}{' '}
+ccca287:green-area-frontend/src/constants.js:130://   ldd           = ข้อมูลราชการ LDD 1:25,000 สำรวจภาคสนาม (มีรายละเอียด 96 ประเภท)
+ccca287:green-area-frontend/src/constants.js:133:  { id: 'ldd', label: 'LDD ราชการ', hint: 'กรมพัฒนาที่ดิน 1:25,000 · ปี 2566' },
+ccca287:green-area-frontend/src/constants.js:135:// จังหวัด (ชื่อ EN) ที่มีข้อมูล LDD ในระบบ — ตรงกับ LDD_COVERAGE_PROVINCES ฝั่ง backend
+ccca287:green-area-frontend/src/constants.js:136:// ยังไม่ครอบคลุมจังหวัดนี้ → UI ไม่โชว์ตัวเลือก LDD (คงไว้ที่ Dynamic World)
+ccca287:green-area-frontend/src/constants.js:137:export const LDD_PROVINCES = ['Bangkok Metropolis'];
+ccca287:green-area-frontend/src/hooks/useLanduseData.js:6:// สัดส่วนการใช้ที่ดิน 5 ประเภทหลัก (จัดกลุ่มตามนิยามกรมพัฒนาที่ดิน — LDD) ของ
+ccca287:green-area-frontend/src/hooks/useLanduseData.js:62:    setLanduseSourceRaw('dynamic_world');  // เปลี่ยนจังหวัด → กลับ default (LDD gate ราย จว.)
+
+=== git grep -n -I -i -E lddcatalog|ldd\.go\.th|ldd_data|LDD_ ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 56 lines
+ccca287:green-area-backend/.env.example:36:# LDD_LANDUSE_ASSET=projects/your-gee-project/assets/LU_BKK_2566
+ccca287:green-area-backend/data/ldd/README.md:8:Backend จะเปิด provider นี้เมื่อ **ตั้ง env `LDD_LANDUSE_ASSET`** เท่านั้น — ไม่ตั้ง =
+ccca287:green-area-backend/data/ldd/README.md:21:  | `LU_CODE` | รหัสละเอียด 96 ประเภท → breakdown `detail` (ดู `ldd_codes.py`) |
+ccca287:green-area-backend/data/ldd/README.md:61:   LDD_LANDUSE_ASSET=projects/<your-project>/assets/LU_BKK_2566
+ccca287:green-area-backend/data/ldd/README.md:80:2. `ldd.py` → เพิ่มชื่อจังหวัด (ชื่อ EN ตรงกับ `get_province_geom`) ใน `LDD_COVERAGE_PROVINCES`
+ccca287:green-area-backend/data/ldd/README.md:81:3. `green-area-frontend/src/constants.js` → เพิ่มชื่อเดียวกันใน `LDD_PROVINCES`
+ccca287:green-area-backend/data/ldd/README.md:82:4. ถ้ารหัส LU_CODE มีประเภทใหม่เกิน 96 → regenerate `ldd_codes.py` จาก DBF ชุดใหม่
+ccca287:green-area-backend/data/ldd/README.md:84:> `ldd_codes.py` ถูก generate จาก DBF (LU_CODE → ประเภทหลัก + ชื่อ TH/EN) — อย่าแก้มือ
+ccca287:green-area-backend/data/ldd/generate_ldd_codes.py:1:"""Generate ../../ldd_codes.py จาก DBF ของ shapefile LDD (pure stdlib, ไม่มี dep).
+ccca287:green-area-backend/data/ldd/generate_ldd_codes.py:7:    python generate_ldd_codes.py path/to/LU_BKK_2566.dbf
+ccca287:green-area-backend/data/ldd/generate_ldd_codes.py:14:_OUT = Path(__file__).resolve().parents[2] / "ldd_codes.py"
+ccca287:green-area-backend/data/ldd/generate_ldd_codes.py:60:        "regenerate via data/ldd/generate_ldd_codes.py if the classification changes.",
+ccca287:green-area-backend/data/ldd/generate_ldd_codes.py:64:        "LDD_LU_CODES = {",
+ccca287:green-area-backend/data/ldd/generate_ldd_codes.py:77:        sys.exit("usage: python generate_ldd_codes.py path/to/LU_BKK_2566.dbf")
+ccca287:green-area-backend/ldd.py:11:แล้วชี้ผ่าน env LDD_LANDUSE_ASSET (ดู data/ldd/README.md) · asset ยังไม่ตั้งค่า →
+ccca287:green-area-backend/ldd.py:12:ldd_available() = False → endpoint ตอบ 404 ที่อ่านรู้เรื่องแทนล่ม
+ccca287:green-area-backend/ldd.py:23:from ldd_codes import LDD_LU_CODES
+ccca287:green-area-backend/ldd.py:28:LDD_ASSET_ID = os.getenv("LDD_LANDUSE_ASSET")
+ccca287:green-area-backend/ldd.py:32:LDD_COVERAGE_PROVINCES = ("Bangkok Metropolis",)
+ccca287:green-area-backend/ldd.py:45:_CODE_TO_ID = {code: i for i, code in enumerate(sorted(LDD_LU_CODES), start=1)}
+ccca287:green-area-backend/ldd.py:49:def ldd_available() -> bool:
+ccca287:green-area-backend/ldd.py:51:    return bool(LDD_ASSET_ID)
+ccca287:green-area-backend/ldd.py:54:def ldd_covers(province_name: str) -> bool:
+ccca287:green-area-backend/ldd.py:56:    return province_name in LDD_COVERAGE_PROVINCES
+ccca287:green-area-backend/ldd.py:60:    return ee.FeatureCollection(LDD_ASSET_ID)
+ccca287:green-area-backend/ldd.py:69:def ldd_landuse_image(geom: ee.Geometry, year: int | None = None) -> ee.Image:
+ccca287:green-area-backend/ldd.py:84:def ldd_landuse_image_checked(geom: ee.Geometry,
+ccca287:green-area-backend/ldd.py:86:    """เหมือน ldd_landuse_image แต่คืน None เมื่อ asset ปิด/ไม่มี polygon ในพื้นที่.
+ccca287:green-area-backend/ldd.py:90:    if not ldd_available():
+ccca287:green-area-backend/ldd.py:94:    return ldd_landuse_image(geom)
+ccca287:green-area-backend/ldd.py:97:def ldd_summary_areas(geom: ee.Geometry) -> tuple[dict[int, float], dict[str, float]]:
+ccca287:green-area-backend/ldd.py:127:        value = LDD_LU_CODES[code][0]
+ccca287:green-area-backend/ldd.py:143:        l1_value, name_th, name_en = LDD_LU_CODES[code]
+ccca287:green-area-backend/ldd.py:154:def ldd_meta() -> dict:
+ccca287:green-area-backend/ldd_codes.py:4:regenerate via data/ldd/generate_ldd_codes.py if the classification changes.
+ccca287:green-area-backend/ldd_codes.py:8:LDD_LU_CODES = {
+ccca287:green-area-backend/routers/maps/analysis/landuse.py:17:from ldd import (ldd_available, ldd_covers, ldd_summary_areas, ldd_meta,
+ccca287:green-area-backend/routers/maps/analysis/landuse.py:18:                 build_detail, LDD_COVERAGE_PROVINCES)
+ccca287:green-area-backend/routers/maps/analysis/landuse.py:63:    if not ldd_covers(province_name):
+ccca287:green-area-backend/routers/maps/analysis/landuse.py:65:            f"ข้อมูล LDD มีเฉพาะ {', '.join(LDD_COVERAGE_PROVINCES)} — "
+ccca287:green-area-backend/routers/maps/analysis/landuse.py:68:    area_by_value, area_by_code = ldd_summary_areas(geom)
+ccca287:green-area-backend/routers/maps/analysis/landuse.py:74:            **ldd_meta(), **build_summary(area_by_value),
+ccca287:green-area-backend/routers/maps/analysis/landuse.py:94:    if source == "ldd" and not ldd_available():
+ccca287:green-area-backend/routers/maps/analysis/landuse.py:96:            detail="ยังไม่ได้ตั้งค่าข้อมูล LDD (LDD_LANDUSE_ASSET) ในระบบ")
+ccca287:green-area-backend/routers/maps/tiles.py:18:from ldd import (ldd_available, ldd_covers, ldd_landuse_image_checked,
+ccca287:green-area-backend/routers/maps/tiles.py:19:                 ldd_meta, LDD_COVERAGE_PROVINCES)
+ccca287:green-area-backend/routers/maps/tiles.py:152:        if not ldd_available():
+ccca287:green-area-backend/routers/maps/tiles.py:154:                detail="ยังไม่ได้ตั้งค่าข้อมูล LDD (LDD_LANDUSE_ASSET) ในระบบ")
+ccca287:green-area-backend/routers/maps/tiles.py:155:        if not ldd_covers(province_name):
+ccca287:green-area-backend/routers/maps/tiles.py:157:                f"ข้อมูล LDD มีเฉพาะ {', '.join(LDD_COVERAGE_PROVINCES)} — "
+ccca287:green-area-backend/routers/maps/tiles.py:160:                            ldd_landuse_image_checked, LANDUSE_VIS, LANDUSE_PALETTE,
+ccca287:green-area-backend/routers/maps/tiles.py:163:        meta = ldd_meta()
+ccca287:green-area-frontend/src/components/tabs/stats/LandusePanel.js:2:import { AVAILABLE_YEARS, LANDUSE_SOURCES, LDD_PROVINCES } from '../../../constants';
+ccca287:green-area-frontend/src/components/tabs/stats/LandusePanel.js:18:  const canUseLdd = LDD_PROVINCES.includes(provinceEN);
+ccca287:green-area-frontend/src/constants.js:135:// จังหวัด (ชื่อ EN) ที่มีข้อมูล LDD ในระบบ — ตรงกับ LDD_COVERAGE_PROVINCES ฝั่ง backend
+ccca287:green-area-frontend/src/constants.js:137:export const LDD_PROVINCES = ['Bangkok Metropolis'];
+
+=== git grep -n -I -i -F species ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 288 lines
+ccca287:green-area-backend/README.md:71:`species.py::_region_for` อ่านภาคจากตารางนี้ก่อน (fallback ไป `PROVINCE_REGION` hardcoded
+ccca287:green-area-backend/data/tree_species.json:2:  "_comment": "บัญชีพันธุ์ไม้ที่ระบบแนะนำ — ฟิลด์ curated เป็นข้อมูลของโครงงาน ส่วน verification สร้างอัตโนมัติด้วย refresh_species_verification.py จากฐานข้อมูลภายนอก ห้ามแก้ด้วยมือ",
+ccca287:green-area-backend/data/tree_species.json:25:          "gbif_url": "https://www.gbif.org/species/2972960",
+ccca287:green-area-backend/data/tree_species.json:71:          "gbif_url": "https://www.gbif.org/species/5349242",
+ccca287:green-area-backend/data/tree_species.json:105:          "gbif_url": "https://www.gbif.org/species/2883768",
+ccca287:green-area-backend/data/tree_species.json:139:          "gbif_url": "https://www.gbif.org/species/3988950",
+ccca287:green-area-backend/data/tree_species.json:173:          "gbif_url": "https://www.gbif.org/species/2956176",
+ccca287:green-area-backend/data/tree_species.json:211:          "gbif_url": "https://www.gbif.org/species/5349297",
+ccca287:green-area-backend/data/tree_species.json:245:          "gbif_url": "https://www.gbif.org/species/2975768",
+ccca287:green-area-backend/data/tree_species.json:312:          "gbif_url": "https://www.gbif.org/species/2981001",
+ccca287:green-area-backend/data/tree_species.json:351:          "gbif_url": "https://www.gbif.org/species/2968506",
+ccca287:green-area-backend/data/tree_species.json:385:          "gbif_url": "https://www.gbif.org/species/3988950",
+ccca287:green-area-backend/data/tree_species.json:421:          "gbif_url": "https://www.gbif.org/species/4096596",
+ccca287:green-area-backend/data/tree_species.json:454:          "gbif_url": "https://www.gbif.org/species/5349242",
+ccca287:green-area-backend/data/tree_species.json:488:          "gbif_url": "https://www.gbif.org/species/2972960",
+ccca287:green-area-backend/data/tree_species.json:534:          "gbif_url": "https://www.gbif.org/species/3850843",
+ccca287:green-area-backend/data/tree_species.json:575:          "gbif_url": "https://www.gbif.org/species/5669231",
+ccca287:green-area-backend/data/tree_species.json:611:          "gbif_url": "https://www.gbif.org/species/5349297",
+ccca287:green-area-backend/data/tree_species.json:645:          "gbif_url": "https://www.gbif.org/species/2975768",
+ccca287:green-area-backend/data/tree_species.json:712:          "gbif_url": "https://www.gbif.org/species/2968506",
+ccca287:green-area-backend/data/tree_species.json:746:          "gbif_url": "https://www.gbif.org/species/2943376",
+ccca287:green-area-backend/data/tree_species.json:780:          "gbif_url": "https://www.gbif.org/species/5669231",
+ccca287:green-area-backend/data/tree_species.json:816:          "gbif_url": "https://www.gbif.org/species/2925649",
+ccca287:green-area-backend/data/tree_species.json:850:          "gbif_url": "https://www.gbif.org/species/5414410",
+ccca287:green-area-backend/data/tree_species.json:884:          "gbif_url": "https://www.gbif.org/species/5358297",
+ccca287:green-area-backend/data/tree_species.json:917:          "gbif_url": "https://www.gbif.org/species/3183840",
+ccca287:green-area-backend/data/tree_species.json:951:          "gbif_url": "https://www.gbif.org/species/4934732",
+ccca287:green-area-backend/data/tree_species.json:987:          "gbif_url": "https://www.gbif.org/species/4096596",
+ccca287:green-area-backend/data/tree_species.json:1020:          "gbif_url": "https://www.gbif.org/species/5669231",
+ccca287:green-area-backend/data/tree_species.json:1054:          "gbif_url": "https://www.gbif.org/species/4096722",
+ccca287:green-area-backend/data/tree_species.json:1081:          "gbif_url": "https://www.gbif.org/species/3189571",
+ccca287:green-area-backend/data/tree_species.json:1114:          "gbif_url": "https://www.gbif.org/species/3082835",
+ccca287:green-area-backend/impact.py:16:  - Thai Royal Forest Department species records + local growth studies
+ccca287:green-area-backend/impact.py:23:# kg CO₂ sequestered per mature tree per year — species keyed by scientific name
+ccca287:green-area-backend/impact.py:145:def estimate_impact(plantable_area_m2: float, species_list: list[dict]) -> dict:
+ccca287:green-area-backend/impact.py:146:    """คำนวณ impact ของการปลูกในพื้นที่ที่กำหนด + species mix ที่แนะนำ.
+ccca287:green-area-backend/impact.py:150:        species_list: list ของ species dict (มี key 'scientific', 'name_th')
+ccca287:green-area-backend/impact.py:151:                      ปกติคือ recommended_species["species"]
+ccca287:green-area-backend/impact.py:155:        expected_delta_lst_c, species_breakdown (per-species count + CO₂)
+ccca287:green-area-backend/impact.py:161:    species_breakdown = []
+ccca287:green-area-backend/impact.py:162:    if species_list and trees_total > 0:
+ccca287:green-area-backend/impact.py:163:        per_species = trees_total // len(species_list)
+ccca287:green-area-backend/impact.py:164:        # เศษที่เหลือ (modulo) — โยนเพิ่มให้ species แรก
+ccca287:green-area-backend/impact.py:165:        remainder = trees_total - per_species * len(species_list)
+ccca287:green-area-backend/impact.py:167:        for i, sp in enumerate(species_list):
+ccca287:green-area-backend/impact.py:168:            count = per_species + (remainder if i == 0 else 0)
+ccca287:green-area-backend/impact.py:173:            species_breakdown.append({
+ccca287:green-area-backend/impact.py:181:        # ไม่มี species mix → ใช้ค่าเฉลี่ย IPCC
+ccca287:green-area-backend/impact.py:245:        "species_breakdown":        species_breakdown,
+ccca287:green-area-backend/make_species_evidence_doc.py:4:ตัวเลขทุกตัวอ่านจากไฟล์ผลลัพธ์ของ validate_species.py ใน reports/ ไม่มีการพิมพ์ค่าลงมือ
+ccca287:green-area-backend/make_species_evidence_doc.py:5:ตัวอย่างการจัดอันดับอ่านจาก reports/species_ranking_example.csv ซึ่ง validate_species.py
+ccca287:green-area-backend/make_species_evidence_doc.py:6:สร้างด้วยการเรียกฟังก์ชันจัดอันดับตัวจริงใน routers/recommend/species.py
+ccca287:green-area-backend/make_species_evidence_doc.py:9:    python make_species_evidence_doc.py
+ccca287:green-area-backend/make_species_evidence_doc.py:42:tax = _read("species_taxonomy.csv")
+ccca287:green-area-backend/make_species_evidence_doc.py:43:occ = _read("species_regional_occurrence.csv")
+ccca287:green-area-backend/make_species_evidence_doc.py:44:beh = _read("species_ranking_behaviour.csv")
+ccca287:green-area-backend/make_species_evidence_doc.py:45:kw = _read("species_keyword_audit.csv")
+ccca287:green-area-backend/make_species_evidence_doc.py:46:co2 = _read("species_co2_coefficients.csv")
+ccca287:green-area-backend/make_species_evidence_doc.py:47:example = _read("species_ranking_example.csv")
+ccca287:green-area-backend/make_species_evidence_doc.py:48:with open(os.path.join(REPORTS, "species_thresholds_%d.json" % YEAR),
+ccca287:green-area-backend/make_species_evidence_doc.py:53:    os.path.getmtime(os.path.join(REPORTS, "species_taxonomy.csv")))
+ccca287:green-area-backend/make_species_evidence_doc.py:63:n_species = len(tax)
+ccca287:green-area-backend/make_species_evidence_doc.py:80:reachable_top = {r["top_species"] for r in beh}
+ccca287:green-area-backend/make_species_evidence_doc.py:87:# ---------- ตัวอย่างการจัดอันดับ (บันทึกไว้โดย validate_species.py) ----------
+ccca287:green-area-backend/make_species_evidence_doc.py:217:    ("ส่วนของระบบที่ตรวจ", "green-area-backend/routers/recommend/species.py "
+ccca287:green-area-backend/make_species_evidence_doc.py:221:     % (n_species, N_REGIONS)),
+ccca287:green-area-backend/make_species_evidence_doc.py:231:    ("สคริปต์ที่ใช้ตรวจ", "green-area-backend/validate_species.py"),
+ccca287:green-area-backend/make_species_evidence_doc.py:232:    ("ไฟล์ผลลัพธ์", "reports/species_taxonomy.csv (%d แถว)\n"
+ccca287:green-area-backend/make_species_evidence_doc.py:233:                    "reports/species_regional_occurrence.csv (%d แถว)\n"
+ccca287:green-area-backend/make_species_evidence_doc.py:234:                    "reports/species_ranking_behaviour.csv (%d แถว)\n"
+ccca287:green-area-backend/make_species_evidence_doc.py:235:                    "reports/species_keyword_audit.csv (%d แถว)\n"
+ccca287:green-area-backend/make_species_evidence_doc.py:236:                    "reports/species_co2_coefficients.csv (%d แถว)\n"
+ccca287:green-area-backend/make_species_evidence_doc.py:237:                    "reports/species_thresholds_%d.json"
+ccca287:green-area-backend/make_species_evidence_doc.py:279:     % n_species, align=J)
+ccca287:green-area-backend/make_species_evidence_doc.py:280:para("บัญชีดังกล่าวถูกย้ายออกจากโปรแกรมมาเก็บเป็นไฟล์ข้อมูล (data/tree_species.json) "
+ccca287:green-area-backend/make_species_evidence_doc.py:283:     "refresh_species_verification.py ผลการตรวจนี้ถูกส่งไปกับคำตอบของระบบและแสดงบน"
+ccca287:green-area-backend/make_species_evidence_doc.py:298:     "รายชนิด (ช่องที่ต้องกรอกอยู่ในใบงาน reports/species_source_worksheet.csv)"),
+ccca287:green-area-backend/make_species_evidence_doc.py:310:     % n_species, align=J)
+ccca287:green-area-backend/make_species_evidence_doc.py:312:add_row(t, ["ชื่อตรงตัวและเป็นชื่อที่ยอมรับ", "%d / %d" % (n_name_ok, n_species),
+ccca287:green-area-backend/make_species_evidence_doc.py:315:        colors=[None, GREEN if n_name_ok == n_species else RED, None],
+ccca287:green-area-backend/make_species_evidence_doc.py:318:            "%d / %d" % (n_in_th, n_species),
+ccca287:green-area-backend/make_species_evidence_doc.py:419:     % (len(reachable_top), n_species),
+ccca287:green-area-backend/make_species_evidence_doc.py:421:     % (n_species - len(reachable_top))),
+ccca287:green-area-backend/make_species_evidence_doc.py:444:     "หรือไม่ (ไฟล์ reports/species_keyword_audit.csv)", align=J)
+ccca287:green-area-backend/make_species_evidence_doc.py:490:     "%d / %d" % (co2s["n_with_coefficient"], co2s["n_species"]),
+ccca287:green-area-backend/make_species_evidence_doc.py:515:     "พิสูจน์แล้ว %d/%d" % (n_name_ok, n_species)),
+ccca287:green-area-backend/migrations/005_create_saved_areas.sql:12:--   recommendation = response ของ POST /recommend/custom-area (top spots/impact/species) — nullable
+ccca287:green-area-backend/migrations/006_create_provinces.sql:3:-- frontend constants · ภาคใน species.py) ให้เป็น single source of truth ตารางเดียว
+ccca287:green-area-backend/prototype_species_envelope.py:22:    python prototype_species_envelope.py
+ccca287:green-area-backend/prototype_species_envelope.py:23:    python prototype_species_envelope.py --region ใต้     # ลองภาคอื่น
+ccca287:green-area-backend/prototype_species_envelope.py:48:from routers.recommend.species import (TREE_SPECIES_BY_REGION,  # noqa: E402
+ccca287:green-area-backend/prototype_species_envelope.py:49:                                       rank_species_by_site)
+ccca287:green-area-backend/prototype_species_envelope.py:168:def all_species_with_home():
+ccca287:green-area-backend/prototype_species_envelope.py:171:    for region, lst in TREE_SPECIES_BY_REGION.items():
+ccca287:green-area-backend/prototype_species_envelope.py:188:    allsp, home = all_species_with_home()
+ccca287:green-area-backend/prototype_species_envelope.py:204:    in_region = {s["name_th"] for s in TREE_SPECIES_BY_REGION[args.region]}
+ccca287:green-area-backend/prototype_species_envelope.py:205:    far_region = {s["name_th"] for s in TREE_SPECIES_BY_REGION["ใต้"]}
+ccca287:green-area-backend/prototype_species_envelope.py:250:    species = TREE_SPECIES_BY_REGION[args.region]
+ccca287:green-area-backend/prototype_species_envelope.py:255:          % (args.region, len(species)))
+ccca287:green-area-backend/prototype_species_envelope.py:261:    for i, sp in enumerate(species):
+ccca287:green-area-backend/prototype_species_envelope.py:269:    by_species = sample_points(occ_points)
+ccca287:green-area-backend/prototype_species_envelope.py:271:    for i, sp in enumerate(species):
+ccca287:green-area-backend/prototype_species_envelope.py:272:        envelopes[i] = build_envelope(by_species.get(str(i), []))
+ccca287:green-area-backend/prototype_species_envelope.py:278:    for i, sp in enumerate(species):
+ccca287:green-area-backend/prototype_species_envelope.py:292:    current = [s["name_th"] for s in rank_species_by_site(species, None, None, None)]
+ccca287:green-area-backend/prototype_species_envelope.py:304:        for i, sp in enumerate(species):
+ccca287:green-area-backend/prototype_species_envelope.py:342:        json.dump({sp["name_th"]: envelopes[i] for i, sp in enumerate(species)},
+ccca287:green-area-backend/refresh_species_verification.py:1:"""สร้าง/อัปเดต data/tree_species.json — บัญชีพันธุ์ไม้ที่ผูกกับฐานข้อมูลพฤกษศาสตร์จริง
+ccca287:green-area-backend/refresh_species_verification.py:3:เดิมบัญชีพันธุ์ไม้ถูกเขียนเป็นตัวแปรคงที่ในโค้ด (TREE_SPECIES_BY_REGION) โดยไม่มี
+ccca287:green-area-backend/refresh_species_verification.py:16:ครั้งแรกที่ยังไม่มีไฟล์ json จะอ่านบัญชีตั้งต้นจาก LEGACY_SPECIES ใน species.py
+ccca287:green-area-backend/refresh_species_verification.py:21:    python refresh_species_verification.py
+ccca287:green-area-backend/refresh_species_verification.py:22:    python refresh_species_verification.py --check   # ตรวจอย่างเดียว ไม่เขียนไฟล์
+ccca287:green-area-backend/refresh_species_verification.py:41:                         "data", "tree_species.json")
+ccca287:green-area-backend/refresh_species_verification.py:100:    m = _get(GBIF + "/species/match", name=scientific)
+ccca287:green-area-backend/refresh_species_verification.py:112:    res = _get(GBIF + "/species/search", datasetKey=WCVP_DATASET, q=scientific,
+ccca287:green-area-backend/refresh_species_verification.py:113:               rank="SPECIES", limit=20).get("results", [])
+ccca287:green-area-backend/refresh_species_verification.py:118:        accepted = _get(GBIF + "/species/%d" % akey) if akey else None
+ccca287:green-area-backend/refresh_species_verification.py:121:    for d in _get(GBIF + "/species/%d/distributions" % accepted["key"],
+ccca287:green-area-backend/refresh_species_verification.py:166:    # bootstrap ครั้งแรก (ตอนไฟล์ยังไม่ถูกสร้าง) — หลังจากนี้ species.py อ่านจาก json
+ccca287:green-area-backend/refresh_species_verification.py:167:    from routers.recommend.species import TREE_SPECIES_BY_REGION
+ccca287:green-area-backend/refresh_species_verification.py:169:    return TREE_SPECIES_BY_REGION
+ccca287:green-area-backend/refresh_species_verification.py:183:    from routers.recommend.species import PROVINCE_REGION
+ccca287:green-area-backend/refresh_species_verification.py:191:    cache, n_species = {}, 0
+ccca287:green-area-backend/refresh_species_verification.py:206:                    "gbif_url": ("https://www.gbif.org/species/%s" % bb["usage_key"]
+ccca287:green-area-backend/refresh_species_verification.py:219:                n_species += 1
+ccca287:green-area-backend/refresh_species_verification.py:234:                    "ส่วน verification สร้างอัตโนมัติด้วย refresh_species_verification.py "
+ccca287:green-area-backend/refresh_species_verification.py:244:          "นำเข้า/ปลูกเลี้ยง %d" % (n_species, n_tree, n_native, n_species - n_native))
+ccca287:green-area-backend/routers/recommend/endpoints.py:35:from .species import get_recommended_species, rerank_species_for_spots
+ccca287:green-area-backend/routers/recommend/endpoints.py:57:    None รายตัวถ้าไม่มีใน cache → species fallback ลำดับภาค"""
+ccca287:green-area-backend/routers/recommend/endpoints.py:92:                                    species_info: dict,
+ccca287:green-area-backend/routers/recommend/endpoints.py:96:    คืน (tile_url, top_locations, impact, species_info) · species_info ขาออกถูก
+ccca287:green-area-backend/routers/recommend/endpoints.py:97:    re-rank ตามการใช้ที่ดินเด่นของ top locations แล้ว (rerank_species_for_spots) —
+ccca287:green-area-backend/routers/recommend/endpoints.py:98:    impact คิดจากลำดับสุดท้ายนี้ ให้ species_breakdown สอดคล้องกับที่แสดง ·
+ccca287:green-area-backend/routers/recommend/endpoints.py:111:    species_info = rerank_species_for_spots(species_info, top, lst_mean, ndvi_mean)
+ccca287:green-area-backend/routers/recommend/endpoints.py:114:    impact = estimate_impact(plantable_m2, species_info.get("species", []))
+ccca287:green-area-backend/routers/recommend/endpoints.py:116:    return tile_url, top, impact, species_info
+ccca287:green-area-backend/routers/recommend/endpoints.py:148:    species_info = get_recommended_species(province_name, lst_mean, ndvi_mean)
+ccca287:green-area-backend/routers/recommend/endpoints.py:158:                "recommended_species": species_info, **extra}
+ccca287:green-area-backend/routers/recommend/endpoints.py:184:            species_info = rerank_species_for_spots(
+ccca287:green-area-backend/routers/recommend/endpoints.py:185:                species_info, row.get("top_locations") or [], lst_mean, ndvi_mean)
+ccca287:green-area-backend/routers/recommend/endpoints.py:200:                        impact = estimate_impact(plantable_m2, species_info.get("species", []))
+ccca287:green-area-backend/routers/recommend/endpoints.py:223:        tile_url, top, impact, species_info = _compute_recommendation_payload(
+ccca287:green-area-backend/routers/recommend/endpoints.py:224:            geom, year, (w_ndvi, w_lst, w_pop, w_access), species_info,
+ccca287:green-area-backend/routers/recommend/endpoints.py:296:    ของจังหวัดที่ centroid ตกอยู่ (ส่งมาใน req.province) — ถ้าไม่รู้ก็คืน species ว่าง"""
+ccca287:green-area-backend/routers/recommend/endpoints.py:305:    # province ใช้แค่เลือกพันธุ์ไม้ — ถ้าไม่อยู่ใน whitelist ก็ข้าม (คืน species ว่าง)
+ccca287:green-area-backend/routers/recommend/endpoints.py:308:    species_info = (get_recommended_species(province, lst_mean, ndvi_mean) if province
+ccca287:green-area-backend/routers/recommend/endpoints.py:309:                    else {"region": None, "species": []})
+ccca287:green-area-backend/routers/recommend/endpoints.py:315:        tile_url, top, impact, species_info = _compute_recommendation_payload(
+ccca287:green-area-backend/routers/recommend/endpoints.py:316:            geom, year, (w_ndvi, w_lst, w_pop, w_access), species_info,
+ccca287:green-area-backend/routers/recommend/endpoints.py:327:            "recommended_species": species_info,
+ccca287:green-area-backend/routers/recommend/species.py:1:"""Province → region mapping + per-region tree species recommendations.
+ccca287:green-area-backend/routers/recommend/species.py:3:บัญชีพันธุ์ไม้อยู่ใน `data/tree_species.json` (ไม่ได้เขียนคงที่ในโค้ดแล้ว) ทุกชนิด
+ccca287:green-area-backend/routers/recommend/species.py:5:ดู refresh_species_verification.py สำหรับวิธีสร้างใหม่
+ccca287:green-area-backend/routers/recommend/species.py:57:# บัญชีพันธุ์ไม้แนะนำต่อภาค — โหลดจาก data/tree_species.json ไม่ใช่เขียนคงที่ในโค้ด
+ccca287:green-area-backend/routers/recommend/species.py:60:# GlobalTreeSearch, Kew WCVP, GBIF) ด้วย refresh_species_verification.py →
+ccca287:green-area-backend/routers/recommend/species.py:63:SPECIES_DATA_PATH = os.path.join(
+ccca287:green-area-backend/routers/recommend/species.py:65:    "data", "tree_species.json")
+ccca287:green-area-backend/routers/recommend/species.py:68:def _load_species_data(path: str = SPECIES_DATA_PATH) -> tuple[dict, dict]:
+ccca287:green-area-backend/routers/recommend/species.py:80:            "`python refresh_species_verification.py`") from None
+ccca287:green-area-backend/routers/recommend/species.py:85:TREE_SPECIES_BY_REGION, SPECIES_DATA_META = _load_species_data()
+ccca287:green-area-backend/routers/recommend/species.py:188:def rank_species_by_site(species: list, lst_mean=None, ndvi_mean=None,
+ccca287:green-area-backend/routers/recommend/species.py:193:    ไม่กลายพันธุ์ (mutate) species เดิม · sort เสถียร คะแนนเท่ากันคงลำดับภาคไว้
+ccca287:green-area-backend/routers/recommend/species.py:196:        return species
+ccca287:green-area-backend/routers/recommend/species.py:201:    for sp in species:
+ccca287:green-area-backend/routers/recommend/species.py:210:def rerank_species_for_spots(species_info: dict, top_locations: list | None,
+ccca287:green-area-backend/routers/recommend/species.py:215:    คืน species_info เดิมไม่แตะ · เมื่อ boost แล้วเติม `landuse_context` {code, name_th}
+ccca287:green-area-backend/routers/recommend/species.py:219:    if code is None or not species_info.get("species"):
+ccca287:green-area-backend/routers/recommend/species.py:220:        return species_info
+ccca287:green-area-backend/routers/recommend/species.py:221:    ranked = rank_species_by_site(species_info["species"], lst_mean, ndvi_mean,
+ccca287:green-area-backend/routers/recommend/species.py:224:    return {**species_info, "species": ranked,
+ccca287:green-area-backend/routers/recommend/species.py:229:def get_recommended_species(province_name: str, lst_mean=None, ndvi_mean=None):
+ccca287:green-area-backend/routers/recommend/species.py:233:        return {"region": None, "species": []}
+ccca287:green-area-backend/routers/recommend/species.py:234:    species = rank_species_by_site(
+ccca287:green-area-backend/routers/recommend/species.py:235:        TREE_SPECIES_BY_REGION.get(region, []), lst_mean, ndvi_mean)
+ccca287:green-area-backend/routers/recommend/species.py:236:    return {"region": region, "species": species}
+ccca287:green-area-backend/validate_recommend.py:60:from routers.recommend.species import (  # noqa: E402
+ccca287:green-area-backend/validate_recommend.py:61:    PROVINCE_REGION, TREE_SPECIES_BY_REGION)
+ccca287:green-area-backend/validate_recommend.py:292:    regions_without_species = [r for r in set(PROVINCE_REGION.values())
+ccca287:green-area-backend/validate_recommend.py:293:                               if not TREE_SPECIES_BY_REGION.get(r)]
+ccca287:green-area-backend/validate_recommend.py:294:    all_species = {sp["scientific"]: sp["name_th"]
+ccca287:green-area-backend/validate_recommend.py:295:                   for lst in TREE_SPECIES_BY_REGION.values() for sp in lst}
+ccca287:green-area-backend/validate_recommend.py:296:    species_without_co2 = sorted(s for s in all_species
+ccca287:green-area-backend/validate_recommend.py:302:        "n_regions": len(TREE_SPECIES_BY_REGION),
+ccca287:green-area-backend/validate_recommend.py:303:        "species_per_region": {r: len(lst)
+ccca287:green-area-backend/validate_recommend.py:304:                               for r, lst in TREE_SPECIES_BY_REGION.items()},
+ccca287:green-area-backend/validate_recommend.py:305:        "n_unique_species": len(all_species),
+ccca287:green-area-backend/validate_recommend.py:306:        "n_species_without_co2_coefficient": len(species_without_co2),
+ccca287:green-area-backend/validate_recommend.py:307:        "species_without_co2_coefficient": species_without_co2,
+ccca287:green-area-backend/validate_recommend.py:308:        "regions_without_species": regions_without_species,
+ccca287:green-area-backend/validate_recommend.py:439:          % (struct["n_species_without_co2_coefficient"], struct["n_unique_species"]))
+ccca287:green-area-backend/validate_species.py:1:"""Validation ของ "การแนะนำพันธุ์ไม้" (routers/recommend/species.py + impact.py) —
+ccca287:green-area-backend/validate_species.py:29:    python validate_species.py
+ccca287:green-area-backend/validate_species.py:30:    python validate_species.py --offline      # ข้าม S1-S3 (ไม่ต่อเน็ต)
+ccca287:green-area-backend/validate_species.py:31:    python validate_species.py --year 2025    # ปีของ cache ที่ใช้ตรวจ S5
+ccca287:green-area-backend/validate_species.py:57:from routers.recommend.species import (  # noqa: E402
+ccca287:green-area-backend/validate_species.py:59:    TREE_SPECIES_BY_REGION, _BIODIV_KEYWORDS, _HARDY_KEYWORDS,
+ccca287:green-area-backend/validate_species.py:60:    _SHADE_KEYWORDS, rank_species_by_site)
+ccca287:green-area-backend/validate_species.py:119:def all_species():
+ccca287:green-area-backend/validate_species.py:120:    """คืน {scientific: {name_th, regions:[...], species_dict}} — พันธุ์ไม่ซ้ำทั้งระบบ"""
+ccca287:green-area-backend/validate_species.py:122:    for region, lst in TREE_SPECIES_BY_REGION.items():
+ccca287:green-area-backend/validate_species.py:136:    m = _get("/species/match", name=scientific)
+ccca287:green-area-backend/validate_species.py:150:        res = _get("/species/search", datasetKey=WCVP_DATASET, q=scientific,
+ccca287:green-area-backend/validate_species.py:151:                   rank="SPECIES", limit=20).get("results", [])
+ccca287:green-area-backend/validate_species.py:158:            accepted = _get("/species/%d" % akey) if akey else None
+ccca287:green-area-backend/validate_species.py:161:            dists = _get("/species/%d/distributions" % accepted["key"],
+ccca287:green-area-backend/validate_species.py:228:    for r in sorted(TREE_SPECIES_BY_REGION):
+ccca287:green-area-backend/validate_species.py:234:def _species_text(sp):
+ccca287:green-area-backend/validate_species.py:235:    """ข้อความทั้งหมดของพันธุ์ — ตัวเดียวกับที่ _site_fit ใน species.py ใช้ match"""
+ccca287:green-area-backend/validate_species.py:242:    text = _species_text(sp)
+ccca287:green-area-backend/validate_species.py:261:    for region, species in sorted(TREE_SPECIES_BY_REGION.items()):
+ccca287:green-area-backend/validate_species.py:262:        default_order = [s["scientific"] for s in species]
+ccca287:green-area-backend/validate_species.py:266:                    ranked = rank_species_by_site(species, lst_val, ndvi_val, code)
+ccca287:green-area-backend/validate_species.py:273:                        "top_species": top["scientific"],
+ccca287:green-area-backend/validate_species.py:286:    เหตุผลที่ต้องมี: บัญชีพันธุ์ไม้ใน TREE_SPECIES_BY_REGION ถูกเขียนลงโค้ดโดยตรง
+ccca287:green-area-backend/validate_species.py:292:    sp_all = all_species()
+ccca287:green-area-backend/validate_species.py:303:            "gbif_taxon_url": ("https://www.gbif.org/species/%s" % r["gbif_usage_key"]
+ccca287:green-area-backend/validate_species.py:333:    species = TREE_SPECIES_BY_REGION[EXAMPLE_REGION]
+ccca287:green-area-backend/validate_species.py:334:    ranked = rank_species_by_site(species, HOT_LST_C + 2.0, LOW_NDVI - 0.05,
+ccca287:green-area-backend/validate_species.py:339:             "default_name_th": species[i]["name_th"],
+ccca287:green-area-backend/validate_species.py:348:    for scientific, info in sorted(all_species().items()):
+ccca287:green-area-backend/validate_species.py:433:    sp_all = all_species()
+ccca287:green-area-backend/validate_species.py:447:        "n_species": len(rows),
+ccca287:green-area-backend/validate_species.py:485:    sp_all = all_species()
+ccca287:green-area-backend/validate_species.py:489:          % (len(sp_all), len(TREE_SPECIES_BY_REGION)))
+ccca287:green-area-backend/validate_species.py:499:            text = _species_text(sp_all[scientific]["sp"])
+ccca287:green-area-backend/validate_species.py:551:    reachable_top = {r["top_species"] for r in beh}
+ccca287:green-area-backend/validate_species.py:553:          % (len(TREE_SPECIES_BY_REGION), len(PROVINCE_REGION)))
+ccca287:green-area-backend/validate_species.py:579:          % (co2_sum["n_with_coefficient"], co2_sum["n_species"]))
+ccca287:green-area-backend/validate_species.py:589:        p = os.path.join(REPORTS_DIR, "species_taxonomy.csv")
+ccca287:green-area-backend/validate_species.py:593:        p = os.path.join(REPORTS_DIR, "species_regional_occurrence.csv")
+ccca287:green-area-backend/validate_species.py:597:        p = os.path.join(REPORTS_DIR, "species_source_worksheet.csv")
+ccca287:green-area-backend/validate_species.py:600:    for rows, name in ((beh, "species_ranking_behaviour.csv"),
+ccca287:green-area-backend/validate_species.py:601:                       (kw, "species_keyword_audit.csv"),
+ccca287:green-area-backend/validate_species.py:602:                       (ranking_example(), "species_ranking_example.csv"),
+ccca287:green-area-backend/validate_species.py:603:                       (co2_rows, "species_co2_coefficients.csv")):
+ccca287:green-area-backend/validate_species.py:607:    p = os.path.join(REPORTS_DIR, "species_thresholds_%d.json" % args.year)
+ccca287:green-area-backend/validate_species.py:615:                       "n_regions": len(TREE_SPECIES_BY_REGION),
+ccca287:green-area-backend/validate_species.py:617:                       "n_species": len(sp_all),
+ccca287:green-area-frontend/src/components/draw/DrawResultCard.js:7:import SpeciesSection from '../tabs/recommend/SpeciesSection';
+ccca287:green-area-frontend/src/components/draw/DrawResultCard.js:100:          <SpeciesSection recommendedSpecies={recommendResult.recommended_species} />
+ccca287:green-area-frontend/src/components/tabs/RecommendTab.js:7:import SpeciesSection from './recommend/SpeciesSection';
+ccca287:green-area-frontend/src/components/tabs/RecommendTab.js:174:          <SpeciesSection recommendedSpecies={recommendData.recommended_species} />
+ccca287:green-area-frontend/src/components/tabs/recommend/ImpactSection.js:2:// with per-species breakdown.
+ccca287:green-area-frontend/src/components/tabs/recommend/ImpactSection.js:94:      {impact.species_breakdown?.length > 0 && (
+ccca287:green-area-frontend/src/components/tabs/recommend/ImpactSection.js:97:            รายละเอียดต่อพันธุ์ · {impact.species_breakdown.length} ชนิด
+ccca287:green-area-frontend/src/components/tabs/recommend/ImpactSection.js:100:            {impact.species_breakdown.map((sp, i) => (
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:1:// Recommended tree species for the region — name / traits / planting rationale.
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:4:// GlobalTreeSearch / Kew WCVP / GBIF ตอนสร้าง data/tree_species.json)
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:7:function SpeciesSource({ verification }) {
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:22:    <div className="species__source">
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:38:export default function SpeciesSection({ recommendedSpecies }) {
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:39:  if (!(recommendedSpecies?.species?.length > 0)) return null;
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:45:        {recommendedSpecies.region && (
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:47:            ภาค{recommendedSpecies.region}
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:49:                เมื่อสัญญาณชัดพอ — ดู rerank_species_for_spots) */}
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:50:            {recommendedSpecies.landuse_context && (
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:51:              <> · ที่ดินเด่น: {recommendedSpecies.landuse_context.name_th}</>
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:57:        {recommendedSpecies.species.map((sp, i) => (
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:58:          <div className="species" key={i}>
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:60:              <span className="species__name">{sp.name_th}</span>
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:61:              <span className="species__sci">{sp.scientific}</span>
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:63:            <div className="species__tags">
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:65:                <span className="species__tag" style={{ background: 'var(--good-bg, #e6f4ea)', color: 'var(--good, #1a7f37)', fontWeight: 600 }}>
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:69:              <span className="species__tag">{sp.purpose}</span>
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:70:              <span className="species__tag">สูง {sp.height_m} ม.</span>
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:72:                <span key={j} className="species__tag">{t}</span>
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:75:            <div className="species__reason">{sp.site_fit ? `${sp.site_fit} · ${sp.reason}` : sp.reason}</div>
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:76:            <SpeciesSource verification={sp.verification} />
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:82:        {recommendedSpecies.landuse_context && ' · จัดอันดับตามการใช้ที่ดินเด่นของจุดแนะนำ'}
+ccca287:green-area-frontend/src/styles/recommend.css:131:.species {
+ccca287:green-area-frontend/src/styles/recommend.css:136:.species:last-child { border-bottom: none; }
+ccca287:green-area-frontend/src/styles/recommend.css:138:.species__name {
+ccca287:green-area-frontend/src/styles/recommend.css:144:.species__sci {
+ccca287:green-area-frontend/src/styles/recommend.css:151:.species__tags {
+ccca287:green-area-frontend/src/styles/recommend.css:160:.species__tag {
+ccca287:green-area-frontend/src/styles/recommend.css:164:.species__tag::after {
+ccca287:green-area-frontend/src/styles/recommend.css:170:.species__tag:last-child::after { content: none; }
+ccca287:green-area-frontend/src/styles/recommend.css:172:.species__reason {
+ccca287:green-area-frontend/src/styles/recommend.css:180:.species__source {
+ccca287:green-area-frontend/src/styles/recommend.css:187:.species__source a {
+ccca287:green-area-frontend/src/utils/export/csv.js:240:  const sp = recommendData.recommended_species;
+ccca287:green-area-frontend/src/utils/export/csv.js:241:  if (sp?.species?.length) {
+ccca287:green-area-frontend/src/utils/export/csv.js:244:    sp.species.forEach(s => rows.push([
+ccca287:green-area-frontend/src/utils/reportPdf/recommend.js:1:// buildRecommendReport — AI tree-planting recommendations (weights + locations + species).
+ccca287:green-area-frontend/src/utils/reportPdf/recommend.js:67:  const sp = recommendData.recommended_species;
+ccca287:green-area-frontend/src/utils/reportPdf/recommend.js:68:  if (sp?.species?.length > 0) {
+ccca287:green-area-frontend/src/utils/reportPdf/recommend.js:73:    sh += sp.species.map(s => `
+ccca287:green-area-frontend/src/utils/reportPdf/recommend.js:83:    sections.push({ label: 'Species', html: sh });
+
+=== git grep -n -I -i -F plant ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 173 lines
+ccca287:green-area-backend/data/tree_species.json:6:    "wcvp": "World Checklist of Vascular Plants (WCVP), Royal Botanic Gardens Kew, เข้าถึงผ่าน GBIF dataset f382f0ce-323a-4091-bb9f-add557f3a9a2",
+ccca287:green-area-backend/dependencies.py:54:# compute logic ของ /recommend เปลี่ยนคนละจังหวะ · bump เมื่อแก้ priority/plantable/
+ccca287:green-area-backend/dependencies.py:55:# impact logic ที่ทำให้ค่า cache เก่าไม่ valid · v1 = plantability mask (ESA WorldCover)
+ccca287:green-area-backend/dependencies.py:63:# v4 → v5: top_locations เปลี่ยนวิธี sample — คัด priority เปอร์เซ็นไทล์สูง (เฉพาะ plantable)
+ccca287:green-area-backend/dependencies.py:73:#          การปลูกตามประเภทที่ดิน) และ impact เพิ่ม `plantable_landuse` (breakdown
+ccca287:green-area-backend/dependencies.py:79:# v9 → v10: สองเรื่อง (1) ตรวจ plantable ซ้ำที่พิกัดจริง (10 m) ก่อนคืนจุดแนะนำ —
+ccca287:green-area-backend/impact.py:1:"""Tree planting impact coefficients — CO₂ sequestration + cooling + i-Tree
+ccca287:green-area-backend/impact.py:55:# สายโซ่: priority > เกณฑ์นี้ ∧ plantable → พื้นที่ → จำนวนต้น → CO₂ → มูลค่า ฿
+ccca287:green-area-backend/impact.py:59:# เฉพาะพื้นที่ที่ plantable_mask ผ่าน) พบว่า **ไม่มีจังหวัดไหนที่ 0.5 ต่ำกว่าเปอร์เซ็นไทล์
+ccca287:green-area-backend/impact.py:145:def estimate_impact(plantable_area_m2: float, species_list: list[dict]) -> dict:
+ccca287:green-area-backend/impact.py:149:        plantable_area_m2: พื้นที่ปลูกได้จริง (m²) — มาจาก priority > threshold
+ccca287:green-area-backend/impact.py:157:    plantable_ha = plantable_area_m2 / 10_000
+ccca287:green-area-backend/impact.py:158:    plantable_km2 = plantable_area_m2 / 1_000_000
+ccca287:green-area-backend/impact.py:159:    trees_total = int(plantable_ha * IMPACT_DEFAULTS["trees_per_ha"])
+ccca287:green-area-backend/impact.py:229:        "plantable_area_km2":       round(plantable_km2, 2),
+ccca287:green-area-backend/impact.py:230:        "plantable_area_ha":        round(plantable_ha, 1),
+ccca287:green-area-backend/landuse.py:47:PLANTING_GUIDANCE = {
+ccca287:green-area-backend/ldd_codes.py:46:    "A411/A503": (2, "กล้วย/ไม้ดอก", "Banana/Floricultural/Ornamental plant"),
+ccca287:green-area-backend/ldd_codes.py:55:    "A503": (2, "ไม้ดอก ไม้ประดับ", "Floricultural/Ornamental plant"),
+ccca287:green-area-backend/ldd_codes.py:56:    "A510": (2, "นาหญ้า", "Grass plantation"),
+ccca287:green-area-backend/ldd_codes.py:61:    "A800": (2, "พืชน้ำร้าง", "Abandoned aquatic plant"),
+ccca287:green-area-backend/ldd_codes.py:62:    "A801": (2, "พืชน้ำผสม", "Mixed aquatic plant"),
+ccca287:green-area-backend/main.py:249:    "planting_recommendations",
+ccca287:green-area-backend/make_species_evidence_doc.py:224:     "World Checklist of Vascular Plants (WCVP), Royal Botanic Gardens Kew "
+ccca287:green-area-backend/make_species_evidence_doc.py:282:     "World Checklist of Vascular Plants ของ Kew และ GBIF ด้วยสคริปต์ "
+ccca287:green-area-backend/make_species_evidence_doc.py:324:para("World Checklist of Vascular Plants เป็นฐานข้อมูลของ Royal Botanic Gardens, Kew "
+ccca287:green-area-backend/make_species_evidence_doc.py:325:     "ซึ่งเป็นแหล่งเดียวกับที่ Plants of the World Online เผยแพร่ ระบุสถานะรายประเทศว่า"
+ccca287:green-area-backend/migrations/000_initial_schema.sql:9:--   AI Recommend:   planting_recommendations
+ccca287:green-area-backend/migrations/000_initial_schema.sql:137:CREATE TABLE IF NOT EXISTS planting_recommendations (
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:9:--   3. เพิ่ม expires_at บน tile-URL cache (planting_recommendations)
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:57:  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'planting_recs_year_range') THEN
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:58:    ALTER TABLE planting_recommendations ADD CONSTRAINT planting_recs_year_range
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:119:ALTER TABLE planting_recommendations ADD COLUMN IF NOT EXISTS expires_at TIMESTAMPTZ;
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:127:-- planting_recommendations: lookup ตาม (province, district, year) ทำใน recommend.py
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:128:CREATE INDEX IF NOT EXISTS idx_planting_lookup        ON planting_recommendations(province, district, year);
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:129:CREATE INDEX IF NOT EXISTS idx_planting_expires       ON planting_recommendations(expires_at) WHERE expires_at IS NOT NULL;
+ccca287:green-area-backend/migrations/003_add_impact_column.sql:1:-- Migration 003: เพิ่มคอลัมน์ impact ใน planting_recommendations
+ccca287:green-area-backend/migrations/003_add_impact_column.sql:4:ALTER TABLE planting_recommendations ADD COLUMN IF NOT EXISTS impact JSONB;
+ccca287:green-area-backend/migrations/004_drop_unused_expires_at.sql:9:DROP INDEX IF EXISTS idx_planting_expires;
+ccca287:green-area-backend/migrations/004_drop_unused_expires_at.sql:10:ALTER TABLE planting_recommendations DROP COLUMN IF EXISTS expires_at;
+ccca287:green-area-backend/migrations/006_create_provinces.sql:108:    'district_lst_monthly', 'urban_ndvi_annual', 'planting_recommendations',
+ccca287:green-area-backend/migrations/008_recommend_cache_version.sql:1:-- Migration 008: cache versioning ให้ planting_recommendations
+ccca287:green-area-backend/migrations/008_recommend_cache_version.sql:4:-- /recommend เพิ่ม plantability mask (ESA WorldCover) ที่ตัดน้ำ/อาคาร/ป่าเดิม/พื้นที่
+ccca287:green-area-backend/migrations/008_recommend_cache_version.sql:5:-- ชุ่มน้ำออกจาก plantable area — แคชที่เขียนไว้ก่อนมี mask จึง overestimate จำนวนต้น
+ccca287:green-area-backend/migrations/008_recommend_cache_version.sql:13:ALTER TABLE planting_recommendations
+ccca287:green-area-backend/migrations/008_recommend_cache_version.sql:17:ALTER TABLE planting_recommendations
+ccca287:green-area-backend/migrations/008_recommend_cache_version.sql:20:COMMENT ON COLUMN planting_recommendations.cache_version IS
+ccca287:green-area-backend/migrations/008_recommend_cache_version.sql:21:    'เวอร์ชัน compute logic ของ /recommend · ตรงกับ RECOMMEND_CACHE_VERSION ใน dependencies.py · 0 = pre plantability-mask (stale)';
+ccca287:green-area-backend/migrations/017_null_safe_unique.sql:1:-- Migration 017: ปิดช่องโหว่ UNIQUE ที่ NULL เลี่ยงได้ (urban_ndvi_annual, planting_recommendations)
+ccca287:green-area-backend/migrations/017_null_safe_unique.sql:46:      FROM planting_recommendations
+ccca287:green-area-backend/migrations/017_null_safe_unique.sql:48:DELETE FROM planting_recommendations p
+ccca287:green-area-backend/migrations/017_null_safe_unique.sql:62:    FOREACH tbl IN ARRAY ARRAY['urban_ndvi_annual', 'planting_recommendations'] LOOP
+ccca287:green-area-backend/migrations/017_null_safe_unique.sql:100:DROP INDEX IF EXISTS idx_planting_lookup;
+ccca287:green-area-backend/migrations/017_null_safe_unique.sql:109:--                         'planting_recommendations'::regclass)
+ccca287:green-area-backend/migrations/018_enable_rls.sql:33:        'district_lst_monthly', 'urban_ndvi_annual', 'planting_recommendations',
+ccca287:green-area-backend/migrations/020_drop_dead_tile_url.sql:1:-- Migration 020: ตัด planting_recommendations.tile_url ที่ไม่มีโค้ดอ่าน/เขียนแล้ว
+ccca287:green-area-backend/migrations/020_drop_dead_tile_url.sql:25:                  AND table_name = 'planting_recommendations'
+ccca287:green-area-backend/migrations/020_drop_dead_tile_url.sql:27:        EXECUTE 'SELECT count(*) FROM planting_recommendations WHERE tile_url IS NOT NULL'
+ccca287:green-area-backend/migrations/020_drop_dead_tile_url.sql:30:            RAISE WARNING 'planting_recommendations: ตัด tile_url ที่ยังมีค่าอยู่ % แถว '
+ccca287:green-area-backend/migrations/020_drop_dead_tile_url.sql:33:            RAISE NOTICE 'planting_recommendations: tile_url เป็น NULL ทุกแถว — ตัดได้ปลอดภัย';
+ccca287:green-area-backend/migrations/020_drop_dead_tile_url.sql:36:        RAISE NOTICE 'planting_recommendations: ไม่มีคอลัมน์ tile_url อยู่แล้ว — ข้าม';
+ccca287:green-area-backend/migrations/020_drop_dead_tile_url.sql:40:ALTER TABLE planting_recommendations DROP COLUMN IF EXISTS tile_url;
+ccca287:green-area-backend/migrations/020_drop_dead_tile_url.sql:46:--    WHERE table_name = 'planting_recommendations' ORDER BY ordinal_position;
+ccca287:green-area-backend/migrations/021_district_fk_urban_recommend.sql:2:-- ให้ urban_ndvi_annual และ planting_recommendations — เหมือนที่ migration 007
+ccca287:green-area-backend/migrations/021_district_fk_urban_recommend.sql:18:  tables TEXT[] := ARRAY['urban_ndvi_annual', 'planting_recommendations'];
+ccca287:green-area-backend/migrations/021_district_fk_urban_recommend.sql:34:-- fk_planting_recommendations_district:
+ccca287:green-area-backend/migrations/022_access_300m.sql:30:-- planting_recommendations) กัน district พิมพ์ผิด/เว้นวรรคต่างจาก districts จริง
+ccca287:green-area-backend/migrations/024_urban_unique_constraint.sql:9:-- ส่วน planting_recommendations มี constraint เดิมอยู่ 017 เลยสลับให้สำเร็จ
+ccca287:green-area-backend/refresh_species_verification.py:46:# World Checklist of Vascular Plants (Kew) บน GBIF — แหล่งเดียวกับที่ POWO เผยแพร่
+ccca287:green-area-backend/refresh_species_verification.py:49:PLANTAE_KEY = 6
+ccca287:green-area-backend/refresh_species_verification.py:56:    "wcvp": "World Checklist of Vascular Plants (WCVP), Royal Botanic Gardens Kew, "
+ccca287:green-area-backend/refresh_species_verification.py:144:             kingdomKey=PLANTAE_KEY)
+ccca287:green-area-backend/routers/recommend/__init__.py:11:    _haversine_m, _space_out, _drop_non_plantable,
+ccca287:green-area-backend/routers/recommend/__init__.py:16:           "_haversine_m", "_space_out", "_drop_non_plantable"]
+ccca287:green-area-backend/routers/recommend/endpoints.py:34:                      compute_plantable_area, get_heatmap_url)
+ccca287:green-area-backend/routers/recommend/endpoints.py:94:    """Shared compute: assert imagery → priority heatmap URL + top-10 + plantable impact.
+ccca287:green-area-backend/routers/recommend/endpoints.py:99:    impact แนบ `plantable_landuse` (breakdown พื้นที่ควรปลูกตามประเภทที่ดิน —
+ccca287:green-area-backend/routers/recommend/endpoints.py:106:     feasibility_need, plantable, landuse) = compute_priority(geom, year, *weights)
+ccca287:green-area-backend/routers/recommend/endpoints.py:109:                            peri_need, feasibility_need, geom, plantable, n=10,
+ccca287:green-area-backend/routers/recommend/endpoints.py:112:    plantable_m2, plantable_by_lu = compute_plantable_area(priority, plantable,
+ccca287:green-area-backend/routers/recommend/endpoints.py:114:    impact = estimate_impact(plantable_m2, species_info.get("species", []))
+ccca287:green-area-backend/routers/recommend/endpoints.py:115:    impact["plantable_landuse"] = build_summary(plantable_by_lu)
+ccca287:green-area-backend/routers/recommend/endpoints.py:166:            q = (s.table("planting_recommendations").select("*")
+ccca287:green-area-backend/routers/recommend/endpoints.py:173:        # row ที่ cache_version < ปัจจุบัน = คำนวณก่อนยุค plantability mask → stale,
+ccca287:green-area-backend/routers/recommend/endpoints.py:178:            supa_call(lambda s: s.table("planting_recommendations")
+ccca287:green-area-backend/routers/recommend/endpoints.py:192:                    priority, _, _, _, _, _, _, plantable, landuse_img = compute_priority(
+ccca287:green-area-backend/routers/recommend/endpoints.py:198:                        plantable_m2, plantable_by_lu = compute_plantable_area(
+ccca287:green-area-backend/routers/recommend/endpoints.py:199:                            priority, plantable, landuse_img, geom)
+ccca287:green-area-backend/routers/recommend/endpoints.py:200:                        impact = estimate_impact(plantable_m2, species_info.get("species", []))
+ccca287:green-area-backend/routers/recommend/endpoints.py:201:                        impact["plantable_landuse"] = build_summary(plantable_by_lu)
+ccca287:green-area-backend/routers/recommend/endpoints.py:204:                            supa_call(lambda s: s.table("planting_recommendations")
+ccca287:green-area-backend/routers/recommend/endpoints.py:234:                supa_call(lambda s: s.table("planting_recommendations").insert({
+ccca287:green-area-backend/routers/recommend/scoring.py:3:ใช้คำนวณ priority image (100m) สำหรับ heatmap + top-N pixels + plantable area.
+ccca287:green-area-backend/routers/recommend/scoring.py:16:from landuse import CATEGORY_BY_VALUE, PLANTING_GUIDANCE, landuse_image
+ccca287:green-area-backend/routers/recommend/scoring.py:72:# Plantability (ESA WorldCover v200, ปี 2021)
+ccca287:green-area-backend/routers/recommend/scoring.py:73:# พื้นที่ที่ "ปลูกป่าได้จริง" — เดิม plantable area คิดจาก priority>threshold เฉยๆ
+ccca287:green-area-backend/routers/recommend/scoring.py:80:# คงเป็น plantable: 20 Shrubland, 30 Grassland, 40 Cropland, 60 Bare/sparse
+ccca287:green-area-backend/routers/recommend/scoring.py:81:# NOTE: Cropland (40) นับเป็น plantable โดย default (marginal land/agroforestry) —
+ccca287:green-area-backend/routers/recommend/scoring.py:83:ESA_NON_PLANTABLE_CLASSES = (10, 50, 70, 80, 90, 95, 100)
+ccca287:green-area-backend/routers/recommend/scoring.py:90:# plantable_mask (binary) ยังคงใช้กรอง top-locations/plantable-area เหมือนเดิม — ต้องมี
+ccca287:green-area-backend/routers/recommend/scoring.py:96:# ให้คะแนนความง่ายรายชนิดที่ดิน (เฉพาะ 4 คลาสที่ plantable_mask อนุญาต — ที่เหลือ = 0
+ccca287:green-area-backend/routers/recommend/scoring.py:102:#                                    NOTE ของ ESA_NON_PLANTABLE_CLASSES ด้านบน)
+ccca287:green-area-backend/routers/recommend/scoring.py:150:def plantable_mask(geom: ee.Geometry) -> ee.Image:
+ccca287:green-area-backend/routers/recommend/scoring.py:153:    ใช้กรอง top-locations + plantable-area ไม่ให้แนะนำปลูกบนน้ำ อาคาร ป่าเดิม พื้นที่
+ccca287:green-area-backend/routers/recommend/scoring.py:158:    non_plantable = ee.Image.constant(0)
+ccca287:green-area-backend/routers/recommend/scoring.py:159:    for code in ESA_NON_PLANTABLE_CLASSES:
+ccca287:green-area-backend/routers/recommend/scoring.py:160:        non_plantable = non_plantable.Or(wc.eq(code))
+ccca287:green-area-backend/routers/recommend/scoring.py:161:    landcover_ok = non_plantable.Not()
+ccca287:green-area-backend/routers/recommend/scoring.py:165:    return landcover_ok.And(slope_ok).selfMask().rename('plantable')
+ccca287:green-area-backend/routers/recommend/scoring.py:171:    คนละตัวกับ `plantable_mask` (binary hard filter ที่ยังใช้กรอง top-locations/
+ccca287:green-area-backend/routers/recommend/scoring.py:172:    plantable-area เหมือนเดิม) — ตัวนี้เป็นปัจจัยไล่ระดับที่บวกเข้า priority score
+ccca287:green-area-backend/routers/recommend/scoring.py:175:    LANDCOVER_EASE (รวมทั้งที่ plantable_mask กรองออก) ได้ 0 โดยอัตโนมัติจาก
+ccca287:green-area-backend/routers/recommend/scoring.py:184:    # plantable_mask ตัดทิ้งเป็น non-plantable พอดี (สอดคล้องกับ hard cutoff เดิม)
+ccca287:green-area-backend/routers/recommend/scoring.py:288:    # 8. Plantability mask
+ccca287:green-area-backend/routers/recommend/scoring.py:289:    # ส่ง mask แยกออกมา (ไม่ mask ตัว priority) ให้ top-locations + plantable-area
+ccca287:green-area-backend/routers/recommend/scoring.py:291:    plantable = plantable_mask(geom)
+ccca287:green-area-backend/routers/recommend/scoring.py:300:            feasibility_need, plantable, landuse)
+ccca287:green-area-backend/routers/recommend/scoring.py:307:# แก้: หา threshold ที่เปอร์เซ็นไทล์สูง (เฉพาะ plantable) ก่อน → mask เหลือเฉพาะโซน
+ccca287:green-area-backend/routers/recommend/scoring.py:311:TOP_SAMPLE_PERCENTILE = 85    # คัดเฉพาะ priority เปอร์เซ็นไทล์ ≥ นี้ (top 15% ของ plantable)
+ccca287:green-area-backend/routers/recommend/scoring.py:324:# updateMask(plantable) ตอน sample ทำงานบนกริด 200 m (สเกลที่ sample ใช้) — เซลล์
+ccca287:green-area-backend/routers/recommend/scoring.py:327:# ตกบนคลาสที่ ESA_NON_PLANTABLE_CLASSES ห้ามไว้ (อาคาร 2 จุด ป่าเดิม 2 จุด) ทั้งที่
+ccca287:green-area-backend/routers/recommend/scoring.py:373:def _drop_non_plantable(candidates: list[dict], plantable_flags: dict[int, bool],
+ccca287:green-area-backend/routers/recommend/scoring.py:375:    """ตัด candidate ที่พิกัดจริงไม่ผ่านการตรวจ plantable ที่ความละเอียด native.
+ccca287:green-area-backend/routers/recommend/scoring.py:377:    แยกจาก _plantable_at_points เพื่อทดสอบได้โดยไม่แตะ GEE (เหมือน _space_out) ·
+ccca287:green-area-backend/routers/recommend/scoring.py:378:    index ที่ไม่มีใน plantable_flags = sample ไม่คืนค่า (pixel ขาด) → ถือว่าไม่ผ่าน
+ccca287:green-area-backend/routers/recommend/scoring.py:380:    return [c for i, c in enumerate(candidates) if plantable_flags.get(i) is True]
+ccca287:green-area-backend/routers/recommend/scoring.py:383:def _plantable_at_points(candidates: list[dict], plantable: ee.Image,
+ccca287:green-area-backend/routers/recommend/scoring.py:385:    """sample mask plantable ที่พิกัดของ candidate ทุกจุด ที่ NATIVE_CHECK_SCALE_M.
+ccca287:green-area-backend/routers/recommend/scoring.py:395:    info = (plantable.unmask(0).rename('plantable_ok')
+ccca287:green-area-backend/routers/recommend/scoring.py:399:    return {int(f['properties']['idx']): bool(f['properties'].get('plantable_ok'))
+ccca287:green-area-backend/routers/recommend/scoring.py:406:                      geom: ee.Geometry, plantable: ee.Image, n: int = 10,
+ccca287:green-area-backend/routers/recommend/scoring.py:412:    เพื่ออธิบายว่า "ทำไม" จุดนี้คะแนนสูง · updateMask(plantable) ก่อน sample กรอง
+ccca287:green-area-backend/routers/recommend/scoring.py:414:    (_plantable_at_points + _drop_non_plantable) → ไม่คืนจุดบนน้ำ/อาคาร/ป่าเดิม/ที่ชัน
+ccca287:green-area-backend/routers/recommend/scoring.py:421:    คัด priority เปอร์เซ็นไทล์สูง (TOP_SAMPLE_PERCENTILE) เฉพาะ plantable ก่อน sample
+ccca287:green-area-backend/routers/recommend/scoring.py:425:    จากนั้นดึง candidate pool (เรียง priority) → ตรวจ plantable ที่พิกัดจริง → _space_out
+ccca287:green-area-backend/routers/recommend/scoring.py:433:    plantable_priority = priority.updateMask(plantable)
+ccca287:green-area-backend/routers/recommend/scoring.py:435:    # null (ไม่มี pixel plantable เลย) → fallback 0 = ไม่ threshold (priority ≥ 0 เสมอ)
+ccca287:green-area-backend/routers/recommend/scoring.py:436:    p_thresh = plantable_priority.reduceRegion(
+ccca287:green-area-backend/routers/recommend/scoring.py:445:    # gte() สืบ mask ของ plantable_priority มาด้วย → updateMask ตัดทั้ง non-plantable
+ccca287:green-area-backend/routers/recommend/scoring.py:447:    hotspots = stack.updateMask(plantable_priority.gte(p_thresh))
+ccca287:green-area-backend/routers/recommend/scoring.py:478:                                'guidance': PLANTING_GUIDANCE.get(cat['value'])}
+ccca287:green-area-backend/routers/recommend/scoring.py:482:    candidates = _drop_non_plantable(
+ccca287:green-area-backend/routers/recommend/scoring.py:483:        candidates, _plantable_at_points(candidates, plantable))
+ccca287:green-area-backend/routers/recommend/scoring.py:488:def compute_plantable_area(priority: ee.Image, plantable: ee.Image,
+ccca287:green-area-backend/routers/recommend/scoring.py:491:    """รวม pixel area ที่ priority > threshold *และ* ปลูกได้จริง (plantable) =
+ccca287:green-area-backend/routers/recommend/scoring.py:500:    high_priority = priority.gt(IMPACT_DEFAULTS["priority_threshold"]).And(plantable)
+ccca287:green-area-backend/validate_recommend.py:57:    ESA_NON_PLANTABLE_CLASSES, MAX_SLOPE_DEG, TOP_MIN_SEPARATION_M,
+ccca287:green-area-backend/validate_recommend.py:118:    plantable_mask ทำงานจริง จุดที่คืนมาต้องไม่มีคลาสห้ามปลูกและความชันไม่เกินเกณฑ์
+ccca287:green-area-backend/validate_recommend.py:138:def _area_stats(priority, factors, plantable, geom, min_top_score):
+ccca287:green-area-backend/validate_recommend.py:146:    pp = priority.updateMask(plantable)
+ccca287:green-area-backend/validate_recommend.py:149:        stack = stack.addBands(factors[key].updateMask(plantable))
+ccca287:green-area-backend/validate_recommend.py:163:    (priority, nd, lh, pn, an, pen, fn, plantable, landuse) = compute_priority(
+ccca287:green-area-backend/validate_recommend.py:165:    return get_top_locations(priority, nd, lh, pn, an, pen, fn, geom, plantable,
+ccca287:green-area-backend/validate_recommend.py:175:    (priority, nd, lh, pn, an, pen, fn, plantable, landuse) = compute_priority(
+ccca287:green-area-backend/validate_recommend.py:179:    top = get_top_locations(priority, nd, lh, pn, an, pen, fn, geom, plantable,
+ccca287:green-area-backend/validate_recommend.py:193:    stats = _area_stats(priority, factors, plantable, geom, min_score)
+ccca287:green-area-backend/validate_recommend.py:203:        bad10 = wc10 in ESA_NON_PLANTABLE_CLASSES
+ccca287:green-area-backend/validate_recommend.py:204:        bad200 = wc200 in ESA_NON_PLANTABLE_CLASSES
+ccca287:green-area-backend/validate_recommend.py:214:            "plantable_ok_10m": not (bad10 or bad_slope),
+ccca287:green-area-backend/validate_recommend.py:215:            "plantable_ok_200m": not (bad200 or bad_slope),
+ccca287:green-area-backend/validate_species.py:9:  S2 สถานะพื้นเมืองในประเทศไทย      — เทียบ World Checklist of Vascular Plants
+ccca287:green-area-backend/validate_species.py:65:# World Checklist of Vascular Plants (Kew) — datasetKey บน GBIF · เป็นฐานข้อมูล
+ccca287:green-area-backend/validate_species.py:66:# เดียวกับที่ Plants of the World Online (POWO) ใช้เผยแพร่ขอบเขตการกระจายพันธุ์
+ccca287:green-area-backend/validate_species.py:514:            gadm_idx, kingdomKey=6)     # 6 = Plantae ใน GBIF backbone
+ccca287:green-area-frontend/src/components/tabs/recommend/ImpactSection.js:1:// Projected impact of planting — trees / CO₂ / cooling / ecosystem services (i-Tree),
+ccca287:green-area-frontend/src/components/tabs/recommend/ImpactSection.js:17:  const landuseClasses = (impact.plantable_landuse?.classes || [])
+ccca287:green-area-frontend/src/components/tabs/recommend/ImpactSection.js:32:            ใน {impact.plantable_area_km2} km² ({impact.plantable_area_ha.toLocaleString()} ไร่)
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:1:// Recommended tree species for the region — name / traits / planting rationale.
+ccca287:green-area-frontend/src/utils/export/csv.js:223:  const rows = [['AI Planting Recommendation', selectedProvinceEN, selectedDistrict || '']];
+ccca287:green-area-frontend/src/utils/mapLayers/index.js:2:// district choropleth + labels, and planting-recommendation overlays.
+ccca287:green-area-frontend/src/utils/mapLayers/recommendLayers.js:1:// Planting-recommendation overlays — score heatmap tiles + top-N marker points.
+ccca287:green-area-frontend/src/utils/reportPdf/recommend.js:1:// buildRecommendReport — AI tree-planting recommendations (weights + locations + species).
+ccca287:green-area-frontend/src/utils/reportPdf/recommend.js:97:    const luClasses = (im.plantable_landuse?.classes || []).filter((c) => c.share_pct > 0);
+
+=== git grep -n -I -F พันธุ์ไม้ ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 58 lines
+ccca287:green-area-backend/README.md:28:| GET | `/recommend/{province}` | AI Priority heatmap + top-N spots (พร้อมป้ายการใช้ที่ดิน + พันธุ์ไม้) |
+ccca287:green-area-backend/README.md:124:| `tests/test_pure_helpers.py` | `_is_stale` (cache invalidation), WHO status (9 m²/คน), normalize weights, validate geojson path, estimate impact (จำนวนต้นไม้ / cooling / CO₂ / รถยนต์ + สัมประสิทธิ์พันธุ์ไม้ไทย), validate polygon + geodesic area (custom-area ...[truncated]
+ccca287:green-area-backend/data/tree_species.json:2:  "_comment": "บัญชีพันธุ์ไม้ที่ระบบแนะนำ — ฟิลด์ curated เป็นข้อมูลของโครงงาน ส่วน verification สร้างอัตโนมัติด้วย refresh_species_verification.py จากฐานข้อมูลภายนอก ห้ามแก้ด้วยมือ",
+ccca287:green-area-backend/data/tree_species.json:709:        "reason": "อนุรักษ์พันธุ์ไม้หายากของไทย และเพิ่มมูลค่าระยะยาว",
+ccca287:green-area-backend/dependencies.py:83:#          (2) พันธุ์ไม้แต่ละชนิดแนบ `verification` (BGCI/Kew WCVP/GBIF) → row v9
+ccca287:green-area-backend/dependencies.py:84:#          ไม่มีฟิลด์นี้ การ์ดพันธุ์ไม้จะไม่มีแหล่งอ้างอิงแสดง
+ccca287:green-area-backend/make_species_evidence_doc.py:2:"""สร้างเอกสารหลักฐาน — "ความน่าเชื่อถือของการแนะนำพันธุ์ไม้"
+ccca287:green-area-backend/make_species_evidence_doc.py:27:OUT = os.path.join(ROOT, "หลักฐานความน่าเชื่อถือของการแนะนำพันธุ์ไม้.docx")
+ccca287:green-area-backend/make_species_evidence_doc.py:209:para("ความน่าเชื่อถือของการแนะนำพันธุ์ไม้", size=22, bold=True, color=GREEN,
+ccca287:green-area-backend/make_species_evidence_doc.py:244:heading("1. ขอบเขตของคำตอบ — ระบบ “เลือก” ไม่ได้ “คิดค้น” พันธุ์ไม้")
+ccca287:green-area-backend/make_species_evidence_doc.py:250:bullet("คำถามที่ระบบ ตอบ: “จากบัญชีพันธุ์ไม้ที่ผ่านการคัดมาแล้วสำหรับภาคนี้ ชนิดใดตรง"
+ccca287:green-area-backend/make_species_evidence_doc.py:253:     "คือ (1) บัญชีพันธุ์ไม้ที่ใช้เป็นพันธุ์ที่มีอยู่จริงและถูกต้องตามฐานข้อมูลพฤกษศาสตร์สากล "
+ccca287:green-area-backend/make_species_evidence_doc.py:257:heading("2. วิธีทำงานจริงของการแนะนำพันธุ์ไม้ (3 ขั้น)", size=17, space_before=12)
+ccca287:green-area-backend/make_species_evidence_doc.py:262:    ("2", "ดึงบัญชีพันธุ์ไม้ประจำภาคนั้นออกมา ภาคละ 5 ชนิด",
+ccca287:green-area-backend/make_species_evidence_doc.py:270:para("ผลที่ตามมาซึ่งต้องระบุตรง ๆ คือ ชุดพันธุ์ไม้ที่เป็นไปได้ทั้งประเทศมีเพียง %d ชุด "
+ccca287:green-area-backend/make_species_evidence_doc.py:274:heading("2.1 บัญชีพันธุ์ไม้มาจากไหน", size=17, space_before=12)
+ccca287:green-area-backend/make_species_evidence_doc.py:275:para("การคัดเลือกพันธุ์ไม้ทั้ง %d ชนิดเป็นดุลยพินิจของผู้พัฒนา ไม่ได้คัดด้วยแบบจำลอง "
+ccca287:green-area-backend/make_species_evidence_doc.py:349:para("ระบบเขียนคำบรรยายพันธุ์ไม้เป็นภาษาไทย และมี %d ชนิดที่ระบุว่าเป็น “พันธุ์พื้นถิ่น” "
+ccca287:green-area-backend/make_species_evidence_doc.py:377:t = make_table(["พันธุ์ไม้", "ภาคที่ระบบแนะนำ", "รายการที่พบในไทย",
+ccca287:green-area-backend/make_species_evidence_doc.py:442:para("กลไกจัดอันดับทำงานด้วยการค้นคำสำคัญในคำบรรยายภาษาไทยของพันธุ์ไม้ ซึ่งเป็น"
+ccca287:green-area-backend/make_species_evidence_doc.py:503:t = make_table(["พันธุ์ไม้", "ความสูงเมื่อโตเต็มที่ (ม.)",
+ccca287:green-area-backend/make_species_evidence_doc.py:536:    ("บัญชีพันธุ์ไม้ผูกกับภาค ไม่ได้ผูกกับจังหวัดหรืออำเภอ จึงมีเพียง %d ชุดทั้งประเทศ"
+ccca287:green-area-backend/make_species_evidence_doc.py:548:para("“ระบบไม่ได้คิดเองว่าควรปลูกต้นอะไร แต่คัดจากบัญชีพันธุ์ไม้ประจำภาคที่ตรวจสอบย้อนกลับ"
+ccca287:green-area-backend/prototype_species_envelope.py:1:"""ต้นแบบ (ยังไม่ใช่ระบบจริง) — จับคู่พันธุ์ไม้กับ "สภาพของจุดนั้นจริง ๆ"
+ccca287:green-area-backend/prototype_species_envelope.py:3:คำถามที่ต้นแบบนี้ตอบ: ถ้าเลิกผูกพันธุ์ไม้กับ "ภาค" แล้วหันมาจับคู่ด้วยสภาพภูมิอากาศ
+ccca287:green-area-backend/prototype_species_envelope.py:61:# bio01/bio05 เก็บเป็น °C ×10 · เลือก 4 ตัวที่ตรงกับสิ่งที่คำบรรยายพันธุ์ไม้อ้าง
+ccca287:green-area-backend/prototype_species_envelope.py:254:    print("ต้นแบบจับคู่พันธุ์ไม้กับสภาพจุด — ภาค%s (%d ชนิด)"
+ccca287:green-area-backend/refresh_species_verification.py:1:"""สร้าง/อัปเดต data/tree_species.json — บัญชีพันธุ์ไม้ที่ผูกกับฐานข้อมูลพฤกษศาสตร์จริง
+ccca287:green-area-backend/refresh_species_verification.py:3:เดิมบัญชีพันธุ์ไม้ถูกเขียนเป็นตัวแปรคงที่ในโค้ด (TREE_SPECIES_BY_REGION) โดยไม่มี
+ccca287:green-area-backend/refresh_species_verification.py:233:        "_comment": "บัญชีพันธุ์ไม้ที่ระบบแนะนำ — ฟิลด์ curated เป็นข้อมูลของโครงงาน "
+ccca287:green-area-backend/routers/recommend/endpoints.py:52:    """NDVI/LST เฉลี่ยจาก cache (ปีที่ขอ) — ใช้จัดอันดับพันธุ์ไม้ตามสภาพพื้นที่.
+ccca287:green-area-backend/routers/recommend/endpoints.py:55:    มีค่า → ระดับอำเภอ (district_ndvi_annual / district_lst_annual) เพื่อให้พันธุ์ไม้
+ccca287:green-area-backend/routers/recommend/endpoints.py:284:    # ใบ้จังหวัด (centroid ตกในจังหวัดไหน) — ใช้เลือกพันธุ์ไม้ตามภาคเท่านั้น
+ccca287:green-area-backend/routers/recommend/endpoints.py:285:    province: str | None = Field(default=None, description="ชื่อจังหวัด (อังกฤษ) สำหรับเลือกพันธุ์ไม้")
+ccca287:green-area-backend/routers/recommend/endpoints.py:294:    """AI Recommend (priority heatmap + top-10 + impact + พันธุ์ไม้) บน polygon ที่ผู้ใช้
+ccca287:green-area-backend/routers/recommend/endpoints.py:295:    วาดเอง — คำนวณสดทุกครั้ง (ไม่ cache เพราะ geometry ไม่ซ้ำ) · พันธุ์ไม้เลือกตามภาค
+ccca287:green-area-backend/routers/recommend/endpoints.py:305:    # province ใช้แค่เลือกพันธุ์ไม้ — ถ้าไม่อยู่ใน whitelist ก็ข้าม (คืน species ว่าง)
+ccca287:green-area-backend/routers/recommend/species.py:3:บัญชีพันธุ์ไม้อยู่ใน `data/tree_species.json` (ไม่ได้เขียนคงที่ในโค้ดแล้ว) ทุกชนิด
+ccca287:green-area-backend/routers/recommend/species.py:21:# จับจังหวัด → ภาค (ใช้แบ่งตามภูมิอากาศ/ดินที่เหมาะกับพันธุ์ไม้)
+ccca287:green-area-backend/routers/recommend/species.py:57:# บัญชีพันธุ์ไม้แนะนำต่อภาค — โหลดจาก data/tree_species.json ไม่ใช่เขียนคงที่ในโค้ด
+ccca287:green-area-backend/routers/recommend/species.py:69:    """อ่านบัญชีพันธุ์ไม้จากไฟล์ข้อมูล → ({ภาค: [พันธุ์...]}, metadata).
+ccca287:green-area-backend/routers/recommend/species.py:79:            f"ไม่พบไฟล์บัญชีพันธุ์ไม้ {path} — สร้างใหม่ด้วย "
+ccca287:green-area-backend/routers/recommend/species.py:230:    """คืนพันธุ์ไม้แนะนำตามภาค + จัดอันดับตามสภาพพื้นที่ (ถ้าส่ง lst_mean/ndvi_mean)"""
+ccca287:green-area-backend/validate_recommend.py:18:  E. ตรวจแบบไม่ใช้ GEE (โครงสร้างข้อมูล) — ความครอบคลุมของตารางพันธุ์ไม้ 77 จังหวัด
+ccca287:green-area-backend/validate_recommend.py:289:    """ตรวจโครงสร้างข้อมูลที่ไม่ต้องใช้ GEE — ความครอบคลุมพันธุ์ไม้ + traceability CO2"""
+ccca287:green-area-backend/validate_recommend.py:438:    print("   พันธุ์ไม้ที่ไม่มีสัมประสิทธิ์ CO2  %d/%d"
+ccca287:green-area-backend/validate_species.py:1:"""Validation ของ "การแนะนำพันธุ์ไม้" (routers/recommend/species.py + impact.py) —
+ccca287:green-area-backend/validate_species.py:286:    เหตุผลที่ต้องมี: บัญชีพันธุ์ไม้ใน TREE_SPECIES_BY_REGION ถูกเขียนลงโค้ดโดยตรง
+ccca287:green-area-backend/validate_species.py:488:    print("Validation การแนะนำพันธุ์ไม้ — %d ชนิด, %d ภาค"
+ccca287:green-area-frontend/src/components/Landing.js:22:   'Heatmap จัดลำดับพื้นที่ที่ควรปลูก พร้อมพันธุ์ไม้แนะนำรายภาค'],
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:3:// ที่มาของข้อมูลพันธุ์ไม้ — backend แนบ `verification` มาต่อชนิด (ตรวจกับ BGCI
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:44:        <span className="section__title">พันธุ์ไม้แนะนำ</span>
+ccca287:green-area-frontend/src/hooks/useAreaTools.js:22:  // หาจังหวัด (อังกฤษ) ที่ centroid ของ polygon ตกอยู่ — ใช้เลือกพันธุ์ไม้ตามภาค
+ccca287:green-area-frontend/src/hooks/useDrawArea.js:18:  // AI Recommend บนพื้นที่ที่วาด (heatmap + จุดควรปลูก + impact + พันธุ์ไม้)
+ccca287:green-area-frontend/src/hooks/useDrawArea.js:144:  // provinceHint = จังหวัดที่ centroid ตกอยู่ (App หาด้วย turf) ใช้เลือกพันธุ์ไม้ตามภาค
+ccca287:green-area-frontend/src/styles/recommend.css:178:/* ที่มาของข้อมูลพันธุ์ไม้ — ตัวเล็กกว่าเหตุผล เพราะเป็นข้อมูลอ้างอิง ไม่ใช่สาระหลัก
+ccca287:green-area-frontend/src/utils/export/csv.js:242:    rows.push(['พันธุ์ไม้แนะนำ', `ภาค${sp.region || ''}`]);
+ccca287:green-area-frontend/src/utils/reportPdf/recommend.js:72:    let sh = sectionTitle(`พันธุ์ไม้แนะนำ${spMeta}`, { color: COLOR.green });
+
+=== git grep -n -I -i -E kongvut|ocha|hdx|humdata ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 21 lines
+ccca287:green-area-backend/add_district_th_names.py:5:Source: github.com/kongvut/thai-province-data (CC0)
+ccca287:green-area-backend/add_district_th_names.py:16:KONGVUT_PROVINCE = "https://raw.githubusercontent.com/kongvut/thai-province-data/refs/heads/master/api/latest/province.json"
+ccca287:green-area-backend/add_district_th_names.py:17:KONGVUT_DISTRICT = "https://raw.githubusercontent.com/kongvut/thai-province-data/refs/heads/master/api/latest/district.json"
+ccca287:green-area-backend/add_district_th_names.py:133:    ("Chon Buri",           "kochan"):            "เกาะจันทร์",
+ccca287:green-area-backend/add_district_th_names.py:140:    ("Khon Kaen",           "khokphocha"):        "โคกโพธิ์ไชย",
+ccca287:green-area-backend/add_district_th_names.py:147:    # GADM spells it "NongBunnak"; kongvut has "Nong Bun Mak" — normalizers miss it.
+ccca287:green-area-backend/add_district_th_names.py:151:    # kongvut also spells ท่าตะโก "Takhli" and ลาดยาว "Phayuha Khiri"; those later rows win the
+ccca287:green-area-backend/add_district_th_names.py:164:    ("Rayong",              "khaochamao"):        "เขาชะเมา",
+ccca287:green-area-backend/add_district_th_names.py:170:    ("Sa Kaeo",             "kaochakan"):         "เขาฉกรรจ์",
+ccca287:green-area-backend/add_district_th_names.py:184:    ("Trat",                "kochang"):           "เกาะช้าง",
+ccca287:green-area-backend/add_district_th_names.py:222:    provinces = fetch_json(KONGVUT_PROVINCE)
+ccca287:green-area-backend/add_district_th_names.py:223:    districts = fetch_json(KONGVUT_DISTRICT)
+ccca287:green-area-backend/data/thailand_districts.json:1:{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"Chanuman","province":"Amnat Charoen","name_th":"ชานุมาน"},"geometry":{"type":"MultiPolygon","coordinates":[[[[105.0409,16.1162],[105.0432,16.1074],[105.0486,16.10 ...[truncated]
+ccca287:green-area-backend/migrations/007_create_districts.sql:205:  ('Chon Buri', 'K.KoChan', 263.73),
+ccca287:green-area-backend/migrations/007_create_districts.sql:268:  ('Khon Kaen', 'K.KhokPhoCha', 244.6),
+ccca287:green-area-backend/migrations/007_create_districts.sql:541:  ('Phatthalung', 'KhaoChaison', 288.36),
+ccca287:green-area-backend/migrations/007_create_districts.sql:658:  ('Rayong', 'K.KhaoChamao', 510.1),
+ccca287:green-area-backend/migrations/007_create_districts.sql:677:  ('Roi Et', 'PhoChai', 363.31),
+ccca287:green-area-backend/migrations/007_create_districts.sql:687:  ('Sa Kaeo', 'KaoChaKan', 467.07),
+ccca287:green-area-backend/migrations/007_create_districts.sql:863:  ('Trat', 'K.KoChang', 225.76),
+ccca287:green-area-frontend/public/thailand_districts.json:1:{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"Chanuman","province":"Amnat Charoen","name_th":"ชานุมาน"},"geometry":{"type":"MultiPolygon","coordinates":[[[[105.0409,16.1162],[105.0432,16.1074],[105.0486,16 ...[truncated]
+
+=== git grep -n -I -E [A-Za-z0-9_]+\.(json|csv|geojson)\b ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 124 lines
+ccca287:green-area-backend/.env.example:38:# Optional · path ไป thailand.json และ thailand_districts.json
+ccca287:green-area-backend/.env.example:43:# THAILAND_GEOJSON_PATH=/app/data/thailand.json
+ccca287:green-area-backend/.env.example:44:# DISTRICTS_GEOJSON_PATH=/app/data/thailand_districts.json
+ccca287:green-area-backend/add_district_th_names.py:3:green-area-frontend/public/thailand_districts.json.
+ccca287:green-area-backend/add_district_th_names.py:16:KONGVUT_PROVINCE = "https://raw.githubusercontent.com/kongvut/thai-province-data/refs/heads/master/api/latest/province.json"
+ccca287:green-area-backend/add_district_th_names.py:17:KONGVUT_DISTRICT = "https://raw.githubusercontent.com/kongvut/thai-province-data/refs/heads/master/api/latest/district.json"
+ccca287:green-area-backend/add_district_th_names.py:26:                                  "thailand_districts.json")),
+ccca287:green-area-backend/add_district_th_names.py:27:    os.path.normpath(os.path.join(_HERE, "data", "thailand_districts.json")),
+ccca287:green-area-backend/data/.gitkeep:1:# thailand.json + thailand_districts.json อยู่ใน git แล้ว (ไม่ต้องวางเอง)
+ccca287:green-area-backend/data/.gitkeep:5:#   - thailand.json ไม่มี      → _load_province_geometries() raise RuntimeError ตอน
+ccca287:green-area-backend/data/.gitkeep:7:#   - thailand_districts.json  → DISTRICT_GEOMETRIES = {} = endpoint อำเภอ 404 ทุกตัว
+ccca287:green-area-backend/dependencies.py:140:    jwks_url = f"{SUPABASE_URL.rstrip('/')}/auth/v1/.well-known/jwks.json"
+ccca287:green-area-backend/dependencies.py:378:    path = _resolve_geojson_path('THAILAND_GEOJSON_PATH', 'thailand.json')
+ccca287:green-area-backend/dependencies.py:381:            "ไม่พบ thailand.json — วางที่ green-area-backend/data/thailand.json "
+ccca287:green-area-backend/dependencies.py:390:    path = _resolve_geojson_path('DISTRICTS_GEOJSON_PATH', 'thailand_districts.json')
+ccca287:green-area-backend/dependencies.py:396:            "❌ ไม่พบ thailand_districts.json — endpoint ระดับอำเภอทุกตัวจะคืน 404 · "
+ccca287:green-area-backend/dependencies.py:397:            "ต้องมีที่ green-area-backend/data/thailand_districts.json (อยู่ใน git) "
+ccca287:green-area-backend/dependencies.py:413:    """โหลด thailand.json ดิบ (ทั้ง FeatureCollection) — ใช้ใน maps.py สำหรับ render
+ccca287:green-area-backend/dependencies.py:415:    path = _resolve_geojson_path('THAILAND_GEOJSON_PATH', 'thailand.json')
+ccca287:green-area-backend/generate_districts.py:2:One-time script to generate thailand_districts.json.
+ccca287:green-area-backend/generate_districts.py:52:# Load GADM province names from existing thailand.json for name matching
+ccca287:green-area-backend/generate_districts.py:55:    os.path.dirname(__file__), '..', 'green-area-frontend', 'public', 'thailand.json'
+ccca287:green-area-backend/generate_districts.py:78:#   1) frontend/public/  → vite copy ลง build/ ให้ browser fetch('/thailand_districts.json')
+ccca287:green-area-backend/generate_districts.py:85:                 'thailand_districts.json'),
+ccca287:green-area-backend/generate_districts.py:86:    os.path.join(os.path.dirname(__file__), 'data', 'thailand_districts.json'),
+ccca287:green-area-backend/generate_districts.py:110:    url = "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_THA_2.json"
+ccca287:green-area-backend/make_species_evidence_doc.py:5:ตัวอย่างการจัดอันดับอ่านจาก reports/species_ranking_example.csv ซึ่ง validate_species.py
+ccca287:green-area-backend/make_species_evidence_doc.py:42:tax = _read("species_taxonomy.csv")
+ccca287:green-area-backend/make_species_evidence_doc.py:43:occ = _read("species_regional_occurrence.csv")
+ccca287:green-area-backend/make_species_evidence_doc.py:44:beh = _read("species_ranking_behaviour.csv")
+ccca287:green-area-backend/make_species_evidence_doc.py:45:kw = _read("species_keyword_audit.csv")
+ccca287:green-area-backend/make_species_evidence_doc.py:46:co2 = _read("species_co2_coefficients.csv")
+ccca287:green-area-backend/make_species_evidence_doc.py:47:example = _read("species_ranking_example.csv")
+ccca287:green-area-backend/make_species_evidence_doc.py:48:with open(os.path.join(REPORTS, "species_thresholds_%d.json" % YEAR),
+ccca287:green-area-backend/make_species_evidence_doc.py:53:    os.path.getmtime(os.path.join(REPORTS, "species_taxonomy.csv")))
+ccca287:green-area-backend/make_species_evidence_doc.py:232:    ("ไฟล์ผลลัพธ์", "reports/species_taxonomy.csv (%d แถว)\n"
+ccca287:green-area-backend/make_species_evidence_doc.py:233:                    "reports/species_regional_occurrence.csv (%d แถว)\n"
+ccca287:green-area-backend/make_species_evidence_doc.py:234:                    "reports/species_ranking_behaviour.csv (%d แถว)\n"
+ccca287:green-area-backend/make_species_evidence_doc.py:235:                    "reports/species_keyword_audit.csv (%d แถว)\n"
+ccca287:green-area-backend/make_species_evidence_doc.py:236:                    "reports/species_co2_coefficients.csv (%d แถว)\n"
+ccca287:green-area-backend/make_species_evidence_doc.py:237:                    "reports/species_thresholds_%d.json"
+ccca287:green-area-backend/make_species_evidence_doc.py:280:para("บัญชีดังกล่าวถูกย้ายออกจากโปรแกรมมาเก็บเป็นไฟล์ข้อมูล (data/tree_species.json) "
+ccca287:green-area-backend/make_species_evidence_doc.py:298:     "รายชนิด (ช่องที่ต้องกรอกอยู่ในใบงาน reports/species_source_worksheet.csv)"),
+ccca287:green-area-backend/make_species_evidence_doc.py:444:     "หรือไม่ (ไฟล์ reports/species_keyword_audit.csv)", align=J)
+ccca287:green-area-backend/migrations/007_create_districts.sql:7:-- seed 928 อำเภอ generate จาก thailand_districts.json · name_th เว้นไว้ backfill
+ccca287:green-area-backend/migrations/007_create_districts.sql:951:-- ("Mae Sariang") ไม่ตรงกับ thailand_districts.json ปัจจุบัน ("MaeSariang") → FK reject
+ccca287:green-area-backend/migrations/021_district_fk_urban_recommend.sql:8:-- ผิดหรือเว้นวรรคต่างจาก thailand_districts.json จะเงียบ ไม่มีอะไรฟ้อง
+ccca287:green-area-backend/prefetch_cache.py:90:    return ("cached" if resp.json().get("from_cache") else "computed"), elapsed
+ccca287:green-area-backend/prototype_species_envelope.py:15:อ่านจาก reports/recommend_points_2024.csv
+ccca287:green-area-backend/prototype_species_envelope.py:52:POINTS_CSV = os.path.join(REPORTS_DIR, "recommend_points_2024.csv")
+ccca287:green-area-backend/prototype_species_envelope.py:335:    out_path = os.path.join(REPORTS_DIR, "prototype_envelope_%s.csv" % args.region)
+ccca287:green-area-backend/prototype_species_envelope.py:340:    env_path = os.path.join(REPORTS_DIR, "prototype_envelope_%s.json" % args.region)
+ccca287:green-area-backend/refresh_species_verification.py:1:"""สร้าง/อัปเดต data/tree_species.json — บัญชีพันธุ์ไม้ที่ผูกกับฐานข้อมูลพฤกษศาสตร์จริง
+ccca287:green-area-backend/refresh_species_verification.py:41:                         "data", "tree_species.json")
+ccca287:green-area-backend/refresh_species_verification.py:75:    return r.json()
+ccca287:green-area-backend/routers/maps/thumbs.py:126:        raise HTTPException(status_code=500, detail="thailand.json ไม่พบ")
+ccca287:green-area-backend/routers/recommend/species.py:3:บัญชีพันธุ์ไม้อยู่ใน `data/tree_species.json` (ไม่ได้เขียนคงที่ในโค้ดแล้ว) ทุกชนิด
+ccca287:green-area-backend/routers/recommend/species.py:57:# บัญชีพันธุ์ไม้แนะนำต่อภาค — โหลดจาก data/tree_species.json ไม่ใช่เขียนคงที่ในโค้ด
+ccca287:green-area-backend/routers/recommend/species.py:65:    "data", "tree_species.json")
+ccca287:green-area-backend/routers/recommend/species.py:71:    ไฟล์นี้เป็น asset ที่ระบบต้องมี (เหมือน data/thailand.json) — ถ้าหายให้ล้มทันที
+ccca287:green-area-backend/validate_recommend.py:379:    p_sum = os.path.join(REPORTS_DIR, "recommend_validation_%s.csv" % suffix)
+ccca287:green-area-backend/validate_recommend.py:380:    p_pts = os.path.join(REPORTS_DIR, "recommend_points_%s.csv" % suffix)
+ccca287:green-area-backend/validate_recommend.py:381:    p_sen = os.path.join(REPORTS_DIR, "recommend_sensitivity_%s.csv" % suffix)
+ccca287:green-area-backend/validate_recommend.py:387:    p_struct = os.path.join(REPORTS_DIR, "recommend_structural_%s.json" % suffix)
+ccca287:green-area-backend/validate_species.py:116:    return r.json()
+ccca287:green-area-backend/validate_species.py:589:        p = os.path.join(REPORTS_DIR, "species_taxonomy.csv")
+ccca287:green-area-backend/validate_species.py:593:        p = os.path.join(REPORTS_DIR, "species_regional_occurrence.csv")
+ccca287:green-area-backend/validate_species.py:597:        p = os.path.join(REPORTS_DIR, "species_source_worksheet.csv")
+ccca287:green-area-backend/validate_species.py:600:    for rows, name in ((beh, "species_ranking_behaviour.csv"),
+ccca287:green-area-backend/validate_species.py:601:                       (kw, "species_keyword_audit.csv"),
+ccca287:green-area-backend/validate_species.py:602:                       (ranking_example(), "species_ranking_example.csv"),
+ccca287:green-area-backend/validate_species.py:603:                       (co2_rows, "species_co2_coefficients.csv")):
+ccca287:green-area-backend/validate_species.py:607:    p = os.path.join(REPORTS_DIR, "species_thresholds_%d.json" % args.year)
+ccca287:green-area-frontend/src/App.js:54:    fetch('/thailand.json')
+ccca287:green-area-frontend/src/App.js:55:      .then(r => r.json())
+ccca287:green-area-frontend/src/App.js:82:  // effect above already prefetches /thailand.json so entry feels instant.
+ccca287:green-area-frontend/src/Dashboard.js:7:// consent layer and the /thailand.json prefetch (so the fetch keeps starting
+ccca287:green-area-frontend/src/Dashboard.js:141:  // district restore ต้องรอ thailand_districts.json โหลดเสร็จ (async หลัง
+ccca287:green-area-frontend/src/components/Landing.js:106:        const json = await res.json();
+ccca287:green-area-frontend/src/components/tabs/recommend/SpeciesSection.js:4:// GlobalTreeSearch / Kew WCVP / GBIF ตอนสร้าง data/tree_species.json)
+ccca287:green-area-frontend/src/constants.js:74:export const MAP_STYLE = 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
+ccca287:green-area-frontend/src/constants.js:75:export const MAP_STYLE_DARK = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
+ccca287:green-area-frontend/src/constants.js:124:// จำนวนอำเภอ/เขตทั้งประเทศ — ตรงกับ thailand_districts.json ที่ backend โหลด
+ccca287:green-area-frontend/src/hooks/useAdmin.js:23:      const json = await res.json().catch(() => null);
+ccca287:green-area-frontend/src/hooks/useAdmin.js:42:      const json = await res.json().catch(() => null);
+ccca287:green-area-frontend/src/hooks/useAdmin.js:56:      const json = await res.json().catch(() => null);
+ccca287:green-area-frontend/src/hooks/useAuth.js:53:      const json = await res.json().catch(() => ({}));
+ccca287:green-area-frontend/src/hooks/useAuth.js:159:      const json = await res.json().catch(() => ({}));
+ccca287:green-area-frontend/src/hooks/useAuth.js:186:        const json = await res.json().catch(() => ({}));
+ccca287:green-area-frontend/src/hooks/useCompareData.js:18:      const json = await res.json();
+ccca287:green-area-frontend/src/hooks/useCoolingData.js:25:      const json = await res.json();
+ccca287:green-area-frontend/src/hooks/useDistrictData.js:30:      const r = await fetch('/thailand_districts.json');
+ccca287:green-area-frontend/src/hooks/useDistrictData.js:31:      const data = await r.json();
+ccca287:green-area-frontend/src/hooks/useDistrictData.js:34:      console.error('โหลด thailand_districts.json ไม่สำเร็จ:', err);
+ccca287:green-area-frontend/src/hooks/useDistrictData.js:46:      const { annual = [] } = await r.json();
+ccca287:green-area-frontend/src/hooks/useDistrictData.js:93:        statsRes.json(), monthlyRes.json(), lstRes.json(), lstMonthlyRes.json(),
+ccca287:green-area-frontend/src/hooks/useDrawArea.js:127:      const json = await res.json().catch(() => ({}));
+ccca287:green-area-frontend/src/hooks/useDrawArea.js:161:      const json = await res.json().catch(() => ({}));
+ccca287:green-area-frontend/src/hooks/useLanduseData.js:32:      const json = await res.json();
+ccca287:green-area-frontend/src/hooks/useNdviCache.js:41:          const json = await r.json();
+ccca287:green-area-frontend/src/hooks/useProvinceData.js:64:        .then(res => (res.ok ? res.json() : null))
+ccca287:green-area-frontend/src/hooks/useProvinceData.js:87:        statsRes.json(), monthlyRes.json(), lstRes.json(), lstMonthlyRes.json(),
+ccca287:green-area-frontend/src/hooks/useRankingData.js:22:      const data = await res.json();
+ccca287:green-area-frontend/src/hooks/useRasterOverlay.js:32:        try { const j = await res.json(); if (j?.detail) detail = j.detail; }
+ccca287:green-area-frontend/src/hooks/useRasterOverlay.js:36:      const json = await res.json();
+ccca287:green-area-frontend/src/hooks/useRecommendData.js:51:        try { const j = await res.json(); if (j?.detail) detail = j.detail; }
+ccca287:green-area-frontend/src/hooks/useRecommendData.js:57:      const json = await res.json();
+ccca287:green-area-frontend/src/hooks/useSavedAreas.js:19:      const json = await res.json().catch(() => ({}));
+ccca287:green-area-frontend/src/hooks/useSavedAreas.js:41:      const json = await res.json().catch(() => ({}));
+ccca287:green-area-frontend/src/hooks/useSavedAreas.js:62:      const json = await res.json().catch(() => ({}));
+ccca287:green-area-frontend/src/hooks/useSavedAreas.js:78:        const json = await res.json().catch(() => ({}));
+ccca287:green-area-frontend/src/hooks/useTimelapseData.js:41:      const json = await r.json();
+ccca287:green-area-frontend/src/hooks/useTrendData.js:30:        const json = await res.json();
+ccca287:green-area-frontend/src/hooks/useTrendData.js:54:          const ts = await r.json();
+ccca287:green-area-frontend/src/setupTests.js:13:// payload เดียวรองรับทั้ง /cache, /cache/ndvi-latest (data) และ /thailand.json
+ccca287:green-area-frontend/src/utils/fetchTiles.js:14:    try { const j = await res.json(); if (j?.detail) detail = j.detail; }
+ccca287:green-area-frontend/src/utils/fetchTiles.js:20:  const json = await res.json();
+ccca287:green-area-frontend/src/utils/fetchTiles.js:34:    try { const j = await res.json(); if (j?.detail) detail = j.detail; }
+ccca287:green-area-frontend/src/utils/fetchTiles.js:40:  return res.json();
+ccca287:green-area-frontend/src/utils/reportPdf/stats/fetchData.js:29:    fetchWithRetry(`${API_BASE}/analysis/context/${encodeURIComponent(selectedProvinceEN)}?year=${year}`).then(r => r.ok ? r.json() : null).catch(() => null),
+ccca287:green-area-frontend/src/utils/reportPdf/stats/fetchData.js:31:      ? fetchWithRetry(districtSummaryUrl).then(r => r.ok ? r.json() : null).catch(() => null)
+ccca287:green-area-frontend/src/utils/reportPdf/stats/fetchData.js:33:    fetchWithRetry(tsUrl).then(r => r.ok ? r.json() : null).catch(() => null),
+ccca287:green-area-frontend/src/utils/reportPdf/stats/fetchData.js:34:    fetchWithRetry(urbanUrl).then(r => r.ok ? r.json() : null).catch(() => null),
+ccca287:green-area-frontend/src/utils/reportPdf/stats/fetchData.js:35:    fetchWithRetry(access300Url).then(r => r.ok ? r.json() : null).catch(() => null),
+
+=== git grep -n -I -i -E cloudscore|CLOUD_SCORE|cs_cdf ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 1 lines
+ccca287:green-area-backend/gee_utils.py:8:_CS_PLUS_ID = 'GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED'
+
+=== git grep -n -I -i -E srtm|dem|elevation|era5|modis|viirs|ghsl|osm|openstreetmap|overpass ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 42 lines
+ccca287:green-area-backend/backfill_worldcover_reference.py:11:รันครั้งเดียวหลัง migration 016 · idempotent — รันซ้ำได้ (UPDATE ทับค่าเดิม)
+ccca287:green-area-backend/data/tree_species.json:261:            "Congo, The Democratic Republic of the",
+ccca287:green-area-backend/data/tree_species.json:661:            "Congo, The Democratic Republic of the",
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:17:-- ใช้ DO block เพื่อให้ idempotent (ALTER ... ADD CONSTRAINT ไม่มี IF NOT EXISTS)
+ccca287:green-area-backend/migrations/006_create_provinces.sql:7:-- idempotent: CREATE IF NOT EXISTS + INSERT ... ON CONFLICT + FK ใน DO block
+ccca287:green-area-backend/migrations/006_create_provinces.sql:98:-- idempotent (ALTER ADD CONSTRAINT ไม่มี IF NOT EXISTS) · province nullable ใน
+ccca287:green-area-backend/migrations/007_create_districts.sql:959:-- composite FK: ตารางข้อมูลอำเภอ → districts(province, name_en)  (idempotent)
+ccca287:green-area-backend/migrations/018_enable_rls.sql:19:-- รันซ้ำได้ — ENABLE ROW LEVEL SECURITY idempotent ในตัว
+ccca287:green-area-backend/prefetch_cache.py:12:ซ้ำสคริปต์ได้เรื่อยๆ (idempotent) และถูกฆ่ากลางทางแล้วรันต่อได้โดยไม่เสียงานเดิม
+ccca287:green-area-backend/prototype_species_envelope.py:9:  2. เอาพิกัดเหล่านั้นไป sample ชั้นข้อมูลภูมิอากาศบน GEE (WorldClim BIO + SRTM)
+ccca287:green-area-backend/prototype_species_envelope.py:75:    elev = ee.Image("USGS/SRTMGL1_003").rename("elev")
+ccca287:green-area-backend/pytest.ini:6:# cosmetic StarletteDeprecationWarning (a UserWarning, not DeprecationWarning) so
+ccca287:green-area-backend/routers/recommend/scoring.py:86:# 30° ≈ 58% grade · ตัดหน้าผา/ภูเขาชันออก แต่ยังคงเนินเขาทั่วไป · คำนวณจาก SRTM 30m
+ccca287:green-area-backend/routers/recommend/scoring.py:151:    """คืน mask (1 = ปลูกได้, ที่เหลือถูก mask) จาก ESA WorldCover v200 + ความชัน SRTM.
+ccca287:green-area-backend/routers/recommend/scoring.py:155:    "ความต้องการ" ทั่วพื้นที่) · WorldCover/SRTM เป็น global ครอบคลุมทั้งไทย
+ccca287:green-area-backend/routers/recommend/scoring.py:163:    slope_ok = ee.Terrain.slope(ee.Image('USGS/SRTMGL1_003')).lte(MAX_SLOPE_DEG)
+ccca287:green-area-backend/routers/recommend/scoring.py:182:    slope = ee.Terrain.slope(ee.Image('USGS/SRTMGL1_003'))
+ccca287:green-area-backend/routers/recommend/scoring.py:333:NATIVE_CHECK_SCALE_M = 10     # native ของ ESA WorldCover (SRTM 30 m ถูก resample ตาม)
+ccca287:green-area-backend/validate_recommend.py:8:     ESA WorldCover + ความชัน SRTM *ที่พิกัดจุดแนะนำจริง* ทั้งที่สเกล 10 m (native
+ccca287:green-area-backend/validate_recommend.py:115:    """sample ค่า ESA WorldCover + ความชัน SRTM ที่พิกัดจุดแนะนำ (1 roundtrip).
+ccca287:green-area-backend/validate_recommend.py:127:    slope = ee.Terrain.slope(ee.Image("USGS/SRTMGL1_003")).rename("slope")
+ccca287:green-area-frontend/src/App.js:17:// demand instead of sitting in the entry chunk — a first-time visitor gets to
+ccca287:green-area-frontend/src/components/AboutModal.js:4:// academically traceable. Kept as a modal so it's reachable from anywhere
+ccca287:green-area-frontend/src/components/AboutModal.js:12:  ['CARTO + OpenStreetMap', 'แผนที่ฐาน (basemap)'],
+ccca287:green-area-frontend/src/components/AboutModal.js:77:            (Copernicus, USGS public-domain, CC BY 4.0, GADM academic, OSM ODbL)
+ccca287:green-area-frontend/src/components/Landing.js:36:    ['OpenStreetMap · CARTO', 'เลเยอร์แผนที่พื้น'],
+ccca287:green-area-frontend/src/components/Landing.js:399:                CARTO · OpenStreetMap
+ccca287:green-area-frontend/src/components/auth/legalContent.js:68:      'ชุดข้อมูลดาวเทียม/แผนที่พื้นแต่ละชุดเป็นไปตามสัญญาอนุญาตของเจ้าของ (Copernicus, USGS public-domain, GADM academic use, OpenStreetMap ODbL) — ดูรายละเอียดที่หน้า "ข้อมูลและระเบียบวิธี"',
+ccca287:green-area-frontend/src/components/tabs/OverviewPanel.js:27:  // Provinces with no data for this ranking year (to compute on demand).
+ccca287:green-area-frontend/src/components/tabs/stats/LandusePanel.js:5:// นิยามกรมพัฒนาที่ดิน) เป็น stacked bar + แถวต่อประเภท · fetch-on-demand เพราะเป็น
+ccca287:green-area-frontend/src/components/ui/ExportBar.js:9:export default function ExportBar({ targetId, baseName, onCsv, onPdf, includeMap = true, disabled = false }) {
+ccca287:green-area-frontend/src/components/ui/ExportBar.js:47:        {includeMap && (
+ccca287:green-area-frontend/src/hooks/useCoolingData.js:7:// Fetch-on-demand like useTrendData — no auto-fetch on province select.
+ccca287:green-area-frontend/src/hooks/useLanduseData.js:7:// จังหวัด/อำเภอ · fetch-on-demand แบบ useCoolingData (GEE compute หนัก ไม่ auto-fetch
+ccca287:green-area-frontend/src/styles/tokens.css:20:  /* Functional — used only when content demands it */
+ccca287:green-area-frontend/src/utils/greenMetric.js:18:// (พื้นที่สาธารณะจริงจาก OSM/ข้อมูลผังเมือง) ค่อยกลับมาเทียบเกณฑ์ตรง ๆ ได้
+ccca287:green-area-frontend/src/utils/mapLayers/provinceLayer.js:9:const lstElevation = (v) => Math.max(0, Math.min(1, (v - 20) / 25)) * 30000;
+ccca287:green-area-frontend/src/utils/mapLayers/provinceLayer.js:29:      getElevation: (f) => {
+ccca287:green-area-frontend/src/utils/mapLayers/provinceLayer.js:33:        return isLst ? lstElevation(v) : Math.max(0, v) * 30000;
+ccca287:green-area-frontend/src/utils/mapLayers/provinceLayer.js:90:        getElevation: [ndviCache, showingDistricts, rasterActive, isLst, satelliteBase],
+ccca287:green-area-frontend/src/utils/reportPdf/sections.js:115:        ${li(`<b>เกณฑ์ NDVI &gt; 0.3 เป็น binary classification</b> ที่ไม่แยกแยะ ป่า / เกษตร / ทุ่งหญ้า / สวนผลไม้ ซึ่งมีการจัดการและประโยชน์เชิงนิเวศต่างกัน — ควรใช้ Land Cover map (เช่น ESA WorldCover, MODIS MCD12Q1) ร่วมเพื่อแยกประเภ ...[truncated]
+ccca287:green-area-frontend/src/utils/reportPdf/sections.js:141:          ${ref(`Tatem, A.J. (2017). <i>WorldPop, open data for spatial demography.</i> Scientific Data, 4, 170004. doi:10.1038/sdata.2017.4`)}
+
+=== git grep -n -I -i -E license|licence|citation|attribution|copyright|CC BY|CC-BY ccca287 -- green-area-backend green-area-frontend/src green-area-frontend/public :!green-area-backend/tests/** :!green-area-frontend/src/**/*.test.js  -> 14 lines
+ccca287:green-area-backend/impact.py:135:CITATIONS = [
+ccca287:green-area-backend/impact.py:267:            "sources":            CITATIONS,
+ccca287:green-area-backend/refresh_species_verification.py:53:SOURCE_CITATIONS = {
+ccca287:green-area-backend/refresh_species_verification.py:237:        "sources": SOURCE_CITATIONS,
+ccca287:green-area-frontend/src/components/AboutModal.js:3:// Data sources + methodology + citations — surfaced so the public dashboard is
+ccca287:green-area-frontend/src/components/AboutModal.js:16:const CITATIONS = [
+ccca287:green-area-frontend/src/components/AboutModal.js:67:            {CITATIONS.map((c) => <li key={c}>{c}</li>)}
+ccca287:green-area-frontend/src/components/AboutModal.js:76:            โค้ด: MIT · ข้อมูล/dataset แต่ละชุดเป็นไปตาม license ของเจ้าของ
+ccca287:green-area-frontend/src/components/AboutModal.js:77:            (Copernicus, USGS public-domain, CC BY 4.0, GADM academic, OSM ODbL)
+ccca287:green-area-frontend/src/components/Landing.js:403:              <span>วิทยานิพนธ์ระดับปริญญาตรี โดย Felsau · MIT License</span>
+ccca287:green-area-frontend/src/components/auth/AuthGate.js:62:      <div className="auth-gate__copyright">
+ccca287:green-area-frontend/src/constants.js:92:      attribution: 'Imagery © Esri, Maxar, Earthstar Geographics, GIS User Community',
+ccca287:green-area-frontend/src/constants.js:99:      attribution: 'Esri, Garmin, GeoTechnologies, Inc.',
+ccca287:green-area-frontend/src/styles/auth.css:203:.auth-gate__copyright {
+
+=== Extra: province_population across the whole repo (task step 4)
+$ git -c core.quotepath=false grep -n -I -i province_population ccca287
+ccca287:README.md:52:- **Database / Auth** — Supabase: Auth (GoTrue) จัดการบัญชีผู้ใช้ + ออก JWT · Postgres 15 ตาราง — cache หลีกเลี่ยง GEE compute ซ้ำ (NDVI/LST/urban/recommend รายจังหวัด+รายอำเภอ) + ตารางอ้างอิง `provinces` / `districts` / `province_population` (normalize ชื่อไทย/ภาค/พื้นที่/ประชา ...[truncated]
+ccca287:REQUIREMENTS.md:172:- **ประชากรระดับจังหวัด** (`province_population`, ตัวหารของ m²/คน ในการจัดอันดับและ Stats) มาจาก
+ccca287:green-area-backend/dependencies.py:305:    ถ้าปีที่ขอไม่มีใน province_population → fallback ไปปีล่าสุดที่มี แล้ว *คืนปีจริง*
+ccca287:green-area-backend/dependencies.py:310:    result = supa_call(lambda s: s.table("province_population")
+ccca287:green-area-backend/dependencies.py:317:    fallback = supa_call(lambda s: s.table("province_population")
+ccca287:green-area-backend/migrations/000_initial_schema.sql:10:--   Population:     province_population          (seed data)
+ccca287:green-area-backend/migrations/000_initial_schema.sql:150:CREATE TABLE IF NOT EXISTS province_population (
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:12:--   5. เพิ่ม FK soft link จาก ndvi_annual.province → province_population
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:62:    ALTER TABLE province_population ADD CONSTRAINT pop_year_range
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:99:    ALTER TABLE province_population ADD CONSTRAINT pop_nonneg
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:122:-- province_population: lookup population ตาม (province, year) ทำบ่อยใน get_ndvi
+ccca287:green-area-backend/migrations/002_constraints_and_cache_meta.sql:123:CREATE INDEX IF NOT EXISTS idx_pop_province_year      ON province_population(province, year);
+ccca287:green-area-backend/migrations/006_create_provinces.sql:109:    'province_population', 'saved_areas'
+ccca287:green-area-backend/migrations/009_add_population_year.sql:5:-- province_population (seed data มักมีถึงปีล่าสุดไม่กี่ปี) → green_area_m2_per_person
+ccca287:green-area-backend/migrations/018_enable_rls.sql:35:        'provinces', 'districts', 'province_population',
+ccca287:green-area-frontend/src/utils/reportPdf/sections.js:24:      // province_population เป็นตาราง seed จาก census/ทะเบียนราษฎร์ (ปีล่าสุดที่มี) —
+ccca287:ภาพร่างไดอะแกรมใหม่/scripts/gen_class.py:169:    ('ProvincePopulation', 'province_population'),
+ccca287:ภาพร่างไดอะแกรมใหม่/scripts/gen_er.py:23:    'province_population': [(P, 'id'), (F, 'province'), (_, 'year'), (_, 'population')],
+ccca287:ภาพร่างไดอะแกรมใหม่/scripts/gen_er.py:85:       ('province_population', 'province', 'provinces', 'name_en'),
+ccca287:ภาพร่างไดอะแกรมใหม่/scripts/gen_er.py:121:    'province_population': 'UNIQUE (province, year)',
+ccca287:ภาพร่างไดอะแกรมใหม่/scripts/gen_er.py:142:COL1 = ['ndvi_annual', 'urban_ndvi_annual', 'province_lst_annual', 'province_population',
+ccca287:ร่าง-ข้อจำกัดและงานในอนาคต.md:52:   เช่นเดียวกับ `population`/`population_year` ที่ซ้ำกับตาราง `province_population`
+
+$ git -c core.quotepath=false grep -n -I -i -E insert into province_population|population.*\.csv|seed_population|load_population|dopa|stat\.bora ccca287
+
+=== Extra: feature counts of served GeoJSON at ccca287
+public/thailand.json: 77 Feature (+ name gadm41_THA_1); public/thailand_districts.json: 928 Feature, 928 name_th
+blob ids: public/thailand.json = backend/data/thailand.json = 80edc0c; public/thailand_districts.json = backend/data/thailand_districts.json = d46b6b2
+
+=== Extra: gis_worker on origin/main vs 7501cc8 (origin/gis-unlock), checked 2026-11-30
+$ git branch -r --contains 7501cc8
+  origin/23_27-chayakorn
+  origin/23_27-chayakorn-c17
+  origin/30_04-chayakorn
+  origin/gis-unlock
+
+$ git ls-tree -r --name-only ccca287 -- green-area-backend/gis_worker/
+(no output: 0 files)
+
+$ git ls-tree -r -l 7501cc8 -- green-area-backend/gis_worker/province_boundaries.json green-area-backend/gis_worker/province_boundaries_ldd.json green-area-backend/gis_worker/ldd_codes.json green-area-backend/gis_worker/ldd_codes_v2.json
+100644 blob bce607351c0f5f3e3594b0aebd5463842580c51b    7494	green-area-backend/gis_worker/ldd_codes.json
+100644 blob 073415fb67779f84a524f580f9cf2d9d4fcf6c75   28958	green-area-backend/gis_worker/ldd_codes_v2.json
+100644 blob 80edc0c483a1d4d9f1a1556240ebf3e2db0dde10 1017305	green-area-backend/gis_worker/province_boundaries.json
+100644 blob 37fc0592c7bca9ea187900c12c4f5d75e461a78b 4107417	green-area-backend/gis_worker/province_boundaries_ldd.json
+
+province_boundaries_ldd.json "source" counts: ldd-package=24, gadm-approx=53 (77 features)
+ldd_codes_v2.json legend_source: "LDD LUCODE.xls, sheet 1 (Land Use Classification, Level 3), plus the first legend (Bangkok 2566) unchanged"
