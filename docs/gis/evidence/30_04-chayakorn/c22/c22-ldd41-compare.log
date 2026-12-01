@@ -1,0 +1,57 @@
+# C22 step 1 compare · 2026-11-30 22:02:53 · c17 asset = git show d67ce5a:green-area-backend/gis_worker/province_boundaries_ldd.json · c12 = <gis-w4-ldd>/c12-work/province_boundaries_ocha_25.json
+PS> python -I c22_compare_ldd41.py <c17_asset.json> <c12 file>
+c17 8413889 49473e7e59aeecfe4b3dff1c9b6ebc21ffe859fa76de47c46c45e1d55dae93a3
+c12 10542392 f08e0a55b5e689a781b0917abd13d3613df1cb5a30a759a3fad6ae3bedc047ea
+c17 re-serialized equals file bytes: True
+c12 re-serialized equals file bytes: True
+ldd-package features: c17 41 c12 41
+feature order (all 77 names) identical: True
+Bangkok Metropolis	IDENTICAL	49628	f6f640e21f9907de	f6f640e21f9907de
+Chachoengsao	IDENTICAL	205325	2949e31abe18ffc5	2949e31abe18ffc5
+Chai Nat	IDENTICAL	107190	bb8fc65ffb17fe66	bb8fc65ffb17fe66
+Chanthaburi	IDENTICAL	229645	7b86b91a4dcbcec5	7b86b91a4dcbcec5
+Chiang Mai	IDENTICAL	524761	e6131aab05a8d2dd	e6131aab05a8d2dd
+Chiang Rai	IDENTICAL	152369	88226f58e618bdfc	88226f58e618bdfc
+Chon Buri	IDENTICAL	361725	328e586272513498	328e586272513498
+Kamphaeng Phet	IDENTICAL	140283	3cbbba5da648d6bc	3cbbba5da648d6bc
+Kanchanaburi	IDENTICAL	225106	8f39a79c5a4d824a	8f39a79c5a4d824a
+Lampang	IDENTICAL	263583	c90b5e170b052dd0	c90b5e170b052dd0
+Lamphun	IDENTICAL	168386	5b347ac62fd0ca87	5b347ac62fd0ca87
+Mae Hong Son	IDENTICAL	467120	f401bc41ba206ced	f401bc41ba206ced
+Nakhon Nayok	IDENTICAL	82333	901aac49b0c37754	901aac49b0c37754
+Nakhon Pathom	IDENTICAL	57582	05c25f9940bc8ba5	05c25f9940bc8ba5
+Nakhon Sawan	IDENTICAL	173857	c9fa24c0d1dbf124	c9fa24c0d1dbf124
+Nan	IDENTICAL	357530	ea01363de441093a	ea01363de441093a
+Nonthaburi	IDENTICAL	23475	8509d0893c152383	8509d0893c152383
+Pathum Thani	IDENTICAL	24645	316b19710c622699	316b19710c622699
+Phayao	IDENTICAL	171695	03184d393fad217e	03184d393fad217e
+Phetchabun	IDENTICAL	240835	0165fe1b079744a2	0165fe1b079744a2
+Phetchaburi	IDENTICAL	102721	90b86cbea4da5862	90b86cbea4da5862
+Phichit	IDENTICAL	138603	de6c9563c08e12d6	de6c9563c08e12d6
+Phitsanulok	IDENTICAL	369386	c05e1edaf2fd5576	c05e1edaf2fd5576
+Phra Nakhon Si Ayutthaya	IDENTICAL	94173	ad05e9fbde4b8865	ad05e9fbde4b8865
+Phrae	IDENTICAL	298373	5ba8df9f18f7253f	5ba8df9f18f7253f
+Prachin Buri	IDENTICAL	191018	a2c0aa398e656d6f	a2c0aa398e656d6f
+Prachuap Khiri Khan	IDENTICAL	199299	b05127bf3a8472e7	b05127bf3a8472e7
+Ratchaburi	IDENTICAL	95633	d8358c3e4354035f	d8358c3e4354035f
+Rayong	IDENTICAL	182268	b4ba7e45a92051eb	b4ba7e45a92051eb
+Sa Kaeo	IDENTICAL	169509	1dea0ef352630336	1dea0ef352630336
+Samut Prakan	IDENTICAL	29035	3b80d3cf348381c8	3b80d3cf348381c8
+Samut Sakhon	IDENTICAL	42333	e2730d457da567ea	e2730d457da567ea
+Samut Songkhram	IDENTICAL	46336	d052acde731afef6	d052acde731afef6
+Saraburi	IDENTICAL	145157	e287abc4be72e7d0	e287abc4be72e7d0
+Sing Buri	IDENTICAL	59454	2adab085f35f36df	2adab085f35f36df
+Sukhothai	IDENTICAL	219793	7abae59964e46781	7abae59964e46781
+Suphan Buri	IDENTICAL	134288	1a01e5142b3c9be0	1a01e5142b3c9be0
+Tak	IDENTICAL	368354	5ec3a2f4963c9291	5ec3a2f4963c9291
+Trat	IDENTICAL	440945	89dc756816530ecd	89dc756816530ecd
+Uthai Thani	IDENTICAL	161183	61b2d2bc5d086618	61b2d2bc5d086618
+Uttaradit	IDENTICAL	342897	2b277cddf0624cb9	2b277cddf0624cb9
+identical 41 of 41
+c12 other sources: ['ocha-cod-ab'] 36
+metadata keys c17: ['base_asset', 'base_asset_sha256', 'coordinate_grid_degrees', 'generator', 'sources', 'version']
+metadata keys c12: ['base_asset', 'base_asset_sha256', 'coordinate_grid_degrees', 'generator', 'ocha_simplify_m', 'sources', 'version']
+metadata differs: generator | "dev/gis_local/build_ldd_boundaries.py" -> "c12_ocha_simplify.py (C7 asset with the 36 gadm-approx outlines replaced)"
+metadata differs: ocha_simplify_m | null -> 25
+metadata differs: sources | {"gadm-approx": "GADM 4.1 level 1 as simplified in the base asset; approximate", "ldd-package": "province layer shipped inside the LDD land-use package of that province; supplied by the data producer, not independently verified"} -> {"gadm-approx": "GADM 4.1 level 1 as simplified in the base asset; approximate", "ldd-package": "province layer shipped inside the LDD land-use package of that province; supplied by the data producer, not independently verified", "ocha-cod-ab": "OCHA cod-ab-tha ADM1 (HDX tha_admin_boundaries.shp.zip, CC BY-IGO); simplified 25 m in UTM, preserve_topology"}
+top-level keys equal: True ['crs', 'features', 'metadata', 'name', 'type']

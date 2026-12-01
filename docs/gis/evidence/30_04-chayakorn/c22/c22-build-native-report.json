@@ -1,0 +1,303 @@
+{
+ "asset_sha256": "f08e0a55b5e689a781b0917abd13d3613df1cb5a30a759a3fad6ae3bedc047ea",
+ "bytes": 10542392,
+ "features": 77,
+ "sources": {
+  "ldd-package": 41,
+  "ocha-cod-ab": 36
+ },
+ "kept_gadm": [],
+ "ldd_asset_sha256": "49473e7e59aeecfe4b3dff1c9b6ebc21ffe859fa76de47c46c45e1d55dae93a3",
+ "ocha_zip_sha256": "cc62b47b3d38a83b958673c3dc6ec888326180aa437b2cd9224d7a8b1eff64aa",
+ "ocha_simplify_m": 25,
+ "ocha": [
+  {
+   "province": "Amnat Charoen",
+   "adm1_pcode": "TH37",
+   "iou_with_gadm": 0.972,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 482,
+   "vertices_ocha": 2056
+  },
+  {
+   "province": "Ang Thong",
+   "adm1_pcode": "TH15",
+   "iou_with_gadm": 0.9591,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 169,
+   "vertices_ocha": 734
+  },
+  {
+   "province": "Bueng Kan",
+   "adm1_pcode": "TH38",
+   "iou_with_gadm": 0.9701,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 509,
+   "vertices_ocha": 1549
+  },
+  {
+   "province": "Buri Ram",
+   "adm1_pcode": "TH31",
+   "iou_with_gadm": 0.9821,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 1155,
+   "vertices_ocha": 3872
+  },
+  {
+   "province": "Chaiyaphum",
+   "adm1_pcode": "TH36",
+   "iou_with_gadm": 0.9833,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 1002,
+   "vertices_ocha": 3430
+  },
+  {
+   "province": "Chumphon",
+   "adm1_pcode": "TH86",
+   "iou_with_gadm": 0.9842,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 989,
+   "vertices_ocha": 3033
+  },
+  {
+   "province": "Kalasin",
+   "adm1_pcode": "TH46",
+   "iou_with_gadm": 0.9809,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 723,
+   "vertices_ocha": 2890
+  },
+  {
+   "province": "Khon Kaen",
+   "adm1_pcode": "TH40",
+   "iou_with_gadm": 0.9834,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 1169,
+   "vertices_ocha": 5191
+  },
+  {
+   "province": "Krabi",
+   "adm1_pcode": "TH81",
+   "iou_with_gadm": 0.9609,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 1880,
+   "vertices_ocha": 4083
+  },
+  {
+   "province": "Loei",
+   "adm1_pcode": "TH42",
+   "iou_with_gadm": 0.9599,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 878,
+   "vertices_ocha": 3233
+  },
+  {
+   "province": "Lop Buri",
+   "adm1_pcode": "TH16",
+   "iou_with_gadm": 0.9288,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 491,
+   "vertices_ocha": 2569
+  },
+  {
+   "province": "Maha Sarakham",
+   "adm1_pcode": "TH44",
+   "iou_with_gadm": 0.9802,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 614,
+   "vertices_ocha": 2804
+  },
+  {
+   "province": "Mukdahan",
+   "adm1_pcode": "TH49",
+   "iou_with_gadm": 0.9685,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 293,
+   "vertices_ocha": 1333
+  },
+  {
+   "province": "Nakhon Phanom",
+   "adm1_pcode": "TH48",
+   "iou_with_gadm": 0.9664,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 545,
+   "vertices_ocha": 2607
+  },
+  {
+   "province": "Nakhon Ratchasima",
+   "adm1_pcode": "TH30",
+   "iou_with_gadm": 0.9867,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 1119,
+   "vertices_ocha": 4258
+  },
+  {
+   "province": "Nakhon Si Thammarat",
+   "adm1_pcode": "TH80",
+   "iou_with_gadm": 0.9846,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 759,
+   "vertices_ocha": 3055
+  },
+  {
+   "province": "Narathiwat",
+   "adm1_pcode": "TH96",
+   "iou_with_gadm": 0.9893,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 410,
+   "vertices_ocha": 1276
+  },
+  {
+   "province": "Nong Bua Lam Phu",
+   "adm1_pcode": "TH39",
+   "iou_with_gadm": 0.9606,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 396,
+   "vertices_ocha": 1971
+  },
+  {
+   "province": "Nong Khai",
+   "adm1_pcode": "TH43",
+   "iou_with_gadm": 0.9439,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 713,
+   "vertices_ocha": 2859
+  },
+  {
+   "province": "Pattani",
+   "adm1_pcode": "TH94",
+   "iou_with_gadm": 0.9804,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 322,
+   "vertices_ocha": 858
+  },
+  {
+   "province": "Phangnga",
+   "adm1_pcode": "TH82",
+   "iou_with_gadm": 0.961,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 2139,
+   "vertices_ocha": 3948
+  },
+  {
+   "province": "Phatthalung",
+   "adm1_pcode": "TH93",
+   "iou_with_gadm": 0.9637,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 327,
+   "vertices_ocha": 1228
+  },
+  {
+   "province": "Phuket",
+   "adm1_pcode": "TH83",
+   "iou_with_gadm": 0.9674,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 568,
+   "vertices_ocha": 1518
+  },
+  {
+   "province": "Ranong",
+   "adm1_pcode": "TH85",
+   "iou_with_gadm": 0.942,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 1460,
+   "vertices_ocha": 2565
+  },
+  {
+   "province": "Roi Et",
+   "adm1_pcode": "TH45",
+   "iou_with_gadm": 0.9819,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 878,
+   "vertices_ocha": 3709
+  },
+  {
+   "province": "Sakon Nakhon",
+   "adm1_pcode": "TH47",
+   "iou_with_gadm": 0.9835,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 1046,
+   "vertices_ocha": 4135
+  },
+  {
+   "province": "Satun",
+   "adm1_pcode": "TH91",
+   "iou_with_gadm": 0.9175,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 1209,
+   "vertices_ocha": 2914
+  },
+  {
+   "province": "Si Sa Ket",
+   "adm1_pcode": "TH33",
+   "iou_with_gadm": 0.9849,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 727,
+   "vertices_ocha": 2717
+  },
+  {
+   "province": "Songkhla",
+   "adm1_pcode": "TH90",
+   "iou_with_gadm": 0.9521,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 652,
+   "vertices_ocha": 2003
+  },
+  {
+   "province": "Surat Thani",
+   "adm1_pcode": "TH84",
+   "iou_with_gadm": 0.9795,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 1164,
+   "vertices_ocha": 4725
+  },
+  {
+   "province": "Surin",
+   "adm1_pcode": "TH32",
+   "iou_with_gadm": 0.9826,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 1125,
+   "vertices_ocha": 3698
+  },
+  {
+   "province": "Trang",
+   "adm1_pcode": "TH92",
+   "iou_with_gadm": 0.9354,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 1225,
+   "vertices_ocha": 2213
+  },
+  {
+   "province": "Ubon Ratchathani",
+   "adm1_pcode": "TH34",
+   "iou_with_gadm": 0.9864,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 889,
+   "vertices_ocha": 3110
+  },
+  {
+   "province": "Udon Thani",
+   "adm1_pcode": "TH41",
+   "iou_with_gadm": 0.978,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 1258,
+   "vertices_ocha": 5486
+  },
+  {
+   "province": "Yala",
+   "adm1_pcode": "TH95",
+   "iou_with_gadm": 0.9776,
+   "utm": "EPSG:32647",
+   "vertices_gadm": 517,
+   "vertices_ocha": 1861
+  },
+  {
+   "province": "Yasothon",
+   "adm1_pcode": "TH35",
+   "iou_with_gadm": 0.9684,
+   "utm": "EPSG:32648",
+   "vertices_gadm": 619,
+   "vertices_ocha": 2659
+  }
+ ]
+}

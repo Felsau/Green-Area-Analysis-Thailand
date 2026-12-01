@@ -1,0 +1,7 @@
+{"province": "Chaiyaphum", "legacy_edge_farthest_deg_from_gadm": 0.0013944, "margin_deg": 0.0006056, "margin_m": 67.0, "inside_gadm_0002_buffer": true, "legacy_edge_distance_m_from_ocha": 207.7}
+{"province": "Narathiwat", "legacy_edge_farthest_deg_from_gadm": 0.001219, "margin_deg": 0.000781, "margin_m": 86.43, "inside_gadm_0002_buffer": true, "legacy_edge_distance_m_from_ocha": 211.6}
+{"province": "Phatthalung", "legacy_edge_farthest_deg_from_gadm": 0.0, "margin_deg": 0.002, "margin_m": 327.02, "inside_gadm_0002_buffer": true, "legacy_edge_distance_m_from_ocha": 203.8}
+{"province": "Phuket", "legacy_edge_farthest_deg_from_gadm": 0.0014223, "margin_deg": 0.0005777, "margin_m": 63.81, "inside_gadm_0002_buffer": true, "legacy_edge_distance_m_from_ocha": 202.8}
+{"province": "Surat Thani", "legacy_edge_farthest_deg_from_gadm": 0.0, "margin_deg": 0.002, "margin_m": 1028.82, "inside_gadm_0002_buffer": true, "legacy_edge_distance_m_from_ocha": 211.5}
+{"province": "Trang", "legacy_edge_farthest_deg_from_gadm": 0.0015867, "margin_deg": 0.0004133, "margin_m": 45.56, "inside_gadm_0002_buffer": true, "legacy_edge_distance_m_from_ocha": 211.6}
+{"province": "Ranong", "legacy_edge_farthest_deg_from_gadm": 0.0025218, "margin_deg": -0.0005218, "margin_m": -57.66, "inside_gadm_0002_buffer": false, "legacy_edge_distance_m_from_ocha": 211.6}

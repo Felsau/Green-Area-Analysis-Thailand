@@ -1,0 +1,144 @@
+C22 backend (preliminary, working tree not committed, OCHA_PROVINCE=Ranong)  2026-11-30 22:19:55  repo=<green-area-c17> branch=30_04-chayakorn-c22 HEAD=d67ce5a python=<gis-w5-work>/venv-c22
+PS> python -m pytest tests/ -q -rs -p no:cacheprovider --junitxml=<gis-w5-work>/c22/c22-backend-prelim.xml
+........................................................................ [  3%]
+........................................................................ [  6%]
+........................................................................ [  9%]
+..............................................................ssssssssss [ 12%]
+sssss................................................................... [ 15%]
+.........sssssssssssssssssssssssssssssssssssssssssssssssssss.........ss. [ 19%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+.ssssssssssss........................................................... [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 66%]
+..........F.............sF.............................................. [ 69%]
+........................................................................ [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+................................                                         [100%]
+================================== FAILURES ===================================
+__ test_parcel_accepted_by_the_old_0002_degree_buffer_is_not_newly_rejected ___
+
+tmp_path = WindowsPath('<temp>')
+ocha = {'exact': <MULTIPOLYGON (((486903.509 1192578.672, 486960.099 1192418.919, 486923.477 ...>, 'inside': <POINT (473330.3...1425.925, 433082.129 1...>, 'review': <MULTIPOLYGON (((432169.419 1032080.921, 432281.087 1032769.997, 432492.105 ...>}
+
+    def test_parcel_accepted_by_the_old_0002_degree_buffer_is_not_newly_rejected(tmp_path, ocha):
+        # Same GADM outline for both validators, so the comparison is like with like. For a province whose
+        # outline comes from a package the two differ by design (see the official-outline tests below).
+        cases = edge_cases(ocha)
+        big = inside_square(ocha, half=400)
+        raw = make_zip([parcel(big), parcel(cases['legacy_edge'])])
+        report, details = run(tmp_path, raw, province=OCHA_PROVINCE)
+        assert report['valid'] and 'BOUNDARY_OUTSIDE_MINOR' in codes(report['warnings'])
+        req = request(raw, province=OCHA_PROVINCE)
+>       assert ldd.validate_legacy_v1(req, storage_root=tmp_path)['valid'] is True
+E       assert False is True
+
+tests\test_ldd_policy_native.py:342: AssertionError
+_____ test_v1_rebuild_keeps_the_frozen_legacy_rules_for_existing_editions _____
+
+tmp_path = WindowsPath('<temp>')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+ocha = {'exact': <MULTIPOLYGON (((486903.509 1192578.672, 486960.099 1192418.919, 486923.477 ...>, 'inside': <POINT (473330.3...1425.925, 433082.129 1...>, 'review': <MULTIPOLYGON (((432169.419 1032080.921, 432281.087 1032769.997, 432492.105 ...>}
+
+    def test_v1_rebuild_keeps_the_frozen_legacy_rules_for_existing_editions(tmp_path, bkk, ocha):
+        # EPSG:4326 with Shape_Area in m2 and a parcel 214 m outside were v1-preparable before. The legacy
+        # rules read the GADM outline, so the edge case is cut against a province that still has it.
+        cases = edge_cases(ocha)
+        for name, raw, crs, province in (
+                ('wgs', wgs84_zip(bkk, 10000.0), 'EPSG:4326', PROVINCE),
+                ('edge', make_zip([parcel(inside_square(ocha, half=400)), parcel(cases['legacy_edge'])]), 'EPSG:32647', OCHA_PROVINCE)):
+            folder = tmp_path / name; folder.mkdir()
+            source, staging = stage(folder, raw)
+            packet = prepare_request(raw, prep.METHOD)
+            packet['validation']['manifest']['crs'] = crs
+            packet['validation']['province'] = province
+>           candidate = prep.prepare(packet, source_root=source, staging_root=staging)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:597: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:219: in prepare
+    outputs = build(request, source_root=source_root)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_prepare_provider.py:85: in build
+    require(not ldd.validate(validation, storage_root=source_root)['valid'], 'PREPARE_METHOD_V2_REQUIRED')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ok = False, code = 'PREPARE_METHOD_V2_REQUIRED'
+
+    def require(ok, code):
+        if not ok:
+>           raise ldd.LddError(code)
+E           gis_worker.ldd_provider.LddError: PREPARE_METHOD_V2_REQUIRED
+
+gis_worker\ldd_prepare_provider.py:38: LddError
+============================== warnings summary ===============================
+..\..\gis-w5-work\venv-c22\Lib\site-packages\google\api_core\_python_version_support.py:255
+  <gis-w5-work>\venv-c22\Lib\site-packages\google\api_core\_python_version_support.py:255: FutureWarning: You are using a Python version (3.11.9) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+    warnings.warn(message, FutureWarning)
+
+..\..\gis-w5-work\venv-c22\Lib\site-packages\rasterio\transform.py:178: 5 warnings
+tests/test_geotiff_bands_native.py: 1 warning
+tests/test_geotiff_native.py: 37 warnings
+tests/test_geotiff_prepare_native.py: 28 warnings
+tests/test_geotiff_publication_native.py: 12 warnings
+  <gis-w5-work>\venv-c22\Lib\site-packages\rasterio\transform.py:178: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    return Affine.translation(west, north) * Affine.scale(xsize, -ysize)
+
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[ndvi_ready-0-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[ndvi_ready-0-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_celsius_ready-20-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_celsius_ready-20-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_kelvin_ready-20-1]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_kelvin_ready-20-1]
+tests/test_geotiff_publication_native.py::test_explicit_matching_month_remains_unverified
+tests/test_geotiff_publication_native.py::test_display_mercator_asymmetric_grid_known_nearest_positions
+tests/test_geotiff_publication_native.py::test_display_mercator_asymmetric_grid_known_nearest_positions
+  <gis-w5-work>\venv-c22\Lib\site-packages\rasterio\transform.py:189: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    return Affine.translation(west, north) * Affine.scale(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [3] tests\test_gee_credential_boundary.py:135: Linux kernel boundary
+SKIPPED [1] tests\test_gee_credential_boundary.py:144: Linux kernel boundary
+SKIPPED [1] tests\test_gee_credential_boundary.py:158: Linux thread-wide kernel installation boundary
+SKIPPED [1] tests\test_gee_credential_boundary.py:174: Linux credential-bearing IPC
+SKIPPED [2] tests\test_gee_credential_boundary.py:181: Linux UID credential parser checks
+SKIPPED [7] tests\test_gee_credential_boundary.py:201: Isolated Linux root supervisor drops child UIDs
+SKIPPED [1] tests\test_gee_credential_boundary.py:428: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [1] tests\test_gee_credential_boundary.py:521: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [2] tests\test_gee_credential_boundary.py:530: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [4] tests\test_gee_credential_boundary.py:541: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [13] tests\test_gee_credential_boundary.py:553: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [5] tests\test_gee_credential_boundary.py:575: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [1] tests\test_gee_credential_boundary.py:588: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [1] tests\test_gee_credential_boundary.py:621: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [20] tests\test_gee_credential_boundary.py:628: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [1] tests\test_gee_credential_boundary.py:658: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [2] tests\test_gee_credential_boundary.py:668: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [1] tests\test_gee_credential_boundary.py:796: Linux /proc
+SKIPPED [1] tests\test_gee_credential_boundary.py:817: Linux non-root process self-measurement
+SKIPPED [8] tests\test_gee_execution_safety.py:143: real isolated child requires Linux
+SKIPPED [1] tests\test_gee_execution_safety.py:154: real isolated child requires Linux
+SKIPPED [1] tests\test_gee_execution_safety.py:161: real isolated child requires Linux
+SKIPPED [2] tests\test_gee_execution_safety.py:168: real isolated child requires Linux
+SKIPPED [1] tests\test_ldd_policy_native.py:563: frozen artifact bytes are only meaningful inside the pinned worker runtime; set GIS_NATIVE_RUNTIME=pinned when running there
+2 failed, 2181 passed, 81 skipped, 93 warnings in 123.28s (0:02:03)
+exit 1

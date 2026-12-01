@@ -1,0 +1,27 @@
+# C22 step 1 rebuild · 2026-11-30 22:06:17 · clone=<green-area-c17> branch=30_04-chayakorn-c22 HEAD=d67ce5a (builder edited, not committed)
+PS> dev\gis_local\run_build_ldd_boundaries.ps1 -LddAsset <git show d67ce5a:.../province_boundaries_ldd.json> -OchaZip <gis-w4-hdx>\tha_admin_boundaries.shp.zip -OchaSimplifyM 25 -Out <gis-w5-work>\c22\province_boundaries_ldd_c22.json
+image sha256:fca4560d8a0d0198c0eb75fbf6598314cd8ed4a5e8bafa00e1d7298126aa04c9 (gis-linux-poc:20261026), --network=none, read-only mounts
+{"asset_sha256": "fd71838028a418af98adf0a06fd56a20fad7abd56401e58a8f1c3885a6ee0cc0", "bytes": 10542394, "features": 77, "sources": {"ldd-package": 41, "ocha-cod-ab": 36}}  (elapsed 16 s)
+expected (C12 file): 10542392 bytes sha f08e0a55b5e689a781b0917abd13d3613df1cb5a30a759a3fad6ae3bedc047ea -> NOT EQUAL, C22 stopped here
+
+## first difference
+expected 10542392 actual 10542394
+first differing byte offset: 5402
+expected context: 99,15.8083762],[104.96385492,15.80419247],[104.96131604,15.79737332],[104.95993695,15.79191928],[104.95836079,15.7890721],[104.95469369,15.78620905],[104.93937103,15.77695752],[104.93402078,15.7741347
+actual   context: 99,15.8083762],[104.96385492,15.80419247],[104.96131604,15.79737332],[104.95993695,15.79191928],[104.95836079,15.78907211],[104.95469369,15.78620905],[104.93937103,15.77695752],[104.93402078,15.774134
+metadata equal: True
+DIFF Amnat Charoen: props_equal=True props_expected={"adm1_pcode":"TH37","name":"Amnat Charoen","source":"ocha-cod-ab"} props_actual={"adm1_pcode":"TH37","name":"Amnat Charoen","source":"ocha-cod-ab"} type Polygon/Polygon numbers 4112/4112 differing_numbers=2 max_abs_diff=1.00e-08 bytes 55219/55220
+DIFF Kalasin: props_equal=True props_expected={"adm1_pcode":"TH46","name":"Kalasin","source":"ocha-cod-ab"} props_actual={"adm1_pcode":"TH46","name":"Kalasin","source":"ocha-cod-ab"} type Polygon/Polygon numbers 5780/5780 differing_numbers=1 max_abs_diff=1.00e-08 bytes 77463/77463
+DIFF Nakhon Phanom: props_equal=True props_expected={"adm1_pcode":"TH48","name":"Nakhon Phanom","source":"ocha-cod-ab"} props_actual={"adm1_pcode":"TH48","name":"Nakhon Phanom","source":"ocha-cod-ab"} type Polygon/Polygon numbers 5214/5214 differing_numbers=1 max_abs_diff=1.00e-08 bytes 69977/69977
+DIFF Nong Bua Lam Phu: props_equal=True props_expected={"adm1_pcode":"TH39","name":"Nong Bua Lam Phu","source":"ocha-cod-ab"} props_actual={"adm1_pcode":"TH39","name":"Nong Bua Lam Phu","source":"ocha-cod-ab"} type Polygon/Polygon numbers 3942/3942 differing_numbers=1 max_abs_diff=1.00e-08 bytes 52901/52901
+DIFF Nong Khai: props_equal=True props_expected={"adm1_pcode":"TH43","name":"Nong Khai","source":"ocha-cod-ab"} props_actual={"adm1_pcode":"TH43","name":"Nong Khai","source":"ocha-cod-ab"} type Polygon/Polygon numbers 5718/5718 differing_numbers=1 max_abs_diff=1.00e-08 bytes 76679/76679
+DIFF Pattani: props_equal=True props_expected={"adm1_pcode":"TH94","name":"Pattani","source":"ocha-cod-ab"} props_actual={"adm1_pcode":"TH94","name":"Pattani","source":"ocha-cod-ab"} type Polygon/Polygon numbers 1716/1716 differing_numbers=1 max_abs_diff=1.00e-08 bytes 22273/22273
+DIFF Roi Et: props_equal=True props_expected={"adm1_pcode":"TH45","name":"Roi Et","source":"ocha-cod-ab"} props_actual={"adm1_pcode":"TH45","name":"Roi Et","source":"ocha-cod-ab"} type Polygon/Polygon numbers 7418/7418 differing_numbers=1 max_abs_diff=1.00e-08 bytes 99428/99428
+DIFF Sakon Nakhon: props_equal=True props_expected={"adm1_pcode":"TH47","name":"Sakon Nakhon","source":"ocha-cod-ab"} props_actual={"adm1_pcode":"TH47","name":"Sakon Nakhon","source":"ocha-cod-ab"} type Polygon/Polygon numbers 8270/8270 differing_numbers=1 max_abs_diff=1.00e-08 bytes 110865/110865
+DIFF Ubon Ratchathani: props_equal=True props_expected={"adm1_pcode":"TH34","name":"Ubon Ratchathani","source":"ocha-cod-ab"} props_actual={"adm1_pcode":"TH34","name":"Ubon Ratchathani","source":"ocha-cod-ab"} type Polygon/Polygon numbers 6220/6220 differing_numbers=2 max_abs_diff=1.00e-08 bytes 83435/83436
+features differing: 9 of 77
+
+## builder image environment
+python 3.11.17 | shapely 2.2.0 | GEOS 3.14.1 (shapely.libs libgeos 3.14.1) | fiona 1.10.1 | GDAL 3.9.2 | PROJ 9.4.1 (fiona.libs libproj-fiona .so.25.9.4.1) | pyproj: not installed
+zip vs extracted shp read inside the image: TH37 source coordinates identical (zip == shp: True)
+C12 environment (c12-run.log line 2): Windows venv of clone-c6, python 3.11.9 · fiona 1.10.1 · shapely 2.2.0 · rasterio 1.4.4; GEOS/PROJ versions were not recorded; pyproj not used by c12_ocha_simplify.py

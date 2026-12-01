@@ -1,0 +1,62 @@
+# C22 054 probe/migrate · 2026-12-01 18:50:07 · clone=<green-area-c17> · rt=<runtime-c17> (path only) · python=<gis-w5-work>/venv-c22
+PS> git ls-remote origin refs/heads/gis-unlock
+7501cc87782a1441dc5678fa5504cf37bc1495d2	refs/heads/gis-unlock
+PS> git rev-parse gis-unlock
+7501cc87782a1441dc5678fa5504cf37bc1495d2
+PS> git branch -f gis-unlock 7c45095bac784375acd4884991eaa60b5538b433
+PS> git switch gis-unlock
+Your branch is ahead of 'origin/gis-unlock' by 4 commits.
+  (use "git push" to publish your local commits)
+Switched to branch 'gis-unlock'
+HEAD=7c45095bac784375acd4884991eaa60b5538b433 branch=gis-unlock status=[]
+PS> upload_054_local.py proof (before probe)
+{"local_only": true, "both_databases_verified": true, "gate_closed": true, "ledger_source_match": true}
+exit=0
+  postgres: installed migrations (27): 27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53 · max 53
+  gis_t1_upgrade: installed migrations (27): 27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53 · max 53
+PS> upload_054_local.py probe
+{"sha256": "288a38b77419fd363149cbfdbadca42acc9ba9912ef428d772aa017e15723862", "lifecycle_sha256": "024e4ebed0c87edc527e7cfbb4ec440994289cada4e465d11c9e3e61d0462c95", "runtime_instance": "22c69b32a1ec4da2bfdae7f513d422c4", "databases": {"postgres": "rolled_back_lifecycle", "gis_t1_upgrade": "rolled_back_lifecycle"}}
+exit=0  [18:51:02]
+PS> upload_054_local.py proof (after probe)
+{"local_only": true, "both_databases_verified": true, "gate_closed": true, "ledger_source_match": true}
+exit=0
+  postgres: installed migrations (27): 27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53 · max 53
+  gis_t1_upgrade: installed migrations (27): 27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53 · max 53
+
+approval file dev/gis_local/t0-rebuild/upload-054-approval.json (141 bytes at migrate time (053 is 140 bytes, no trailing newline; trimmed after migrate, see below)): {"approval": "local_apply_054_after_rollback_probe", "migration_sha256": "288a38b77419fd363149cbfdbadca42acc9ba9912ef428d772aa017e15723862"}
+HEAD=7c45095bac784375acd4884991eaa60b5538b433 branch=gis-unlock
+PS> upload_054_local.py migrate --approval dev\gis_local\t0-rebuild\upload-054-approval.json
+{"sha256": "288a38b77419fd363149cbfdbadca42acc9ba9912ef428d772aa017e15723862", "lifecycle_sha256": "024e4ebed0c87edc527e7cfbb4ec440994289cada4e465d11c9e3e61d0462c95", "runtime_instance": "22c69b32a1ec4da2bfdae7f513d422c4", "databases": {"postgres": "applied", "gis_t1_upgrade": "applied"}}
+exit=0  [18:51:48]
+PS> upload_054_local.py proof (after migrate)
+{"local_only": true, "both_databases_verified": true, "gate_closed": true, "ledger_source_match": true}
+exit=0
+  postgres: installed migrations (28): 27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54 · max 54
+  gis_t1_upgrade: installed migrations (28): 27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54 · max 54
+README 13 readiness (READ ONLY):
+    db    |   cluster_name    |      mode       | activation_enabled | n_migrations 
+----------+-------------------+-----------------+--------------------+--------------
+ postgres | green-area-gis-t0 | local_synthetic | false              |           28
+(1 row)
+
+       db       |   cluster_name    |      mode       | activation_enabled | n_migrations 
+----------------+-------------------+-----------------+--------------------+--------------
+ gis_t1_upgrade | green-area-gis-t0 | local_synthetic | false              |           28
+(1 row)
+
+
+approval file trimmed to the 053 format (no trailing newline): 140 bytes · migrate compares the parsed JSON, so the run above is unaffected
+## restore
+PS> git switch 30_04-chayakorn-c22
+Switched to branch '30_04-chayakorn-c22'
+PS> git branch -f gis-unlock 7501cc8
+PS> git rev-parse gis-unlock
+7501cc87782a1441dc5678fa5504cf37bc1495d2
+PS> git ls-remote origin refs/heads/gis-unlock
+7501cc87782a1441dc5678fa5504cf37bc1495d2	refs/heads/gis-unlock
+PS> git rev-parse --abbrev-ref HEAD
+30_04-chayakorn-c22
+PS> git rev-parse HEAD
+7c45095bac784375acd4884991eaa60b5538b433
+PS> git status --short
+?? dev/gis_local/t0-rebuild/upload-054-approval.json

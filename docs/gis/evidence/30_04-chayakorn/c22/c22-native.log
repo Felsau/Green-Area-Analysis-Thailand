@@ -1,0 +1,97 @@
+C22 native (image built from the working tree, not committed)  2026-12-01 13:52:58  cwd=<green-area-c17>/green-area-backend branch=30_04-chayakorn-c22 HEAD=d67ce5a47e7927779c194070c9642f6df85bb119 gis-unlock=7501cc8 worktree_clean=False (C22 edits)
+PS> docker build -f gis_worker/Dockerfile -t gis-native-runtime:c22-wt .
+sha256:dccee4a26a8a58474be6972f3f8171b7619a306a176d0108b18fbcdf7eea13d8
+PS> docker image inspect --format {{.Id}} gis-native-runtime:c22-wt
+sha256:dccee4a26a8a58474be6972f3f8171b7619a306a176d0108b18fbcdf7eea13d8
+PS> docker run --rm -v "${PWD}:/src:ro" -w /src gis-native-runtime:c22-wt sh -c "pip install --quiet --no-cache-dir pytest && python -m pytest -q -p no:cacheprovider tests/test_ldd_policy_native.py tests/test_ldd_prepare_native.py tests/test_ldd_publication_native.py tests/test_geotiff_native.py tests/test_geotiff_prepare_native.py tests/test_geotiff_publication_native.py tests/test_gis_native_provider.py"
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+.............................F..............F........................... [ 33%]
+........................................................................ [ 66%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_parcel_accepted_by_the_old_0002_degree_buffer_is_not_newly_rejected ___
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_parcel_accepted_by_the_ol0')
+ocha = {'exact': <MULTIPOLYGON (((486903.509 1192578.672, 486960.099 1192418.919, 486923.477 ...>, 'minor': <MULTIPOLYGON (((...POLYGON (((432169.419 1032080.921, 432281.087 1032769.997, 432492.105 ...>, 'inside': <POINT (473330.396 1110511.801)>}
+
+    def test_parcel_accepted_by_the_old_0002_degree_buffer_is_not_newly_rejected(tmp_path, ocha):
+        # Same GADM outline for both validators, so the comparison is like with like. For a province whose
+        # outline comes from a package the two differ by design (see the official-outline tests below).
+        cases = edge_cases(ocha)
+        big = inside_square(ocha, half=400)
+        raw = make_zip([parcel(big), parcel(cases['legacy_edge'])])
+        report, details = run(tmp_path, raw, province=OCHA_PROVINCE)
+        assert report['valid'] and 'BOUNDARY_OUTSIDE_MINOR' in codes(report['warnings'])
+        req = request(raw, province=OCHA_PROVINCE)
+>       assert ldd.validate_legacy_v1(req, storage_root=tmp_path)['valid'] is True
+E       assert False is True
+
+tests/test_ldd_policy_native.py:342: AssertionError
+_____ test_v1_rebuild_keeps_the_frozen_legacy_rules_for_existing_editions ______
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_v1_rebuild_keeps_the_froz0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'minor': <POLYGON ((643646...GON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>, 'inside': <POINT (664756.786 1517297.94)>}
+ocha = {'exact': <MULTIPOLYGON (((486903.509 1192578.672, 486960.099 1192418.919, 486923.477 ...>, 'minor': <MULTIPOLYGON (((...POLYGON (((432169.419 1032080.921, 432281.087 1032769.997, 432492.105 ...>, 'inside': <POINT (473330.396 1110511.801)>}
+
+    def test_v1_rebuild_keeps_the_frozen_legacy_rules_for_existing_editions(tmp_path, bkk, ocha):
+        # EPSG:4326 with Shape_Area in m2 and a parcel 214 m outside were v1-preparable before. The legacy
+        # rules read the GADM outline, so the edge case is cut against a province that still has it.
+        cases = edge_cases(ocha)
+        for name, raw, crs, province in (
+                ('wgs', wgs84_zip(bkk, 10000.0), 'EPSG:4326', PROVINCE),
+                ('edge', make_zip([parcel(inside_square(ocha, half=400)), parcel(cases['legacy_edge'])]), 'EPSG:32647', OCHA_PROVINCE)):
+            folder = tmp_path / name; folder.mkdir()
+            source, staging = stage(folder, raw)
+            packet = prepare_request(raw, prep.METHOD)
+            packet['validation']['manifest']['crs'] = crs
+            packet['validation']['province'] = province
+>           candidate = prep.prepare(packet, source_root=source, staging_root=staging)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ldd_policy_native.py:597: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+gis_worker/ldd_prepare_provider.py:219: in prepare
+    outputs = build(request, source_root=source_root)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker/ldd_prepare_provider.py:85: in build
+    require(not ldd.validate(validation, storage_root=source_root)['valid'], 'PREPARE_METHOD_V2_REQUIRED')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False, code = 'PREPARE_METHOD_V2_REQUIRED'
+
+    def require(ok, code):
+        if not ok:
+>           raise ldd.LddError(code)
+E           gis_worker.ldd_provider.LddError: PREPARE_METHOD_V2_REQUIRED
+
+gis_worker/ldd_prepare_provider.py:38: LddError
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/rasterio/transform.py:178: 3 warnings
+tests/test_geotiff_native.py: 37 warnings
+tests/test_geotiff_prepare_native.py: 28 warnings
+tests/test_geotiff_publication_native.py: 12 warnings
+  /usr/local/lib/python3.11/site-packages/rasterio/transform.py:178: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    return Affine.translation(west, north) * Affine.scale(xsize, -ysize)
+
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[ndvi_ready-0-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[ndvi_ready-0-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_celsius_ready-20-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_celsius_ready-20-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_kelvin_ready-20-1]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_kelvin_ready-20-1]
+tests/test_geotiff_publication_native.py::test_explicit_matching_month_remains_unverified
+tests/test_geotiff_publication_native.py::test_display_mercator_asymmetric_grid_known_nearest_positions
+tests/test_geotiff_publication_native.py::test_display_mercator_asymmetric_grid_known_nearest_positions
+  /usr/local/lib/python3.11/site-packages/rasterio/transform.py:189: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    return Affine.translation(west, north) * Affine.scale(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ldd_policy_native.py::test_parcel_accepted_by_the_old_0002_degree_buffer_is_not_newly_rejected
+FAILED tests/test_ldd_policy_native.py::test_v1_rebuild_keeps_the_frozen_legacy_rules_for_existing_editions
+2 failed, 215 passed, 89 warnings in 49.41s
+exit 1

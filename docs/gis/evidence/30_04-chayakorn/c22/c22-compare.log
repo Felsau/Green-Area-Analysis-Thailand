@@ -1,0 +1,5 @@
+main rows 36 {'MATCH': 35, 'MISMATCH': 1} | diagnostic rows 1
+outside_province total (main) c12 4726 c22 4678
+not flagged (main) c12 29 c22 29
+mismatched (outside_province or flag): ['Si Sa Ket']
+  Si Sa Ket MISMATCH {'outside_province': (48, 0), 'flag': (False, False), 'review_required': (14, 0), 'outside_minor': (1127, 0), 'outside_area_m2': (20892696.906, 0.0)} the validator stopped at ENCODING_UNSPECIFIED before the boundary check

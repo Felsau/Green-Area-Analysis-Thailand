@@ -1,0 +1,13 @@
+features 77 bytes identical 68 different 9
+coordinates differing total 11
+max diff deg 1e-08 max diff m 0.001108
+max symdiff m2 0.741322 | geom_equals false: ['Amnat Charoen', 'Kalasin', 'Nakhon Phanom', 'Nong Bua Lam Phu', 'Nong Khai', 'Pattani', 'Roi Et', 'Sakon Nakhon', 'Ubon Ratchathani']
+  Amnat Charoen: coords_differing 2 max 0.0000000100 deg = 0.001106 m symdiff 0.420158 m2
+  Kalasin: coords_differing 1 max 0.0000000100 deg = 0.001106 m symdiff 0.741322 m2
+  Nakhon Phanom: coords_differing 1 max 0.0000000100 deg = 0.001106 m symdiff 0.099114 m2
+  Nong Bua Lam Phu: coords_differing 1 max 0.0000000100 deg = 0.001108 m symdiff 0.100358 m2
+  Nong Khai: coords_differing 1 max 0.0000000100 deg = 0.001108 m symdiff 0.059718 m2
+  Pattani: coords_differing 1 max 0.0000000100 deg = 0.001107 m symdiff 0.163987 m2
+  Roi Et: coords_differing 1 max 0.0000000100 deg = 0.001106 m symdiff 0.741322 m2
+  Sakon Nakhon: coords_differing 1 max 0.0000000100 deg = 0.001106 m symdiff 0.099114 m2
+  Ubon Ratchathani: coords_differing 2 max 0.0000000100 deg = 0.001106 m symdiff 0.420158 m2
