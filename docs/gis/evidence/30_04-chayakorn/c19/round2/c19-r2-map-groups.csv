@@ -1,0 +1,78 @@
+﻿province,region,region_source_line,population,lst_2025_c,group
+Amnat Charoen,อีสาน,006_create_provinces.sql:17,369900,35.48,คนน้อย · ร้อน
+Ang Thong,กลาง,006_create_provinces.sql:18,288600,31.94,คนน้อย · ไม่ร้อน
+Bangkok Metropolis,กลาง,006_create_provinces.sql:19,10723900,36.86,คนมาก · ร้อน
+Bueng Kan,อีสาน,006_create_provinces.sql:20,424100,33.15,คนน้อย · ไม่ร้อน
+Buri Ram,อีสาน,006_create_provinces.sql:21,1583700,35.99,คนมาก · ร้อน
+Chachoengsao,ตะวันออก,006_create_provinces.sql:22,710300,33.72,คนมาก · ร้อน
+Chai Nat,กลาง,006_create_provinces.sql:23,334600,34.36,คนน้อย · ร้อน
+Chaiyaphum,อีสาน,006_create_provinces.sql:24,1130400,32.44,คนมาก · ไม่ร้อน
+Chanthaburi,ตะวันออก,006_create_provinces.sql:25,527900,31.68,คนน้อย · ไม่ร้อน
+Chiang Mai,เหนือ,006_create_provinces.sql:26,1795700,28.49,คนมาก · ไม่ร้อน
+Chiang Rai,เหนือ,006_create_provinces.sql:27,1277400,28.84,คนมาก · ไม่ร้อน
+Chon Buri,ตะวันออก,006_create_provinces.sql:28,1552300,35.78,คนมาก · ร้อน
+Chumphon,ใต้,006_create_provinces.sql:29,506200,30.46,คนน้อย · ไม่ร้อน
+Kalasin,อีสาน,006_create_provinces.sql:30,983800,35.09,คนมาก · ร้อน
+Kamphaeng Phet,กลาง,006_create_provinces.sql:31,722000,34.32,คนมาก · ร้อน
+Kanchanaburi,ตะวันตก,006_create_provinces.sql:32,877600,30.56,คนมาก · ไม่ร้อน
+Khon Kaen,อีสาน,006_create_provinces.sql:33,1782900,34.91,คนมาก · ร้อน
+Krabi,ใต้,006_create_provinces.sql:34,477100,31.7,คนน้อย · ไม่ร้อน
+Lampang,เหนือ,006_create_provinces.sql:35,743200,30.49,คนมาก · ไม่ร้อน
+Lamphun,เหนือ,006_create_provinces.sql:36,408900,31.59,คนน้อย · ไม่ร้อน
+Loei,อีสาน,006_create_provinces.sql:37,635600,28.82,คนน้อย · ไม่ร้อน
+Lop Buri,กลาง,006_create_provinces.sql:38,752700,35.95,คนมาก · ร้อน
+Mae Hong Son,เหนือ,006_create_provinces.sql:39,284000,27.15,คนน้อย · ไม่ร้อน
+Maha Sarakham,อีสาน,006_create_provinces.sql:40,950300,35.94,คนมาก · ร้อน
+Mukdahan,อีสาน,006_create_provinces.sql:41,348600,31.77,คนน้อย · ไม่ร้อน
+Nakhon Nayok,กลาง,006_create_provinces.sql:42,265400,33.07,คนน้อย · ไม่ร้อน
+Nakhon Pathom,กลาง,006_create_provinces.sql:43,916000,34.34,คนมาก · ร้อน
+Nakhon Phanom,อีสาน,006_create_provinces.sql:44,717400,33.28,คนมาก · ร้อน
+Nakhon Ratchasima,อีสาน,006_create_provinces.sql:45,2651700,35.13,คนมาก · ร้อน
+Nakhon Sawan,กลาง,006_create_provinces.sql:46,1064300,35.69,คนมาก · ร้อน
+Nakhon Si Thammarat,ใต้,006_create_provinces.sql:47,1561200,31.92,คนมาก · ไม่ร้อน
+Nan,เหนือ,006_create_provinces.sql:48,480000,27.41,คนน้อย · ไม่ร้อน
+Narathiwat,ใต้,006_create_provinces.sql:49,825600,32.42,คนมาก · ไม่ร้อน
+Nong Bua Lam Phu,อีสาน,006_create_provinces.sql:50,511400,34.19,คนน้อย · ร้อน
+Nong Khai,อีสาน,006_create_provinces.sql:51,521200,33.71,คนน้อย · ร้อน
+Nonthaburi,กลาง,006_create_provinces.sql:52,1342700,35.69,คนมาก · ร้อน
+Pathum Thani,กลาง,006_create_provinces.sql:53,1181100,34.28,คนมาก · ร้อน
+Pattani,ใต้,006_create_provinces.sql:54,747200,34.17,คนมาก · ร้อน
+Phangnga,ใต้,006_create_provinces.sql:55,275100,30.63,คนน้อย · ไม่ร้อน
+Phatthalung,ใต้,006_create_provinces.sql:56,527200,32.21,คนน้อย · ไม่ร้อน
+Phayao,เหนือ,006_create_provinces.sql:57,464400,30.19,คนน้อย · ไม่ร้อน
+Phetchabun,กลาง,006_create_provinces.sql:58,987400,31.94,คนมาก · ไม่ร้อน
+Phetchaburi,ตะวันตก,006_create_provinces.sql:59,487900,31.87,คนน้อย · ไม่ร้อน
+Phichit,กลาง,006_create_provinces.sql:60,540200,34.85,คนน้อย · ร้อน
+Phitsanulok,กลาง,006_create_provinces.sql:61,862200,31.13,คนมาก · ไม่ร้อน
+Phra Nakhon Si Ayutthaya,กลาง,006_create_provinces.sql:62,817400,32.47,คนมาก · ไม่ร้อน
+Phrae,เหนือ,006_create_provinces.sql:63,456300,29.72,คนน้อย · ไม่ร้อน
+Phuket,ใต้,006_create_provinces.sql:64,416100,33.24,คนน้อย · ร้อน
+Prachin Buri,ตะวันออก,006_create_provinces.sql:65,487000,33.05,คนน้อย · ไม่ร้อน
+Prachuap Khiri Khan,ตะวันตก,006_create_provinces.sql:66,561400,33.25,คนน้อย · ร้อน
+Ranong,ใต้,006_create_provinces.sql:67,185300,28.94,คนน้อย · ไม่ร้อน
+Ratchaburi,ตะวันตก,006_create_provinces.sql:68,879700,33.41,คนมาก · ร้อน
+Rayong,ตะวันออก,006_create_provinces.sql:69,745600,34.68,คนมาก · ร้อน
+Roi Et,อีสาน,006_create_provinces.sql:70,1316200,35.43,คนมาก · ร้อน
+Sa Kaeo,ตะวันออก,006_create_provinces.sql:71,555600,35.2,คนน้อย · ร้อน
+Sakon Nakhon,อีสาน,006_create_provinces.sql:72,1150300,34.05,คนมาก · ร้อน
+Samut Prakan,กลาง,006_create_provinces.sql:73,1367800,35.6,คนมาก · ร้อน
+Samut Sakhon,กลาง,006_create_provinces.sql:74,572800,34.42,คนน้อย · ร้อน
+Samut Songkhram,กลาง,006_create_provinces.sql:75,199100,32.07,คนน้อย · ไม่ร้อน
+Saraburi,กลาง,006_create_provinces.sql:76,651900,34.93,คนน้อย · ร้อน
+Satun,ใต้,006_create_provinces.sql:77,341700,32.13,คนน้อย · ไม่ร้อน
+Si Sa Ket,อีสาน,006_create_provinces.sql:78,1471600,34.34,คนมาก · ร้อน
+Sing Buri,กลาง,006_create_provinces.sql:79,216600,31.87,คนน้อย · ไม่ร้อน
+Songkhla,ใต้,006_create_provinces.sql:80,1437800,32.87,คนมาก · ไม่ร้อน
+Sukhothai,กลาง,006_create_provinces.sql:81,609100,33.55,คนน้อย · ร้อน
+Suphan Buri,กลาง,006_create_provinces.sql:82,848000,33.77,คนมาก · ร้อน
+Surat Thani,ใต้,006_create_provinces.sql:83,1082900,31.05,คนมาก · ไม่ร้อน
+Surin,อีสาน,006_create_provinces.sql:84,1396200,34.72,คนมาก · ร้อน
+Tak,ตะวันตก,006_create_provinces.sql:85,573000,29.51,คนน้อย · ไม่ร้อน
+Trang,ใต้,006_create_provinces.sql:86,657100,32.26,คนน้อย · ไม่ร้อน
+Trat,ตะวันออก,006_create_provinces.sql:87,231900,32.13,คนน้อย · ไม่ร้อน
+Ubon Ratchathani,อีสาน,006_create_provinces.sql:88,1874200,35.88,คนมาก · ร้อน
+Udon Thani,อีสาน,006_create_provinces.sql:89,1553900,35.14,คนมาก · ร้อน
+Uthai Thani,กลาง,006_create_provinces.sql:90,330700,32.13,คนน้อย · ไม่ร้อน
+Uttaradit,เหนือ,006_create_provinces.sql:91,456000,30.13,คนน้อย · ไม่ร้อน
+Yala,ใต้,006_create_provinces.sql:92,541300,30.57,คนน้อย · ไม่ร้อน
+Yasothon,อีสาน,006_create_provinces.sql:93,543400,34.6,คนน้อย · ร้อน

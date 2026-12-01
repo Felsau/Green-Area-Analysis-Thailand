@@ -1,0 +1,7 @@
+﻿pair,x,x_meaning,x_transform_for_pearson,y,subset,n,spearman_rho,spearman_p,pearson_r,pearson_p
+a,urban_density_per_km2,ความหนาแน่นประชากรในเขตเมือง (คน/ตร.กม.),log10,lst_2025_c,all,77,0.0928,0.422,0.2472,0.0302
+a,urban_density_per_km2,ความหนาแน่นประชากรในเขตเมือง (คน/ตร.กม.),log10,lst_2025_c,without_bangkok,76,0.0565,0.628,0.1812,0.117
+b,m2_per_person_urban,พื้นที่สีเขียวต่อคนในเขตเมือง (ตร.ม./คน),log10,lst_2025_c,all,77,-0.2484,0.0294,-0.3462,0.00204
+b,m2_per_person_urban,พื้นที่สีเขียวต่อคนในเขตเมือง (ตร.ม./คน),log10,lst_2025_c,without_bangkok,76,-0.2184,0.0581,-0.2922,0.0104
+c,ndvi_2025,NDVI เฉลี่ยทั้งจังหวัด ปี 2025,none,lst_2025_c,all,77,-0.7938,7.33e-18,-0.7447,8.2e-15
+c,ndvi_2025,NDVI เฉลี่ยทั้งจังหวัด ปี 2025,none,lst_2025_c,without_bangkok,76,-0.7882,2.91e-17,-0.7385,2.67e-14
