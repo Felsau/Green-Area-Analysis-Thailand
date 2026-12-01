@@ -1,0 +1,36 @@
+codes 256 composite 23
+current {'neutral': 206, 'prefer': 11, 'exclude': 39} proposed {'neutral': 220, 'prefer': 21, 'exclude': 15}
+changed 33 {('neutral', 'prefer'): 8, ('exclude', 'neutral'): 21, ('exclude', 'prefer'): 3, ('prefer', 'neutral'): 1}
+  A200	neutral -> prefer	ไร่ร้าง
+  A405/A902	exclude -> neutral	มะพร้าว/สถานที่เพาะเลี้ยงปลา
+  A500	neutral -> prefer	พืชสวนร้าง/เสื่อมโทรม
+  A600	neutral -> prefer	ไร่หมุนเวียนร้าง
+  A700	neutral -> prefer	โรงเรือนร้าง
+  A700/A900	exclude -> prefer	โรงเรือนร้าง/สถานที่เพาะเลี้ยงสัตว์น้ำร้าง
+  A703/A902	exclude -> neutral	โรงเรือนเลี้ยงสัตว์ปีก/สถานที่เพาะเลี้ยงปลา
+  A800	neutral -> prefer	พืชน้ำร้าง
+  A900	exclude -> prefer	สถานที่เพาะเลี้ยงสัตว์น้ำร้าง
+  A901	exclude -> neutral	สถานที่เพาะเลี้ยงสัตว์น้ำผสม
+  A902	exclude -> neutral	สถานที่เพาะเลี้ยงปลา
+  A903	exclude -> neutral	สถานที่เพาะเลี้ยงกุ้ง
+  A904	exclude -> neutral	สถานที่เพาะเลี้ยงปู หอย
+  A905	exclude -> neutral	ฟาร์มจระเข้
+  M405	prefer -> neutral	พื้นที่ถม
+  M500	neutral -> prefer	นาเกลือร้าง
+  U101	exclude -> neutral	ตัวเมืองและย่านการค้า
+  U300	neutral -> prefer	สถานที่ราชการ และสถาบันต่าง ๆ ร้าง
+  U400	exclude -> prefer	สถานีคมนาคมร้าง
+  U402	exclude -> neutral	สถานีรถไฟ
+  U403	exclude -> neutral	สถานีขนส่ง
+  U404	exclude -> neutral	ท่าเรือ
+  U405	exclude -> neutral	ถนน
+  U406	exclude -> neutral	ทางรถไฟ
+  U501	exclude -> neutral	นิคมอุตสาหกรรม
+  U502	exclude -> neutral	โรงงานอุตสาหกรรม
+  U600	neutral -> prefer	สถานที่ร้าง
+  W101	exclude -> neutral	แม่น้ำ ลำห้วย ลำคลอง
+  W102	exclude -> neutral	หนอง บึง ทะเลสาบ
+  W103	exclude -> neutral	ทะเล
+  W201	exclude -> neutral	อ่างเก็บน้ำ
+  W202	exclude -> neutral	บ่อน้ำในไร่นา
+  W203	exclude -> neutral	คลองชลประทาน
