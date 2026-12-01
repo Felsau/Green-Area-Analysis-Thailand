@@ -14,11 +14,29 @@ for which a package supplies that layer. Other provinces keep their GADM geometr
   * Each replaced feature records the SHA256 of the ZIP and of the layer's .shp it came from.
   * The boundary comes from the data producer, not from an independent source.
 
+Provinces without a package layer: --ocha-zip replaces every remaining GADM outline with the OCHA
+cod-ab-tha ADM1 polygon (HDX tha_admin_boundaries.shp.zip, layer tha_admin1.shp), the C12 method:
+
+  * The OCHA polygon is matched to the GADM outline by overlap (same IoU rule as packages), never by name.
+  * It is projected to the province's UTM zone (ldd_policy.metric_crs at the GADM centroid longitude),
+    simplified with simplify(--ocha-simplify-m, preserve_topology=True), projected back to EPSG:4326 and
+    rounded to DECIMALS. The result must be valid and non-empty in EPSG:4326 and in both UTM zones the
+    validator may project it to; nothing is repaired.
+  * The feature keeps only {name, source: ocha-cod-ab, adm1_pcode}.
+  * Started from an asset that is already built (--ldd-asset), the package outlines are copied unchanged.
+    Built from the C17 asset with the C12 OCHA ZIP and 25 m, the output is byte-identical to the C12 file
+    (SHA256 f08e0a55...), metadata included; the generator string is kept as C12 wrote it for that reason.
+    That holds with the Windows wheels C12 used (Python 3.11.9, shapely 2.2.0 / GEOS 3.14.1, fiona 1.10.1 /
+    GDAL 3.9.1). The pinned Linux image (fiona 1.10.1 / GDAL 3.9.2) rounds 11 coordinates in 9 provinces to the
+    neighbouring 1e-8 degree and gives another SHA256, so rebuild the pinned asset natively, not with the image.
+
 Untrusted input: run inside the pinned GIS worker image with no network and read-only mounts, see
 run_build_ldd_boundaries.ps1. Nothing is written except --out and --report.
 
   python3 -I -B build_ldd_boundaries.py --base /app/gis_worker/province_boundaries.json \
       --packages /data --out /out/province_boundaries_ldd.json [--report /out/report.json] [--verify]
+  python3 -I -B build_ldd_boundaries.py --ldd-asset /in/province_boundaries_ldd.json \
+      --ocha-zip /ocha/tha_admin_boundaries.shp.zip --ocha-simplify-m 25 --out /out/province_boundaries_ldd.json
 
 --verify also reads each package's land-use layer and counts the parcels outside the new
 boundary (inside / within 225 m / beyond), as a check that the layer and its CRS are the right ones.
@@ -48,8 +66,14 @@ DECIMALS = 8                  # about 1 mm; the default the committed asset was 
 GRID = 10.0 ** -DECIMALS
 SOURCE_LDD = 'ldd-package'
 SOURCE_GADM = 'gadm-approx'
+SOURCE_OCHA = 'ocha-cod-ab'
 MIN_IOU, MAX_OTHER_IOU = 0.80, 0.20
 VERSION = 'ldd-boundaries-v1'
+OCHA_LAYER = 'tha_admin1.shp'
+OCHA_PCODE_FIELD = 'adm1_pcode'
+# Kept exactly as the C12 file wrote it, so the rebuilt asset has the SHA256 that migration 054 pins.
+OCHA_GENERATOR = 'c12_ocha_simplify.py (C7 asset with the 36 gadm-approx outlines replaced)'
+UTM_ZONES = ('EPSG:32647', 'EPSG:32648')
 
 
 def sha256(data):
@@ -152,17 +176,88 @@ def verify_land_use(archive, infos, outline_4326):
         memory.close()
 
 
+def read_ocha_adm1(zip_path):
+    """[(adm1_pcode, GeoJSON-like geometry)] of tha_admin1.shp inside the OCHA ZIP, read in place (EPSG:4326 required)."""
+    import fiona
+    with zipfile.ZipFile(zip_path) as archive:
+        if sum(1 for i in archive.infolist() if i.filename == OCHA_LAYER) != 1:
+            raise ValueError('%s not found once in %s' % (OCHA_LAYER, zip_path.name))
+    with fiona.open('zip://%s!%s' % (zip_path.as_posix(), OCHA_LAYER)) as src:
+        if src.crs is None or src.crs.to_epsg() != 4326:
+            raise ValueError('OCHA layer is not EPSG:4326: %s' % src.crs)
+        return [(f['properties'][OCHA_PCODE_FIELD], f['geometry']) for f in src]
+
+
+def ocha_outline(source_geometry, utm, tolerance_m):
+    """The C12 simplification: UTM, simplify(preserve_topology=True), back to EPSG:4326, rounded."""
+    projected = shape(transform_geom('EPSG:4326', utm, source_geometry))
+    simplified = projected.simplify(tolerance_m, preserve_topology=True)
+    back = shape(transform_geom(utm, 'EPSG:4326', mapping(simplified)))
+    geometry = rounded(back)
+    for crs in ('EPSG:4326',) + UTM_ZONES:
+        g = shape(geometry) if crs == 'EPSG:4326' else shape(transform_geom('EPSG:4326', crs, geometry))
+        if g.is_empty or not g.is_valid:
+            raise ValueError('simplified outline is not valid in %s' % crs)
+    return geometry
+
+
+def replace_gadm_with_ocha(asset, zip_path, tolerance_m):
+    """Replace every gadm-approx feature in place; returns the report rows. Stops on any unmatched outline."""
+    candidates = [(code, geometry, shape(geometry)) for code, geometry in read_ocha_adm1(zip_path)]
+    rows, used = [], set()
+    for feature in asset['features']:
+        if feature['properties']['source'] != SOURCE_GADM:
+            continue
+        name = feature['properties']['name']
+        gadm = shape(feature['geometry'])
+        scores = sorted(((iou(gadm, g), code) for code, _, g in candidates if gadm.intersects(g)), reverse=True)
+        if not scores or scores[0][0] < MIN_IOU or (len(scores) > 1 and scores[1][0] > MAX_OTHER_IOU):
+            raise ValueError('no unique OCHA match for %s: %s' % (name, [(round(s, 3), c) for s, c in scores[:2]]))
+        score, code = scores[0]
+        if code in used:
+            raise ValueError('OCHA polygon %s matched twice' % code)
+        used.add(code)
+        utm = policy.metric_crs('EPSG:4326', gadm.centroid.x)
+        source_geometry = next(g for c, g, _ in candidates if c == code)
+        geometry = ocha_outline(source_geometry, utm, tolerance_m)
+        feature['properties'] = {'name': name, 'source': SOURCE_OCHA, 'adm1_pcode': code}
+        feature['geometry'] = geometry
+        rows.append({'province': name, 'adm1_pcode': code, 'iou_with_gadm': round(score, 4), 'utm': utm,
+                     'vertices_gadm': vertices(gadm), 'vertices_ocha': vertices(shape(geometry))})
+    metadata = asset['metadata']
+    metadata['generator'] = OCHA_GENERATOR
+    metadata['sources'][SOURCE_OCHA] = ('OCHA cod-ab-tha ADM1 (HDX tha_admin_boundaries.shp.zip, CC BY-IGO); '
+                                        'simplified %s m in UTM, preserve_topology' % tolerance_m)
+    metadata['ocha_simplify_m'] = tolerance_m
+    return rows
+
+
 def main(argv=None):
     global DECIMALS, GRID
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    parser.add_argument('--base', type=Path, required=True)
-    parser.add_argument('--packages', type=Path, required=True)
+    parser.add_argument('--base', type=Path)
+    parser.add_argument('--packages', type=Path)
+    parser.add_argument('--ldd-asset', type=Path, help='start from this built asset instead of --base/--packages')
+    parser.add_argument('--ocha-zip', type=Path, help='replace the remaining GADM outlines with OCHA cod-ab-tha ADM1')
+    parser.add_argument('--ocha-simplify-m', type=int, default=25, help='simplify tolerance in metres for --ocha-zip (C12: 25)')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--report', type=Path)
     parser.add_argument('--verify', action='store_true')
     parser.add_argument('--decimals', type=int, default=DECIMALS, help='coordinate precision in decimal places of a degree (8 = about 1 mm)')
     args = parser.parse_args(argv)
     DECIMALS, GRID = args.decimals, 10.0 ** -args.decimals
+    if args.ldd_asset:
+        if args.base or args.packages or args.verify or not args.ocha_zip:
+            parser.error('--ldd-asset goes with --ocha-zip only (no --base, --packages or --verify)')
+        ldd_bytes = args.ldd_asset.read_bytes()
+        asset = json.loads(ldd_bytes)
+        replaced = replace_gadm_with_ocha(asset, args.ocha_zip, args.ocha_simplify_m)
+        write_asset(asset, args.out, args.report, {'ldd_asset_sha256': sha256(ldd_bytes),
+                                                   'ocha_zip_sha256': sha256(args.ocha_zip.read_bytes()),
+                                                   'ocha_simplify_m': args.ocha_simplify_m, 'ocha': replaced})
+        return
+    if not (args.base and args.packages):
+        parser.error('--base and --packages are required unless --ldd-asset is given')
 
     base_bytes = args.base.read_bytes()
     base = json.loads(base_bytes)
@@ -225,20 +320,30 @@ def main(argv=None):
                                       SOURCE_LDD: 'province layer shipped inside the LDD land-use package of that province; '
                                                   'supplied by the data producer, not independently verified'}},
              'features': features}
-    # No newline at all: a hash-pinned asset must not change when Git converts line endings on a Windows checkout.
-    data = json.dumps(asset, ensure_ascii=True, separators=(',', ':'), sort_keys=True).encode('ascii')
-    args.out.write_bytes(data)
-    summary = {'asset_sha256': sha256(data), 'bytes': len(data), 'features': len(features),
-               'replaced': sorted(found), 'kept_gadm': sorted(f['properties']['name'] for f in features if f['properties']['source'] == SOURCE_GADM),
-               'packages': report}
-    text = json.dumps(summary, ensure_ascii=True, indent=1)
-    if args.report:
-        args.report.write_text(text, encoding='ascii')
-    print(json.dumps({k: summary[k] for k in ('asset_sha256', 'bytes', 'features')}), 'replaced=%d kept_gadm=%d' % (len(found), len(summary['kept_gadm'])))
+    ocha = replace_gadm_with_ocha(asset, args.ocha_zip, args.ocha_simplify_m) if args.ocha_zip else None
+    summary = write_asset(asset, args.out, args.report, {'replaced': sorted(found), 'packages': report,
+                                                        **({'ocha': ocha} if ocha is not None else {})})
+    print('replaced=%d kept_gadm=%d' % (len(found), len(summary['kept_gadm'])))
     for entry in report:
         print(' ', entry.get('province') or '-', '|', entry.get('skipped') or ('iou %.3f vertices %d->%d area x%.3f crs %s' % (
             entry['iou_with_gadm'], entry['vertices_gadm'], entry['vertices_official'], entry['area_ratio_official_to_gadm'], entry['source_crs'])),
               '|', entry.get('land_use_check', ''))
+
+
+def write_asset(asset, out, report_path, extra):
+    # No newline at all: a hash-pinned asset must not change when Git converts line endings on a Windows checkout.
+    data = json.dumps(asset, ensure_ascii=True, separators=(',', ':'), sort_keys=True).encode('ascii')
+    out.write_bytes(data)
+    features = asset['features']
+    summary = {'asset_sha256': sha256(data), 'bytes': len(data), 'features': len(features),
+               'sources': {s: sum(1 for f in features if f['properties']['source'] == s)
+                           for s in sorted({f['properties']['source'] for f in features})},
+               'kept_gadm': sorted(f['properties']['name'] for f in features if f['properties']['source'] == SOURCE_GADM),
+               **extra}
+    if report_path:
+        report_path.write_text(json.dumps(summary, ensure_ascii=True, indent=1), encoding='ascii')
+    print(json.dumps({k: summary[k] for k in ('asset_sha256', 'bytes', 'features', 'sources')}))
+    return summary
 
 
 if __name__ == '__main__':

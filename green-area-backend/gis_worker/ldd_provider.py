@@ -28,12 +28,14 @@ BUILD = 'ldd-local-v1'
 # migration 034 accepted only this hash.
 BOUNDARY_SHA256 = 'ac2b28255f22861ab644bf083fa40f28dd9da1294648d4b01cfc6f9cdc156a21'
 # Policy v2 validation: the province layer shipped in the LDD package of each province that supplied
-# one (source ldd-package), the same GADM outline elsewhere (source gadm-approx). Built by
-# dev/gis_local/build_ldd_boundaries.py. 41 provinces supply one; migration 053 lets the database accept
-# this hash (051 accepted the earlier 24-province asset).
+# one (source ldd-package, 41 provinces), the OCHA cod-ab-tha ADM1 outline simplified 25 m elsewhere
+# (source ocha-cod-ab, 36 provinces, with adm1_pcode). Built by dev/gis_local/build_ldd_boundaries.py
+# --ocha-zip. Migration 054 lets the database accept this hash (053 accepted the 41-province asset whose
+# other 36 outlines were GADM, 051 the earlier 24-province one). gadm-approx stays a known source so a
+# report or asset naming it is still read the same way.
 BOUNDARY_LDD_ASSET = 'province_boundaries_ldd.json'
-BOUNDARY_LDD_SHA256 = '49473e7e59aeecfe4b3dff1c9b6ebc21ffe859fa76de47c46c45e1d55dae93a3'
-BOUNDARY_SOURCES = ('gadm-approx', 'ldd-package')
+BOUNDARY_LDD_SHA256 = 'f08e0a55b5e689a781b0917abd13d3613df1cb5a30a759a3fad6ae3bedc047ea'
+BOUNDARY_SOURCES = ('gadm-approx', 'ldd-package', 'ocha-cod-ab')
 # The first legend (Bangkok 2566, 96 codes) is frozen: the pre-v2 validator and v1 preparation pin it.
 LEGEND_SHA256 = '34069bca1cf06474fab22f8b7211f91d4dc5d4deb37c0fec414efd05c63afbde'
 # Policy-v2 validation reads the second legend: the producer's official code table (LUCODE.xls, 232 codes) plus
@@ -620,7 +622,8 @@ def assess(request, *, storage_root=STORAGE_ROOT, collect=False):
         error('SHAPEFILE_READ_ERROR' if native else 'NATIVE_PROCESS_FAILED')
     ordered = sorted(errors.items(), key=lambda item: item[0] in policy.REVIEW)  # fatal first, stable
     report['errors'] = [{'code': code, 'count': n} for code, n in ordered]
-    # The outline is either the approximate GADM one or the data producer's own; never presented as independent.
+    # The outline is either the data producer's own or an approximate one (OCHA cod-ab simplified 25 m, or GADM
+    # in older assets); never presented as independent.
     outline = 'BOUNDARY_FROM_DATA_PRODUCER' if details['boundary_source'] == 'ldd-package' else 'BOUNDARY_APPROXIMATE'
     base = [{'code': outline, 'count': 1}, {'code': 'DATA_YEAR_METADATA_DECLARED', 'count': 1}]
     markers = [{'code': 'LDD_POLICY_V2', 'count': 1}]

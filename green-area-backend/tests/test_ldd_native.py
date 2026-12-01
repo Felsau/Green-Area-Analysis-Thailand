@@ -84,32 +84,40 @@ OFFICIAL_OUTLINES = {
     'Tak', 'Trat', 'Uthai Thani', 'Uttaradit'}
 
 
-def test_boundary_asset_replaces_only_the_provinces_a_package_supplied():
+def test_boundary_asset_takes_package_outlines_where_supplied_and_ocha_elsewhere():
     shapely_geometry = pytest.importorskip('shapely.geometry')
     base = ldd._asset('province_boundaries.json', ldd.BOUNDARY_SHA256)
     asset = ldd._asset(ldd.BOUNDARY_LDD_ASSET, ldd.BOUNDARY_LDD_SHA256)
     assert asset['metadata']['version'] == 'ldd-boundaries-v1' and asset['metadata']['base_asset_sha256'] == ldd.BOUNDARY_SHA256
+    assert asset['metadata']['ocha_simplify_m'] == 25 and 'ocha-cod-ab' in asset['metadata']['sources']
     old = {f['properties']['name']: f for f in base['features']}
     assert [f['properties']['name'] for f in asset['features']] == [f['properties']['name'] for f in base['features']] and len(old) == 77
-    official = set()
+    official, ocha, pcodes = set(), set(), set()
     for feature in asset['features']:
         props, name = feature['properties'], feature['properties']['name']
-        assert props['source'] in ldd.BOUNDARY_SOURCES
+        assert props['source'] in ldd.BOUNDARY_SOURCES and props['source'] != 'gadm-approx'   # no GADM outline is left
         shape = shapely_geometry.shape(feature['geometry'])
         assert shape.geom_type in ('Polygon', 'MultiPolygon') and shape.is_valid and not shape.is_empty
-        if props['source'] == 'gadm-approx':
-            assert feature['geometry'] == old[name]['geometry']          # the GADM outline is carried over untouched
+        previous = shapely_geometry.shape(old[name]['geometry'])
+        overlap = shape.intersection(previous).area / shape.union(previous).area
+        if props['source'] == 'ocha-cod-ab':
+            ocha.add(name)
+            assert set(props) == {'name', 'source', 'adm1_pcode'} and re.fullmatch('TH[0-9]{2}', props['adm1_pcode'])
+            pcodes.add(props['adm1_pcode'])
+            assert overlap > 0.8          # the same province (the builder's matching rule), another outline
             continue
         official.add(name)
+        assert props['source'] == 'ldd-package'
         assert re.fullmatch('[0-9a-f]{64}', props['package_sha256']) and re.fullmatch('[0-9a-f]{64}', props['shp_sha256'])
         assert props['data_year_be'] in (2563, 2564, 2566, 2567, 2568)
-        previous = shapely_geometry.shape(old[name]['geometry'])
-        assert shape.intersection(previous).area / shape.union(previous).area > 0.9   # the same province, only more detailed
+        assert overlap > 0.9   # the same province, only more detailed
     assert official == OFFICIAL_OUTLINES and len(official) == 41
+    assert ocha == set(old) - OFFICIAL_OUTLINES and len(ocha) == 36 and len(pcodes) == 36
 
 
 BOUNDARY_LDD24_SHA256 = '1b6cf62b8f43504078c51c9ca3e94f6fffe56c2ca1b3765674d5aa2d7c62e1ac'   # the 24-province asset 051 admits
 BOUNDARY_GADM_SHA256 = 'ac2b28255f22861ab644bf083fa40f28dd9da1294648d4b01cfc6f9cdc156a21'    # the GADM asset 034 admits
+BOUNDARY_LDD41_SHA256 = '49473e7e59aeecfe4b3dff1c9b6ebc21ffe859fa76de47c46c45e1d55dae93a3'   # the 41-province asset 053 admits
 
 
 def test_migration_051_names_exactly_the_two_boundary_assets_it_admitted():
@@ -121,12 +129,20 @@ def test_migration_051_names_exactly_the_two_boundary_assets_it_admitted():
     assert BOUNDARY_GADM_SHA256 in (migrations / '034_ldd_upload.sql').read_text(encoding='utf-8')
 
 
-def test_migration_053_names_exactly_the_boundary_asset_the_code_pins():
-    """A rebuilt asset or a changed constant must not drift away from the SQL that admits its hash."""
+def test_migration_053_names_exactly_the_two_boundary_assets_it_admitted():
+    """053 is applied and frozen: it names the 41-province asset and the 24-province asset, whatever the code pins now."""
     migrations = Path(__file__).resolve().parents[1] / 'migrations'
     sql = (migrations / '053_gis_ldd_boundary_asset_v2.sql').read_text(encoding='utf-8')
     previous = hashlib.sha256((migrations / '052_gis_ldd_prepare_publication_v2.sql').read_bytes()).hexdigest()
-    assert set(re.findall(r'[0-9a-f]{64}', sql)) == {ldd.BOUNDARY_LDD_SHA256, BOUNDARY_LDD24_SHA256, previous}
+    assert set(re.findall(r'[0-9a-f]{64}', sql)) == {BOUNDARY_LDD41_SHA256, BOUNDARY_LDD24_SHA256, previous}
+
+
+def test_migration_054_names_exactly_the_boundary_asset_the_code_pins():
+    """A rebuilt asset or a changed constant must not drift away from the SQL that admits its hash."""
+    migrations = Path(__file__).resolve().parents[1] / 'migrations'
+    sql = (migrations / '054_gis_ldd_boundary_asset_v3.sql').read_text(encoding='utf-8')
+    previous = hashlib.sha256((migrations / '053_gis_ldd_boundary_asset_v2.sql').read_bytes()).hexdigest()
+    assert set(re.findall(r'[0-9a-f]{64}', sql)) == {ldd.BOUNDARY_LDD_SHA256, BOUNDARY_LDD41_SHA256, previous}
     assert ldd.BOUNDARY_SHA256 == BOUNDARY_GADM_SHA256
     assert hashlib.sha256((Path(ldd.__file__).parent / ldd.BOUNDARY_LDD_ASSET).read_bytes()).hexdigest() == ldd.BOUNDARY_LDD_SHA256
     assert not (Path(ldd.__file__).parent / ldd.BOUNDARY_LDD_ASSET).read_bytes().count(b'\n')   # immune to line-ending conversion

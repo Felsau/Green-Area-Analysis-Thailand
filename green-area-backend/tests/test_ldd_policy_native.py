@@ -32,7 +32,7 @@ from gis_worker import ldd_provider as ldd  # noqa: E402
 
 ID = '11111111-1111-4111-8111-111111111111'
 PROVINCE = 'Bangkok Metropolis'   # the validator reads the producer's own outline for it (source ldd-package)
-GADM_PROVINCE = 'Ranong'          # outline still GADM (assess() reads the pre-v2 geometry); widest margin to the legacy 0.002 degree buffer among UTM 47 gadm-approx provinces
+OCHA_PROVINCE = 'Surat Thani'     # no package outline: assess() reads the OCHA cod-ab outline (source ocha-cod-ab); widest margin of the legacy_edge square to the GADM 0.002 degree limit among the UTM 47 OCHA provinces that pass (C22)
 TEXT = {'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}
 
 
@@ -80,8 +80,8 @@ def bkk():
 
 
 @pytest.fixture(scope='module')
-def gadm():
-    return outline_of(GADM_PROVINCE)
+def ocha():
+    return outline_of(OCHA_PROVINCE)
 
 
 def square(cx, cy, half=50.0):
@@ -330,15 +330,16 @@ def test_dataset_outside_share_needs_both_share_and_absolute_area(tmp_path, bkk,
     assert details['outcome'] == 'review_required'
 
 
-def test_parcel_accepted_by_the_old_0002_degree_buffer_is_not_newly_rejected(tmp_path, gadm):
-    # Same GADM outline for both validators, so the comparison is like with like. For a province whose
-    # outline comes from a package the two differ by design (see the official-outline tests below).
-    cases = edge_cases(gadm)
-    big = inside_square(gadm, half=400)
+def test_parcel_accepted_by_the_old_0002_degree_buffer_is_not_newly_rejected(tmp_path, ocha):
+    # Since migration 054 no province gives both validators the same outline: v2 reads the OCHA (or the
+    # producer's) outline, the frozen pre-v2 validator the GADM one. The edge case is cut against the OCHA
+    # outline; this province passes because that square also lies within the GADM outline plus 0.002 degree.
+    cases = edge_cases(ocha)
+    big = inside_square(ocha, half=400)
     raw = make_zip([parcel(big), parcel(cases['legacy_edge'])])
-    report, details = run(tmp_path, raw, province=GADM_PROVINCE)
+    report, details = run(tmp_path, raw, province=OCHA_PROVINCE)
     assert report['valid'] and 'BOUNDARY_OUTSIDE_MINOR' in codes(report['warnings'])
-    req = request(raw, province=GADM_PROVINCE)
+    req = request(raw, province=OCHA_PROVINCE)
     assert ldd.validate_legacy_v1(req, storage_root=tmp_path)['valid'] is True
 
 
@@ -378,9 +379,9 @@ def test_the_producers_outline_is_stricter_where_gadm_was_generous(tmp_path, bkk
     assert ldd.validate_legacy_v1(request(raw), storage_root=tmp_path)['valid'] is True
 
 
-def test_a_province_without_a_package_outline_keeps_the_gadm_label(tmp_path, gadm):
-    report, details = run(tmp_path, make_zip([parcel(inside_square(gadm))]), province=GADM_PROVINCE)
-    assert report['valid'] and details['boundary_source'] == 'gadm-approx'
+def test_a_province_without_a_package_outline_is_labelled_ocha(tmp_path, ocha):
+    report, details = run(tmp_path, make_zip([parcel(inside_square(ocha))]), province=OCHA_PROVINCE)
+    assert report['valid'] and details['boundary_source'] == 'ocha-cod-ab'
     assert report['boundary_sha256'] == ldd.BOUNDARY_LDD_SHA256
     warned = codes(report['warnings'])
     assert 'BOUNDARY_APPROXIMATE' in warned and 'BOUNDARY_FROM_DATA_PRODUCER' not in warned
@@ -582,13 +583,14 @@ def test_v1_artifacts_of_existing_fixtures_are_byte_identical():
             assert hashlib.sha256(outputs['ldd_summary']).hexdigest() == summary_sha
 
 
-def test_v1_rebuild_keeps_the_frozen_legacy_rules_for_existing_editions(tmp_path, bkk, gadm):
+def test_v1_rebuild_keeps_the_frozen_legacy_rules_for_existing_editions(tmp_path, bkk, ocha):
     # EPSG:4326 with Shape_Area in m2 and a parcel 214 m outside were v1-preparable before. The legacy
-    # rules read the GADM outline, so the edge case is cut against a province that still has it.
-    cases = edge_cases(gadm)
+    # rules read the GADM outline; since migration 054 no province keeps it in v2, so the edge case is cut
+    # against the OCHA outline of a province where that square also lies within GADM plus 0.002 degree.
+    cases = edge_cases(ocha)
     for name, raw, crs, province in (
             ('wgs', wgs84_zip(bkk, 10000.0), 'EPSG:4326', PROVINCE),
-            ('edge', make_zip([parcel(inside_square(gadm, half=400)), parcel(cases['legacy_edge'])]), 'EPSG:32647', GADM_PROVINCE)):
+            ('edge', make_zip([parcel(inside_square(ocha, half=400)), parcel(cases['legacy_edge'])]), 'EPSG:32647', OCHA_PROVINCE)):
         folder = tmp_path / name; folder.mkdir()
         source, staging = stage(folder, raw)
         packet = prepare_request(raw, prep.METHOD)
