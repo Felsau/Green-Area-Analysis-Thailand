@@ -1,0 +1,1 @@
+{"diagnostic": "PakChong district ZIP, limits raised", "sha256": "5069805da1f8a454957abe663372003cc6e18bbd86d340d816515cb154b04872", "valid": false, "errors": {"OUTSIDE_PROVINCE": 128, "BOUNDARY_OUTSIDE_REVIEW_REQUIRED": 70}, "field_mapping": {"main_code": "LUL1_CODE", "lu_code": "LU_CODE", "declared_area": "Shape_Area"}}

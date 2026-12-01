@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LDD Province Land-Use Shapefile Splitter (PoC)</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #656d76;
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+      --danger-bg: #ffebe9;
+      --danger-border: #ff8182;
+      --danger-text: #cf222e;
+      --warn-bg: #fff8c5;
+      --warn-border: #d4a72c;
+      --warn-text: #7d4e00;
+      --ok-bg: #dafbe1;
+      --ok-text: #116329;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field small {
+      display: block;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    input[type="file"],
+    select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    button {
+      padding: 8px 16px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    button.secondary:hover:not(:disabled) {
+      background: #f3f4f6;
+    }
+
+    .progress-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .error-box {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      white-space: pre-wrap;
+      font-weight: 500;
+    }
+
+    .error-box.visible {
+      display: block;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .meta-item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fbfcfd;
+    }
+
+    .meta-item .k {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-item .v {
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .timing-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+
+    .table-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .table-header h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f6f8fa;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    tfoot td {
+      font-weight: 600;
+      background: #f6f8fa;
+      border-top: 2px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 2px 4px 2px 0;
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .badge-warn {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .badge-null {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .dl-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .dl-link:hover {
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>LDD Province Land-Use Shapefile Splitter (Browser PoC)</h1>
+      <p>
+        Splits a whole-province LDD <code>LU_*.shp</code> ZIP (WGS 84 / UTM 47N or 48N) into one ZIP per district without cutting parcels or modifying coordinates.
+      </p>
+    </header>
+
+    <section class="card">
+      <div class="controls-grid">
+        <div class="field">
+          <label for="geojsonInput">1. Districts GeoJSON (thailand_districts.json)</label>
+          <input type="file" id="geojsonInput" accept=".json,.geojson,application/json">
+          <small id="geojsonInfo">Select EPSG:4326 district polygons GeoJSON.</small>
+        </div>
+
+        <div class="field">
+          <label for="provinceSelect">2. Province</label>
+          <select id="provinceSelect" disabled>
+            <option value="">-- Load GeoJSON first --</option>
+          </select>
+          <small id="provinceInfo">Distinct provinces from GeoJSON.</small>
+        </div>
+
+        <div class="field">
+          <label for="zipInput">3. LDD Province Shapefile ZIP</label>
+          <input type="file" id="zipInput" accept=".zip,application/zip">
+          <small id="zipInfo">Must contain a single LU_*.shp layer (30-130 MB supported).</small>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="runBtn" disabled>Split by District</button>
+        <span id="progressLine" class="progress-line">Ready.</span>
+      </div>
+    </section>
+
+    <div id="errorBox" class="error-box" role="alert"></div>
+
+    <section id="summaryCard" class="card hidden">
+      <div class="meta-grid">
+        <div class="meta-item">
+          <div class="k">Source Layer</div>
+          <div class="v" id="metaLayer">-</div>
+        </div>
+        <div class="meta-item">
+          <div class="k">.prj Zone Detected</div>
+          <div class="v" id="metaPrj">-</div>
+        </div>
+        <div class="meta-item">
+          <div class="k">.cpg File</div>
+          <div class="v" id="metaCpg">-</div>
+        </div>
+        <div class="meta-item">
+          <div class="k">Total Records</div>
+          <div class="v" id="metaRecords">-</div>
+        </div>
+        <div class="meta-item">
+          <div class="k">Total Vertices</div>
+          <div class="v" id="metaVertices">-</div>
+        </div>
+      </div>
+      <div class="timing-bar" id="timingBar"></div>
+    </section>
+
+    <section id="resultsCard" class="card hidden">
+      <div class="table-header">
+        <h2>District Output Summary</h2>
+        <button id="downloadAllBtn" class="secondary" disabled>Download all</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>District (EN)</th>
+              <th>District (TH)</th>
+              <th class="num">Records</th>
+              <th class="num">Vertices</th>
+              <th class="num">ZIP (MiB)</th>
+              <th>Upload Limits Exceeded</th>
+              <th>Download</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+          <tfoot id="resultsFoot"></tfoot>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="./utm.js"></script>
+  <script src="./zip.js"></script>
+  <script src="./shp.js"></script>
+  <script src="./dbf.js"></script>
+  <script src="./geom.js"></script>
+  <script src="./core.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

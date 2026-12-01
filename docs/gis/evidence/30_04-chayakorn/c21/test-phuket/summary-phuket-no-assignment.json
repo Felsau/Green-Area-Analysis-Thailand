@@ -1,0 +1,76 @@
+{
+ "meta": {
+  "layer": "LU_PKT_2563",
+  "zone": 47,
+  "cpgText": "UTF-8",
+  "records": 6451,
+  "vertices": 362154
+ },
+ "timings": {
+  "read_ms": 229.9932,
+  "assign_ms": 50.35200000000003,
+  "write_ms": 333.18550000000005
+ },
+ "districts": [
+  {
+   "name": "Kathu",
+   "name_th": "กะทู้",
+   "records": 510,
+   "vertices": 45642,
+   "zipName": "LU_PKT_2563_Kathu.zip",
+   "zipBytes": 495309,
+   "memberSizes": {
+    "shp": 759176,
+    "shx": 4180,
+    "dbf": 768956,
+    "prj": 401,
+    "cpg": 5
+   },
+   "uncompressedTotal": 1532718,
+   "limits": []
+  },
+  {
+   "name": "MuangPhuket",
+   "name_th": "เมืองภูเก็ต",
+   "records": 2049,
+   "vertices": 108777,
+   "zipName": "LU_PKT_2563_MuangPhuket.zip",
+   "zipBytes": 1233805,
+   "memberSizes": {
+    "shp": 1855832,
+    "shx": 16492,
+    "dbf": 3088229,
+    "prj": 401,
+    "cpg": 5
+   },
+   "uncompressedTotal": 4960959,
+   "limits": []
+  },
+  {
+   "name": "Thalang",
+   "name_th": "ถลาง",
+   "records": 3892,
+   "vertices": 207735,
+   "zipName": "LU_PKT_2563_Thalang.zip",
+   "zipBytes": 2354877,
+   "memberSizes": {
+    "shp": 3542764,
+    "shx": 31236,
+    "dbf": 5865630,
+    "prj": 401,
+    "cpg": 5
+   },
+   "uncompressedTotal": 9440036,
+   "limits": []
+  }
+ ],
+ "nullRecords": 0,
+ "movedRecords": 93,
+ "recordsIn": 6451,
+ "recordsOut": 6451,
+ "districtNames": [
+  "Kathu",
+  "MuangPhuket",
+  "Thalang"
+ ]
+}
