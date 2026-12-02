@@ -79,7 +79,7 @@ A405,มะพร้าว,Coconut,2,False,neutral,neutral,False,ไม่มี
 A405/A407,มะพร้าว/มะม่วง,Coconut/Mango,2,True,neutral,neutral,False,รหัสผสม ใช้กติการะวังไว้ก่อนแบบปัจจุบันกับผลเสนอของแต่ละส่วน (A405: neutral | A407: neutral),
 A405/A411,มะพร้าว/กล้วย,Coconut/Banana,2,True,neutral,neutral,False,รหัสผสม ใช้กติการะวังไว้ก่อนแบบปัจจุบันกับผลเสนอของแต่ละส่วน (A405: neutral | A411: neutral),
 A405/A422,มะพร้าว/มะนาว,Coconut/Lime,2,True,neutral,neutral,False,รหัสผสม ใช้กติการะวังไว้ก่อนแบบปัจจุบันกับผลเสนอของแต่ละส่วน (A405: neutral | A422: neutral),
-A405/A902,มะพร้าว/สถานที่เพาะเลี้ยงปลา,Coconut/Fish farm,2,True,exclude,neutral,True,รหัสผสม ใช้กติการะวังไว้ก่อนแบบปัจจุบันกับผลเสนอของแต่ละส่วน (A405: neutral | A902: neutral),
+A405/A902,มะพร้าว/สถานที่เพาะเลี้ยงปลา,Coconut/Fish farm,2,True,exclude,exclude,False,รหัสผสม ทาง A (มีส่วนที่เป็น exclude → exclude): A902 สถานที่เพาะเลี้ยงปลา = exclude · ปลูกไม่ได้ทางกายภาพ (หัวหน้าตัดสิน 2 ธ.ค. 2569),
 A406,ลิ้นจี่,Litchi,2,False,neutral,neutral,False,ไม่มีแหล่งอ้างอิง,
 A407,มะม่วง,Mango,2,False,neutral,neutral,False,ไม่มีแหล่งอ้างอิง,
 A407/A411,มะม่วง/กล้วย,Mango/Banana,2,True,neutral,neutral,False,รหัสผสม ใช้กติการะวังไว้ก่อนแบบปัจจุบันกับผลเสนอของแต่ละส่วน (A407: neutral | A411: neutral),
@@ -173,7 +173,7 @@ A700/A900,โรงเรือนร้าง/สถานที่เพาะ
 A701,ทุ่งหญ้าเลี้ยงสัตว์,Pasture,2,False,neutral,neutral,False,ไม่มีแหล่งอ้างอิง,
 A702,โรงเรือนเลี้ยงโค กระบือ และม้า,Cattle farm house,2,False,neutral,neutral,False,ไม่มีแหล่งอ้างอิง,
 A703,โรงเรือนเลี้ยงสัตว์ปีก,Poultry  farm house,2,False,neutral,neutral,False,ไม่มีแหล่งอ้างอิง,
-A703/A902,โรงเรือนเลี้ยงสัตว์ปีก/สถานที่เพาะเลี้ยงปลา,Poultry  farm house/Fish farm,2,True,exclude,neutral,True,รหัสผสม ใช้กติการะวังไว้ก่อนแบบปัจจุบันกับผลเสนอของแต่ละส่วน (A703: neutral | A902: neutral),
+A703/A902,โรงเรือนเลี้ยงสัตว์ปีก/สถานที่เพาะเลี้ยงปลา,Poultry  farm house/Fish farm,2,True,exclude,exclude,False,รหัสผสม ทาง A (มีส่วนที่เป็น exclude → exclude): A902 สถานที่เพาะเลี้ยงปลา = exclude · ปลูกไม่ได้ทางกายภาพ (หัวหน้าตัดสิน 2 ธ.ค. 2569),
 A704,โรงเรือนเลี้ยงสุกร,Swine farm house,2,False,neutral,neutral,False,ไม่มีแหล่งอ้างอิง,
 A800,พืชน้ำร้าง,Abandoned aquatic plant,2,False,neutral,prefer,True,พื้นที่ร้างตามชื่อรหัสของ LDD (S01) และ สผ. นับพื้นที่ปล่อยรกร้าง/รอการพัฒนาเป็นพื้นที่สีเขียว (S02 · ตีความ),S01;S02
 A801,พืชน้ำผสม,Mixed aquatic plant,2,False,neutral,neutral,False,ไม่มีแหล่งอ้างอิง,
@@ -184,11 +184,11 @@ A805,แห้ว,Water chestnut,2,False,neutral,neutral,False,ไม่มี�
 A806,ผักบุ้ง,Water spinach,2,False,neutral,neutral,False,ไม่มีแหล่งอ้างอิง,
 A807,ผักกะเฉด,Water mimosa,2,False,neutral,neutral,False,ไม่มีแหล่งอ้างอิง,
 A900,สถานที่เพาะเลี้ยงสัตว์น้ำร้าง,Abandoned aquaculture land,2,False,exclude,prefer,True,พื้นที่ร้างตามชื่อรหัสของ LDD (S01) และ สผ. นับพื้นที่ปล่อยรกร้าง/รอการพัฒนาเป็นพื้นที่สีเขียว (S02 · ตีความ),S01;S02
-A901,สถานที่เพาะเลี้ยงสัตว์น้ำผสม,Mixed aquacultural land,2,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
-A902,สถานที่เพาะเลี้ยงปลา,Fish farm,2,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
-A903,สถานที่เพาะเลี้ยงกุ้ง,Shrimp farm,2,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
-A904,สถานที่เพาะเลี้ยงปู หอย,Crab/Shellfish farm,2,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
-A905,ฟาร์มจระเข้,Crocodile farm,2,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
+A901,สถานที่เพาะเลี้ยงสัตว์น้ำผสม,Mixed aquacultural land,2,False,exclude,exclude,False,สถานที่เพาะเลี้ยงสัตว์น้ำผสม (A901 ตามชื่อรหัสใน S01) · ปลูกไม่ได้ทางกายภาพ (หัวหน้าตัดสิน 2 ธ.ค. 2569),
+A902,สถานที่เพาะเลี้ยงปลา,Fish farm,2,False,exclude,exclude,False,สถานที่เพาะเลี้ยงปลา (A902 ตามชื่อรหัสใน S01) · ปลูกไม่ได้ทางกายภาพ (หัวหน้าตัดสิน 2 ธ.ค. 2569),
+A903,สถานที่เพาะเลี้ยงกุ้ง,Shrimp farm,2,False,exclude,exclude,False,สถานที่เพาะเลี้ยงกุ้ง (A903 ตามชื่อรหัสใน S01) · ปลูกไม่ได้ทางกายภาพ (หัวหน้าตัดสิน 2 ธ.ค. 2569),
+A904,สถานที่เพาะเลี้ยงปู หอย,Crab/Shellfish farm,2,False,exclude,exclude,False,สถานที่เพาะเลี้ยงปู หอย (A904 ตามชื่อรหัสใน S01) · ปลูกไม่ได้ทางกายภาพ (หัวหน้าตัดสิน 2 ธ.ค. 2569),
+A905,ฟาร์มจระเข้,Crocodile farm,2,False,exclude,exclude,False,ฟาร์มจระเข้ (A905 ตามชื่อรหัสใน S01) · ปลูกไม่ได้ทางกายภาพ (หัวหน้าตัดสิน 2 ธ.ค. 2569),
 F100,ป่าไม่ผลัดใบรอสภาพฟื้นฟู,Disturbed evergreen forest,3,False,exclude,exclude,False,ป่าไม้: ในเขตป่าสงวนแห่งชาติห้ามยึดถือครอบครองทำประโยชน์โดยไม่ได้รับอนุญาต (S05) · ตีความ เพราะรหัส F บอกสภาพป่า ไม่ได้บอกว่าอยู่ในเขตป่าสงวน,S05
 F101,ป่าไม่ผลัดใบสมบูรณ์,Dense evergreen forest,3,False,exclude,exclude,False,ป่าไม้: ในเขตป่าสงวนแห่งชาติห้ามยึดถือครอบครองทำประโยชน์โดยไม่ได้รับอนุญาต (S05) · ตีความ เพราะรหัส F บอกสภาพป่า ไม่ได้บอกว่าอยู่ในเขตป่าสงวน,S05
 F200,ป่าผลัดใบรอสภาพฟื้นฟู,Disturbed deciduous forest,3,False,exclude,exclude,False,ป่าไม้: ในเขตป่าสงวนแห่งชาติห้ามยึดถือครอบครองทำประโยชน์โดยไม่ได้รับอนุญาต (S05) · ตีความ เพราะรหัส F บอกสภาพป่า ไม่ได้บอกว่าอยู่ในเขตป่าสงวน,S05
@@ -235,11 +235,11 @@ U401,สนามบิน,Airport,1,False,exclude,exclude,False,สนามบ
 U402,สถานีรถไฟ,Railway station,1,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
 U403,สถานีขนส่ง,Bus station,1,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
 U404,ท่าเรือ,Harbour,1,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
-U405,ถนน,Road,1,False,exclude,neutral,True,ถนน/ทางรถไฟ: พ.ร.บ.ทางหลวงห้ามสร้างอาคารหรือสิ่งอื่นในเขตทางหลวงโดยไม่ได้รับอนุญาต แต่ไม่ได้ระบุการปลูกต้นไม้ (S04 · ตีความ) ส่วน สผ. นับริมทางและเขตทางรถไฟเป็นพื้นที่สีเขียว (S02) จึงไม่มีแหล่งที่ห้ามโดยตรง,S01;S02;S04
-U406,ทางรถไฟ,Railway,1,False,exclude,neutral,True,ถนน/ทางรถไฟ: พ.ร.บ.ทางหลวงห้ามสร้างอาคารหรือสิ่งอื่นในเขตทางหลวงโดยไม่ได้รับอนุญาต แต่ไม่ได้ระบุการปลูกต้นไม้ (S04 · ตีความ) ส่วน สผ. นับริมทางและเขตทางรถไฟเป็นพื้นที่สีเขียว (S02) จึงไม่มีแหล่งที่ห้ามโดยตรง,S01;S02;S04
+U405,ถนน,Road,1,False,exclude,exclude,False,ถนน (U405 ตามชื่อรหัสใน S01) · ปลูกไม่ได้ทางกายภาพ (หัวหน้าตัดสิน 2 ธ.ค. 2569),
+U406,ทางรถไฟ,Railway,1,False,exclude,exclude,False,ทางรถไฟ (U406 ตามชื่อรหัสใน S01) · ปลูกไม่ได้ทางกายภาพ (หัวหน้าตัดสิน 2 ธ.ค. 2569),
 U500,พื้นที่อุตสาหกรรมร้าง,Abandoned industrial land,1,False,prefer,prefer,False,พื้นที่ร้างตามชื่อรหัสของ LDD (S01) และ สผ. นับพื้นที่ปล่อยรกร้าง/รอการพัฒนาเป็นพื้นที่สีเขียว (S02 · ตีความ),S01;S02
-U501,นิคมอุตสาหกรรม,Industrial estate,1,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
-U502,โรงงานอุตสาหกรรม,Factory,1,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
+U501,นิคมอุตสาหกรรม,Industrial estate,1,False,exclude,exclude,False,นิคมอุตสาหกรรม (U501 ตามชื่อรหัสใน S01) · ไม่แนะนำเป็นจุดปลูก (หัวหน้าตัดสิน 2 ธ.ค. 2569),
+U502,โรงงานอุตสาหกรรม,Factory,1,False,exclude,exclude,False,โรงงานอุตสาหกรรม (U502 ตามชื่อรหัสใน S01) · ไม่แนะนำเป็นจุดปลูก (หัวหน้าตัดสิน 2 ธ.ค. 2569),
 U503,ลานตากและแหล่งรับซื้อทาง การเกษตร,Agricultural product trading center,1,False,neutral,neutral,False,ไม่มีแหล่งอ้างอิง,
 U600,สถานที่ร้าง,Abandoned area,1,False,neutral,prefer,True,พื้นที่ร้างตามชื่อรหัสของ LDD (S01) และ สผ. นับพื้นที่ปล่อยรกร้าง/รอการพัฒนาเป็นพื้นที่สีเขียว (S02 · ตีความ),S01;S02
 U601,สถานที่พักผ่อนหย่อนใจ,Recreation area,1,False,neutral,neutral,False,ไม่มีแหล่งอ้างอิง,
@@ -249,9 +249,9 @@ U604,ศูนย์อพยพ,Refugee camp,1,False,neutral,neutral,False,ไ�
 U605,สถานีบริการน้ำมัน,Gasoline Station,1,False,neutral,neutral,False,ไม่มีแหล่งอ้างอิง,
 U700,สนามกอล์ฟร้าง,Abandoned golf course,1,False,prefer,prefer,False,พื้นที่ร้างตามชื่อรหัสของ LDD (S01) และ สผ. นับพื้นที่ปล่อยรกร้าง/รอการพัฒนาเป็นพื้นที่สีเขียว (S02 · ตีความ),S01;S02
 U701,สนามกอล์ฟ,Golf course,1,False,neutral,neutral,False,ไม่มีแหล่งอ้างอิง,
-W101,แม่น้ำ ลำห้วย ลำคลอง,"River, Canal",4,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
-W102,หนอง บึง ทะเลสาบ,"Lake, Lagoon",4,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
-W103,ทะเล,Ocean,4,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
-W201,อ่างเก็บน้ำ,Reservoir,4,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
-W202,บ่อน้ำในไร่นา,Farm pond,4,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
-W203,คลองชลประทาน,Irrigation canal,4,False,exclude,neutral,True,ไม่มีแหล่งอ้างอิง,
+W101,แม่น้ำ ลำห้วย ลำคลอง,"River, Canal",4,False,exclude,exclude,False,แม่น้ำ ลำห้วย ลำคลอง (W101 ตามชื่อรหัสใน S01) · ปลูกไม่ได้ทางกายภาพ (หัวหน้าตัดสิน 2 ธ.ค. 2569),
+W102,หนอง บึง ทะเลสาบ,"Lake, Lagoon",4,False,exclude,exclude,False,หนอง บึง ทะเลสาบ (W102 ตามชื่อรหัสใน S01) · ปลูกไม่ได้ทางกายภาพ (หัวหน้าตัดสิน 2 ธ.ค. 2569),
+W103,ทะเล,Ocean,4,False,exclude,exclude,False,ทะเล (W103 ตามชื่อรหัสใน S01) · ปลูกไม่ได้ทางกายภาพ (หัวหน้าตัดสิน 2 ธ.ค. 2569),
+W201,อ่างเก็บน้ำ,Reservoir,4,False,exclude,exclude,False,อ่างเก็บน้ำ (W201 ตามชื่อรหัสใน S01) · ปลูกไม่ได้ทางกายภาพ (หัวหน้าตัดสิน 2 ธ.ค. 2569),
+W202,บ่อน้ำในไร่นา,Farm pond,4,False,exclude,exclude,False,บ่อน้ำในไร่นา (W202 ตามชื่อรหัสใน S01) · ปลูกไม่ได้ทางกายภาพ (หัวหน้าตัดสิน 2 ธ.ค. 2569),
+W203,คลองชลประทาน,Irrigation canal,4,False,exclude,exclude,False,คลองชลประทาน (W203 ตามชื่อรหัสใน S01) · ปลูกไม่ได้ทางกายภาพ (หัวหน้าตัดสิน 2 ธ.ค. 2569),

@@ -1,0 +1,19 @@
+round 2 proposed {'neutral': 203, 'prefer': 21, 'exclude': 32} current {'neutral': 206, 'prefer': 11, 'exclude': 39}
+changed vs current 16
+  A405/A902	round1 neutral -> round2 exclude	มะพร้าว/สถานที่เพาะเลี้ยงปลา
+  A703/A902	round1 neutral -> round2 exclude	โรงเรือนเลี้ยงสัตว์ปีก/สถานที่เพาะเลี้ยงปลา
+  A901	round1 neutral -> round2 exclude	สถานที่เพาะเลี้ยงสัตว์น้ำผสม
+  A902	round1 neutral -> round2 exclude	สถานที่เพาะเลี้ยงปลา
+  A903	round1 neutral -> round2 exclude	สถานที่เพาะเลี้ยงกุ้ง
+  A904	round1 neutral -> round2 exclude	สถานที่เพาะเลี้ยงปู หอย
+  A905	round1 neutral -> round2 exclude	ฟาร์มจระเข้
+  U405	round1 neutral -> round2 exclude	ถนน
+  U406	round1 neutral -> round2 exclude	ทางรถไฟ
+  U501	round1 neutral -> round2 exclude	นิคมอุตสาหกรรม
+  U502	round1 neutral -> round2 exclude	โรงงานอุตสาหกรรม
+  W101	round1 neutral -> round2 exclude	แม่น้ำ ลำห้วย ลำคลอง
+  W102	round1 neutral -> round2 exclude	หนอง บึง ทะเลสาบ
+  W103	round1 neutral -> round2 exclude	ทะเล
+  W201	round1 neutral -> round2 exclude	อ่างเก็บน้ำ
+  W202	round1 neutral -> round2 exclude	บ่อน้ำในไร่นา
+  W203	round1 neutral -> round2 exclude	คลองชลประทาน

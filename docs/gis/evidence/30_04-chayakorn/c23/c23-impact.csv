@@ -1,0 +1,13 @@
+province,layer,code_field,area_crs,class,current_parcels,current_rai,proposed_parcels,proposed_rai,diff_parcels,diff_rai
+Nakhon Ratchasima,Landuse_นครราชสีมา_2566/LU_NMA_2566.shp,LU_CODE,EPSG:32648,exclude,20924,2766469.88,20655,2691052.25,-269,-75417.63
+Nakhon Ratchasima,Landuse_นครราชสีมา_2566/LU_NMA_2566.shp,LU_CODE,EPSG:32648,prefer,15867,394945.62,15695,418841.57,-172,23895.95
+Nakhon Ratchasima,Landuse_นครราชสีมา_2566/LU_NMA_2566.shp,LU_CODE,EPSG:32648,neutral,115304,9757442.81,115745,9808964.49,441,51521.68
+Nakhon Ratchasima,Landuse_นครราชสีมา_2566/LU_NMA_2566.shp,LU_CODE,EPSG:32648,unknown,1224,36365.33,1224,36365.33,0,0.00
+Nong Bua Lam Phu,Landuse_หนองบัวลำภู_2566/LU_NBP_2566.shp,LU_CODE,EPSG:32648,exclude,12748,561668.80,12699,554701.47,-49,-6967.32
+Nong Bua Lam Phu,Landuse_หนองบัวลำภู_2566/LU_NBP_2566.shp,LU_CODE,EPSG:32648,prefer,4013,57169.92,4025,57643.21,12,473.28
+Nong Bua Lam Phu,Landuse_หนองบัวลำภู_2566/LU_NBP_2566.shp,LU_CODE,EPSG:32648,neutral,33051,1915942.99,33088,1922437.03,37,6494.04
+Nong Bua Lam Phu,Landuse_หนองบัวลำภู_2566/LU_NBP_2566.shp,LU_CODE,EPSG:32648,unknown,309,24723.78,309,24723.78,0,0.00
+Nonthaburi,LU_NBI_2567.shp,LU_CODE,EPSG:32647,exclude,1917,85706.14,1864,44726.18,-53,-40979.96
+Nonthaburi,LU_NBI_2567.shp,LU_CODE,EPSG:32647,prefer,1447,24726.73,1295,23220.54,-152,-1506.19
+Nonthaburi,LU_NBI_2567.shp,LU_CODE,EPSG:32647,neutral,6258,287294.13,6463,329780.28,205,42486.15
+Nonthaburi,LU_NBI_2567.shp,LU_CODE,EPSG:32647,unknown,13,286.71,13,286.71,0,0.00
