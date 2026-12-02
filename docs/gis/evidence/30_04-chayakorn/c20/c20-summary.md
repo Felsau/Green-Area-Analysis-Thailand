@@ -79,10 +79,10 @@
 - ค่า `WORLDPOP_YEAR` และ `LDD_LANDUSE_ASSET` ที่ตั้งจริงบนระบบ deployed (ดูแค่ค่าเริ่มต้นในโค้ด)
 - หน้าเว็บที่ deploy แล้วแสดงเครดิตของแต่ละชุดครบหรือไม่ (ดูแค่โค้ด `AboutModal.js`, `Landing.js`, `legalContent.js`)
 - ไฟล์ทดสอบ (`tests/`, `*.test.js`) ไม่ได้รวมในการค้น
-- ช่อง `opened_by_human` ใน `c20-sources.csv` ยังว่าง รอชยากรเปิดตรวจเอง
+- ช่อง `opened_by_human` ใน `c20-sources.csv`: ชยากรเปิดตรวจแล้ว เติม yes ครบ (S01–S20 ที่ `0689d47` · S21–S35 ที่ `034b177`)
 
 ## รอบ 2 (2 ธ.ค. 2569) · ข้อสังเกตจากข้อความในสัญญา (ไม่ใช่ข้อสรุปเชิงกฎหมาย)
-`opened_by_human` ของ S01–S20 **เติม yes แล้วตั้งแต่ commit `0689d47`** (tag C20 · ยืนยันด้วย `git show`) · แถวใหม่ S21–S35 ยังว่าง รอผู้ใช้เปิดเอง
+`opened_by_human` ของ S01–S20 **เติม yes แล้วตั้งแต่ commit `0689d47`** (tag C20 · ยืนยันด้วย `git show`) · แถวใหม่ S21–S35 ผู้ใช้เปิดตรวจแล้ว เติม yes ตั้งแต่ commit `034b177` (tag C20-2)
 
 วิธี: agy ดาวน์โหลดหน้าเว็บ/PDF และคัดข้อความ · Claude ตรวจทุกข้อความกับไฟล์ที่บันทึก (แปลง HTML/PDF เป็นข้อความแล้วค้น) · ข้อความที่ agy จัดรูปใหม่ (ใส่ `:` หรือ `|`) ใช้ข้อความตรงจากหน้าแทน · ไฟล์ต้นทางเก็บที่ `<gis-w5-work>\r2\c20-research\` (ไม่ commit) sha256:
 `copernicus_sentinel_legal_notice.pdf` fa2955ff… · `carto_basemaps_terms.html` 20a7d094… · `esri_ma_full.pdf` 56b6c997… · `bgci_terms_and_conditions.html` a5cb8049… · `fao_gaul_license.pdf` f323939c… · `gadm_license.html` 6f3197ff… · `cc_by_30_igo_legalcode.html` 2eb57684… · `ldd_policy_1.html` 7809a52f… · `ldd_catalog_ldd_21_01_api.json` 75ffa4ab… · `ldd_tswc_index_lu.html` 6ef82671… · `kongvut_license_33672ee.txt` dd34a629…

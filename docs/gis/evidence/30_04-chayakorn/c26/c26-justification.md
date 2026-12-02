@@ -26,4 +26,4 @@
 - แหล่งวิธีวิทยา: M01–M03 ตีพิมพ์ก่อน 2021 จึงประกบด้วยงานปี 2021+ ที่ใช้วิธีเดียวกัน 2 เรื่อง: M04 (2022, diverse case อ้าง Seawright & Gerring ตรง ๆ) และ M05 (2026, purposive maximum variation ซึ่งตรงกับ maximum variation cases ของ M03) · ไม่พบงานปี 2021+ ด้านภูมิสารสนเทศที่ระบุตรง ๆ ว่าใช้ "extreme case" เลือกพื้นที่ (คำค้นและที่ค้นอยู่ใน `c26-search-log.md`)
 - M01/M02 อ่านจากฉบับต้นฉบับขยาย (extended manuscript) ที่อยู่บนเว็บไซต์บุคคลที่สาม ไม่ใช่ฉบับวารสาร (ติด paywall) เลขหน้าจึงเป็นหน้าของ PDF ต้นฉบับ · M03 อ่านจาก arXiv preprint และใช้เลขหน้าของ preprint
 - ประโยคยกทุกแถวตรวจซ้ำโดย Claude ด้วย pypdf กับไฟล์ PDF ที่ดาวน์โหลด (sha256 ตรงกับที่บันทึก) · ค้นและดาวน์โหลดโดย agy · PDF ไม่ commit (เก็บที่ `<gis-w5-work>\r2\c26-research\`)
-- CSV ใช้ BOM + CRLF แบบเดียวกับ `c19-sources.csv` เพื่อเปิดใน Excel ได้ · `opened_by_human` เว้นว่างรอผู้ใช้เปิดเอง
+- CSV ใช้ BOM + CRLF แบบเดียวกับ `c19-sources.csv` เพื่อเปิดใน Excel ได้ · `opened_by_human` ผู้ใช้เปิดตรวจแล้ว เติม yes ครบ M01–M05 ตั้งแต่ `ab70572` (tag C26)
