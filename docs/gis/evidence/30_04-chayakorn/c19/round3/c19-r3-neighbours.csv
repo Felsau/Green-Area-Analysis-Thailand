@@ -1,0 +1,78 @@
+province,n_neighbours_tol,n_neighbours_intersects,neighbours_tol
+Amnat Charoen,3,3,Mukdahan;Ubon Ratchathani;Yasothon
+Ang Thong,4,4,Lop Buri;Phra Nakhon Si Ayutthaya;Sing Buri;Suphan Buri
+Bangkok Metropolis,6,6,Chachoengsao;Nakhon Pathom;Nonthaburi;Pathum Thani;Samut Prakan;Samut Sakhon
+Bueng Kan,3,3,Nakhon Phanom;Nong Khai;Sakon Nakhon
+Buri Ram,5,5,Khon Kaen;Maha Sarakham;Nakhon Ratchasima;Sa Kaeo;Surin
+Chachoengsao,8,7,Bangkok Metropolis;Chanthaburi;Chon Buri;Nakhon Nayok;Pathum Thani;Prachin Buri;Sa Kaeo;Samut Prakan
+Chai Nat,4,4,Nakhon Sawan;Sing Buri;Suphan Buri;Uthai Thani
+Chaiyaphum,4,4,Khon Kaen;Lop Buri;Nakhon Ratchasima;Phetchabun
+Chanthaburi,5,5,Chachoengsao;Chon Buri;Rayong;Sa Kaeo;Trat
+Chiang Mai,5,5,Chiang Rai;Lampang;Lamphun;Mae Hong Son;Tak
+Chiang Rai,3,3,Chiang Mai;Lampang;Phayao
+Chon Buri,3,3,Chachoengsao;Chanthaburi;Rayong
+Chumphon,3,3,Prachuap Khiri Khan;Ranong;Surat Thani
+Kalasin,6,6,Khon Kaen;Maha Sarakham;Mukdahan;Roi Et;Sakon Nakhon;Udon Thani
+Kamphaeng Phet,5,5,Nakhon Sawan;Phichit;Phitsanulok;Sukhothai;Tak
+Kanchanaburi,5,5,Nakhon Pathom;Ratchaburi;Suphan Buri;Tak;Uthai Thani
+Khon Kaen,9,9,Buri Ram;Chaiyaphum;Kalasin;Loei;Maha Sarakham;Nakhon Ratchasima;Nong Bua Lam Phu;Phetchabun;Udon Thani
+Krabi,4,4,Nakhon Si Thammarat;Phangnga;Surat Thani;Trang
+Lampang,7,7,Chiang Mai;Chiang Rai;Lamphun;Phayao;Phrae;Sukhothai;Tak
+Lamphun,3,3,Chiang Mai;Lampang;Tak
+Loei,6,6,Khon Kaen;Nong Bua Lam Phu;Nong Khai;Phetchabun;Phitsanulok;Udon Thani
+Lop Buri,8,8,Ang Thong;Chaiyaphum;Nakhon Ratchasima;Nakhon Sawan;Phetchabun;Phra Nakhon Si Ayutthaya;Saraburi;Sing Buri
+Mae Hong Son,2,2,Chiang Mai;Tak
+Maha Sarakham,5,5,Buri Ram;Kalasin;Khon Kaen;Roi Et;Surin
+Mukdahan,6,6,Amnat Charoen;Kalasin;Nakhon Phanom;Roi Et;Sakon Nakhon;Yasothon
+Nakhon Nayok,5,5,Chachoengsao;Nakhon Ratchasima;Pathum Thani;Prachin Buri;Saraburi
+Nakhon Pathom,7,7,Bangkok Metropolis;Kanchanaburi;Nonthaburi;Phra Nakhon Si Ayutthaya;Ratchaburi;Samut Sakhon;Suphan Buri
+Nakhon Phanom,3,3,Bueng Kan;Mukdahan;Sakon Nakhon
+Nakhon Ratchasima,8,8,Buri Ram;Chaiyaphum;Khon Kaen;Lop Buri;Nakhon Nayok;Prachin Buri;Sa Kaeo;Saraburi
+Nakhon Sawan,8,8,Chai Nat;Kamphaeng Phet;Lop Buri;Phetchabun;Phichit;Sing Buri;Tak;Uthai Thani
+Nakhon Si Thammarat,5,5,Krabi;Phatthalung;Songkhla;Surat Thani;Trang
+Nan,3,3,Phayao;Phrae;Uttaradit
+Narathiwat,2,2,Pattani;Yala
+Nong Bua Lam Phu,3,3,Khon Kaen;Loei;Udon Thani
+Nong Khai,4,4,Bueng Kan;Loei;Sakon Nakhon;Udon Thani
+Nonthaburi,4,4,Bangkok Metropolis;Nakhon Pathom;Pathum Thani;Phra Nakhon Si Ayutthaya
+Pathum Thani,6,5,Bangkok Metropolis;Chachoengsao;Nakhon Nayok;Nonthaburi;Phra Nakhon Si Ayutthaya;Saraburi
+Pattani,3,3,Narathiwat;Songkhla;Yala
+Phangnga,3,3,Krabi;Ranong;Surat Thani
+Phatthalung,4,4,Nakhon Si Thammarat;Satun;Songkhla;Trang
+Phayao,4,4,Chiang Rai;Lampang;Nan;Phrae
+Phetchabun,7,7,Chaiyaphum;Khon Kaen;Loei;Lop Buri;Nakhon Sawan;Phichit;Phitsanulok
+Phetchaburi,3,3,Prachuap Khiri Khan;Ratchaburi;Samut Songkhram
+Phichit,4,4,Kamphaeng Phet;Nakhon Sawan;Phetchabun;Phitsanulok
+Phitsanulok,6,6,Kamphaeng Phet;Loei;Phetchabun;Phichit;Sukhothai;Uttaradit
+Phra Nakhon Si Ayutthaya,7,7,Ang Thong;Lop Buri;Nakhon Pathom;Nonthaburi;Pathum Thani;Saraburi;Suphan Buri
+Phrae,5,5,Lampang;Nan;Phayao;Sukhothai;Uttaradit
+Phuket,0,0,
+Prachin Buri,4,4,Chachoengsao;Nakhon Nayok;Nakhon Ratchasima;Sa Kaeo
+Prachuap Khiri Khan,2,2,Chumphon;Phetchaburi
+Ranong,3,3,Chumphon;Phangnga;Surat Thani
+Ratchaburi,5,5,Kanchanaburi;Nakhon Pathom;Phetchaburi;Samut Sakhon;Samut Songkhram
+Rayong,2,2,Chanthaburi;Chon Buri
+Roi Et,6,6,Kalasin;Maha Sarakham;Mukdahan;Si Sa Ket;Surin;Yasothon
+Sa Kaeo,5,5,Buri Ram;Chachoengsao;Chanthaburi;Nakhon Ratchasima;Prachin Buri
+Sakon Nakhon,6,6,Bueng Kan;Kalasin;Mukdahan;Nakhon Phanom;Nong Khai;Udon Thani
+Samut Prakan,2,2,Bangkok Metropolis;Chachoengsao
+Samut Sakhon,4,4,Bangkok Metropolis;Nakhon Pathom;Ratchaburi;Samut Songkhram
+Samut Songkhram,3,3,Phetchaburi;Ratchaburi;Samut Sakhon
+Saraburi,5,5,Lop Buri;Nakhon Nayok;Nakhon Ratchasima;Pathum Thani;Phra Nakhon Si Ayutthaya
+Satun,3,3,Phatthalung;Songkhla;Trang
+Si Sa Ket,4,4,Roi Et;Surin;Ubon Ratchathani;Yasothon
+Sing Buri,5,5,Ang Thong;Chai Nat;Lop Buri;Nakhon Sawan;Suphan Buri
+Songkhla,5,5,Nakhon Si Thammarat;Pattani;Phatthalung;Satun;Yala
+Sukhothai,6,6,Kamphaeng Phet;Lampang;Phitsanulok;Phrae;Tak;Uttaradit
+Suphan Buri,7,7,Ang Thong;Chai Nat;Kanchanaburi;Nakhon Pathom;Phra Nakhon Si Ayutthaya;Sing Buri;Uthai Thani
+Surat Thani,5,5,Chumphon;Krabi;Nakhon Si Thammarat;Phangnga;Ranong
+Surin,4,4,Buri Ram;Maha Sarakham;Roi Et;Si Sa Ket
+Tak,9,9,Chiang Mai;Kamphaeng Phet;Kanchanaburi;Lampang;Lamphun;Mae Hong Son;Nakhon Sawan;Sukhothai;Uthai Thani
+Trang,4,4,Krabi;Nakhon Si Thammarat;Phatthalung;Satun
+Trat,1,1,Chanthaburi
+Ubon Ratchathani,3,3,Amnat Charoen;Si Sa Ket;Yasothon
+Udon Thani,6,6,Kalasin;Khon Kaen;Loei;Nong Bua Lam Phu;Nong Khai;Sakon Nakhon
+Uthai Thani,5,5,Chai Nat;Kanchanaburi;Nakhon Sawan;Suphan Buri;Tak
+Uttaradit,4,4,Nan;Phitsanulok;Phrae;Sukhothai
+Yala,3,3,Narathiwat;Pattani;Songkhla
+Yasothon,5,5,Amnat Charoen;Mukdahan;Roi Et;Si Sa Ket;Ubon Ratchathani

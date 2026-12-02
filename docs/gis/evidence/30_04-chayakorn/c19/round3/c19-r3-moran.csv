@@ -1,0 +1,17 @@
+subset,phuket,n,variable,pair,moran_I,expected_I,z_normal,p_normal,p_permutation_9999
+all,phuket_left_out,76,LST,,0.5489,-0.0133,7.319,2.5e-13,0.0001
+all,phuket_left_out,76,residual,a,0.5613,-0.0133,7.481,7.4e-14,0.0001
+all,phuket_left_out,76,residual,b,0.5309,-0.0133,7.085,1.39e-12,0.0001
+all,phuket_left_out,76,residual,c,0.5286,-0.0133,7.055,1.73e-12,0.0001
+all,phuket_linked_to_Phangnga,77,LST,,0.5426,-0.0132,7.197,6.17e-13,0.0001
+all,phuket_linked_to_Phangnga,77,residual,a,0.5632,-0.0132,7.463,8.47e-14,0.0001
+all,phuket_linked_to_Phangnga,77,residual,b,0.5370,-0.0132,7.123,1.05e-12,0.0001
+all,phuket_linked_to_Phangnga,77,residual,c,0.5276,-0.0132,7.002,2.52e-12,0.0001
+without_bangkok,phuket_left_out,75,LST,,0.5263,-0.0135,6.873,6.28e-12,0.0001
+without_bangkok,phuket_left_out,75,residual,a,0.5551,-0.0135,7.240,4.49e-13,0.0001
+without_bangkok,phuket_left_out,75,residual,b,0.5333,-0.0135,6.963,3.34e-12,0.0001
+without_bangkok,phuket_left_out,75,residual,c,0.5192,-0.0135,6.783,1.18e-11,0.0001
+without_bangkok,phuket_linked_to_Phangnga,76,LST,,0.5195,-0.0133,6.752,1.46e-11,0.0001
+without_bangkok,phuket_linked_to_Phangnga,76,residual,a,0.5546,-0.0133,7.197,6.18e-13,0.0001
+without_bangkok,phuket_linked_to_Phangnga,76,residual,b,0.5387,-0.0133,6.996,2.64e-12,0.0001
+without_bangkok,phuket_linked_to_Phangnga,76,residual,c,0.5181,-0.0133,6.734,1.65e-11,0.0001

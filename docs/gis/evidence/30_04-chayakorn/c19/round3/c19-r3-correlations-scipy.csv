@@ -1,0 +1,7 @@
+pair,subset,n,spearman_rho_scipy,spearman_p_scipy,spearman_rho_r2,spearman_p_r2,pearson_r_scipy,pearson_p_scipy,pearson_r_r2,pearson_p_r2,all_equal_at_r2_precision
+a,all,77,0.0928,0.422,0.0928,0.422,0.2472,0.0302,0.2472,0.0302,True
+b,all,77,-0.2484,0.0294,-0.2484,0.0294,-0.3462,0.00204,-0.3462,0.00204,True
+c,all,77,-0.7938,7.33e-18,-0.7938,7.33e-18,-0.7447,8.2e-15,-0.7447,8.2e-15,True
+a,without_bangkok,76,0.0565,0.628,0.0565,0.628,0.1812,0.117,0.1812,0.117,True
+b,without_bangkok,76,-0.2184,0.0581,-0.2184,0.0581,-0.2922,0.0104,-0.2922,0.0104,True
+c,without_bangkok,76,-0.7882,2.91e-17,-0.7882,2.91e-17,-0.7385,2.67e-14,-0.7385,2.67e-14,True
