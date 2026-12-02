@@ -1,0 +1,44 @@
+== repo <green-area-c17> remote: https://github.com/Felsau/Green-Area-Analysis-Thailand
+$ git -C <green-area-c17> fetch --all
+From https://github.com/Felsau/Green-Area-Analysis-Thailand
+   0689d47..790c18d  30_04-chayakorn -> origin/30_04-chayakorn
+ * [new tag]         C19             -> C19
+ * [new tag]         C21             -> C21
+ * [new tag]         C23             -> C23
+exit 0
+$ git -C <green-area-c17> log --all --oneline -S '10723900'
+4b15d75 2026-12-01 Chayakorn05 docs(gis): add C19 list 4 and round 2 analysis
+cd6484b 2026-11-29 Chayakorn05 docs(gis): add C19 /ndvi population for the 77 provinces and the population lists
+$ git -C <green-area-c17> log --all --oneline -S '10,723,900'
+0689d47 2026-11-30 Chayakorn05 docs(gis): add C20 data source and license evidence table
+$ git -C <green-area-c17> log --all --oneline -S '2651700'
+4b15d75 2026-12-01 Chayakorn05 docs(gis): add C19 list 4 and round 2 analysis
+cd6484b 2026-11-29 Chayakorn05 docs(gis): add C19 /ndvi population for the 77 provinces and the population lists
+8375c1f 2026-11-24 Chayakorn05 docs(gis): add C7 LDD province boundaries built from 77 packages
+cfb3c5d 2026-11-07 Chayakorn05 feat(gis): validate LDD parcels against the producer's province outline
+$ git -C <green-area-c17> log --all --oneline -S '2,651,700'
+$ git -C <green-area-c17> log --all --oneline -S '185300'
+4b15d75 2026-12-01 Chayakorn05 docs(gis): add C19 list 4 and round 2 analysis
+cd6484b 2026-11-29 Chayakorn05 docs(gis): add C19 /ndvi population for the 77 provinces and the population lists
+$ git -C <green-area-c17> log --all --oneline -S '185,300'
+== repo <green-area-w5> remote: https://github.com/Felsau/Green-Area-Analysis-Thailand.git
+$ git -C <green-area-w5> fetch --all
+From https://github.com/Felsau/Green-Area-Analysis-Thailand
+ * [new branch]      30_04-chayakorn-c22 -> origin/30_04-chayakorn-c22
+ * [new tag]         C22                 -> C22
+exit 0
+$ git -C <green-area-w5> log --all --oneline -S '10723900'
+4b15d75 2026-12-01 Chayakorn05 docs(gis): add C19 list 4 and round 2 analysis
+cd6484b 2026-11-29 Chayakorn05 docs(gis): add C19 /ndvi population for the 77 provinces and the population lists
+$ git -C <green-area-w5> log --all --oneline -S '10,723,900'
+0689d47 2026-11-30 Chayakorn05 docs(gis): add C20 data source and license evidence table
+$ git -C <green-area-w5> log --all --oneline -S '2651700'
+4b15d75 2026-12-01 Chayakorn05 docs(gis): add C19 list 4 and round 2 analysis
+cd6484b 2026-11-29 Chayakorn05 docs(gis): add C19 /ndvi population for the 77 provinces and the population lists
+8375c1f 2026-11-24 Chayakorn05 docs(gis): add C7 LDD province boundaries built from 77 packages
+cfb3c5d 2026-11-07 Chayakorn05 feat(gis): validate LDD parcels against the producer's province outline
+$ git -C <green-area-w5> log --all --oneline -S '2,651,700'
+$ git -C <green-area-w5> log --all --oneline -S '185300'
+4b15d75 2026-12-01 Chayakorn05 docs(gis): add C19 list 4 and round 2 analysis
+cd6484b 2026-11-29 Chayakorn05 docs(gis): add C19 /ndvi population for the 77 provinces and the population lists
+$ git -C <green-area-w5> log --all --oneline -S '185,300'
