@@ -8,7 +8,7 @@ DO $t$ DECLARE a uuid:=current_setting('t.actor')::uuid; w uuid:=current_setting
  sha0 text:=repeat('0',63)||'1'; sha1 text:=repeat('1',63)||'1'; sha2 text:=repeat('1',63)||'2'; sha3 text:=repeat('1',63)||'3';
  sha4 text:=repeat('1',63)||'4'; sha5 text:=repeat('1',63)||'5'; sha6 text:=repeat('1',63)||'6'; sha7 text:=repeat('1',63)||'7';
  sha8 text:=repeat('2',63)||'1'; sha9 text:=repeat('2',63)||'2'; sha10 text:=repeat('3',63)||'1'; sha11 text:=repeat('1',63)||'8';
- up jsonb; job jsonb; rep jsonb; r jsonb; st jsonb; bad jsonb; ok boolean; role_name text;
+ up jsonb; job jsonb; rep jsonb; r jsonb; st jsonb; bad jsonb; ok boolean; role_name text; nonoff uuid;
 BEGIN
  -- Helper inline logic builds valid 054/050-compliant synthetic LDD reports.
  -- 1. Standalone upload without set_part behaves as before.
@@ -162,6 +162,11 @@ BEGIN
  st:=gis.ldd_set_outside(ds1);
  IF (st->>'parts')::int<>3 OR st->'set_parts'<>'["part-a","part-b","part-c"]'::jsonb OR (st->>'flagged')::boolean IS NOT false THEN RAISE EXCEPTION 'T_OUTSIDE_PROVINCE_IGNORED %',st; END IF;
  IF gis.publication_validation(ed_a) IS NULL OR gis.publication_validation(ed_b3) IS NULL THEN RAISE EXCEPTION 'T_OUTSIDE_PROVINCE_BLOCKED_PUB'; END IF;
+ -- A counted part of an unflagged set can be prepared, and its prepare packet carries set_part so the
+ -- native re-assessment also defers the per-file outside-area share.
+ PERFORM gis.ldd_prepare_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_a,'expected_dataset_revision',(SELECT revision FROM gis.datasets WHERE id=ds1),'expected_input_revision',1,'input_hash',(SELECT input_hash FROM gis.editions WHERE id=ed_a),'province',p,'data_year',2013));
+ r:=gis.ldd_prepare_packet((SELECT q.job_id FROM gis.ldd_prepare_requests q WHERE q.edition_id=ed_a ORDER BY q.job_id LIMIT 1));
+ IF r->'validation'->>'set_part' IS DISTINCT FROM 'part-a' THEN RAISE EXCEPTION 'T_PREPARE_PACKET_SET_PART %',r; END IF;
 
  -- 3. Set whose combined share > 1% is flagged and blocks publication_validation and prepare.
  ds2:=(gis.command(a,gen_random_uuid(),'create_dataset',jsonb_build_object('province',p,'data_year',2014,'month',0,'kind','ldd_shapefile','purpose','landuse','title','t055-set-flag'),false)->'body'->>'id')::uuid;
@@ -210,7 +215,10 @@ BEGIN
  IF gis.publication_validation(ed_m1) IS NOT NULL THEN RAISE EXCEPTION 'T_NO_AUDIT_PUB'; END IF;
 
  -- 5. public.gis_ldd_set_status authorization, dataset kind check, ACLs, and T1 owner/search_path invariants.
- ok:=false; BEGIN PERFORM public.gis_ldd_set_status(w,ds1); EXCEPTION WHEN insufficient_privilege THEN ok:=true; END;
+ -- t.worker is only 'not an officer' and may be the synthetic admin, so pick a profile that is neither.
+ SELECT id INTO nonoff FROM public.profiles WHERE id NOT IN (SELECT user_id FROM gis.officers) AND role IS DISTINCT FROM 'admin' ORDER BY id LIMIT 1;
+ IF nonoff IS NULL THEN RAISE EXCEPTION 'T_NON_OFFICER_PROFILE_REQUIRED'; END IF;
+ ok:=false; BEGIN PERFORM public.gis_ldd_set_status(nonoff,ds1); EXCEPTION WHEN insufficient_privilege THEN ok:=true; END;
  IF NOT ok THEN RAISE EXCEPTION 'T_STATUS_NON_OFFICER'; END IF;
  ok:=false; BEGIN PERFORM public.gis_ldd_set_status(a,gen_random_uuid()); EXCEPTION WHEN raise_exception THEN ok:=SQLERRM='GIS_NOT_FOUND'; END;
  IF NOT ok THEN RAISE EXCEPTION 'T_STATUS_NOT_FOUND'; END IF;
@@ -225,7 +233,9 @@ BEGIN
    OR has_function_privilege(role_name,'gis.u055_previous_queue_protocol_kind(text,jsonb,text)','EXECUTE')
    OR has_function_privilege(role_name,'gis.ldd_set_outside(uuid)','EXECUTE')
    OR has_function_privilege(role_name,'gis.publication_validation(uuid)','EXECUTE')
-   OR has_function_privilege(role_name,'gis.u055_previous_publication_validation(uuid)','EXECUTE') THEN
+   OR has_function_privilege(role_name,'gis.u055_previous_publication_validation(uuid)','EXECUTE')
+   OR has_function_privilege(role_name,'gis.ldd_prepare_packet(uuid)','EXECUTE')
+   OR has_function_privilege(role_name,'gis.u055_previous_ldd_prepare_packet(uuid)','EXECUTE') THEN
    RAISE EXCEPTION 'T_PRIVATE_REACHABLE_BY %',role_name; END IF;
  END LOOP;
  IF NOT has_function_privilege('service_role','public.gis_ldd_set_status(uuid,uuid)','EXECUTE') THEN
