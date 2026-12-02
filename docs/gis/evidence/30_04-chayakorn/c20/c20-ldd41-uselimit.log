@@ -1,0 +1,44 @@
+C20 (2 Dec 2569): 41 ldd-package outlines in green-area-backend/gis_worker/province_boundaries_ldd.json at 41ed1af (<green-area-c17>) matched to <gis-w4-ldd>/ldd-77 by package_sha256 and shp_sha256; useLimit read from the same layer's .shp.xml
+province|package_file|layer|shp_sha_match|useLimit
+Bangkok Metropolis|Landuse_Bangkok_2566_.zip|กรุงเทพ_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Chachoengsao|ฉะเชิงเทรา2567_ปีล่าสุด.zip|ฉะเชิงเทรา_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Chai Nat|ชัยนาท2567_ปีล่าสุด.zip|ชัยนาท_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Chanthaburi|จันทบุรี2568.zip|จันทบุรี_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Chiang Mai|เชียงใหม่2567_ปีล่าสุด.zip|เชียงใหม่_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Chiang Rai|เชียงราย2563-2564- ปีล่าสุด.zip|prov_เชียงราย.shp|yes|<no useLimit>
+Chon Buri|ชลบุรี2567.zip|ชลบุรี_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Kamphaeng Phet|กำแพงเพชร2567.zip|กำแพงเพชร_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Kanchanaburi|กาญจนบุรี2568.zip|กาญจนบุรี_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Lampang|ลำปาง2564_ปีล่าสุด.zip|prov_ลำปาง.shp|yes|<no useLimit>
+Lamphun|ลำพูน2564_ ปีล่าสุด.zip|prov_ลำพูน.shp|yes|<no useLimit>
+Mae Hong Son|แม่ฮ่องสอน2564 _ ปีล่าสุด.zip|prov_แม่ฮ่องสอน.shp|yes|<no useLimit>
+Nakhon Nayok|นครนายก2568.zip|นครนายก_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Nakhon Pathom|นครปฐม2567_ปีล่าสุด.zip|นครปฐม_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Nakhon Sawan|นครสวรรค์2564- ปีล่าสุด.zip|prov_นครสวรรค์.shp|yes|<no useLimit>
+Nan|น่าน2567_ปีล่าสุด.zip|น่าน_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Nonthaburi|นนทบุรี2567.zip|นนทบุรี_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Pathum Thani|ปทุมธานี2568.zip|ปทุมธานี_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Phayao|พะเยา2567_ปีล่าสุด.zip|พะเยา_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Phetchabun|เพชรบูรณ์2564_ปีล่าสุด.zip|prov_เพชรบูรณ์.shp|yes|<no useLimit>
+Phetchaburi|เพชรบุรี2568.zip|เพชรบุรี_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Phichit|พิจิตร2564_ปีล่าสุด.zip|prov_พิจิตร.shp|yes|<no useLimit>
+Phitsanulok|พิษณุโลก2564_ ปีล่าสุด.zip|prov_พิษณุโลก.shp|yes|<no useLimit>
+Phra Nakhon Si Ayutthaya|พระนครศรีอยุธยา2568.zip|พระนครศรีอยุธยา_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Phrae|แพร่2564_ ปีล่าสุด.zip|prov_แพร่.shp|yes|<no useLimit>
+Prachin Buri|ปราจีนบุรี2568.zip|ปราจีนบุรี_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Prachuap Khiri Khan|ประจวบคีรีขันธ์2568.zip|ประจวบคีรีขันธ์_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Ratchaburi|ราชบุรี2568.zip|ราชบุรี_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Rayong|ระยอง2567.zip|ระยอง_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Sa Kaeo|สระแก้ว2568.zip|สระแก้ว_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Samut Prakan|สมุทรปราการ2567.zip|สมุทรปราการ_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Samut Sakhon|สมุทรสาคร2567.zip|สมุทรสาคร_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Samut Songkhram|สมุทรสงคราม2568.zip|สมุทรสงคราม_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Saraburi|สระบุรี2568.zip|สระบุรี_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Sing Buri|Landuse_Sing Buri_2566_ปีล่าสุด.zip|prov_สิงบุรี.shp|yes|<no useLimit>
+Sukhothai|สุโขทัย2564- ปีล่าสุด.zip|prov_สุโขทัย.shp|yes|<no useLimit>
+Suphan Buri|สุพรรณบุรี2568.zip|สุพรรณบุรี_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Tak|ตาก2564- ปีล่าสุด.zip|prov_ตาก.shp|yes|<no useLimit>
+Trat|ตราด2568.zip|ตราด_Pro.shp|yes|สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All Rights Reserved by Department of Provincial Administration (DOPA)
+Uthai Thani|อุทัยธานี2564_ ปีล่าสุด.zip|prov_อุทัยธานี.shp|yes|<no useLimit>
+Uttaradit|อุตรดิตถ์2564_ ปีล่าสุด.zip|prov_อุตรดิตถ์.shp|yes|<no useLimit>
+SUMMARY {'สงวนลิขสิทธิ์ โดยกรมการปกครอง กระทรวงมหาดไทย Copyright © All': 27, '<no useLimit>': 14}
