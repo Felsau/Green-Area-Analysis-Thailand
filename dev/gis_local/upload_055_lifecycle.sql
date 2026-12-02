@@ -164,8 +164,14 @@ BEGIN
  IF gis.publication_validation(ed_a) IS NULL OR gis.publication_validation(ed_b3) IS NULL THEN RAISE EXCEPTION 'T_OUTSIDE_PROVINCE_BLOCKED_PUB'; END IF;
  -- A counted part of an unflagged set can be prepared, and its prepare packet carries set_part so the
  -- native re-assessment also defers the per-file outside-area share.
- PERFORM gis.ldd_prepare_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_a,'expected_dataset_revision',(SELECT revision FROM gis.datasets WHERE id=ds1),'expected_input_revision',1,'input_hash',(SELECT input_hash FROM gis.editions WHERE id=ed_a),'province',p,'data_year',2013));
- r:=gis.ldd_prepare_packet((SELECT q.job_id FROM gis.ldd_prepare_requests q WHERE q.edition_id=ed_a ORDER BY q.job_id LIMIT 1));
+ -- The prepare job is rolled back in a subtransaction: the deferred catalog trigger would otherwise see the
+ -- edition's earlier validating->validated change from this same transaction.
+ BEGIN
+  PERFORM gis.ldd_prepare_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_a,'expected_dataset_revision',(SELECT revision FROM gis.datasets WHERE id=ds1),'expected_input_revision',1,'input_hash',(SELECT input_hash FROM gis.editions WHERE id=ed_a),'province',p,'data_year',2013));
+  r:=gis.ldd_prepare_packet((SELECT q.job_id FROM gis.ldd_prepare_requests q WHERE q.edition_id=ed_a ORDER BY q.job_id LIMIT 1));
+  RAISE EXCEPTION 'T_PREPARE_ROLLBACK';
+ EXCEPTION WHEN raise_exception THEN IF SQLERRM<>'T_PREPARE_ROLLBACK' THEN RAISE; END IF;
+ END;
  IF r->'validation'->>'set_part' IS DISTINCT FROM 'part-a' THEN RAISE EXCEPTION 'T_PREPARE_PACKET_SET_PART %',r; END IF;
 
  -- 3. Set whose combined share > 1% is flagged and blocks publication_validation and prepare.
