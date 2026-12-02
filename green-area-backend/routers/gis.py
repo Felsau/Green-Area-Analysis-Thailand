@@ -230,14 +230,22 @@ async def upload_ldd(dataset_id: UUID, request: Request, actor: Actor, service: 
     # Stable, server-generated identity for a retried upload; no client path or
     # arbitrary object name ever enters storage or the native worker.
     upload_id = uuid5(UUID('3ab9bdd7-4f76-42d8-a092-b3bb55154187'), f'{actor}:{dataset_id}:{key}')
-    return service.ldd_command(actor, key, 'upload', {'dataset_id': str(dataset_id), 'expected_revision': query.expected_revision,
+    payload = {'dataset_id': str(dataset_id), 'expected_revision': query.expected_revision,
         'upload_id': str(upload_id), **stored, 'crs': query.crs, 'encoding': query.encoding,
-        'source_label': query.source_label})
+        'source_label': query.source_label}
+    if query.set_part is not None:
+        payload['set_part'] = query.set_part
+    return service.ldd_command(actor, key, 'upload', payload)
 
 
 @router.get('/ldd-uploads/{upload_id}')
 def ldd_upload_metadata(upload_id: UUID, actor: Actor, service: Service):
     return service.ldd_read(actor, upload_id)
+
+
+@router.get('/datasets/{dataset_id}/ldd-set-status')
+def ldd_set_status(dataset_id: UUID, actor: Actor, service: Service):
+    return service.ldd_set_status(actor, dataset_id)
 
 
 @router.post('/datasets/{dataset_id}/geotiff-uploads', status_code=201)

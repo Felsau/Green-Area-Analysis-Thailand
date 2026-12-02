@@ -51,16 +51,16 @@ def make_zip(features, *, schema=None, crs=32647):
         return output.getvalue()
 
 
-def request(raw, crs='EPSG:32647', province=PROVINCE):
+def request(raw, crs='EPSG:32647', province=PROVINCE, **extra):
     return {'upload_id': ID, 'manifest': {'schema_version': 1, 'provider': 'real',
         'sha256': hashlib.sha256(raw).hexdigest(), 'byte_size': len(raw), 'provenance': 'local-ldd-upload-v1',
         'crs': crs, 'data_kind': 'polygon', 'attributes': list(ldd.REQUIRED_FIELDS)},
         'input_hash': 'a' * 64, 'input_revision': 1, 'attempt_number': 1, 'province': province,
-        'data_year': 2025, 'encoding': 'auto'}
+        'data_year': 2025, 'encoding': 'auto', **extra}
 
 
-def run(tmp_path, raw, crs='EPSG:32647', collect=False, province=PROVINCE):
-    req = request(raw, crs, province)
+def run(tmp_path, raw, crs='EPSG:32647', collect=False, province=PROVINCE, **extra):
+    req = request(raw, crs, province, **extra)
     (tmp_path / (req['manifest']['sha256'] + '.zip')).write_bytes(raw)
     return ldd.assess(req, storage_root=tmp_path, collect=collect)
 
@@ -328,6 +328,22 @@ def test_dataset_outside_share_needs_both_share_and_absolute_area(tmp_path, bkk,
     report, details = run(again, raw)
     assert not report['valid'] and report['error_code'] == 'BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED'
     assert details['outcome'] == 'review_required'
+
+
+def test_set_member_defers_dataset_outside_share_check_while_reporting_areas(tmp_path, bkk, monkeypatch):
+    cases = edge_cases(bkk)
+    raw = make_zip([parcel(cases['slightly'])])
+    monkeypatch.setattr(policy, 'DATASET_OUTSIDE_MIN_M2', 0.0)
+    single_dir = tmp_path / 'single'; single_dir.mkdir()
+    single_report, single_details = run(single_dir, raw)
+    assert not single_report['valid'] and single_report['error_code'] == 'BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED'
+    assert single_details['outcome'] == 'review_required'
+
+    part_dir = tmp_path / 'part'; part_dir.mkdir()
+    part_report, part_details = run(part_dir, raw, set_part='pakchong-01')
+    assert part_report['valid'] and part_details['outcome'] == 'accepted_with_warnings'
+    assert 'province_bounds' in part_report['checks'] and 'geometry' in part_report['checks']
+    assert part_report['statistics']['total_area_m2'] > 0 and part_details['boundary']['outside_area_m2'] > 0
 
 
 def test_parcel_accepted_by_the_old_0002_degree_buffer_is_not_newly_rejected(tmp_path, ocha):

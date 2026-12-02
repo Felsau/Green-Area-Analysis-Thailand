@@ -43,6 +43,7 @@
 /green-area-backend/migrations/05[0-2]_*.sql -text
 /green-area-backend/migrations/053_*.sql -text
 /green-area-backend/migrations/054_*.sql -text
+/green-area-backend/migrations/055_*.sql -text
 # Hash-pinned validator assets (ldd_provider pins them; migration 051 pins the boundary one). A line-ending
 # conversion on a Windows checkout would change their bytes and make every LDD validation fail.
 /green-area-backend/gis_worker/ldd_codes.json -text

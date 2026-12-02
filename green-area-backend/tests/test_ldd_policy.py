@@ -253,3 +253,57 @@ def test_policy_codes_fit_the_migration_034_report_pattern():
     for code in policy.FATAL | policy.REVIEW | policy.MINOR:
         assert re.fullmatch(r'[A-Z0-9_]{1,60}', code)
     assert not (policy.FATAL & policy.REVIEW) and not (policy.MINOR & (policy.FATAL | policy.REVIEW))
+
+
+PAKCHONG_TAMBONS = [
+    (177300651, 4494495), (121390889, 280665), (155873096, 2340872), (142707071, 0),
+    (384242879, 4511120), (163584965, 6694), (127341885, 0), (109818830, 0),
+    (107620038, 0), (111229301, 0), (106352700, 0), (221883960, 5169406),
+]
+
+
+def test_set_outside_full_partial_missing_audit_and_c21_pakchong():
+    assert policy.set_outside([]) == (None, False, [])
+    # Full set and partial set (case a): combined share <= 1% passes even if one part > 1%.
+    share, flagged, reasons = policy.set_outside([
+        {'total_area_m2': 1_000_000, 'outside_area_m2': 15_000},
+        {'total_area_m2': 1_000_000, 'outside_area_m2': 0},
+    ])
+    assert share == pytest.approx(0.0075) and not flagged and reasons == []
+    # Combined > 1% AND > 10,000 m2 is flagged; combined > 1% but <= 10,000 m2 stays unflagged.
+    share, flagged, reasons = policy.set_outside([
+        {'total_area_m2': 1_000_000, 'outside_area_m2': 8_000},
+        {'total_area_m2': 1_000_000, 'outside_area_m2': 14_000},
+    ])
+    assert share == pytest.approx(0.011) and flagged and reasons == ['BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED']
+    share, flagged, reasons = policy.set_outside([{'total_area_m2': 50_000, 'outside_area_m2': 5_000}])
+    assert share == pytest.approx(0.1) and not flagged and reasons == []
+    # C21 Pak Chong 12 tambons: 4 individual files exceed 1%, combined set is ~0.8709% (< 1%).
+    assert sum(policy.set_outside([{'total_area_m2': t, 'outside_area_m2': o}])[1] for t, o in PAKCHONG_TAMBONS) == 4
+    share, flagged, reasons = policy.set_outside([
+        {'total_area_m2': t, 'outside_area_m2': o} for t, o in PAKCHONG_TAMBONS
+    ])
+    assert share == pytest.approx(16803252 / 1929346264)
+    assert share < 0.01 and not flagged and reasons == []
+    # Missing audit on any counted part flags SET_AREA_UNKNOWN.
+    _, flagged, reasons = policy.set_outside([
+        {'total_area_m2': 1_000_000, 'outside_area_m2': 0},
+        {'total_area_m2': 500_000, 'outside_area_m2': None},
+    ])
+    assert flagged and reasons == ['SET_AREA_UNKNOWN']
+    _, flagged, reasons = policy.set_outside([
+        {'total_area_m2': 1_000_000, 'outside_area_m2': 20_000},
+        {'total_area_m2': 500_000, 'outside_area_m2': None},
+    ])
+    assert flagged and set(reasons) == {'BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED', 'SET_AREA_UNKNOWN'}
+
+
+def test_set_outside_constants_match_migration_055():
+    from pathlib import Path
+    import re
+    sql = (Path(__file__).resolve().parents[1] / 'migrations/055_gis_ldd_outside_set.sql').read_text(encoding='utf-8')
+    threshold = re.search(r'outside_m2\s*>\s*total_m2\s*\*\s*([0-9.]+)\s+AND\s+outside_m2\s*>\s*([0-9.]+)', sql)
+    summary = re.search(r"'share_max'\s*,\s*([0-9.]+)\s*,\s*'min_m2'\s*,\s*([0-9.]+)", sql)
+    assert threshold is not None and summary is not None
+    assert float(threshold.group(1)) == float(summary.group(1)) == policy.DATASET_OUTSIDE_SHARE_MAX
+    assert float(threshold.group(2)) == float(summary.group(2)) == policy.DATASET_OUTSIDE_MIN_M2

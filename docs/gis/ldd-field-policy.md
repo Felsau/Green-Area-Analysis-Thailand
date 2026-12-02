@@ -91,6 +91,7 @@ Boundary tolerance (`boundary-tolerance-m-v1`), measured in metres in the parcel
 - Not within 225 m, but within boundary + 1000 m and with at most 5 % of the parcel beyond 225 m: review.
 - Anything else: rejected.
 - Across the whole dataset, if the area outside the raw boundary is more than 1 % of the total and more than 1 ha, the dataset needs review. The 1 ha floor stops one small edge parcel from turning a small dataset into Review Required.
+- When a province/year LDD dataset is uploaded as a split set with a `set_part` tag (`^[A-Za-z0-9._-]{1,64}$`), the worker omits the per-file `BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED` check and still records `statistics.total_area_m2` and `audit.boundary.outside_area_m2`. PostgreSQL (`gis.ldd_set_outside`, migration `055`) aggregates the latest validated edition per `set_part` across the dataset and applies the same > 1 % and > 1 ha rule across the set (also flagging `SET_AREA_UNKNOWN` if any counted part omitted `audit`, and `SET_PART_PENDING` if a newer non-`OUTSIDE_PROVINCE` edition exists for a part), gating preparation and publication via `gis.publication_validation`. Uploads without `set_part` keep the per-file rule unchanged.
 
 Repair (`ldd-geometry-repair-v1`):
 

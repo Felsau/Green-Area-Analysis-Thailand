@@ -134,6 +134,8 @@ def test_private_and_worker_rpc_names_are_not_backend_endpoints():
     instance, _, service=runtime()
     with pytest.raises(HTTPException):instance.rpc('gis_worker',{})
     assert service.calls==[]
+    assert instance.rpc('gis_ldd_set_status',{'p_actor':ACTOR,'p_dataset':ACTOR})=={'ok':True}
+    assert service.calls[-1]=='gis_ldd_set_status'
 
 
 # One target proof per GIS read request (docs/gis/w5-ldd-publication-design.md 6.4).

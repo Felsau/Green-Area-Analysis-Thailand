@@ -109,6 +109,10 @@ class FakeRuntime:
             return {'status': 201, 'body': payload['p_payload']}
         if name == 'gis_ldd_read':
             return {'upload_id': payload['p_upload_id'], 'sha256': 'a' * 64, 'lease_token': 'not-a-real-secret'}
+        if name == 'gis_ldd_set_status':
+            return {'parts': 2, 'set_parts': ['p1', 'p2'], 'total_area_m2': 2000000, 'outside_area_m2': 1000,
+                    'share': 0.0005, 'share_max': 0.01, 'min_m2': 10000, 'flagged': False, 'reasons': [],
+                    'worker_id': 'not-a-real-secret'}
         raise AssertionError('unexpected unit RPC')
 
 
@@ -440,3 +444,62 @@ def test_upload_metadata_uses_authorized_rpc_and_sanitizes_hidden_fields(api, ru
     assert response.status_code == 200 and response.json()['upload_id'] == KEY
     assert 'lease_token' not in response.json()
     assert runtime.calls[-1] == ('gis_ldd_read', {'p_actor': ACTOR, 'p_upload_id': KEY})
+
+
+def test_upload_ldd_passes_set_part_only_when_given(api, store, runtime, monkeypatch):
+    async def fake_receive(*_args, **_kwargs):
+        return {'sha256': 'a' * 64, 'byte_size': 10}
+    monkeypatch.setattr(store, 'receive', fake_receive)
+    r1 = upload(api, b'zip-bytes')
+    assert r1.status_code == 201
+    p1 = [p for name, p in runtime.calls if name == 'gis_ldd_command'][-1]['p_payload']
+    assert 'set_part' not in p1
+
+    r2 = api.post(f'/gis/datasets/{DATASET}/ldd-uploads?expected_revision=3&source_label=synthetic-test-source&set_part=Pak_Chong-01.shp',
+        content=b'zip-bytes', headers={'Content-Type': 'application/zip'})
+    assert r2.status_code == 201
+    p2 = [p for name, p in runtime.calls if name == 'gis_ldd_command'][-1]['p_payload']
+    assert p2['set_part'] == 'Pak_Chong-01.shp'
+
+
+@pytest.mark.parametrize('bad_part', ['', 'bad space', '../x', 'a/b', 'x' * 65])
+def test_upload_ldd_rejects_invalid_set_part_before_consuming_stream(api, store, runtime, monkeypatch, bad_part):
+    async def forbidden(*_args, **_kwargs):
+        raise AssertionError('stream consumed with invalid set_part')
+    monkeypatch.setattr(store, 'receive', forbidden)
+    response = api.post(f'/gis/datasets/{DATASET}/ldd-uploads',
+        params={'expected_revision': 3, 'source_label': 'synthetic-test-source', 'set_part': bad_part},
+        content=b'zip-bytes', headers={'Content-Type': 'application/zip'})
+    assert response.status_code == 422 and runtime.calls == []
+
+
+def test_ldd_set_status_endpoint_authorizes_and_sanitizes(api, runtime):
+    response = api.get(f'/gis/datasets/{DATASET}/ldd-set-status')
+    assert response.status_code == 200
+    body = response.json()
+    assert body['parts'] == 2 and body['set_parts'] == ['p1', 'p2'] and body['flagged'] is False
+    assert 'worker_id' not in body
+    assert runtime.calls[-1] == ('gis_ldd_set_status', {'p_actor': ACTOR, 'p_dataset': DATASET})
+
+    api.headers.pop('Authorization')
+    assert api.get(f'/gis/datasets/{DATASET}/ldd-set-status').status_code == 401
+
+
+@pytest.mark.parametrize('code,expected_status', [
+    ('GIS_FORBIDDEN', 403),
+    ('GIS_NOT_FOUND', 404),
+    ('GIS_LDD_DATASET_REQUIRED', 422),
+])
+def test_ldd_set_status_maps_rpc_errors(api, runtime, monkeypatch, code, expected_status):
+    def fail_rpc(name, payload):
+        if name == 'gis_ldd_set_status':
+            raise gis_error(expected_status, code, 'unit error')
+        return FakeRuntime.rpc(runtime, name, payload)
+    monkeypatch.setattr(runtime, 'rpc', fail_rpc)
+    response = api.get(f'/gis/datasets/{DATASET}/ldd-set-status')
+    assert response.status_code == expected_status and response.json()['detail']['code'] == code
+
+
+def test_ldd_set_status_rejects_invalid_dataset_uuid(api, runtime):
+    response = api.get('/gis/datasets/not-a-uuid/ldd-set-status')
+    assert response.status_code == 422 and runtime.calls == []

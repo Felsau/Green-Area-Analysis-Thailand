@@ -11,6 +11,7 @@ Label = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min
 Province = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=120)]
 Reason = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=500)]
 SourceLabel = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=255, pattern=r"^[^\x00-\x1f\x7f]+$")]
+SetPart = Annotated[str, StringConstraints(strict=True, pattern=r"^[A-Za-z0-9._-]{1,64}$")]
 Hash = Annotated[str, StringConstraints(strict=True, pattern=r"^[0-9a-f]{64}$")]
 Revision = Annotated[int, Field(strict=True, ge=1, le=2147483647)]
 Month = Annotated[int, Field(strict=True, ge=0, le=12)]
@@ -184,6 +185,7 @@ class LddUploadQuery(GisInput):
     crs: Literal['EPSG:32647', 'EPSG:32648', 'EPSG:4326'] = 'EPSG:32647'
     encoding: Literal['auto', 'utf-8', 'cp874', 'tis-620'] = 'auto'
     source_label: SourceLabel
+    set_part: SetPart | None = None
 
 
 class GeoTiffUploadQuery(GisInput):

@@ -151,6 +151,9 @@ class GisService:
     def ldd_read(self, actor: str, upload_id: UUID):
         return safe_output(self._rpc("gis_ldd_read", {"p_actor": str(UUID(actor)), "p_upload_id": str(upload_id)}))
 
+    def ldd_set_status(self, actor: str, dataset_id: UUID):
+        return safe_output(self._rpc("gis_ldd_set_status", {"p_actor": str(UUID(actor)), "p_dataset": str(dataset_id)}))
+
     def geotiff_command(self, actor: str, key: UUID, operation: str, payload: dict):
         return self._command('gis_geotiff_command', actor, key, operation, payload)
 

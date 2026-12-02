@@ -150,6 +150,20 @@ def outcome(errors, warnings):
     return 'accepted'
 
 
+def set_outside(parts):
+    """Aggregate validated set-part totals and check the dataset outside-area rule."""
+    total = sum(float(part['total_area_m2']) for part in parts)
+    outside = sum(float(part['outside_area_m2']) for part in parts if part.get('outside_area_m2') is not None)
+    unknown = any(part.get('outside_area_m2') is None for part in parts)
+    share = outside / total if total > 0 else None
+    reasons = []
+    if total > 0 and outside > total * DATASET_OUTSIDE_SHARE_MAX and outside > DATASET_OUTSIDE_MIN_M2:
+        reasons.append('BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED')
+    if unknown:
+        reasons.append('SET_AREA_UNKNOWN')
+    return share, bool(reasons), reasons
+
+
 # ---------------------------------------------------------------- fields
 def resolve_profile(field_names):
     """Return (profile_id, {role: actual_field_name}) or raise PolicyError."""

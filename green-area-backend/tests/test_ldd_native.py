@@ -525,3 +525,23 @@ def test_ldd_native_request_no_paths_or_extra_keys():
     failure = LddWorker(Client()).failure_report(req, 'NATIVE_TIMEOUT')
     assert failure['valid'] is False and failure['error_code'] == 'NATIVE_TIMEOUT'
     assert not {'access_token', 'path', 'url'} & failure.keys()
+
+
+@pytest.mark.parametrize('part', [None, 'amp01', 'Pak_Chong-01.v2', 'x' * 64])
+def test_check_request_accepts_optional_set_part(part):
+    req = request(set_part=part)
+    assert ldd.check_request(req)['set_part'] == part
+
+
+@pytest.mark.parametrize('part', ['', ' ', 'bad space', '../x', 'a/b', 'x' * 65, 123, True, 'a\n'])
+def test_check_request_rejects_invalid_set_part(part):
+    with pytest.raises(ldd.LddError, match='LDD_REQUEST_INVALID'):
+        ldd.check_request(request(set_part=part))
+
+
+def test_ldd_worker_passes_non_null_set_part_only():
+    req = request()
+    worker = LddWorker(Client())
+    assert 'set_part' not in worker.build_native_request({**req, 'set_part': None, 'id': ID})
+    built = worker.build_native_request({**req, 'set_part': 'tambon-01', 'id': ID})
+    assert built['set_part'] == 'tambon-01'

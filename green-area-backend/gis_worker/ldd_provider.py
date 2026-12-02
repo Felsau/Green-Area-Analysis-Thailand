@@ -53,6 +53,7 @@ REQUIRED_FIELDS = ('LUL1_CODE', 'LU_CODE', 'Shape_Area')
 CHECKS = ('source_hash_match', 'archive_safety', 'components', 'crs', 'geometry',
           'attributes', 'encoding', 'ldd_codes', 'province_bounds', 'dataset_association')
 HASH = re.compile(r'^[0-9a-f]{64}$')
+SET_PART = re.compile(r'[A-Za-z0-9._-]{1,64}')
 AUDIT_MAX_SAMPLES, AUDIT_MAX_REPAIRS = 10, 20
 ENCODINGS = ('auto', 'utf-8', 'cp874', 'tis-620')
 
@@ -67,9 +68,13 @@ def require(condition, code):
 
 
 def check_request(value):
-    require(isinstance(value, dict) and set(value) == {
+    base_keys = {
         'upload_id', 'manifest', 'input_hash', 'input_revision', 'attempt_number',
-        'province', 'data_year', 'encoding'}, 'LDD_REQUEST_INVALID')
+        'province', 'data_year', 'encoding'}
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+    if 'set_part' in value:
+        part = value['set_part']
+        require(part is None or (isinstance(part, str) and bool(SET_PART.fullmatch(part))), 'LDD_REQUEST_INVALID')
     try:
         require(str(UUID(value['upload_id'])) == value['upload_id'], 'LDD_REQUEST_INVALID')
     except (ValueError, TypeError, AttributeError):
@@ -603,7 +608,8 @@ def assess(request, *, storage_root=STORAGE_ROOT, collect=False):
         require(stats['feature_count'] == count, 'FEATURE_COUNT_MISMATCH')
         total = stats['total_area_m2']
         outside = details['boundary']['outside_area_m2']
-        if total > 0 and outside > total * policy.DATASET_OUTSIDE_SHARE_MAX and outside > policy.DATASET_OUTSIDE_MIN_M2:
+        # Set members defer the dataset outside-area check to the DB set aggregation (migration 055).
+        if not isinstance(request.get('set_part'), str) and total > 0 and outside > total * policy.DATASET_OUTSIDE_SHARE_MAX and outside > policy.DATASET_OUTSIDE_MIN_M2:
             error('BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED')
         if policy.repair_limit_exceeded(warnings.get('GEOMETRY_REPAIRED', 0), stats['feature_count'], repaired_change, total):
             error('GEOMETRY_REPAIR_LIMIT_REVIEW_REQUIRED')
