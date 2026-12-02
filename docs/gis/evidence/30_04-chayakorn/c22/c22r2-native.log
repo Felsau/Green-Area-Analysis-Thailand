@@ -1,0 +1,35 @@
+C22 round 2 native  2026-12-02 00:39:31  HEAD=41ed1af1202cb95c603e7eb731855f3d896242b3 (+ OCHA_PROVINCE=Narathiwat working-tree edit)
+sha256:870245c8b4fa57163134dcb31551c13f4ababeae6a0aa0979c32e7ef6dc6a72c
+env (from image): GIS_NATIVE_RUNTIME=pinned
+cmd (cwd <green-area-c17>/green-area-backend): docker run --rm -v "$PWD:/src:ro" -w /src gis-native-runtime:c22r2 sh -c 'pip install --quiet --no-cache-dir pytest && python -m pytest -q -rs -p no:cacheprovider tests/test_ldd_policy_native.py tests/test_ldd_prepare_native.py tests/test_ldd_publication_native.py tests/test_geotiff_native.py tests/test_geotiff_prepare_native.py tests/test_geotiff_publication_native.py tests/test_gis_native_provider.py'
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+........................................................................ [ 33%]
+........................................................................ [ 66%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/rasterio/transform.py:178: 3 warnings
+tests/test_geotiff_native.py: 37 warnings
+tests/test_geotiff_prepare_native.py: 28 warnings
+tests/test_geotiff_publication_native.py: 12 warnings
+  /usr/local/lib/python3.11/site-packages/rasterio/transform.py:178: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    return Affine.translation(west, north) * Affine.scale(xsize, -ysize)
+
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[ndvi_ready-0-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[ndvi_ready-0-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_celsius_ready-20-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_celsius_ready-20-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_kelvin_ready-20-1]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_kelvin_ready-20-1]
+tests/test_geotiff_publication_native.py::test_explicit_matching_month_remains_unverified
+tests/test_geotiff_publication_native.py::test_display_mercator_asymmetric_grid_known_nearest_positions
+tests/test_geotiff_publication_native.py::test_display_mercator_asymmetric_grid_known_nearest_positions
+  /usr/local/lib/python3.11/site-packages/rasterio/transform.py:189: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    return Affine.translation(west, north) * Affine.scale(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+217 passed, 89 warnings in 65.09s (0:01:05)
+exit 0

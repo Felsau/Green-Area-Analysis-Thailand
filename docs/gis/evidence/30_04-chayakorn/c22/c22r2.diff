@@ -1,0 +1,32 @@
+diff --git a/green-area-backend/tests/test_ldd_policy_native.py b/green-area-backend/tests/test_ldd_policy_native.py
+index ce51f3f..f646dee 100644
+--- a/green-area-backend/tests/test_ldd_policy_native.py
++++ b/green-area-backend/tests/test_ldd_policy_native.py
+@@ -32,7 +32,7 @@ from gis_worker import ldd_provider as ldd  # noqa: E402
+ 
+ ID = '11111111-1111-4111-8111-111111111111'
+ PROVINCE = 'Bangkok Metropolis'   # the validator reads the producer's own outline for it (source ldd-package)
+-OCHA_PROVINCE = 'Surat Thani'     # no package outline: assess() reads the OCHA cod-ab outline (source ocha-cod-ab); widest margin of the legacy_edge square to the GADM 0.002 degree limit among the UTM 47 OCHA provinces that pass (C22)
++OCHA_PROVINCE = 'Narathiwat'      # no package outline: assess() reads the OCHA cod-ab outline (source ocha-cod-ab); chosen because its legacy_edge square lies outside the GADM outline but inside the GADM 0.002 degree buffer (margin 86.4 m), so the buffer itself is exercised (C22)
+ TEXT = {'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}
+ 
+ 
+@@ -333,7 +333,8 @@ def test_dataset_outside_share_needs_both_share_and_absolute_area(tmp_path, bkk,
+ def test_parcel_accepted_by_the_old_0002_degree_buffer_is_not_newly_rejected(tmp_path, ocha):
+     # Since migration 054 no province gives both validators the same outline: v2 reads the OCHA (or the
+     # producer's) outline, the frozen pre-v2 validator the GADM one. The edge case is cut against the OCHA
+-    # outline; this province passes because that square also lies within the GADM outline plus 0.002 degree.
++    # outline; in this province that square lies outside the GADM outline but within GADM plus 0.002 degree,
++    # so the legacy validator accepts it only through the buffer.
+     cases = edge_cases(ocha)
+     big = inside_square(ocha, half=400)
+     raw = make_zip([parcel(big), parcel(cases['legacy_edge'])])
+@@ -586,7 +587,7 @@ def test_v1_artifacts_of_existing_fixtures_are_byte_identical():
+ def test_v1_rebuild_keeps_the_frozen_legacy_rules_for_existing_editions(tmp_path, bkk, ocha):
+     # EPSG:4326 with Shape_Area in m2 and a parcel 214 m outside were v1-preparable before. The legacy
+     # rules read the GADM outline; since migration 054 no province keeps it in v2, so the edge case is cut
+-    # against the OCHA outline of a province where that square also lies within GADM plus 0.002 degree.
++    # against the OCHA outline of a province where that square lies outside GADM but within GADM plus 0.002 degree.
+     cases = edge_cases(ocha)
+     for name, raw, crs, province in (
+             ('wgs', wgs84_zip(bkk, 10000.0), 'EPSG:4326', PROVINCE),
