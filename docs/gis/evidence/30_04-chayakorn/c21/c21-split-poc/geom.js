@@ -156,85 +156,110 @@
   }
 
   /**
+   * Prepare lon/lat parts and UTM parts for a GeoJSON Polygon/MultiPolygon feature.
+   */
+  function preparePolygonGeometry(geom, zone, label) {
+    const lonLatToUtm = C21.utm.lonLatToUtm;
+    if (!geom || (geom.type !== 'Polygon' && geom.type !== 'MultiPolygon')) {
+      throw new Error(`Unsupported GeoJSON geometry type for "${label}".`);
+    }
+
+    const rawPolys = geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates;
+    const lonLatParts = [];
+    const utmParts = [];
+
+    let dMinLon = Infinity;
+    let dMinLat = Infinity;
+    let dMaxLon = -Infinity;
+    let dMaxLat = -Infinity;
+
+    let dMinX = Infinity;
+    let dMinY = Infinity;
+    let dMaxX = -Infinity;
+    let dMaxY = -Infinity;
+
+    for (const rings of rawPolys) {
+      if (!rings || rings.length === 0 || rings[0].length < 3) continue;
+      const bbox = computeRingLonLatBbox(rings[0]);
+      if (bbox[0] < dMinLon) dMinLon = bbox[0];
+      if (bbox[1] < dMinLat) dMinLat = bbox[1];
+      if (bbox[2] > dMaxLon) dMaxLon = bbox[2];
+      if (bbox[3] > dMaxLat) dMaxLat = bbox[3];
+
+      lonLatParts.push({
+        bbox,
+        outer: rings[0],
+        holes: rings.slice(1),
+      });
+
+      const utmRings = [];
+      let pMinX = Infinity;
+      let pMinY = Infinity;
+      let pMaxX = -Infinity;
+      let pMaxY = -Infinity;
+
+      for (const ring of rings) {
+        const flat = new Float64Array(ring.length * 2);
+        for (let i = 0; i < ring.length; i++) {
+          const [x, y] = lonLatToUtm(ring[i][0], ring[i][1], zone);
+          flat[i * 2] = x;
+          flat[i * 2 + 1] = y;
+          if (x < pMinX) pMinX = x;
+          if (y < pMinY) pMinY = y;
+          if (x > pMaxX) pMaxX = x;
+          if (y > pMaxY) pMaxY = y;
+        }
+        utmRings.push(flat);
+      }
+
+      if (pMinX < dMinX) dMinX = pMinX;
+      if (pMinY < dMinY) dMinY = pMinY;
+      if (pMaxX > dMaxX) dMaxX = pMaxX;
+      if (pMaxY > dMaxY) dMaxY = pMaxY;
+
+      utmParts.push({
+        bbox: [pMinX, pMinY, pMaxX, pMaxY],
+        rings: utmRings,
+      });
+    }
+
+    return {
+      lonLatBbox: [dMinLon, dMinLat, dMaxLon, dMaxLat],
+      lonLatParts,
+      utmBbox: [dMinX, dMinY, dMaxX, dMaxY],
+      utmParts,
+    };
+  }
+
+  /**
    * Prepare province districts for fast lon/lat point-in-polygon and UTM boundary distance fallback.
    */
   function prepareProvinceDistricts(features, zone) {
-    const lonLatToUtm = C21.utm.lonLatToUtm;
-
     return features.map((feat) => {
       const props = feat.properties || {};
-      const geom = feat.geometry;
-      if (!geom || (geom.type !== 'Polygon' && geom.type !== 'MultiPolygon')) {
-        throw new Error(`Unsupported GeoJSON geometry type for district "${props.name}".`);
-      }
-
-      const rawPolys = geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates;
-      const lonLatParts = [];
-      const utmParts = [];
-
-      let dMinLon = Infinity;
-      let dMinLat = Infinity;
-      let dMaxLon = -Infinity;
-      let dMaxLat = -Infinity;
-
-      let dMinX = Infinity;
-      let dMinY = Infinity;
-      let dMaxX = -Infinity;
-      let dMaxY = -Infinity;
-
-      for (const rings of rawPolys) {
-        if (!rings || rings.length === 0 || rings[0].length < 3) continue;
-        const bbox = computeRingLonLatBbox(rings[0]);
-        if (bbox[0] < dMinLon) dMinLon = bbox[0];
-        if (bbox[1] < dMinLat) dMinLat = bbox[1];
-        if (bbox[2] > dMaxLon) dMaxLon = bbox[2];
-        if (bbox[3] > dMaxLat) dMaxLat = bbox[3];
-
-        lonLatParts.push({
-          bbox,
-          outer: rings[0],
-          holes: rings.slice(1),
-        });
-
-        const utmRings = [];
-        let pMinX = Infinity;
-        let pMinY = Infinity;
-        let pMaxX = -Infinity;
-        let pMaxY = -Infinity;
-
-        for (const ring of rings) {
-          const flat = new Float64Array(ring.length * 2);
-          for (let i = 0; i < ring.length; i++) {
-            const [x, y] = lonLatToUtm(ring[i][0], ring[i][1], zone);
-            flat[i * 2] = x;
-            flat[i * 2 + 1] = y;
-            if (x < pMinX) pMinX = x;
-            if (y < pMinY) pMinY = y;
-            if (x > pMaxX) pMaxX = x;
-            if (y > pMaxY) pMaxY = y;
-          }
-          utmRings.push(flat);
-        }
-
-        if (pMinX < dMinX) dMinX = pMinX;
-        if (pMinY < dMinY) dMinY = pMinY;
-        if (pMaxX > dMaxX) dMaxX = pMaxX;
-        if (pMaxY > dMaxY) dMaxY = pMaxY;
-
-        utmParts.push({
-          bbox: [pMinX, pMinY, pMaxX, pMaxY],
-          rings: utmRings,
-        });
-      }
-
+      const name = String(props.name || '');
       return {
-        name: String(props.name || ''),
+        name,
         nameTh: String(props.name_th || ''),
         province: String(props.province || ''),
-        lonLatBbox: [dMinLon, dMinLat, dMaxLon, dMaxLat],
-        lonLatParts,
-        utmBbox: [dMinX, dMinY, dMaxX, dMaxY],
-        utmParts,
+        ...preparePolygonGeometry(feat.geometry, zone, `district "${name}"`),
+      };
+    });
+  }
+
+  /**
+   * Prepare tambon (sub-district) features for fast lon/lat PIP and UTM boundary distance fallback.
+   */
+  function prepareTambons(features, zone) {
+    return features.map((feat) => {
+      const props = feat.properties || {};
+      const pcode = String(props.adm3_pcode || '');
+      return {
+        district: String(props.district || ''),
+        adm3_pcode: pcode,
+        adm3_name: String(props.adm3_name || ''),
+        adm3_name1: String(props.adm3_name1 || ''),
+        ...preparePolygonGeometry(feat.geometry, zone, `tambon "${pcode}"`),
       };
     });
   }
@@ -346,6 +371,7 @@
   C21.geom = {
     computeShpRecordSurfacePoint,
     prepareProvinceDistricts,
+    prepareTambons,
     findContainingDistrict,
     findNearestDistrictUtm,
   };

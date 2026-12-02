@@ -1,0 +1,12 @@
+$ python -I -B c21_ratio.py <gis-w5-work>/wt-7501cc8 7501cc8 "Nong Bua Lam Phu" <ldd-77 zip> node/NBP 2023 c21-province-ratio.csv   [01:56:21]
+{"province": "Nong Bua Lam Phu", "commit": "7501cc8", "files": 6, "files_without_area": [], "per_file_total_m2": 4095208786.270895, "per_file_outside_m2": 59629108.362984486, "per_file_ratio": 0.014560700436786, "whole_total_m2": 4095208786.270855, "whole_outside_m2": 59629108.36298441, "whole_ratio": 0.014560700436786124, "whole_error_code": "OUTSIDE_PROVINCE", "diff_ratio": -1.231653667943533e-16}
+exit 0 [01:56:50]
+$ python -I -B c21_ratio.py <gis-w5-work>/wt-7501cc8 7501cc8 "Nakhon Ratchasima" <ldd-77 zip> node/NMA 2023 c21-province-ratio.csv   [01:56:50]
+{"province": "Nakhon Ratchasima", "commit": "7501cc8", "files": 43, "files_without_area": [], "per_file_total_m2": 20728357823.64394, "per_file_outside_m2": 129127544.29980265, "per_file_ratio": 0.006229511541551664, "whole_total_m2": 20728357823.643894, "whole_outside_m2": 129127544.29980256, "whole_ratio": 0.006229511541551673, "whole_error_code": "OUTSIDE_PROVINCE", "diff_ratio": -9.540979117872439e-18}
+exit 0 [01:58:30]
+$ python -I -B c21_ratio.py <gis-w5-work>/wt-41ed1af 41ed1af "Nong Bua Lam Phu" <ldd-77 zip> node/NBP 2023 c21-province-ratio.csv   [01:58:30]
+{"province": "Nong Bua Lam Phu", "commit": "41ed1af", "files": 6, "files_without_area": [], "per_file_total_m2": 4095208786.270895, "per_file_outside_m2": 65865148.662386216, "per_file_ratio": 0.016083465361570282, "whole_total_m2": 4095208786.270855, "whole_outside_m2": 65865148.66238621, "whole_ratio": 0.01608346536157044, "whole_error_code": "OUTSIDE_PROVINCE", "diff_ratio": -1.5612511283791264e-16}
+exit 0 [01:58:59]
+$ python -I -B c21_ratio.py <gis-w5-work>/wt-41ed1af 41ed1af "Nakhon Ratchasima" <ldd-77 zip> node/NMA 2023 c21-province-ratio.csv   [01:58:59]
+{"province": "Nakhon Ratchasima", "commit": "41ed1af", "files": 43, "files_without_area": [], "per_file_total_m2": 20728357823.64394, "per_file_outside_m2": 51482487.443626285, "per_file_ratio": 0.0024836741955941363, "whole_total_m2": 20728357823.643894, "whole_outside_m2": 51482487.44362624, "whole_ratio": 0.00248367419559414, "whole_error_code": "OUTSIDE_PROVINCE", "diff_ratio": -3.469446951953614e-18}
+exit 0 [02:00:50]

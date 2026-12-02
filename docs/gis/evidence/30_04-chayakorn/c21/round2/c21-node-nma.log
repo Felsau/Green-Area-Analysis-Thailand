@@ -1,0 +1,62 @@
+[read] 5/5
+[assign] 25000/153319
+[assign] 50000/153319
+[assign] 75000/153319
+[assign] 100000/153319
+[assign] 125000/153319
+[assign] 150000/153319
+[assign] 153319/153319
+[write] 32/32
+[tambon] 1/1
+Layer: LU_NMA_2566 | UTM Zone: 48N | .cpg: UTF-8
+Timings: read=3191.0ms, assign=527.2ms, write=11020.2ms
+
+District                       Records    Vertices  ZIP(MiB)  Limits
+--------------------------------------------------------------------------------
+BanLuam                           2128      149774      1.56  OK
+BuaYai                            3178      209738      2.22  OK
+Chakkarat                         4711      414233      4.11  OK
+Chalermphrakiet                   1269       83696      0.87  OK
+ChokChai                          3762      368981      3.61  OK
+ChumPhuang                        4495      340648      3.52  OK
+DanKhunThot                       9962      835395      8.91  OK
+HuaiThalang                       4827      340081      3.45  OK
+K.BuaLai                          1854       70683      0.80  OK
+K.LamThaMenChai                   2414      179031      1.82  OK
+K.MuangYang                       1218      101460      1.07  OK
+K.PhraThongKham                   3246      230447      2.44  OK
+K.Sida                             913       53015      0.57  OK
+K.ThePhaRak                       3109      284082      3.03  OK
+KaengSanamNang                    2926      159685      1.73  OK
+KhamSakaeSaeng                    3263      196639      2.11  OK
+KhamThalaSo                       1979      136218      1.45  OK
+KhonBuri                          6767      537596      5.49  OK
+Khong                             5006      297193      3.20  OK
+MuangNakhonRatchasima             7635      405727      4.34  OK
+NonDaeng                           963       85122      0.89  OK
+NongBunnak                        3263      220132      2.28  OK
+NonSung                           3569      258087      2.71  OK
+NonThai                           3178      279345      2.90  OK
+PakChong                         19250     1457037     15.39  MEMBER_GT_20MIB,VERTICES_GT_1M
+  -> TH302101 Pak Chong           2248      158607      1.64  OK (reassigned=56)
+  -> TH302102 Klang Dong          1385       81924      0.87  OK (reassigned=8)
+  -> TH302103 Chan Thuek          1467      124776      1.27  OK (reassigned=23)
+  -> TH302104 Wang Katha          1656      185896      1.87  OK (reassigned=96)
+  -> TH302105 Mu Si               1446      109355      1.13  OK (reassigned=4)
+  -> TH302106 Nong Sarai          1839      119263      1.25  OK (reassigned=21)
+  -> TH302107 Khanong Phra        1474      115878      1.18  OK (reassigned=0)
+  -> TH302108 Pong Ta Long        1679      128898      1.35  OK (reassigned=103)
+  -> TH302109 Khlong Muang        1692      135848      1.39  OK (reassigned=5)
+  -> TH302110 Nong Nam Daeng      1330       62650      0.69  OK (reassigned=0)
+  -> TH302111 Wang Sai            1380      113651      1.18  OK (reassigned=20)
+  -> TH302112 Phaya Yen           1654      120291      1.24  OK (reassigned=89)
+PakThongChai                      7058      603084      6.16  OK
+Phimai                            4900      422573      4.30  OK
+PraThai                           2899      195273      2.07  OK
+Sikhiu                           11790      852854      9.32  OK
+SoengSang                         4882      231652      2.47  OK
+SungNoen                          7172      411785      4.49  OK
+WangNumKhiaw                      9733      992928      9.99  OK
+--------------------------------------------------------------------------------
+Totals: in=153319, out=153319, null=0, moved=1893
+exit 0

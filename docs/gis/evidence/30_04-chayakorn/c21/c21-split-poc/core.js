@@ -86,10 +86,13 @@
   }
 
   /**
-   * Split one whole-province LDD Shapefile ZIP into per-district ZIPs.
+   * Split one whole-province LDD Shapefile ZIP into per-district ZIPs (and optionally by tambon
+   * for any district that still exceeds upload limits).
    */
-  async function splitProvince(zipBytes, districtsGeojson, province, onProgress) {
+  async function splitProvince(zipBytes, districtsGeojson, province, onProgress, options = {}) {
     const notify = typeof onProgress === 'function' ? onProgress : () => {};
+    const opts = options || {};
+    const tambonsGeojson = opts.tambonsGeojson || null;
 
     if (!(zipBytes instanceof Uint8Array)) {
       throw new Error('zipBytes must be a Uint8Array.');
@@ -100,6 +103,12 @@
       !Array.isArray(districtsGeojson.features)
     ) {
       throw new Error('Invalid districtsGeojson: expected a FeatureCollection.');
+    }
+    if (
+      tambonsGeojson !== null &&
+      (tambonsGeojson.type !== 'FeatureCollection' || !Array.isArray(tambonsGeojson.features))
+    ) {
+      throw new Error('Invalid tambonsGeojson: expected a FeatureCollection.');
     }
     if (!province || typeof province !== 'string') {
       throw new Error('A province name must be provided.');
@@ -162,6 +171,10 @@
     const districtBuckets = preparedDistricts.map(() => []);
     const districtVertices = new Float64Array(preparedDistricts.length);
     const assignment = new Int32Array(totalRecords);
+    const repPx = tambonsGeojson ? new Float64Array(totalRecords) : null;
+    const repPy = tambonsGeojson ? new Float64Array(totalRecords) : null;
+    const repLon = tambonsGeojson ? new Float64Array(totalRecords) : null;
+    const repLat = tambonsGeojson ? new Float64Array(totalRecords) : null;
     const nullBucket = [];
     let movedRecords = 0;
 
@@ -179,6 +192,12 @@
           parsedShp.numPointsArr[i]
         );
         const [lon, lat] = C21.utm.utmToLonLat(px, py, zoneInfo.zone);
+        if (tambonsGeojson) {
+          repPx[i] = px;
+          repPy[i] = py;
+          repLon[i] = lon;
+          repLat[i] = lat;
+        }
         let dIdx = C21.geom.findContainingDistrict(lon, lat, preparedDistricts);
         if (dIdx === -1) {
           dIdx = C21.geom.findNearestDistrictUtm(px, py, preparedDistricts);
@@ -268,6 +287,102 @@
         indices: nullBucket,
         vertices: 0,
       });
+    }
+
+    if (tambonsGeojson) {
+      const exceededIndices = [];
+      for (let d = 0; d < totalDistricts; d++) {
+        if (districts[d].limits.length > 0) {
+          exceededIndices.push(d);
+        }
+      }
+
+      if (exceededIndices.length > 0) {
+        notify('tambon', 0, exceededIndices.length);
+        await yieldToUi();
+
+        for (let eIdx = 0; eIdx < exceededIndices.length; eIdx++) {
+          const d = exceededIndices[eIdx];
+          const distResult = districts[d];
+          const distTambonFeatures = tambonsGeojson.features.filter(
+            (f) => f?.properties?.district === distResult.name
+          );
+
+          if (distTambonFeatures.length > 0) {
+            const sortedTambons = [...distTambonFeatures].sort((a, b) =>
+              String(a.properties?.adm3_pcode || '').localeCompare(
+                String(b.properties?.adm3_pcode || '')
+              )
+            );
+            const preparedTambons = C21.geom.prepareTambons(sortedTambons, zoneInfo.zone);
+            const tambonBuckets = preparedTambons.map(() => []);
+            const tambonVertices = new Float64Array(preparedTambons.length);
+            const tambonReassigned = new Uint32Array(preparedTambons.length);
+            const distIndices = districtBuckets[d];
+
+            for (let k = 0; k < distIndices.length; k++) {
+              const recIdx = distIndices[k];
+              let tIdx = C21.geom.findContainingDistrict(
+                repLon[recIdx],
+                repLat[recIdx],
+                preparedTambons
+              );
+              if (tIdx === -1) {
+                tIdx = C21.geom.findNearestDistrictUtm(
+                  repPx[recIdx],
+                  repPy[recIdx],
+                  preparedTambons
+                );
+                tambonReassigned[tIdx]++;
+              }
+              tambonBuckets[tIdx].push(recIdx);
+              tambonVertices[tIdx] += parsedShp.numPointsArr[recIdx];
+
+              if ((k + 1) % YIELD_INTERVAL === 0) {
+                await yieldToUi();
+              }
+            }
+
+            const districtOutBase = `${luLayer.layerBasename}_${sanitizeFilenamePart(distResult.name)}`;
+            const tambonResults = [];
+            for (let t = 0; t < preparedTambons.length; t++) {
+              const tIndices = tambonBuckets[t];
+              if (tIndices.length === 0) continue;
+
+              const tambon = preparedTambons[t];
+              const tVertices = tambonVertices[t];
+              const tambonOutBase = `${districtOutBase}_${sanitizeFilenamePart(tambon.adm3_pcode)}`;
+              const builtTambon = await buildSubsetZip({
+                outBase: tambonOutBase,
+                shpBytes,
+                parsedShp,
+                dbfBytes,
+                dbfMeta,
+                prjBytes,
+                cpgBytes,
+                indices: tIndices,
+                vertices: tVertices,
+              });
+              tambonResults.push({
+                adm3_pcode: tambon.adm3_pcode,
+                adm3_name: tambon.adm3_name,
+                adm3_name1: tambon.adm3_name1,
+                records: tIndices.length,
+                vertices: tVertices,
+                reassigned: tambonReassigned[t],
+                ...builtTambon,
+              });
+              await yieldToUi();
+            }
+
+            distResult.tambonSplit = true;
+            distResult.tambons = tambonResults;
+          }
+
+          notify('tambon', eIdx + 1, exceededIndices.length);
+          await yieldToUi();
+        }
+      }
     }
 
     const write_ms = performance.now() - tWriteStart;

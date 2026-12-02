@@ -30,17 +30,31 @@ Self-contained browser proof-of-concept that splits one whole-province LDD land-
    1. `green-area-backend/data/thailand_districts.json`
    2. The matching **province** from the dropdown
    3. One **LDD province ZIP** (30–130 MB supported) containing a single `LU_*.shp` layer
-3. Click **Split by District**, inspect the per-district counts/upload limits, and use **Download ZIP** or **Download all**.
+   4. *(Optional)* A **Tambon GeoJSON** prepared by `../scripts/c21_tambon_prep.py` — when provided, any district whose ZIP still exceeds any upload limit is automatically split further into per-tambon ZIPs (`<districtOutBase>_<adm3_pcode>.zip`), rendered as sub-rows under that district and included in **Download all**
+3. Click **Split by District**, inspect the per-district (and optional per-tambon) counts/upload limits, and use **Download ZIP** or **Download all**.
+
+## Optional Second-Level Tambon Split
+
+If a district ZIP still exceeds an upload ceiling (e.g., `.shp` > 20 MiB or vertices > 1,000,000), `splitProvince(..., { tambonsGeojson })` splits only those exceeded districts by tambon (sub-district):
+
+- **Tambon source**: OCHA COD-AB Thailand admin3 (`tha_admin3.shp` in `tha_admin_boundaries.shp.zip`, licensed under **CC BY-IGO**).
+- **Prep script** (`../scripts/c21_tambon_prep.py`, Python 3.11 + `fiona`):
+  ```bash
+  python ../scripts/c21_tambon_prep.py <ocha_shp_zip> <districts.json> "<Province EN>" <out.geojson>
+  ```
+  Reads `tha_admin3.shp` via `zip://<path>!tha_admin3.shp`, filters `adm1_name == <Province EN>`, and keeps coordinates unchanged in EPSG:4326.
+- **District matching rule**: exact Thai district name match `district.properties.name_th.strip() == feature.adm2_name1.strip()` (no fuzzy guessing; unmatched OCHA `adm2` units and districts without tambons are printed to stdout).
+- **Assignment rule**: reuses the same representative point computed in the district step (point-in-polygon with holes, then UTM nearest-boundary fallback within that district, counted as `reassigned`), preserving original record order and `.prj`/`.cpg` bytes.
 
 ## Node 22 Test Harness
 
 Run from the `c21-split-poc` folder:
 
 ```bash
-node test/run_split_node.js <districts.json> "<Province EN>" <province.zip> <outdir>
+node test/run_split_node.js <districts.json> "<Province EN>" <province.zip> <outdir> [tambons.geojson]
 ```
 
-Writes each non-empty district ZIP and `summary.json` into `<outdir>`, and prints a summary table to stdout.
+Writes each non-empty district ZIP (plus tambon ZIPs for exceeded districts when `[tambons.geojson]` is given) and `summary.json` into `<outdir>`, and prints a summary table to stdout.
 
 ## Limitations
 

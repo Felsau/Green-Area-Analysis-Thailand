@@ -1,0 +1,13 @@
+limits (not raised): {'MAX_ZIP_BYTES': 20971520, 'MAX_EXPANDED_BYTES': 83886080, 'MAX_MEMBER_BYTES': 20971520, 'MAX_FEATURES': 100000, 'MAX_COORDINATES': 1000000}
+{"zip": "LU_NMA_2566_PakChong_TH302101.zip", "bytes": 1715353, "valid": false, "error_code": "OUTSIDE_PROVINCE", "errors": {"OUTSIDE_PROVINCE": 54, "BOUNDARY_OUTSIDE_REVIEW_REQUIRED": 18, "BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED": 1}, "features": 2248}
+{"zip": "LU_NMA_2566_PakChong_TH302102.zip", "bytes": 907856, "valid": false, "error_code": "OUTSIDE_PROVINCE", "errors": {"OUTSIDE_PROVINCE": 4, "BOUNDARY_OUTSIDE_REVIEW_REQUIRED": 5}, "features": 1385}
+{"zip": "LU_NMA_2566_PakChong_TH302103.zip", "bytes": 1336422, "valid": false, "error_code": "OUTSIDE_PROVINCE", "errors": {"OUTSIDE_PROVINCE": 21, "BOUNDARY_OUTSIDE_REVIEW_REQUIRED": 18, "BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED": 1}, "features": 1467}
+{"zip": "LU_NMA_2566_PakChong_TH302104.zip", "bytes": 1955825, "valid": true, "error_code": null, "errors": {}, "features": 1656}
+{"zip": "LU_NMA_2566_PakChong_TH302105.zip", "bytes": 1189252, "valid": false, "error_code": "BOUNDARY_OUTSIDE_REVIEW_REQUIRED", "errors": {"BOUNDARY_OUTSIDE_REVIEW_REQUIRED": 2, "BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED": 1}, "features": 1446}
+{"zip": "LU_NMA_2566_PakChong_TH302106.zip", "bytes": 1309379, "valid": true, "error_code": null, "errors": {}, "features": 1839}
+{"zip": "LU_NMA_2566_PakChong_TH302107.zip", "bytes": 1235514, "valid": true, "error_code": null, "errors": {}, "features": 1474}
+{"zip": "LU_NMA_2566_PakChong_TH302108.zip", "bytes": 1413976, "valid": true, "error_code": null, "errors": {}, "features": 1679}
+{"zip": "LU_NMA_2566_PakChong_TH302109.zip", "bytes": 1460424, "valid": true, "error_code": null, "errors": {}, "features": 1692}
+{"zip": "LU_NMA_2566_PakChong_TH302110.zip", "bytes": 719870, "valid": true, "error_code": null, "errors": {}, "features": 1330}
+{"zip": "LU_NMA_2566_PakChong_TH302111.zip", "bytes": 1240695, "valid": true, "error_code": null, "errors": {}, "features": 1380}
+{"zip": "LU_NMA_2566_PakChong_TH302112.zip", "bytes": 1300334, "valid": false, "error_code": "OUTSIDE_PROVINCE", "errors": {"OUTSIDE_PROVINCE": 49, "BOUNDARY_OUTSIDE_REVIEW_REQUIRED": 27, "BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED": 1}, "features": 1654}

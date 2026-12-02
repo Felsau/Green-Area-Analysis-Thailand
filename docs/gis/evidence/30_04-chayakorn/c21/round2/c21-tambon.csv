@@ -1,0 +1,16 @@
+kind,round,adm3_pcode,zip,peak_memory_mb,read_ms,assign_ms,write_ms,records,records_moved_or_reassigned,files_downloaded,tambon_files,over_limit,hang,zip_bytes,validator_7501cc8_valid,validator_error_code,screenshots
+browser-round,1,,,873.0,2010,441.3,9260,153319,1893,44,12,0,no,,,,screens/Nakhon Ratchasima-tambon-round1-peak.png; screens/Nakhon Ratchasima-tambon-round1-result1.png; screens/Nakhon Ratchasima-tambon-round1-result2.png; screens/Nakhon Ratchasima-tambon-round1-result3.png
+browser-round,2,,,874.6,2000,465.8,9430,153319,1893,44,12,0,no,,,,screens/Nakhon Ratchasima-tambon-round2-peak.png; screens/Nakhon Ratchasima-tambon-round2-result1.png; screens/Nakhon Ratchasima-tambon-round2-result2.png; screens/Nakhon Ratchasima-tambon-round2-result3.png
+browser-round,3,,,897.3,1980,438.6,9310,153319,1893,44,12,0,no,,,,screens/Nakhon Ratchasima-tambon-round3-peak.png; screens/Nakhon Ratchasima-tambon-round3-result1.png; screens/Nakhon Ratchasima-tambon-round3-result2.png; screens/Nakhon Ratchasima-tambon-round3-result3.png
+tambon-file,1,TH302101,LU_NMA_2566_PakChong_TH302101.zip,,,,,2248,56,,,no,,1715353,False,OUTSIDE_PROVINCE,
+tambon-file,1,TH302102,LU_NMA_2566_PakChong_TH302102.zip,,,,,1385,8,,,no,,907856,False,OUTSIDE_PROVINCE,
+tambon-file,1,TH302103,LU_NMA_2566_PakChong_TH302103.zip,,,,,1467,23,,,no,,1336422,False,OUTSIDE_PROVINCE,
+tambon-file,1,TH302104,LU_NMA_2566_PakChong_TH302104.zip,,,,,1656,96,,,no,,1955825,True,,
+tambon-file,1,TH302105,LU_NMA_2566_PakChong_TH302105.zip,,,,,1446,4,,,no,,1189252,False,BOUNDARY_OUTSIDE_REVIEW_REQUIRED,
+tambon-file,1,TH302106,LU_NMA_2566_PakChong_TH302106.zip,,,,,1839,21,,,no,,1309379,True,,
+tambon-file,1,TH302107,LU_NMA_2566_PakChong_TH302107.zip,,,,,1474,0,,,no,,1235514,True,,
+tambon-file,1,TH302108,LU_NMA_2566_PakChong_TH302108.zip,,,,,1679,103,,,no,,1413976,True,,
+tambon-file,1,TH302109,LU_NMA_2566_PakChong_TH302109.zip,,,,,1692,5,,,no,,1460424,True,,
+tambon-file,1,TH302110,LU_NMA_2566_PakChong_TH302110.zip,,,,,1330,0,,,no,,719870,True,,
+tambon-file,1,TH302111,LU_NMA_2566_PakChong_TH302111.zip,,,,,1380,20,,,no,,1240695,True,,
+tambon-file,1,TH302112,LU_NMA_2566_PakChong_TH302112.zip,,,,,1654,89,,,no,,1300334,False,OUTSIDE_PROVINCE,

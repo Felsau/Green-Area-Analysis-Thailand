@@ -270,6 +270,15 @@
       text-decoration: underline;
     }
 
+    tr.tambon-row td {
+      background: #fbfcfd;
+      font-size: 12.5px;
+    }
+
+    td.tambon-cell {
+      padding-left: 24px;
+    }
+
     .hidden {
       display: none;
     }
@@ -304,6 +313,12 @@
           <label for="zipInput">3. LDD Province Shapefile ZIP</label>
           <input type="file" id="zipInput" accept=".zip,application/zip">
           <small id="zipInfo">Must contain a single LU_*.shp layer (30-130 MB supported).</small>
+        </div>
+
+        <div class="field">
+          <label for="tambonInput">4. Tambon GeoJSON (optional)</label>
+          <input type="file" id="tambonInput" accept=".json,.geojson,application/json">
+          <small id="tambonInfo">Optional: split districts exceeding limits by tambon.</small>
         </div>
       </div>
 
@@ -354,6 +369,7 @@
               <th>District (TH)</th>
               <th class="num">Records</th>
               <th class="num">Vertices</th>
+              <th class="num">Reassigned</th>
               <th class="num">ZIP (MiB)</th>
               <th>Upload Limits Exceeded</th>
               <th>Download</th>

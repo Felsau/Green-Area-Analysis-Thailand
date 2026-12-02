@@ -21,16 +21,17 @@ async function main() {
   const args = process.argv.slice(2);
   if (args.length < 4) {
     console.error(
-      'Usage: node test/run_split_node.js <districts.json> "<Province EN>" <province.zip> <outdir>'
+      'Usage: node test/run_split_node.js <districts.json> "<Province EN>" <province.zip> <outdir> [tambons.geojson]'
     );
     process.exit(1);
   }
 
-  const [districtsPath, province, zipPath, outdir] = args;
+  const [districtsPath, province, zipPath, outdir, tambonsPath] = args;
   const rootDir = path.resolve(__dirname, '..');
   loadLibraries(rootDir);
 
   const districtsGeojson = JSON.parse(fs.readFileSync(districtsPath, 'utf8'));
+  const tambonsGeojson = tambonsPath ? JSON.parse(fs.readFileSync(tambonsPath, 'utf8')) : null;
   const zipBytes = new Uint8Array(fs.readFileSync(zipPath));
 
   let lastAssignLog = -1;
@@ -47,17 +48,41 @@ async function main() {
       } else if (done === total) {
         console.error(`[${phase}] ${done}/${total}`);
       }
-    }
+    },
+    tambonsGeojson ? { tambonsGeojson } : {}
   );
 
   fs.mkdirSync(outdir, { recursive: true });
 
+  const tambonRows = [];
   const districtRows = result.districts.map((d) => {
     const zipByteLength = d.zipBytes ? d.zipBytes.length : 0;
     if (d.zipBytes && d.zipName) {
       fs.writeFileSync(path.join(outdir, d.zipName), d.zipBytes);
     }
-    return {
+    if (d.tambonSplit && Array.isArray(d.tambons)) {
+      for (const t of d.tambons) {
+        const tZipByteLength = t.zipBytes ? t.zipBytes.length : 0;
+        if (t.zipBytes && t.zipName) {
+          fs.writeFileSync(path.join(outdir, t.zipName), t.zipBytes);
+        }
+        tambonRows.push({
+          district: d.name,
+          adm3_pcode: t.adm3_pcode,
+          adm3_name: t.adm3_name,
+          adm3_name1: t.adm3_name1,
+          records: t.records,
+          vertices: t.vertices,
+          reassigned: t.reassigned,
+          zipName: t.zipName,
+          zipBytes: tZipByteLength,
+          memberSizes: t.memberSizes,
+          uncompressedTotal: t.uncompressedTotal,
+          limits: t.limits,
+        });
+      }
+    }
+    const row = {
       name: d.name,
       name_th: d.name_th,
       records: d.records,
@@ -68,6 +93,10 @@ async function main() {
       uncompressedTotal: d.uncompressedTotal,
       limits: d.limits,
     };
+    if (d.tambonSplit) {
+      row.tambonSplit = true;
+    }
+    return row;
   });
 
   if (result.nullZip && result.nullZip.zipBytes) {
@@ -84,6 +113,7 @@ async function main() {
     },
     timings: result.timings,
     districts: districtRows,
+    tambons: tambonRows,
     nullRecords: result.nullRecords,
     movedRecords: result.movedRecords,
     recordsIn: result.recordsIn,
@@ -116,6 +146,18 @@ async function main() {
         row.vertices
       ).padStart(11)} ${formatMiB(row.zipBytes).padStart(9)}  ${limitsText}`
     );
+    if (row.tambonSplit) {
+      for (const t of tambonRows) {
+        if (t.district !== row.name) continue;
+        const tLimits = t.limits.length ? t.limits.join(',') : 'OK';
+        const label = `  -> ${t.adm3_pcode} ${t.adm3_name}`.slice(0, 28);
+        console.log(
+          `${label.padEnd(28)} ${String(t.records).padStart(9)} ${String(
+            t.vertices
+          ).padStart(11)} ${formatMiB(t.zipBytes).padStart(9)}  ${tLimits} (reassigned=${t.reassigned})`
+        );
+      }
+    }
   }
   console.log('-'.repeat(80));
   console.log(

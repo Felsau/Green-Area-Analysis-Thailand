@@ -11,6 +11,8 @@
   const provinceInfo = document.getElementById('provinceInfo');
   const zipInput = document.getElementById('zipInput');
   const zipInfo = document.getElementById('zipInfo');
+  const tambonInput = document.getElementById('tambonInput');
+  const tambonInfo = document.getElementById('tambonInfo');
   const runBtn = document.getElementById('runBtn');
   const progressLine = document.getElementById('progressLine');
   const errorBox = document.getElementById('errorBox');
@@ -29,6 +31,7 @@
   const resultsFoot = document.getElementById('resultsFoot');
 
   let loadedGeoJson = null;
+  let loadedTambonGeoJson = null;
   let provinceCounts = new Map();
   let activeObjectUrls = [];
   let districtDownloads = [];
@@ -182,6 +185,35 @@
     updateRunButtonState();
   });
 
+  tambonInput.addEventListener('change', async () => {
+    clearError();
+    loadedTambonGeoJson = null;
+
+    const file = tambonInput.files?.[0];
+    if (!file) {
+      tambonInfo.textContent = 'Optional: split districts exceeding limits by tambon.';
+      return;
+    }
+
+    try {
+      setProgress('Loading tambon GeoJSON...');
+      const text = await file.text();
+      const json = JSON.parse(text);
+
+      if (json?.type !== 'FeatureCollection' || !Array.isArray(json.features)) {
+        throw new Error('Invalid tambon GeoJSON: expected a FeatureCollection.');
+      }
+
+      loadedTambonGeoJson = json;
+      tambonInfo.textContent = `Loaded ${formatInt(json.features.length)} tambon features.`;
+      setProgress('Ready.');
+    } catch (err) {
+      showError(`Tambon GeoJSON error: ${err.message}`);
+      tambonInfo.textContent = 'Failed to load tambon GeoJSON.';
+      setProgress('Error loading tambon GeoJSON.');
+    }
+  });
+
   downloadAllBtn.addEventListener('click', async () => {
     if (districtDownloads.length === 0) return;
     downloadAllBtn.disabled = true;
@@ -199,11 +231,47 @@
           await new Promise((r) => setTimeout(r, 200));
         }
       }
-      setProgress(`Triggered ${districtDownloads.length} district ZIP downloads.`);
+      setProgress(`Triggered ${districtDownloads.length} ZIP downloads.`);
     } finally {
       downloadAllBtn.disabled = false;
     }
   });
+
+  function appendLimitsCell(tr, item, emptyLabel) {
+    const tdLimits = document.createElement('td');
+    if (emptyLabel) {
+      tdLimits.textContent = emptyLabel;
+    } else if (item.limits.length === 0) {
+      tdLimits.appendChild(createBadge('OK', 'badge-ok'));
+    } else {
+      for (const code of item.limits) {
+        tdLimits.appendChild(createBadge(formatLimitCode(code, item), 'badge-warn'));
+      }
+    }
+    tr.appendChild(tdLimits);
+  }
+
+  function appendDownloadCell(tr, item, includeInDownloadAll) {
+    const tdDl = document.createElement('td');
+    if (item.zipBytes && item.zipName) {
+      const blob = new Blob([item.zipBytes], { type: 'application/zip' });
+      const url = URL.createObjectURL(blob);
+      activeObjectUrls.push(url);
+      if (includeInDownloadAll) {
+        districtDownloads.push({ url, filename: item.zipName });
+      }
+
+      const a = document.createElement('a');
+      a.className = 'dl-link';
+      a.href = url;
+      a.download = item.zipName;
+      a.textContent = 'Download ZIP';
+      tdDl.appendChild(a);
+    } else {
+      tdDl.textContent = '-';
+    }
+    tr.appendChild(tdDl);
+  }
 
   function renderResult(result) {
     metaLayer.textContent = result.meta.layer;
@@ -233,6 +301,8 @@
     resultsFoot.innerHTML = '';
 
     let totalZipBytes = 0;
+    let totalTambons = 0;
+    let totalTambonReassigned = 0;
 
     for (const dist of result.districts) {
       const tr = document.createElement('tr');
@@ -255,6 +325,11 @@
       tdVert.textContent = formatInt(dist.vertices);
       tr.appendChild(tdVert);
 
+      const tdReassigned = document.createElement('td');
+      tdReassigned.className = 'num';
+      tdReassigned.textContent = '-';
+      tr.appendChild(tdReassigned);
+
       const zipLen = dist.zipBytes ? dist.zipBytes.length : 0;
       totalZipBytes += zipLen;
 
@@ -263,37 +338,55 @@
       tdZip.textContent = zipLen > 0 ? formatMiB(zipLen) : '-';
       tr.appendChild(tdZip);
 
-      const tdLimits = document.createElement('td');
-      if (dist.records === 0) {
-        tdLimits.textContent = 'Empty (no ZIP)';
-      } else if (dist.limits.length === 0) {
-        tdLimits.appendChild(createBadge('OK', 'badge-ok'));
-      } else {
-        for (const code of dist.limits) {
-          tdLimits.appendChild(createBadge(formatLimitCode(code, dist), 'badge-warn'));
+      appendLimitsCell(tr, dist, dist.records === 0 ? 'Empty (no ZIP)' : null);
+      appendDownloadCell(tr, dist, true);
+      resultsBody.appendChild(tr);
+
+      if (dist.tambonSplit && Array.isArray(dist.tambons)) {
+        for (const t of dist.tambons) {
+          totalTambons++;
+          totalTambonReassigned += t.reassigned;
+
+          const tTr = document.createElement('tr');
+          tTr.className = 'tambon-row';
+
+          const tEn = document.createElement('td');
+          tEn.className = 'tambon-cell';
+          tEn.textContent = `\u21B3 ${t.adm3_pcode} ${t.adm3_name}`;
+          tTr.appendChild(tEn);
+
+          const tTh = document.createElement('td');
+          tTh.textContent = t.adm3_name1 || '-';
+          tTr.appendChild(tTh);
+
+          const tRec = document.createElement('td');
+          tRec.className = 'num';
+          tRec.textContent = formatInt(t.records);
+          tTr.appendChild(tRec);
+
+          const tVert = document.createElement('td');
+          tVert.className = 'num';
+          tVert.textContent = formatInt(t.vertices);
+          tTr.appendChild(tVert);
+
+          const tReassigned = document.createElement('td');
+          tReassigned.className = 'num';
+          tReassigned.textContent = formatInt(t.reassigned);
+          tTr.appendChild(tReassigned);
+
+          const tZipLen = t.zipBytes ? t.zipBytes.length : 0;
+          totalZipBytes += tZipLen;
+
+          const tZip = document.createElement('td');
+          tZip.className = 'num';
+          tZip.textContent = tZipLen > 0 ? formatMiB(tZipLen) : '-';
+          tTr.appendChild(tZip);
+
+          appendLimitsCell(tTr, t, null);
+          appendDownloadCell(tTr, t, true);
+          resultsBody.appendChild(tTr);
         }
       }
-      tr.appendChild(tdLimits);
-
-      const tdDl = document.createElement('td');
-      if (dist.zipBytes && dist.zipName) {
-        const blob = new Blob([dist.zipBytes], { type: 'application/zip' });
-        const url = URL.createObjectURL(blob);
-        activeObjectUrls.push(url);
-        districtDownloads.push({ url, filename: dist.zipName });
-
-        const a = document.createElement('a');
-        a.className = 'dl-link';
-        a.href = url;
-        a.download = dist.zipName;
-        a.textContent = 'Download ZIP';
-        tdDl.appendChild(a);
-      } else {
-        tdDl.textContent = '-';
-      }
-      tr.appendChild(tdDl);
-
-      resultsBody.appendChild(tr);
     }
 
     if (result.nullRecords > 0 && result.nullZip) {
@@ -322,35 +415,19 @@
       tdVert.textContent = '0';
       tr.appendChild(tdVert);
 
+      const tdReassigned = document.createElement('td');
+      tdReassigned.className = 'num';
+      tdReassigned.textContent = '-';
+      tr.appendChild(tdReassigned);
+
       const tdZip = document.createElement('td');
       tdZip.className = 'num';
       tdZip.textContent = formatMiB(nzLen);
       tr.appendChild(tdZip);
 
-      const tdLimits = document.createElement('td');
-      if (nz.limits.length === 0) {
-        tdLimits.appendChild(createBadge('OK', 'badge-ok'));
-      } else {
-        const nullItem = { ...nz, records: result.nullRecords, vertices: 0 };
-        for (const code of nz.limits) {
-          tdLimits.appendChild(createBadge(formatLimitCode(code, nullItem), 'badge-warn'));
-        }
-      }
-      tr.appendChild(tdLimits);
-
-      const tdDl = document.createElement('td');
-      const blob = new Blob([nz.zipBytes], { type: 'application/zip' });
-      const url = URL.createObjectURL(blob);
-      activeObjectUrls.push(url);
-
-      const a = document.createElement('a');
-      a.className = 'dl-link';
-      a.href = url;
-      a.download = nz.zipName;
-      a.textContent = 'Download ZIP';
-      tdDl.appendChild(a);
-      tr.appendChild(tdDl);
-
+      const nullItem = { ...nz, records: result.nullRecords, vertices: 0 };
+      appendLimitsCell(tr, nullItem, null);
+      appendDownloadCell(tr, nz, false);
       resultsBody.appendChild(tr);
     }
 
@@ -359,7 +436,10 @@
 
     const fDist = document.createElement('td');
     fDist.colSpan = 2;
-    fDist.textContent = `Totals (${result.districts.length} districts; _NULL_: ${formatInt(result.nullRecords)})`;
+    fDist.textContent =
+      `Totals (${result.districts.length} districts` +
+      (totalTambons > 0 ? `, ${totalTambons} tambon ZIPs` : '') +
+      `; _NULL_: ${formatInt(result.nullRecords)})`;
     footTr.appendChild(fDist);
 
     const fRec = document.createElement('td');
@@ -371,6 +451,11 @@
     fVert.className = 'num';
     fVert.textContent = formatInt(result.meta.vertices);
     footTr.appendChild(fVert);
+
+    const fReassigned = document.createElement('td');
+    fReassigned.className = 'num';
+    fReassigned.textContent = totalTambons > 0 ? formatInt(totalTambonReassigned) : '-';
+    footTr.appendChild(fReassigned);
 
     const fZip = document.createElement('td');
     fZip.className = 'num';
@@ -403,6 +488,7 @@
     geojsonInput.disabled = true;
     provinceSelect.disabled = true;
     zipInput.disabled = true;
+    tambonInput.disabled = true;
     downloadAllBtn.disabled = true;
     summaryCard.classList.add('hidden');
     resultsCard.classList.add('hidden');
@@ -411,6 +497,7 @@
       setProgress(`Loading ZIP into memory (${formatMiB(zipFile.size)} MiB)...`);
       const zipBytes = new Uint8Array(await zipFile.arrayBuffer());
 
+      const options = loadedTambonGeoJson ? { tambonsGeojson: loadedTambonGeoJson } : {};
       const result = await C21.core.splitProvince(
         zipBytes,
         loadedGeoJson,
@@ -422,13 +509,22 @@
             setProgress(`Phase 2/3 (assign): ${formatInt(done)} / ${formatInt(total)} records`);
           } else if (phase === 'write') {
             setProgress(`Phase 3/3 (write): ${done} / ${total} districts`);
+          } else if (phase === 'tambon') {
+            setProgress(`Phase 3b (tambon): ${done} / ${total} exceeded district(s)`);
           }
-        }
+        },
+        options
       );
 
       renderResult(result);
+      const tambonCount = result.districts.reduce(
+        (sum, d) => sum + (d.tambons ? d.tambons.length : 0),
+        0
+      );
+      const districtCount = districtDownloads.length - tambonCount;
       setProgress(
-        `Done. Generated ${districtDownloads.length} district ZIP(s)` +
+        `Done. Generated ${districtCount} district ZIP(s)` +
+          (tambonCount > 0 ? ` + ${tambonCount} tambon ZIP(s)` : '') +
           (result.nullRecords > 0 ? ` + 1 _NULL_ ZIP.` : '.')
       );
     } catch (err) {
@@ -439,6 +535,7 @@
       geojsonInput.disabled = false;
       provinceSelect.disabled = !loadedGeoJson;
       zipInput.disabled = false;
+      tambonInput.disabled = false;
       updateRunButtonState();
     }
   });

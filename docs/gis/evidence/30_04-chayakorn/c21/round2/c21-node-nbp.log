@@ -1,0 +1,19 @@
+[read] 5/5
+[assign] 25000/50121
+[assign] 50000/50121
+[assign] 50121/50121
+[write] 6/6
+Layer: LU_NBP_2566 | UTM Zone: 48N | .cpg: UTF-8
+Timings: read=870.0ms, assign=192.1ms, write=2243.2ms
+
+District                       Records    Vertices  ZIP(MiB)  Limits
+--------------------------------------------------------------------------------
+MuangNongBuaLamPhu               12760      560561      6.11  OK
+NaKlang                           7449      338565      3.66  OK
+NaWang                            3064      210391      2.17  OK
+NonSang                           8901      426889      4.55  OK
+SiBunRuang                        9219      531707      5.61  OK
+SuwanKhuha                        8728      485198      5.10  OK
+--------------------------------------------------------------------------------
+Totals: in=50121, out=50121, null=0, moved=811
+exit 0
