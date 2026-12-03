@@ -67,7 +67,10 @@ def _site_metrics(province_name: str, district_name: str | None, year: int):
         try:
             rows = supa_call(_q).data
             return rows[0][col] if rows else None
-        except Exception:
+        except Exception as e:
+            # ยังคืน None (species fallback ลำดับภาค) แต่ต้องมี log — เดิม DB error หายเงียบ
+            logger.warning("⚠️  Site metric lookup failed [%s] %s/%s/%d: %s",
+                           table, province_name, district_name, year, e)
             return None
 
     return _one(lst_table, "lst_mean"), _one(ndvi_table, "ndvi_mean")

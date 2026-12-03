@@ -48,3 +48,35 @@ describe('apiFetch — แนบ access token เฉพาะ request ไปแ�
     expect(options?.headers?.Authorization).toBeUndefined();
   });
 });
+
+// D7: เดิมเช็คแค่ url.startsWith(API_BASE) → URL ที่ขึ้นต้นด้วยข้อความเดียวกันแต่เป็นคนละ
+// origin (เช่น https://<โดเมน backend>.evil.com) ได้ token ไปด้วย · ต้องเทียบ origin
+describe('apiFetch — เทียบ origin ของ URL กับ API_BASE', () => {
+  test('โดเมนหน้าตาคล้าย (API_BASE + ".evil.com") → ไม่แนบ Authorization', async () => {
+    setApiAuthToken('secret-token');
+    await apiFetch(`${API_BASE}.evil.com/account/me`);
+    const [, options] = fetch.mock.calls[0];
+    expect(options?.headers?.Authorization).toBeUndefined();
+  });
+
+  test('API_BASE + "@evil.com" (origin จริงคือ evil.com) → ไม่แนบ Authorization', async () => {
+    setApiAuthToken('secret-token');
+    await apiFetch(`${API_BASE}@evil.com/account/me`);
+    const [, options] = fetch.mock.calls[0];
+    expect(options?.headers?.Authorization).toBeUndefined();
+  });
+
+  test('URL ที่แปลงไม่ได้ → ไม่แนบ Authorization', async () => {
+    setApiAuthToken('secret-token');
+    await apiFetch('not a url');
+    const [, options] = fetch.mock.calls[0];
+    expect(options?.headers?.Authorization).toBeUndefined();
+  });
+
+  test('origin เดียวกับ API_BASE → แนบ Authorization', async () => {
+    setApiAuthToken('secret-token');
+    await apiFetch(`${new URL(API_BASE).origin}/recommend/Tak?year=2025`);
+    const [, options] = fetch.mock.calls[0];
+    expect(options.headers.Authorization).toBe('Bearer secret-token');
+  });
+});

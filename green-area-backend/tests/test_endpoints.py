@@ -22,7 +22,7 @@ def client(monkeypatch):
 
     override require_user ให้คืน fake user เสมอ (ไม่ต้องปลอม JWT/แตะ Supabase
     Auth จริงในเทสต์เหล่านี้ — เทสต์ endpoint ชุดนี้เช็ค business logic ไม่ใช่ auth
-    เอง) · ทดสอบพฤติกรรม require_user/require_admin_or_user เองแยกใน
+    เอง) · ทดสอบพฤติกรรม require_user/require_admin เองแยกใน
     test_auth_dependencies.py"""
     import main
     from dependencies import require_user
