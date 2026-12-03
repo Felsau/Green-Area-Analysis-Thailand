@@ -34,3 +34,17 @@ describe('buildRecommendReport — PDF page header labels', () => {
     for (const s of sections) expect(s.label).toMatch(/^[\x20-\x7E]+$/);
   });
 });
+
+// D6: ฟีเจอร์แนะนำจุดปลูกเป็นสูตรถ่วงน้ำหนัก ไม่ใช่ AI — ชื่อเอกสารและหัวปกต้องไม่มีคำว่า AI
+describe('buildRecommendReport — ไม่มีคำว่า AI', () => {
+  beforeEach(() => renderSegmentsToPdf.mockClear());
+
+  test('ชื่อเอกสารและหัวปกเป็น Planting recommendation', async () => {
+    await buildRecommendReport(baseData);
+    const [sections, , meta] = renderSegmentsToPdf.mock.calls[0];
+    expect(meta.docTitle).toBe('Planting recommendation — Bangkok Metropolis');
+    const cover = sections.find((s) => s.label === 'Cover');
+    expect(cover.html).toContain('PLANTING RECOMMENDATION');
+    for (const s of sections) expect(s.html).not.toMatch(/\bAI\b/);
+  });
+});

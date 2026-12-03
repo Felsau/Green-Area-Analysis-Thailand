@@ -58,7 +58,7 @@ export default function AboutModal({ open, onClose, onCookieSettings, onOpenPoli
           <ul className="modal__list">
             <li>พื้นที่สีเขียว: NDVI &gt; 0.3 (รวมพืชเกษตร) · พืชพรรณหนาแน่น: NDVI ≥ 0.6</li>
             <li>ค่าอ้างอิง WHO 9 m²/คน — ใช้เทียบขนาดเท่านั้น ไม่ใช่เกณฑ์ตัดสิน เพราะ WHO หมายถึงพื้นที่สาธารณะที่เข้าถึงได้ ส่วนระบบนี้วัดพืชพรรณทุกชนิด · Urban subset จำกัดขอบเขตเหลือเฉพาะในเขตเมือง</li>
-            <li>AI Recommend: Priority = 0.40·NDVI deficit + 0.30·LST heat + 0.30·population need</li>
+            <li>แนะนำจุดปลูก: Priority = 0.70·(0.35·NDVI deficit + 0.25·LST heat + 0.25·population need + 0.15·green-space access need) + 0.15·peri-urban cooling + 0.15·planting feasibility (น้ำหนัก 4 ตัวในวงเล็บเป็นค่าเริ่มต้น ปรับได้ และถูกปรับให้รวมเป็น 1)</li>
             <li>Cooling: regression ของ LST ต่อ NDVI ระดับอำเภอ (slope &lt; 0 = ยิ่งเขียวยิ่งเย็น)</li>
           </ul>
 

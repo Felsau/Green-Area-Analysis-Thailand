@@ -72,6 +72,16 @@ describe('exportRecommendCsv', () => {
     expect(cells).toContain(16.5);                  // top location lat
     expect(lastCall()[1]).toBe('recommend_Tak_20260101_0000.csv');
   });
+
+  // D6: หัวไฟล์ต้องไม่เรียกฟีเจอร์นี้ว่า AI (เป็นสูตรถ่วงน้ำหนัก)
+  it('หัวไฟล์เป็น "Planting recommendation" ไม่มีคำว่า AI', () => {
+    exportRecommendCsv({
+      selectedProvinceEN: 'Tak',
+      recommendData: { weights: { ndvi: 0.35, lst: 0.25, population: 0.25 }, top_locations: [] },
+    });
+    expect(lastCall()[0][0]).toEqual(['Planting recommendation', 'Tak', '']);
+    expect(flat(lastCall()[0]).join(' ')).not.toMatch(/\bAI\b/);
+  });
 });
 
 // B3: แท็บ "ข้อมูล" แสดงค่าต่อหัวเขตเมืองเป็นค่าหลัก + ค่าทั้งจังหวัดเป็นค่ากำกับ
