@@ -1,6 +1,6 @@
 # C22 · เปลี่ยนเส้นเขต 36 จังหวัดจาก GADM เป็น OCHA COD-AB ลดจุด 25 ม. (สัปดาห์ที่ 5)
 
-จัดทำ 30 พ.ย.–2 ธ.ค. 2569 โดยชยากร · **commit `7c45095` + `41ed1af` และ tag C22 push แล้ว (1 ธ.ค.)** · รอบ 2 (2 ธ.ค.): แก้จังหวัดในเทสต์ 1 ไฟล์ ยังไม่ commit (รออนุมัติ + tag C22-2)
+จัดทำ 30 พ.ย.–2 ธ.ค. 2569 โดยชยากร · **commit `7c45095` + `41ed1af` และ tag C22 push แล้ว (1 ธ.ค.)** · รอบ 2: แก้จังหวัดในเทสต์เป็น commit `fa4dca0` + tag C22-2 = `fa4dca0` push แล้ว (2 ธ.ค.)
 - เส้นเขตเป็นข้อมูลจริง (แพ็กเกจ LDD และ OCHA) ส่วนเทสต์ใช้ข้อมูลสังเคราะห์ของเทสต์
 - รันในเครื่องทั้งหมด (local) ไม่ได้ deploy และไม่ได้แตะ Supabase จริง
 
@@ -22,19 +22,19 @@ clone `<green-area-c17>` บรานช์ `30_04-chayakorn-c22` สร้า�
 
 ### คำสั่งที่ใช้ (เต็มบรรทัด)
 - backend · cwd `<green-area-c17>\green-area-backend` · env: `GIS_NATIVE_RUNTIME` ไม่ได้ตั้ง (ว่าง) ไม่ได้ตั้งตัวแปรอื่นเพิ่ม
-  `<gis-w5-work>env-c22\Scripts\python.exe -m pytest -q -rs -p no:cacheprovider --junitxml=<gis-w5-work>\c22r2\c22r2-backend.xml`
+  `<gis-w5-work>\venv-c22\Scripts\python.exe -m pytest -q -rs -p no:cacheprovider --junitxml=<gis-w5-work>\c22r2\c22r2-backend.xml`
 - native build · cwd `<green-area-c17>\green-area-backend`
   `docker build -f gis_worker/Dockerfile -t gis-native-runtime:c22r2 .`
 - native run · env มาจาก image: `GIS_NATIVE_RUNTIME=pinned` `PYTHONDONTWRITEBYTECODE=1` `OPENBLAS_NUM_THREADS=1` `OMP_NUM_THREADS=1` `GDAL_NUM_THREADS=1` `PROJ_NETWORK=OFF` (ตาม `gis_worker/Dockerfile`) · รายการไฟล์ตาม `.github/workflows/ci.yml`
   `docker run --rm -v "<green-area-c17>\green-area-backend:/src:ro" -w /src gis-native-runtime:c22r2 sh -c "pip install --quiet --no-cache-dir pytest && python -m pytest -q -rs -p no:cacheprovider tests/test_ldd_policy_native.py tests/test_ldd_prepare_native.py tests/test_ldd_publication_native.py tests/test_geotiff_native.py tests/test_geotiff_prepare_native.py tests/test_geotiff_publication_native.py tests/test_gis_native_provider.py"`
 - T1 · cwd `<green-area-c17>` · `$py` = venv-c22 · `$rt` = runtime dir ของ T0 (`<runtime-c17>` ได้จาก `docker inspect green-area-gis-t0-db` ใช้เป็นอาร์กิวเมนต์เท่านั้น)
-  `& $py -I -B dev\gis_local	ests	1_cases.py --runtime-dir $rt --database postgres`
-  `& $py -I -B dev\gis_local	ests	1_cases.py --runtime-dir $rt --database gis_t1_upgrade`
-- T2 · `& $py -I -B dev\gis_local	2_integration.py --runtime-dir $rt`
+  `& $py -I -B dev\gis_local\tests\t1_cases.py --runtime-dir $rt --database postgres`
+  `& $py -I -B dev\gis_local\tests\t1_cases.py --runtime-dir $rt --database gis_t1_upgrade`
+- T2 · `& $py -I -B dev\gis_local\t2_integration.py --runtime-dir $rt`
 - ไม่ได้ย้าย gis-unlock ในรอบนี้ (`git rev-parse gis-unlock` = `7501cc8` ทั้งก่อนและหลัง)
 
 ### ทำไมหัวหน้าได้ 2,182 ผ่าน / 82 ข้าม (ของเรา 2,183 / 81)
-- ยืนยันแล้ว: ที่เครื่องเราเทสต์ที่ข้ามมีแค่ 3 กลุ่ม (ต้อง Linux 79 ข้อ ใน `test_gee_credential_boundary.py` `test_gee_execution_safety.py` · ต้อง `GIS_NATIVE_RUNTIME=pinned` 1 ข้อ ใน `test_ldd_policy_native.py`) รวม 81
+- ยืนยันแล้ว: ที่เครื่องเราเทสต์ที่ข้ามมีแค่ 2 กลุ่ม (ต้อง Linux 80 ข้อ ใน `test_gee_credential_boundary.py` `test_gee_execution_safety.py` · ต้อง `GIS_NATIVE_RUNTIME=pinned` 1 ข้อ ใน `test_ldd_policy_native.py`) รวม 81
 - **ข้อสันนิษฐาน (ยังไม่มีหลักฐานจากเครื่องหัวหน้า):** เทสต์ที่ต่างน่าจะเป็น `tests/test_gis_native_provider.py::test_symlink_artifact_is_rejected` ซึ่งเรียก `pytest.skip("Host does not permit symlink creation; Linux run required")` เมื่อ Windows ไม่ให้สร้าง symlink (ไม่ได้เปิด Developer Mode / ไม่ใช่ admin) · ที่เครื่องเรารันผ่าน (ดู `.xml`)
   - ทางเลือกอื่นที่ทำให้ข้ามได้: `needs_districts` ใน `test_cache_version.py` และ `test_pure_helpers.py:591` ขึ้นกับไฟล์ `data/thailand_districts.json` แต่ถ้าไม่มีไฟล์จะข้ามมากกว่า 1 ข้อ จึงไม่น่าใช่
   - ยืนยันได้โดยให้หัวหน้ารันคำสั่ง backend ข้างบน (มี `-rs`) แล้วเทียบรายชื่อกับ `c22r2-backend-skipped.csv`
