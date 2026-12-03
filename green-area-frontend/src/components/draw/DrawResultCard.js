@@ -79,13 +79,13 @@ export default function DrawResultCard({
         <div className="draw-panel__btns">
           <button className="overlay-btn" data-active={recommendLoading}
             disabled={recommendLoading} onClick={onRecommend}>
-            {recommendLoading ? 'กำลังหาจุดควรปลูก…' : '🌱 หาจุดควรปลูก (AI)'}
+            {recommendLoading ? 'กำลังหาจุดควรปลูก…' : '🌱 แนะนำจุดปลูก'}
           </button>
         </div>
       ) : (
         <>
           <div className="draw-panel__title" style={{ marginTop: 2 }}>
-            <span>จุดควรปลูก (AI)</span>
+            <span>แนะนำจุดปลูก</span>
             <button className="btn--text" onClick={onToggleRecommendVisible}>
               {recommendVisible ? 'ซ่อนบนแผนที่' : 'แสดงบนแผนที่'}
             </button>

@@ -220,7 +220,7 @@ export const exportRankingCsv = (data) => {
 export const exportRecommendCsv = (data) => {
   const { recommendData, selectedProvinceEN, selectedDistrict } = data;
   if (!recommendData) return;
-  const rows = [['AI Planting Recommendation', selectedProvinceEN, selectedDistrict || '']];
+  const rows = [['Planting recommendation', selectedProvinceEN, selectedDistrict || '']];
   rows.push(['น้ำหนัก NDVI', recommendData.weights?.ndvi]);
   rows.push(['น้ำหนัก LST', recommendData.weights?.lst]);
   rows.push(['น้ำหนัก ประชากร', recommendData.weights?.population]);
