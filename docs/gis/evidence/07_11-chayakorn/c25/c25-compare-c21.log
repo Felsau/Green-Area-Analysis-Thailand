@@ -1,0 +1,6 @@
+['Nakhon Ratchasima', '41ed1af', 'all files', 43, '0.002483674196', '0.002483674196', '1.803e-14', False, '', 2]
+['Nakhon Ratchasima', '41ed1af', 'PakChong 12 tambons', 12, '0.003298644063', '', '', False, '', 0]
+['Nakhon Ratchasima', '7501cc8', 'all files', 43, '0.006229511541', '0.006229511542', '-8.697e-14', False, '', 13]
+['Nakhon Ratchasima', '7501cc8', 'PakChong 12 tambons', 12, '0.008709298446', '', '', False, '', 4]
+['Nong Bua Lam Phu', '41ed1af', 'all files', 6, '0.016083465361', '0.016083465362', '-9.447e-14', True, 'BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED', 6]
+['Nong Bua Lam Phu', '7501cc8', 'all files', 6, '0.014560700437', '0.014560700437', '3.664e-15', True, 'BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED', 4]

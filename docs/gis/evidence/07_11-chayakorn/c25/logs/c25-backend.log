@@ -1,0 +1,90 @@
+C25 backend  2026-12-03 00:30:16  repo=<green-area-c17> branch=07_11-chayakorn-c25 HEAD=e03b20fd320e26e7877b943b8ebe1976681cf005 gis-unlock=7501cc8 worktree_clean=True
+host: Windows 11 · Git Bash · python=<gis-w5-work>/venv-c22 (Python 3.11.9)
+env: GIS_NATIVE_RUNTIME=<unset> · no other variables set
+cwd: <green-area-c17>/green-area-backend
+cmd: $py -m pytest -q -rs -p no:cacheprovider --junitxml=<gis-w5-work>/c25w/logs/c25-backend.xml
+........................................................................ [  3%]
+........................................................................ [  6%]
+........................................................................ [  9%]
+..............................................................ssssssssss [ 12%]
+sssss................................................................... [ 15%]
+.........sssssssssssssssssssssssssssssssssssssssssssssssssss.........ss. [ 18%]
+........................................................................ [ 21%]
+........................................................................ [ 25%]
+.ssssssssssss........................................................... [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+.........................................s.............................. [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+............................................................             [100%]
+============================== warnings summary ===============================
+..\..\gis-w5-work\venv-c22\Lib\site-packages\google\api_core\_python_version_support.py:255
+  <gis-w5-work>\venv-c22\Lib\site-packages\google\api_core\_python_version_support.py:255: FutureWarning: You are using a Python version (3.11.9) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+    warnings.warn(message, FutureWarning)
+
+..\..\gis-w5-work\venv-c22\Lib\site-packages\rasterio\transform.py:178: 5 warnings
+tests/test_geotiff_bands_native.py: 1 warning
+tests/test_geotiff_native.py: 37 warnings
+tests/test_geotiff_prepare_native.py: 28 warnings
+tests/test_geotiff_publication_native.py: 12 warnings
+  <gis-w5-work>\venv-c22\Lib\site-packages\rasterio\transform.py:178: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    return Affine.translation(west, north) * Affine.scale(xsize, -ysize)
+
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[ndvi_ready-0-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[ndvi_ready-0-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_celsius_ready-20-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_celsius_ready-20-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_kelvin_ready-20-1]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_kelvin_ready-20-1]
+tests/test_geotiff_publication_native.py::test_explicit_matching_month_remains_unverified
+tests/test_geotiff_publication_native.py::test_display_mercator_asymmetric_grid_known_nearest_positions
+tests/test_geotiff_publication_native.py::test_display_mercator_asymmetric_grid_known_nearest_positions
+  <gis-w5-work>\venv-c22\Lib\site-packages\rasterio\transform.py:189: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    return Affine.translation(west, north) * Affine.scale(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [3] tests\test_gee_credential_boundary.py:135: Linux kernel boundary
+SKIPPED [1] tests\test_gee_credential_boundary.py:144: Linux kernel boundary
+SKIPPED [1] tests\test_gee_credential_boundary.py:158: Linux thread-wide kernel installation boundary
+SKIPPED [1] tests\test_gee_credential_boundary.py:174: Linux credential-bearing IPC
+SKIPPED [2] tests\test_gee_credential_boundary.py:181: Linux UID credential parser checks
+SKIPPED [7] tests\test_gee_credential_boundary.py:201: Isolated Linux root supervisor drops child UIDs
+SKIPPED [1] tests\test_gee_credential_boundary.py:428: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [1] tests\test_gee_credential_boundary.py:521: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [2] tests\test_gee_credential_boundary.py:530: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [4] tests\test_gee_credential_boundary.py:541: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [13] tests\test_gee_credential_boundary.py:553: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [5] tests\test_gee_credential_boundary.py:575: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [1] tests\test_gee_credential_boundary.py:588: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [1] tests\test_gee_credential_boundary.py:621: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [20] tests\test_gee_credential_boundary.py:628: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [1] tests\test_gee_credential_boundary.py:658: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [2] tests\test_gee_credential_boundary.py:668: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [1] tests\test_gee_credential_boundary.py:796: Linux /proc
+SKIPPED [1] tests\test_gee_credential_boundary.py:817: Linux non-root process self-measurement
+SKIPPED [8] tests\test_gee_execution_safety.py:143: real isolated child requires Linux
+SKIPPED [1] tests\test_gee_execution_safety.py:154: real isolated child requires Linux
+SKIPPED [1] tests\test_gee_execution_safety.py:161: real isolated child requires Linux
+SKIPPED [2] tests\test_gee_execution_safety.py:168: real isolated child requires Linux
+SKIPPED [1] tests\test_ldd_policy_native.py:581: frozen artifact bytes are only meaningful inside the pinned worker runtime; set GIS_NATIVE_RUNTIME=pinned when running there
+2211 passed, 81 skipped, 93 warnings in 111.33s (0:01:51)
+exit 0

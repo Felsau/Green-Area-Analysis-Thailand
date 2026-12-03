@@ -1,0 +1,7 @@
+C25 T2 re-run to capture the auth error  2026-12-03 15:28:19  HEAD=e03b20fd320e26e7877b943b8ebe1976681cf005 branch=07_11-chayakorn-c25 gis-unlock=7501cc8
+PS> & $py -I -B dev\gis_local\t2_integration.py --runtime-dir $rt
+{"name": "integration_dependency_failed", "status": "Fail", "error_type": "AuthApiError"}
+{"report": "integration-a360f6b5-1a05-443e-8805-b54e81bfb7ac.json", "counts": {"Pass": 0, "Fail": 1}}
+exit=1
+PS> docker logs green-area-gis-t0-auth --since 2026-12-03T08:28:19Z  (only the error/msg/status fields of lines that contain 'error')
+"error":"token has invalid claims: token is expired" "level":"warning" "msg":"request completed" "status":403

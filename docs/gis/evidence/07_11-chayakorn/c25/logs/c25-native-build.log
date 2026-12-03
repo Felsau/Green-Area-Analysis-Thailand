@@ -1,0 +1,48 @@
+C25 native build 2026-12-03 00:29:55 HEAD=e03b20fd320e26e7877b943b8ebe1976681cf005
+cmd (cwd <green-area-c17>/green-area-backend): docker build -f gis_worker/Dockerfile -t gis-native-runtime:c25 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.78kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 2.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 143B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#4 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 45B done
+#5 DONE 0.0s
+
+#6 [2/5] RUN apt-get update     && apt-get install -y --no-install-recommends libexpat1     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [4/5] RUN pip install --no-cache-dir -r /tmp/requirements-native.txt     && rm /tmp/requirements-native.txt
+#7 CACHED
+
+#8 [3/5] COPY requirements-native.txt /tmp/requirements-native.txt
+#8 CACHED
+
+#9 [5/5] WORKDIR /app/gis_worker
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:5d64a7d1bcfd472b8c92af076e8546a950deecdaf2d3b03ad1f36007e02350ae done
+#10 exporting config sha256:050fc884e5be1fec11df428734f465a926f19ce09c77e5712f5a747bc832ed53 done
+#10 exporting attestation manifest sha256:16103e643def4f9e75f917ecb04e9534e7b6bf30677249384acc715042bccb94 0.0s done
+#10 exporting manifest list sha256:bea0eada3c9bcc4c7860ea4d0b5b740e34e31881980b374b2b3e58d221c4da24 0.0s done
+#10 naming to docker.io/library/gis-native-runtime:c25 done
+#10 unpacking to docker.io/library/gis-native-runtime:c25 0.0s done
+#10 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/pb3w277zdtpdodyxqpi9pph2h
+exit 0
+sha256:bea0eada3c9bcc4c7860ea4d0b5b740e34e31881980b374b2b3e58d221c4da24

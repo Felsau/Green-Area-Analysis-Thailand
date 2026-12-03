@@ -1,0 +1,8 @@
+C25 T2  2026-12-03 00:36:33  repo=<green-area-c17> branch=07_11-chayakorn-c25 HEAD=e03b20fd320e26e7877b943b8ebe1976681cf005 gis-unlock=7501cc8 worktree_clean=True
+host: Windows 11 · Git Bash · python=<gis-w5-work>/venv-c22 (Python 3.11.9)
+rt = <runtime-c17> (path only)
+env: none set
+PS> & $py -I -B dev\gis_local\t2_integration.py --runtime-dir $rt
+{"name": "integration_dependency_failed", "status": "Fail", "error_type": "AuthApiError"}
+{"report": "integration-2cf8f99b-9ebd-4d89-b29e-e9766608f945.json", "counts": {"Pass": 0, "Fail": 1}}
+exit=1  [2026-12-03 00:36:43]

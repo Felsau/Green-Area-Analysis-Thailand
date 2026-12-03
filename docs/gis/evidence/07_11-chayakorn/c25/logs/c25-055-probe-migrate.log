@@ -1,0 +1,82 @@
+# C25 055 probe · 2026-12-03 00:26:00 · clone=<green-area-c17> · rt=<runtime-c17> (path only) · python=<gis-w5-work>/venv-c22
+PS> git ls-remote origin refs/heads/gis-unlock
+7501cc87782a1441dc5678fa5504cf37bc1495d2	refs/heads/gis-unlock
+PS> git rev-parse gis-unlock
+7501cc87782a1441dc5678fa5504cf37bc1495d2
+PS> git branch -f gis-unlock bdb952b436662b5ae0d9fa15c93d747718bf8def
+PS> git switch gis-unlock
+Your branch is ahead of 'origin/gis-unlock' by 8 commits.
+  (use "git push" to publish your local commits)
+Switched to branch 'gis-unlock'
+HEAD=bdb952b436662b5ae0d9fa15c93d747718bf8def branch=gis-unlock status=[]
+PS> upload_055_local.py proof (before probe)
+{"local_only": true, "both_databases_verified": true, "gate_closed": true, "ledger_source_match": true}
+exit=0
+PS> upload_055_local.py probe
+Traceback (most recent call last):
+  File "<green-area-c17>\dev\gis_local\upload_055_local.py", line 90, in <module>
+    value = local.run_055(probe=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<green-area-c17>\dev\gis_local\upload_055_local.py", line 59, in run_055
+    self.db.transport(db, body)
+  File "<green-area-c17>\dev\gis_local\t1_database.py", line 73, in transport
+    raise SafetyError("LOCAL_SQL_FAILED: " + result.stderr[-2500:])
+gis_t0_guard.SafetyError: LOCAL_SQL_FAILED: ERROR:  P0001: T_STATUS_NON_OFFICER
+CONTEXT:  PL/pgSQL function inline_code_block line 211 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+
+exit=1  [00:26:37]
+
+# probe round 2 · 2026-12-03 00:27:36 · fix: lifecycle T_STATUS_NON_OFFICER used t.worker which can be the synthetic admin; added prepare-packet case
+PS> git branch -f gis-unlock f33755953df81c0f976d53e1d4099fc8c95212a2
+PS> git switch gis-unlock
+Switched to branch 'gis-unlock'
+HEAD=f33755953df81c0f976d53e1d4099fc8c95212a2 branch=gis-unlock status=[]
+PS> upload_055_local.py probe
+Traceback (most recent call last):
+  File "<green-area-c17>\dev\gis_local\upload_055_local.py", line 90, in <module>
+    value = local.run_055(probe=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<green-area-c17>\dev\gis_local\upload_055_local.py", line 59, in run_055
+    self.db.transport(db, body)
+  File "<green-area-c17>\dev\gis_local\t1_database.py", line 73, in transport
+    raise SafetyError("LOCAL_SQL_FAILED: " + result.stderr[-2500:])
+gis_t0_guard.SafetyError: LOCAL_SQL_FAILED: ERROR:  P0001: GIS_PREPARE_INPUT_CHANGED
+CONTEXT:  PL/pgSQL function check_ldd_prepare_catalog() line 9 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+
+exit=1  [00:27:57]
+PS> upload_055_local.py proof (after probe)
+{"local_only": true, "both_databases_verified": true, "gate_closed": true, "ledger_source_match": true}
+exit=0
+
+# probe round 3 · 2026-12-03 00:28:32 · fix: prepare check wrapped in a rolled-back subtransaction (deferred catalog trigger GIS_PREPARE_INPUT_CHANGED)
+PS> git branch -f gis-unlock 9f81695d118b6bc5864b4875e98ab96cd964ae90
+Switched to branch 'gis-unlock'
+HEAD=9f81695d118b6bc5864b4875e98ab96cd964ae90 branch=gis-unlock status=[]
+PS> upload_055_local.py probe
+{"sha256": "23d08f4aad9c6a1b0407146d6998b3f2f909581e5ba60e26301bc981908aaa33", "lifecycle_sha256": "cb7c8fb43c7246c75bdc470ad7bb0713ba2217c0123123bca9a1af32eb876ae6", "runtime_instance": "22c69b32a1ec4da2bfdae7f513d422c4", "databases": {"postgres": "rolled_back_lifecycle", "gis_t1_upgrade": "rolled_back_lifecycle"}}
+exit=0  [00:28:56]
+PS> upload_055_local.py proof (after probe)
+{"local_only": true, "both_databases_verified": true, "gate_closed": true, "ledger_source_match": true}
+exit=0
+
+# migrate · 2026-12-03 00:29:17
+approval file (kept outside the clone during probe/migrate so the tree stays clean): {"approval": "local_apply_055_after_rollback_probe", "migration_sha256": "23d08f4aad9c6a1b0407146d6998b3f2f909581e5ba60e26301bc981908aaa33"} (140 bytes)
+HEAD=9f81695d118b6bc5864b4875e98ab96cd964ae90 branch=gis-unlock status=[]
+PS> upload_055_local.py migrate --approval <gis-w5-work>\c25w\upload-055-approval.json
+{"sha256": "23d08f4aad9c6a1b0407146d6998b3f2f909581e5ba60e26301bc981908aaa33", "lifecycle_sha256": "cb7c8fb43c7246c75bdc470ad7bb0713ba2217c0123123bca9a1af32eb876ae6", "runtime_instance": "22c69b32a1ec4da2bfdae7f513d422c4", "databases": {"postgres": "applied", "gis_t1_upgrade": "applied"}}
+exit=0  [00:29:36]
+PS> upload_055_local.py proof (after migrate)
+{"local_only": true, "both_databases_verified": true, "gate_closed": true, "ledger_source_match": true}
+exit=0
+  postgres: installed migrations (29): 27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55 · max 55
+  gis_t1_upgrade: installed migrations (29): 27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55 · max 55
+PS> git switch 07_11-chayakorn-c25
+Switched to branch '07_11-chayakorn-c25'
+PS> git branch -f gis-unlock 7501cc87782a1441dc5678fa5504cf37bc1495d2
+PS> git rev-parse gis-unlock
+7501cc87782a1441dc5678fa5504cf37bc1495d2
+PS> git ls-remote origin refs/heads/gis-unlock
+7501cc87782a1441dc5678fa5504cf37bc1495d2	refs/heads/gis-unlock
+HEAD=9f81695d118b6bc5864b4875e98ab96cd964ae90 branch=07_11-chayakorn-c25

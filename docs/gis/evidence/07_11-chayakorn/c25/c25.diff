@@ -1,0 +1,1042 @@
+diff --git a/.gitattributes b/.gitattributes
+index b2f34fc..5d8d630 100644
+--- a/.gitattributes
++++ b/.gitattributes
+@@ -43,6 +43,7 @@
+ /green-area-backend/migrations/05[0-2]_*.sql -text
+ /green-area-backend/migrations/053_*.sql -text
+ /green-area-backend/migrations/054_*.sql -text
++/green-area-backend/migrations/055_*.sql -text
+ # Hash-pinned validator assets (ldd_provider pins them; migration 051 pins the boundary one). A line-ending
+ # conversion on a Windows checkout would change their bytes and make every LDD validation fail.
+ /green-area-backend/gis_worker/ldd_codes.json -text
+diff --git a/dev/gis_local/t0-rebuild/README.md b/dev/gis_local/t0-rebuild/README.md
+index a3f005d..d40c6de 100644
+--- a/dev/gis_local/t0-rebuild/README.md
++++ b/dev/gis_local/t0-rebuild/README.md
+@@ -1,4 +1,4 @@
+-# สร้าง sandbox T0 ใหม่ตั้งแต่ศูนย์จนถึง migration 054
++# สร้าง sandbox T0 ใหม่ตั้งแต่ศูนย์จนถึง migration 055
+ 
+ ลำดับคำสั่งนี้คัดจากการสร้าง T0 จริงเมื่อ 10–11 พ.ย. 2569 (งาน W4) บนเครื่อง Windows
+ ผลที่ควรเห็นทุกขั้นคัดจาก log ของรอบนั้น ค่า `runtime_instance`, id ของ container และ id ของรายงานจะต่างกันทุกเครื่อง
+@@ -13,8 +13,8 @@
+ | `t3-identity-independent-review.json` | 5 |
+ | `migration-032-independent-review.json`, `migration-033-independent-review.json`, `run_032_033.py` | 6 |
+ | `review-034.json`, `review-035.json` | 7 |
+-| `gee-dashboard-048-approval.json`, `upload-049-approval.json` … `upload-054-approval.json` | 12 |
+-| `../upload_053_local.py`, `../upload_053_lifecycle.sql`, `../upload_054_local.py`, `../upload_054_lifecycle.sql` (อยู่ใน `dev/gis_local`) | 12 |
++| `gee-dashboard-048-approval.json`, `upload-049-approval.json` … `upload-055-approval.json` | 12 |
++| `../upload_053_local.py`, `../upload_053_lifecycle.sql`, `../upload_054_local.py`, `../upload_054_lifecycle.sql`, `../upload_055_local.py`, `../upload_055_lifecycle.sql` (อยู่ใน `dev/gis_local`) | 12 |
+ 
+ ## คำเตือน
+ - **runtime dir มีค่าลับของเครื่อง** (`manage.py prepare` สร้างเอง) ต้องอยู่นอก repo ห้าม commit ห้ามแนบ และห้ามถ่ายภาพเนื้อหา
+@@ -192,7 +192,7 @@ probe ของ 044 ต้องมีแถวใน `gis.officers` ทุก
+ - สาเหตุคือข้อมูลทดสอบใน `gee_genuine_checks.py` แข่งกับนาฬิการะดับ µs ไม่ใช่ schema เสีย probe ทำงานใน transaction ที่ rollback จึงไม่มีอะไรค้าง
+ - ให้**รัน probe ซ้ำ 1 ครั้ง** (รอบ W4 ผ่านในรอบที่ 2) แล้วจึง migrate ถ้ายังล้มให้หยุดและรายงาน
+ 
+-## 12. 048–054 (probe แล้ว migrate ด้วยไฟล์อนุมัติ)
++## 12. 048–055 (probe แล้ว migrate ด้วยไฟล์อนุมัติ)
+ ```powershell
+ & $py -I -B dev\gis_local\gee_dashboard_local.py probe --runtime-dir $rt
+ & $py -I -B dev\gis_local\gee_dashboard_local.py migrate --runtime-dir $rt --approval dev\gis_local\t0-rebuild\gee-dashboard-048-approval.json
+@@ -208,9 +208,12 @@ probe ของ 044 ต้องมีแถวใน `gis.officers` ทุก
+ & $py -I -B dev\gis_local\upload_053_local.py migrate --runtime-dir $rt --approval dev\gis_local\t0-rebuild\upload-053-approval.json
+ & $py -I -B dev\gis_local\upload_054_local.py probe --runtime-dir $rt
+ & $py -I -B dev\gis_local\upload_054_local.py migrate --runtime-dir $rt --approval dev\gis_local\t0-rebuild\upload-054-approval.json
++& $py -I -B dev\gis_local\upload_055_local.py probe --runtime-dir $rt
++& $py -I -B dev\gis_local\upload_055_local.py migrate --runtime-dir $rt --approval dev\gis_local\t0-rebuild\upload-055-approval.json
+ ```
+ - probe ต้องมีผู้ใช้สังเคราะห์ (officer, profile ที่ไม่ใช่ officer, admin) และจังหวัดในทั้งสองฐาน ผู้ใช้สังเคราะห์มาจากขั้น 10 ส่วนจังหวัดมาจาก seed ของ migration 006 ตอน baseline ในขั้น 2
+ - ไฟล์อนุมัติมีแค่ `{"approval": "local_apply_0xx_after_rollback_probe", "migration_sha256": "<sha ของไฟล์ migration>"}` ตัวรันเทียบแบบตรงตัว
++- `upload-055-approval.json`: อนุมัติตามเอกสารตรวจงานของหัวหน้าลงวันที่ 2 ธ.ค. 2569 (C25) · ใช้กับ T0 ในเครื่องเท่านั้น · ข้อความนี้อยู่ใน README เพราะตัวรันรับไฟล์อนุมัติที่มีแค่ 2 คีย์ตรงตัว
+ 
+ ผลที่ควรเห็น (probe `rolled_back_lifecycle` ทั้งสองฐาน · migrate `applied` ทั้งสองฐาน):
+ 
+@@ -223,6 +226,7 @@ probe ของ 044 ต้องมีแถวใน `gis.officers` ทุก
+ | 052 | `329ce1a52a47db9735a8fca99488e00f0881c0403a4878268f07c77f6f229875` |
+ | 053 | `7db4320ec7b651a0c823d483469771e9af176829b5c5fbb87a713f707a0fe9a3` |
+ | 054 | `288a38b77419fd363149cbfdbadca42acc9ba9912ef428d772aa017e15723862` |
++| 055 | `23d08f4aad9c6a1b0407146d6998b3f2f909581e5ba60e26301bc981908aaa33` |
+ 
+ ## 13. ตรวจ readiness แบบ READ ONLY ทั้งสองฐาน
+ ```powershell
+@@ -234,8 +238,8 @@ foreach ($db in 'postgres', 'gis_t1_upgrade') {
+ }
+ ```
+ ผลที่ควรเห็น (ทั้งสองฐาน):
+-- `cluster_name = green-area-gis-t0` · `mode = local_synthetic` · `activation_enabled = false` · `n_migrations = 28`
+-- `installed migrations (28): 27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54`
++- `cluster_name = green-area-gis-t0` · `mode = local_synthetic` · `activation_enabled = false` · `n_migrations = 29`
++- `installed migrations (29): 27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55`
+ 
+ ## ข้อจำกัดที่ทราบ
+ - **แก้แล้ว (11 พ.ย. 2569): migration 000–026 ต้องเป็น LF** เดิมค่า sha ของ migration 000–026 ทั้ง 27 ค่าที่ปักไว้เป็นค่าของไฟล์แบบ CRLF ทำให้เครื่องที่ checkout เป็น LF หยุดที่ 035 (`check_frozen` ใน `dev/gis_ui/phase3_local.py` เทียบกับ `phase2-evidence-index.json`) และจะหยุดซ้ำที่ 041 และ 042 (`geotiff_prepare_local.py` และ `geotiff_publication_local.py` เทียบกับ `before.json`) ตอนนี้ `.gitattributes` ตั้ง `-text` ให้ 000–026 แล้ว และค่า 27 ค่าในไฟล์ทั้งสี่ (`phase2-evidence-index.json`, `phase3-evidence-index.json`, `a4-geotiff-prepare-before.json`, `a4-2-geotiff-publication-before.json`) เปลี่ยนเป็นค่า LF แล้ว clone ที่ยังมีไฟล์ CRLF ค้างอยู่ให้ทำตามขั้น 0
+diff --git a/dev/gis_local/t0-rebuild/upload-055-approval.json b/dev/gis_local/t0-rebuild/upload-055-approval.json
+new file mode 100644
+index 0000000..1463c06
+--- /dev/null
++++ b/dev/gis_local/t0-rebuild/upload-055-approval.json
+@@ -0,0 +1 @@
++{"approval": "local_apply_055_after_rollback_probe", "migration_sha256": "23d08f4aad9c6a1b0407146d6998b3f2f909581e5ba60e26301bc981908aaa33"}
+\ No newline at end of file
+diff --git a/dev/gis_local/upload_055_lifecycle.sql b/dev/gis_local/upload_055_lifecycle.sql
+new file mode 100644
+index 0000000..053fde5
+--- /dev/null
++++ b/dev/gis_local/upload_055_lifecycle.sql
+@@ -0,0 +1,262 @@
++-- 055 rolled-back lifecycle (caller: BEGIN; migration; ledger; this; ROLLBACK).
++-- Settings t.actor (officer), t.worker (another profile), t.province come from the caller.
++SET LOCAL ROLE gis_owner;
++DO $t$ DECLARE a uuid:=current_setting('t.actor')::uuid; w uuid:=current_setting('t.worker')::uuid; p text:=current_setting('t.province');
++ ocha text:='f08e0a55b5e689a781b0917abd13d3613df1cb5a30a759a3fad6ae3bedc047ea';
++ ds0 uuid; ds1 uuid; ds2 uuid; ds3 uuid; ds_geo uuid;
++ ed0 uuid; ed_a uuid; ed_b1 uuid; ed_b2 uuid; ed_b3 uuid; ed_b4 uuid; ed_c uuid; ed_d uuid; ed_f1 uuid; ed_f2 uuid; ed_m1 uuid;
++ sha0 text:=repeat('0',63)||'1'; sha1 text:=repeat('1',63)||'1'; sha2 text:=repeat('1',63)||'2'; sha3 text:=repeat('1',63)||'3';
++ sha4 text:=repeat('1',63)||'4'; sha5 text:=repeat('1',63)||'5'; sha6 text:=repeat('1',63)||'6'; sha7 text:=repeat('1',63)||'7';
++ sha8 text:=repeat('2',63)||'1'; sha9 text:=repeat('2',63)||'2'; sha10 text:=repeat('3',63)||'1'; sha11 text:=repeat('1',63)||'8';
++ up jsonb; job jsonb; rep jsonb; r jsonb; st jsonb; bad jsonb; ok boolean; role_name text; nonoff uuid;
++BEGIN
++ -- Helper inline logic builds valid 054/050-compliant synthetic LDD reports.
++ -- 1. Standalone upload without set_part behaves as before.
++ ds0:=(gis.command(a,gen_random_uuid(),'create_dataset',jsonb_build_object('province',p,'data_year',2012,'month',0,'kind','ldd_shapefile','purpose','landuse','title','t055-single'),false)->'body'->>'id')::uuid;
++ -- Invalid set_part values are refused with GIS_INVALID_PAYLOAD.
++ FOR bad IN SELECT x FROM unnest(ARRAY['""'::jsonb,'"   "','"bad space"','"../x"','"a/b"',to_jsonb(repeat('x',65)),'123','true']) x LOOP
++  ok:=false;
++  BEGIN PERFORM gis.ldd_command(a,gen_random_uuid(),'upload',jsonb_build_object('dataset_id',ds0,'expected_revision',1,'upload_id',gen_random_uuid(),'sha256',sha0,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055','set_part',bad),false);
++  EXCEPTION WHEN raise_exception THEN ok:=SQLERRM='GIS_INVALID_PAYLOAD'; END;
++  IF NOT ok THEN RAISE EXCEPTION 'T_BAD_SET_PART_ACCEPTED %',bad; END IF;
++ END LOOP;
++
++ up:=gis.ldd_command(a,'dddddddd-0550-4000-8000-000000000001','upload',jsonb_build_object('dataset_id',ds0,'expected_revision',1,'upload_id','dddddddd-0550-4000-8000-0000000000a0','sha256',sha0,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055'),false);
++ IF up->'body'->'set_part' IS DISTINCT FROM 'null'::jsonb THEN RAISE EXCEPTION 'T_SINGLE_BODY %',up; END IF;
++ ed0:=(up->'body'->>'edition_id')::uuid;
++ -- Repeating the same file with a non-null set_part conflicts.
++ ok:=false;
++ BEGIN PERFORM gis.ldd_command(a,gen_random_uuid(),'upload',jsonb_build_object('dataset_id',ds0,'expected_revision',1,'upload_id',gen_random_uuid(),'sha256',sha0,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055','set_part','part1'),false);
++ EXCEPTION WHEN raise_exception THEN ok:=SQLERRM='GIS_UPLOAD_DECLARATION_CONFLICT'; END;
++ IF NOT ok THEN RAISE EXCEPTION 'T_SINGLE_TO_SET_CONFLICT'; END IF;
++ PERFORM gis.ldd_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed0,'expected_revision',1),false);
++ job:=gis.queue_protocol_kind('claim',jsonb_build_object('worker_id',w),'ldd')->'job';
++ IF NOT (job ? 'set_part') OR job->'set_part' IS DISTINCT FROM 'null'::jsonb THEN RAISE EXCEPTION 'T_SINGLE_CLAIM %',job; END IF;
++ rep:=jsonb_build_object('schema_version',1,'provider_build','ldd-local-v1','upload_id',job->>'upload_id','artifact_sha256',sha0,'observed_sha256',sha0,'byte_size',10,
++   'input_hash',job->>'input_hash','input_revision',job->'input_revision','province',p,'data_year',2012,'crs','EPSG:32647','encoding','utf-8','valid',true,
++   'checks','["source_hash_match","archive_safety","components","crs","geometry","attributes","encoding","ldd_codes","province_bounds","dataset_association"]'::jsonb,
++   'errors','[]'::jsonb,'warnings','[{"code":"BOUNDARY_APPROXIMATE","count":1},{"code":"DATA_YEAR_METADATA_DECLARED","count":1}]'::jsonb,'error_code',NULL::text,'boundary_sha256',ocha,
++   'statistics','{"feature_count":3,"total_area_m2":1000000,"unknown_area_m2":0,"unknown_code_count":0,"composite_feature_count":0,"geometry_error_count":0,"area_by_main_m2":{"U":1000000,"A":0,"F":0,"W":0,"M":0}}'::jsonb,
++   'audit','{"policy_version":"ldd-policy-v2","outcome":"accepted","field_profile":"ldd-lu-text-v1","field_mapping":{"main_code":"LUL1_CODE","lu_code":"LU_CODE","declared_area":"Shape_Area"},"declared_area_units":"m2","feature_outcomes":{"accepted":3,"accepted_with_warnings":0,"review_required":0,"rejected":0},"boundary":{"minor":0,"review":0,"fatal":0,"outside_area_m2":0},"unknown_samples":[],"repairs":[],"repairs_total":0}'::jsonb);
++ r:=gis.queue_protocol_kind('complete',jsonb_build_object('job_id',job->>'id','worker_id',w,'lease_token',job->>'lease_token','report',rep),'ldd');
++ IF r->>'state'<>'succeeded' THEN RAISE EXCEPTION 'T_SINGLE_COMPLETE %',r; END IF;
++ st:=public.gis_ldd_set_status(a,ds0);
++ IF (st->>'parts')::int<>0 OR st->'set_parts'<>'[]'::jsonb OR (st->>'flagged')::boolean IS NOT false OR st->'reasons'<>'[]'::jsonb THEN RAISE EXCEPTION 'T_SINGLE_STATUS %',st; END IF;
++ IF gis.publication_validation(ed0) IS NULL THEN RAISE EXCEPTION 'T_SINGLE_PUB_VAL'; END IF;
++
++ -- 2. Set of 3 parts: combined share < 1%, immutability, declaration conflict, (b) re-upload, (c) OUTSIDE_PROVINCE.
++ ds1:=(gis.command(a,gen_random_uuid(),'create_dataset',jsonb_build_object('province',p,'data_year',2013,'month',0,'kind','ldd_shapefile','purpose','landuse','title','t055-set-ok'),false)->'body'->>'id')::uuid;
++ -- Part A: 1,000,000 total, 12,000 outside (1.2% alone > 1% and > 10,000 m2).
++ up:=gis.ldd_command(a,'dddddddd-0550-4000-8000-000000000002','upload',jsonb_build_object('dataset_id',ds1,'expected_revision',1,'upload_id','dddddddd-0550-4000-8000-0000000000a1','sha256',sha1,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055','set_part','part-a'),false);
++ IF up->'body'->>'set_part' IS DISTINCT FROM 'part-a' THEN RAISE EXCEPTION 'T_PART_A_BODY %',up; END IF;
++ ed_a:=(up->'body'->>'edition_id')::uuid;
++ -- Replay with same set_part works; repeat with different or missing set_part conflicts.
++ r:=gis.ldd_command(a,'dddddddd-0550-4000-8000-000000000002','upload',jsonb_build_object('dataset_id',ds1,'expected_revision',1,'upload_id','dddddddd-0550-4000-8000-0000000000a1','sha256',sha1,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055','set_part','part-a'),false);
++ IF r->'body'->>'set_part'<>'part-a' THEN RAISE EXCEPTION 'T_PART_A_REPLAY %',r; END IF;
++ ok:=false;
++ BEGIN PERFORM gis.ldd_command(a,gen_random_uuid(),'upload',jsonb_build_object('dataset_id',ds1,'expected_revision',1,'upload_id',gen_random_uuid(),'sha256',sha1,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055','set_part','part-other'),false);
++ EXCEPTION WHEN raise_exception THEN ok:=SQLERRM='GIS_UPLOAD_DECLARATION_CONFLICT'; END;
++ IF NOT ok THEN RAISE EXCEPTION 'T_PART_CONFLICT_OTHER'; END IF;
++ ok:=false;
++ BEGIN PERFORM gis.ldd_command(a,gen_random_uuid(),'upload',jsonb_build_object('dataset_id',ds1,'expected_revision',1,'upload_id',gen_random_uuid(),'sha256',sha1,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055'),false);
++ EXCEPTION WHEN raise_exception THEN ok:=SQLERRM='GIS_UPLOAD_DECLARATION_CONFLICT'; END;
++ IF NOT ok THEN RAISE EXCEPTION 'T_PART_CONFLICT_NULL'; END IF;
++ -- upload_declarations.set_part remains immutable under UPDATE/DELETE.
++ ok:=false; BEGIN UPDATE gis.upload_declarations SET set_part='tamper' WHERE edition_id=ed_a;
++ EXCEPTION WHEN raise_exception THEN ok:=SQLERRM='GIS_UPLOAD_IMMUTABLE'; END; IF NOT ok THEN RAISE EXCEPTION 'T_SET_PART_MUTATED'; END IF;
++ ok:=false; BEGIN DELETE FROM gis.upload_declarations WHERE edition_id=ed_a;
++ EXCEPTION WHEN raise_exception THEN ok:=SQLERRM='GIS_HARD_DELETE_FORBIDDEN'; END; IF NOT ok THEN RAISE EXCEPTION 'T_SET_PART_DELETED'; END IF;
++
++ PERFORM gis.ldd_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_a,'expected_revision',1),false);
++ job:=gis.queue_protocol_kind('claim',jsonb_build_object('worker_id',w),'ldd')->'job';
++ IF job->>'set_part' IS DISTINCT FROM 'part-a' THEN RAISE EXCEPTION 'T_CLAIM_PART_A %',job; END IF;
++ rep:=jsonb_build_object('schema_version',1,'provider_build','ldd-local-v1','upload_id',job->>'upload_id','artifact_sha256',sha1,'observed_sha256',sha1,'byte_size',10,
++   'input_hash',job->>'input_hash','input_revision',job->'input_revision','province',p,'data_year',2013,'crs','EPSG:32647','encoding','utf-8','valid',true,
++   'checks','["source_hash_match","archive_safety","components","crs","geometry","attributes","encoding","ldd_codes","province_bounds","dataset_association"]'::jsonb,
++   'errors','[]'::jsonb,'warnings','[{"code":"BOUNDARY_APPROXIMATE","count":1},{"code":"DATA_YEAR_METADATA_DECLARED","count":1}]'::jsonb,'error_code',NULL::text,'boundary_sha256',ocha,
++   'statistics','{"feature_count":3,"total_area_m2":1000000,"unknown_area_m2":0,"unknown_code_count":0,"composite_feature_count":0,"geometry_error_count":0,"area_by_main_m2":{"U":1000000,"A":0,"F":0,"W":0,"M":0}}'::jsonb,
++   'audit','{"policy_version":"ldd-policy-v2","outcome":"accepted","field_profile":"ldd-lu-text-v1","field_mapping":{"main_code":"LUL1_CODE","lu_code":"LU_CODE","declared_area":"Shape_Area"},"declared_area_units":"m2","feature_outcomes":{"accepted":3,"accepted_with_warnings":0,"review_required":0,"rejected":0},"boundary":{"minor":0,"review":0,"fatal":0,"outside_area_m2":12000},"unknown_samples":[],"repairs":[],"repairs_total":0}'::jsonb);
++ PERFORM gis.queue_protocol_kind('complete',jsonb_build_object('job_id',job->>'id','worker_id',w,'lease_token',job->>'lease_token','report',rep),'ldd');
++ st:=gis.ldd_set_outside(ds1);
++ IF (st->>'parts')::int<>1 OR (st->>'flagged')::boolean IS NOT true OR NOT (st->'reasons' @> '["BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED"]'::jsonb) THEN RAISE EXCEPTION 'T_PART_A_SOLO_FLAG %',st; END IF;
++ IF gis.publication_validation(ed_a) IS NOT NULL THEN RAISE EXCEPTION 'T_PART_A_SOLO_PUB_SHOULD_BE_NULL'; END IF;
++
++ -- Part B (total 1,000,000, outside 3,000) and Part C (total 1,000,000, outside 3,000) bring combined share to 18,000 / 3,000,000 = 0.6%.
++ up:=gis.ldd_command(a,gen_random_uuid(),'upload',jsonb_build_object('dataset_id',ds1,'expected_revision',1,'upload_id',gen_random_uuid(),'sha256',sha2,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055','set_part','part-b'),false);
++ ed_b1:=(up->'body'->>'edition_id')::uuid;
++ PERFORM gis.ldd_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_b1,'expected_revision',1),false);
++ job:=gis.queue_protocol_kind('claim',jsonb_build_object('worker_id',w),'ldd')->'job';
++ rep:=jsonb_set(jsonb_set(jsonb_set(jsonb_set(rep,'{upload_id}',to_jsonb(job->>'upload_id')),'{artifact_sha256}',to_jsonb(sha2)),'{observed_sha256}',to_jsonb(sha2)),'{input_hash}',to_jsonb(job->>'input_hash'));
++ rep:=jsonb_set(rep,'{audit,boundary,outside_area_m2}','3000');
++ PERFORM gis.queue_protocol_kind('complete',jsonb_build_object('job_id',job->>'id','worker_id',w,'lease_token',job->>'lease_token','report',rep),'ldd');
++
++ up:=gis.ldd_command(a,gen_random_uuid(),'upload',jsonb_build_object('dataset_id',ds1,'expected_revision',1,'upload_id',gen_random_uuid(),'sha256',sha3,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055','set_part','part-c'),false);
++ ed_c:=(up->'body'->>'edition_id')::uuid;
++ PERFORM gis.ldd_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_c,'expected_revision',1),false);
++ job:=gis.queue_protocol_kind('claim',jsonb_build_object('worker_id',w),'ldd')->'job';
++ rep:=jsonb_set(jsonb_set(jsonb_set(jsonb_set(rep,'{upload_id}',to_jsonb(job->>'upload_id')),'{artifact_sha256}',to_jsonb(sha3)),'{observed_sha256}',to_jsonb(sha3)),'{input_hash}',to_jsonb(job->>'input_hash'));
++ rep:=jsonb_set(rep,'{audit,boundary,outside_area_m2}','3000');
++ PERFORM gis.queue_protocol_kind('complete',jsonb_build_object('job_id',job->>'id','worker_id',w,'lease_token',job->>'lease_token','report',rep),'ldd');
++
++ st:=gis.ldd_set_outside(ds1);
++ IF (st->>'parts')::int<>3 OR st->'set_parts'<>'["part-a","part-b","part-c"]'::jsonb
++  OR (st->>'total_area_m2')::numeric<>3000000 OR (st->>'outside_area_m2')::numeric<>18000
++  OR (st->>'flagged')::boolean IS NOT false OR st->'reasons'<>'[]'::jsonb THEN RAISE EXCEPTION 'T_SET3_OK %',st; END IF;
++ IF gis.publication_validation(ed_a) IS NULL THEN RAISE EXCEPTION 'T_SET3_PUB_VAL'; END IF;
++
++ -- (b) Re-upload part-b: newer draft/failed-review edition flags SET_PART_PENDING and blocks publication_validation.
++ up:=gis.ldd_command(a,gen_random_uuid(),'upload',jsonb_build_object('dataset_id',ds1,'expected_revision',1,'upload_id',gen_random_uuid(),'sha256',sha4,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055','set_part','part-b'),false);
++ ed_b2:=(up->'body'->>'edition_id')::uuid;
++ st:=gis.ldd_set_outside(ds1);
++ IF (st->>'parts')::int<>3 OR (st->>'flagged')::boolean IS NOT true OR NOT (st->'reasons' @> '["SET_PART_PENDING"]'::jsonb) THEN RAISE EXCEPTION 'T_PENDING_DRAFT %',st; END IF;
++ IF gis.publication_validation(ed_a) IS NOT NULL THEN RAISE EXCEPTION 'T_PENDING_BLOCKS_PUB'; END IF;
++ PERFORM gis.ldd_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_b2,'expected_revision',1),false);
++ job:=gis.queue_protocol_kind('claim',jsonb_build_object('worker_id',w),'ldd')->'job';
++ rep:=jsonb_build_object('schema_version',1,'provider_build','ldd-local-v1','upload_id',job->>'upload_id','artifact_sha256',sha4,'observed_sha256',sha4,'byte_size',10,
++   'input_hash',job->>'input_hash','input_revision',job->'input_revision','province',p,'data_year',2013,'crs','EPSG:32647','encoding','utf-8','valid',false,
++   'checks','["source_hash_match","archive_safety","components","crs","geometry","attributes","encoding","province_bounds","dataset_association"]'::jsonb,
++   'errors','[{"code":"UNKNOWN_CODE_REVIEW_REQUIRED","count":1}]'::jsonb,'warnings','[{"code":"BOUNDARY_APPROXIMATE","count":1},{"code":"DATA_YEAR_METADATA_DECLARED","count":1}]'::jsonb,
++   'error_code','UNKNOWN_CODE_REVIEW_REQUIRED','boundary_sha256',ocha,
++   'statistics','{"feature_count":3,"total_area_m2":1000000,"unknown_area_m2":0,"unknown_code_count":1,"composite_feature_count":0,"geometry_error_count":0,"area_by_main_m2":{"U":1000000,"A":0,"F":0,"W":0,"M":0}}'::jsonb,
++   'audit','{"policy_version":"ldd-policy-v2","outcome":"review_required","field_profile":"ldd-lu-text-v1","field_mapping":{"main_code":"LUL1_CODE","lu_code":"LU_CODE","declared_area":"Shape_Area"},"declared_area_units":"m2","feature_outcomes":{"accepted":2,"accepted_with_warnings":0,"review_required":1,"rejected":0},"boundary":{"minor":0,"review":0,"fatal":0,"outside_area_m2":0},"unknown_samples":[],"repairs":[],"repairs_total":0}'::jsonb);
++ PERFORM gis.queue_protocol_kind('complete',jsonb_build_object('job_id',job->>'id','worker_id',w,'lease_token',job->>'lease_token','report',rep),'ldd');
++ st:=gis.ldd_set_outside(ds1);
++ IF (st->>'flagged')::boolean IS NOT true OR NOT (st->'reasons' @> '["SET_PART_PENDING"]'::jsonb) THEN RAISE EXCEPTION 'T_PENDING_FAILED_REVIEW %',st; END IF;
++
++ -- Newer validated part-b (outside 0) supersedes ed_b1 (outside 3,000) and clears pending (total outside 15,000).
++ up:=gis.ldd_command(a,gen_random_uuid(),'upload',jsonb_build_object('dataset_id',ds1,'expected_revision',1,'upload_id',gen_random_uuid(),'sha256',sha5,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055','set_part','part-b'),false);
++ ed_b3:=(up->'body'->>'edition_id')::uuid;
++ PERFORM gis.ldd_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_b3,'expected_revision',1),false);
++ job:=gis.queue_protocol_kind('claim',jsonb_build_object('worker_id',w),'ldd')->'job';
++ rep:=jsonb_build_object('schema_version',1,'provider_build','ldd-local-v1','upload_id',job->>'upload_id','artifact_sha256',sha5,'observed_sha256',sha5,'byte_size',10,
++   'input_hash',job->>'input_hash','input_revision',job->'input_revision','province',p,'data_year',2013,'crs','EPSG:32647','encoding','utf-8','valid',true,
++   'checks','["source_hash_match","archive_safety","components","crs","geometry","attributes","encoding","ldd_codes","province_bounds","dataset_association"]'::jsonb,
++   'errors','[]'::jsonb,'warnings','[{"code":"BOUNDARY_APPROXIMATE","count":1},{"code":"DATA_YEAR_METADATA_DECLARED","count":1}]'::jsonb,'error_code',NULL::text,'boundary_sha256',ocha,
++   'statistics','{"feature_count":3,"total_area_m2":1000000,"unknown_area_m2":0,"unknown_code_count":0,"composite_feature_count":0,"geometry_error_count":0,"area_by_main_m2":{"U":1000000,"A":0,"F":0,"W":0,"M":0}}'::jsonb,
++   'audit','{"policy_version":"ldd-policy-v2","outcome":"accepted","field_profile":"ldd-lu-text-v1","field_mapping":{"main_code":"LUL1_CODE","lu_code":"LU_CODE","declared_area":"Shape_Area"},"declared_area_units":"m2","feature_outcomes":{"accepted":3,"accepted_with_warnings":0,"review_required":0,"rejected":0},"boundary":{"minor":0,"review":0,"fatal":0,"outside_area_m2":0},"unknown_samples":[],"repairs":[],"repairs_total":0}'::jsonb);
++ PERFORM gis.queue_protocol_kind('complete',jsonb_build_object('job_id',job->>'id','worker_id',w,'lease_token',job->>'lease_token','report',rep),'ldd');
++ st:=gis.ldd_set_outside(ds1);
++ IF (st->>'parts')::int<>3 OR (st->>'outside_area_m2')::numeric<>15000 OR (st->>'flagged')::boolean IS NOT false THEN RAISE EXCEPTION 'T_SUPERSEDED %',st; END IF;
++
++ -- (c) Uploads rejected with OUTSIDE_PROVINCE (both a new part-d and a repeat of part-b) are ignored.
++ up:=gis.ldd_command(a,gen_random_uuid(),'upload',jsonb_build_object('dataset_id',ds1,'expected_revision',1,'upload_id',gen_random_uuid(),'sha256',sha6,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055','set_part','part-d'),false);
++ ed_d:=(up->'body'->>'edition_id')::uuid;
++ PERFORM gis.ldd_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_d,'expected_revision',1),false);
++ job:=gis.queue_protocol_kind('claim',jsonb_build_object('worker_id',w),'ldd')->'job';
++ rep:=jsonb_build_object('schema_version',1,'provider_build','ldd-local-v1','upload_id',job->>'upload_id','artifact_sha256',sha6,'observed_sha256',sha6,'byte_size',10,
++   'input_hash',job->>'input_hash','input_revision',job->'input_revision','province',p,'data_year',2013,'crs','EPSG:32647','encoding','utf-8','valid',false,
++   'checks','["source_hash_match","archive_safety","components","crs","attributes","encoding","ldd_codes","dataset_association"]'::jsonb,
++   'errors','[{"code":"OUTSIDE_PROVINCE","count":1}]'::jsonb,'warnings','[{"code":"BOUNDARY_APPROXIMATE","count":1},{"code":"DATA_YEAR_METADATA_DECLARED","count":1}]'::jsonb,
++   'error_code','OUTSIDE_PROVINCE','boundary_sha256',ocha,
++   'statistics','{"feature_count":3,"total_area_m2":1000000,"unknown_area_m2":0,"unknown_code_count":0,"composite_feature_count":0,"geometry_error_count":1,"area_by_main_m2":{"U":1000000,"A":0,"F":0,"W":0,"M":0}}'::jsonb,
++   'audit','{"policy_version":"ldd-policy-v2","outcome":"rejected","field_profile":"ldd-lu-text-v1","field_mapping":{"main_code":"LUL1_CODE","lu_code":"LU_CODE","declared_area":"Shape_Area"},"declared_area_units":"m2","feature_outcomes":{"accepted":2,"accepted_with_warnings":0,"review_required":0,"rejected":1},"boundary":{"minor":0,"review":0,"fatal":1,"outside_area_m2":1000000},"unknown_samples":[],"repairs":[],"repairs_total":0}'::jsonb);
++ PERFORM gis.queue_protocol_kind('complete',jsonb_build_object('job_id',job->>'id','worker_id',w,'lease_token',job->>'lease_token','report',rep),'ldd');
++
++ up:=gis.ldd_command(a,gen_random_uuid(),'upload',jsonb_build_object('dataset_id',ds1,'expected_revision',1,'upload_id',gen_random_uuid(),'sha256',sha11,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055','set_part','part-b'),false);
++ ed_b4:=(up->'body'->>'edition_id')::uuid;
++ PERFORM gis.ldd_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_b4,'expected_revision',1),false);
++ job:=gis.queue_protocol_kind('claim',jsonb_build_object('worker_id',w),'ldd')->'job';
++ rep:=jsonb_set(jsonb_set(jsonb_set(jsonb_set(rep,'{upload_id}',to_jsonb(job->>'upload_id')),'{artifact_sha256}',to_jsonb(sha11)),'{observed_sha256}',to_jsonb(sha11)),'{input_hash}',to_jsonb(job->>'input_hash'));
++ PERFORM gis.queue_protocol_kind('complete',jsonb_build_object('job_id',job->>'id','worker_id',w,'lease_token',job->>'lease_token','report',rep),'ldd');
++
++ st:=gis.ldd_set_outside(ds1);
++ IF (st->>'parts')::int<>3 OR st->'set_parts'<>'["part-a","part-b","part-c"]'::jsonb OR (st->>'flagged')::boolean IS NOT false THEN RAISE EXCEPTION 'T_OUTSIDE_PROVINCE_IGNORED %',st; END IF;
++ IF gis.publication_validation(ed_a) IS NULL OR gis.publication_validation(ed_b3) IS NULL THEN RAISE EXCEPTION 'T_OUTSIDE_PROVINCE_BLOCKED_PUB'; END IF;
++ -- A counted part of an unflagged set can be prepared, and its prepare packet carries set_part so the
++ -- native re-assessment also defers the per-file outside-area share.
++ -- The prepare job is rolled back in a subtransaction: the deferred catalog trigger would otherwise see the
++ -- edition's earlier validating->validated change from this same transaction.
++ BEGIN
++  PERFORM gis.ldd_prepare_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_a,'expected_dataset_revision',(SELECT revision FROM gis.datasets WHERE id=ds1),'expected_input_revision',1,'input_hash',(SELECT input_hash FROM gis.editions WHERE id=ed_a),'province',p,'data_year',2013));
++  r:=gis.ldd_prepare_packet((SELECT q.job_id FROM gis.ldd_prepare_requests q WHERE q.edition_id=ed_a ORDER BY q.job_id LIMIT 1));
++  RAISE EXCEPTION 'T_PREPARE_ROLLBACK';
++ EXCEPTION WHEN raise_exception THEN IF SQLERRM<>'T_PREPARE_ROLLBACK' THEN RAISE; END IF;
++ END;
++ IF r->'validation'->>'set_part' IS DISTINCT FROM 'part-a' THEN RAISE EXCEPTION 'T_PREPARE_PACKET_SET_PART %',r; END IF;
++
++ -- 3. Set whose combined share > 1% is flagged and blocks publication_validation and prepare.
++ ds2:=(gis.command(a,gen_random_uuid(),'create_dataset',jsonb_build_object('province',p,'data_year',2014,'month',0,'kind','ldd_shapefile','purpose','landuse','title','t055-set-flag'),false)->'body'->>'id')::uuid;
++ up:=gis.ldd_command(a,gen_random_uuid(),'upload',jsonb_build_object('dataset_id',ds2,'expected_revision',1,'upload_id',gen_random_uuid(),'sha256',sha8,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055','set_part','p1'),false);
++ ed_f1:=(up->'body'->>'edition_id')::uuid;
++ PERFORM gis.ldd_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_f1,'expected_revision',1),false);
++ job:=gis.queue_protocol_kind('claim',jsonb_build_object('worker_id',w),'ldd')->'job';
++ rep:=jsonb_build_object('schema_version',1,'provider_build','ldd-local-v1','upload_id',job->>'upload_id','artifact_sha256',sha8,'observed_sha256',sha8,'byte_size',10,
++   'input_hash',job->>'input_hash','input_revision',job->'input_revision','province',p,'data_year',2014,'crs','EPSG:32647','encoding','utf-8','valid',true,
++   'checks','["source_hash_match","archive_safety","components","crs","geometry","attributes","encoding","ldd_codes","province_bounds","dataset_association"]'::jsonb,
++   'errors','[]'::jsonb,'warnings','[{"code":"BOUNDARY_APPROXIMATE","count":1},{"code":"DATA_YEAR_METADATA_DECLARED","count":1}]'::jsonb,'error_code',NULL::text,'boundary_sha256',ocha,
++   'statistics','{"feature_count":3,"total_area_m2":1000000,"unknown_area_m2":0,"unknown_code_count":0,"composite_feature_count":0,"geometry_error_count":0,"area_by_main_m2":{"U":1000000,"A":0,"F":0,"W":0,"M":0}}'::jsonb,
++   'audit','{"policy_version":"ldd-policy-v2","outcome":"accepted","field_profile":"ldd-lu-text-v1","field_mapping":{"main_code":"LUL1_CODE","lu_code":"LU_CODE","declared_area":"Shape_Area"},"declared_area_units":"m2","feature_outcomes":{"accepted":3,"accepted_with_warnings":0,"review_required":0,"rejected":0},"boundary":{"minor":0,"review":0,"fatal":0,"outside_area_m2":15000},"unknown_samples":[],"repairs":[],"repairs_total":0}'::jsonb);
++ PERFORM gis.queue_protocol_kind('complete',jsonb_build_object('job_id',job->>'id','worker_id',w,'lease_token',job->>'lease_token','report',rep),'ldd');
++
++ up:=gis.ldd_command(a,gen_random_uuid(),'upload',jsonb_build_object('dataset_id',ds2,'expected_revision',1,'upload_id',gen_random_uuid(),'sha256',sha9,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055','set_part','p2'),false);
++ ed_f2:=(up->'body'->>'edition_id')::uuid;
++ PERFORM gis.ldd_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_f2,'expected_revision',1),false);
++ job:=gis.queue_protocol_kind('claim',jsonb_build_object('worker_id',w),'ldd')->'job';
++ rep:=jsonb_set(jsonb_set(jsonb_set(jsonb_set(rep,'{upload_id}',to_jsonb(job->>'upload_id')),'{artifact_sha256}',to_jsonb(sha9)),'{observed_sha256}',to_jsonb(sha9)),'{input_hash}',to_jsonb(job->>'input_hash'));
++ PERFORM gis.queue_protocol_kind('complete',jsonb_build_object('job_id',job->>'id','worker_id',w,'lease_token',job->>'lease_token','report',rep),'ldd');
++
++ st:=gis.ldd_set_outside(ds2);
++ IF (st->>'parts')::int<>2 OR (st->>'outside_area_m2')::numeric<>30000 OR (st->>'flagged')::boolean IS NOT true
++  OR st->'reasons'<>'["BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED"]'::jsonb THEN RAISE EXCEPTION 'T_SET_FLAGGED %',st; END IF;
++ IF gis.publication_validation(ed_f1) IS NOT NULL THEN RAISE EXCEPTION 'T_SET_FLAGGED_PUB_NOT_NULL'; END IF;
++ ok:=false;
++ BEGIN PERFORM gis.ldd_prepare_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_f1,'expected_dataset_revision',1,'expected_input_revision',1,'input_hash',(SELECT input_hash FROM gis.editions WHERE id=ed_f1),'province',p,'data_year',2014));
++ EXCEPTION WHEN raise_exception THEN ok:=SQLERRM='GIS_PREPARE_VALIDATION_REQUIRED'; END;
++ IF NOT ok THEN RAISE EXCEPTION 'T_SET_FLAGGED_PREPARE_ACCEPTED'; END IF;
++
++ -- 4. Missing audit on a counted part flags SET_AREA_UNKNOWN and blocks publication_validation.
++ ds3:=(gis.command(a,gen_random_uuid(),'create_dataset',jsonb_build_object('province',p,'data_year',2015,'month',0,'kind','ldd_shapefile','purpose','landuse','title','t055-no-audit'),false)->'body'->>'id')::uuid;
++ up:=gis.ldd_command(a,gen_random_uuid(),'upload',jsonb_build_object('dataset_id',ds3,'expected_revision',1,'upload_id',gen_random_uuid(),'sha256',sha10,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t055','set_part','m1'),false);
++ ed_m1:=(up->'body'->>'edition_id')::uuid;
++ PERFORM gis.ldd_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_m1,'expected_revision',1),false);
++ job:=gis.queue_protocol_kind('claim',jsonb_build_object('worker_id',w),'ldd')->'job';
++ rep:=jsonb_build_object('schema_version',1,'provider_build','ldd-local-v1','upload_id',job->>'upload_id','artifact_sha256',sha10,'observed_sha256',sha10,'byte_size',10,
++   'input_hash',job->>'input_hash','input_revision',job->'input_revision','province',p,'data_year',2015,'crs','EPSG:32647','encoding','utf-8','valid',true,
++   'checks','["source_hash_match","archive_safety","components","crs","geometry","attributes","encoding","ldd_codes","province_bounds","dataset_association"]'::jsonb,
++   'errors','[]'::jsonb,'warnings','[{"code":"BOUNDARY_APPROXIMATE","count":1},{"code":"DATA_YEAR_METADATA_DECLARED","count":1}]'::jsonb,'error_code',NULL::text,'boundary_sha256',ocha,
++   'statistics','{"feature_count":3,"total_area_m2":1000000,"unknown_area_m2":0,"unknown_code_count":0,"composite_feature_count":0,"geometry_error_count":0,"area_by_main_m2":{"U":1000000,"A":0,"F":0,"W":0,"M":0}}'::jsonb);
++ PERFORM gis.queue_protocol_kind('complete',jsonb_build_object('job_id',job->>'id','worker_id',w,'lease_token',job->>'lease_token','report',rep),'ldd');
++ st:=gis.ldd_set_outside(ds3);
++ IF (st->>'flagged')::boolean IS NOT true OR st->'reasons'<>'["SET_AREA_UNKNOWN"]'::jsonb THEN RAISE EXCEPTION 'T_NO_AUDIT %',st; END IF;
++ IF gis.publication_validation(ed_m1) IS NOT NULL THEN RAISE EXCEPTION 'T_NO_AUDIT_PUB'; END IF;
++
++ -- 5. public.gis_ldd_set_status authorization, dataset kind check, ACLs, and T1 owner/search_path invariants.
++ -- t.worker is only 'not an officer' and may be the synthetic admin, so pick a profile that is neither.
++ SELECT id INTO nonoff FROM public.profiles WHERE id NOT IN (SELECT user_id FROM gis.officers) AND role IS DISTINCT FROM 'admin' ORDER BY id LIMIT 1;
++ IF nonoff IS NULL THEN RAISE EXCEPTION 'T_NON_OFFICER_PROFILE_REQUIRED'; END IF;
++ ok:=false; BEGIN PERFORM public.gis_ldd_set_status(nonoff,ds1); EXCEPTION WHEN insufficient_privilege THEN ok:=true; END;
++ IF NOT ok THEN RAISE EXCEPTION 'T_STATUS_NON_OFFICER'; END IF;
++ ok:=false; BEGIN PERFORM public.gis_ldd_set_status(a,gen_random_uuid()); EXCEPTION WHEN raise_exception THEN ok:=SQLERRM='GIS_NOT_FOUND'; END;
++ IF NOT ok THEN RAISE EXCEPTION 'T_STATUS_NOT_FOUND'; END IF;
++ ds_geo:=(gis.command(a,gen_random_uuid(),'create_dataset',jsonb_build_object('province',p,'data_year',2016,'month',0,'kind','geotiff','purpose','ndvi','title','t055-geo'),false)->'body'->>'id')::uuid;
++ ok:=false; BEGIN PERFORM public.gis_ldd_set_status(a,ds_geo); EXCEPTION WHEN raise_exception THEN ok:=SQLERRM='GIS_LDD_DATASET_REQUIRED'; END;
++ IF NOT ok THEN RAISE EXCEPTION 'T_STATUS_NON_LDD'; END IF;
++
++ FOR role_name IN SELECT unnest(ARRAY['anon','authenticated','service_role','gis_worker','gis_native_worker']) LOOP
++  IF has_function_privilege(role_name,'gis.upload_declare_ldd(uuid,jsonb,text,uuid)','EXECUTE')
++   OR has_function_privilege(role_name,'gis.ldd_command(uuid,uuid,text,jsonb,boolean)','EXECUTE')
++   OR has_function_privilege(role_name,'gis.queue_protocol_kind(text,jsonb,text)','EXECUTE')
++   OR has_function_privilege(role_name,'gis.u055_previous_queue_protocol_kind(text,jsonb,text)','EXECUTE')
++   OR has_function_privilege(role_name,'gis.ldd_set_outside(uuid)','EXECUTE')
++   OR has_function_privilege(role_name,'gis.publication_validation(uuid)','EXECUTE')
++   OR has_function_privilege(role_name,'gis.u055_previous_publication_validation(uuid)','EXECUTE')
++   OR has_function_privilege(role_name,'gis.ldd_prepare_packet(uuid)','EXECUTE')
++   OR has_function_privilege(role_name,'gis.u055_previous_ldd_prepare_packet(uuid)','EXECUTE') THEN
++   RAISE EXCEPTION 'T_PRIVATE_REACHABLE_BY %',role_name; END IF;
++ END LOOP;
++ IF NOT has_function_privilege('service_role','public.gis_ldd_set_status(uuid,uuid)','EXECUTE') THEN
++  RAISE EXCEPTION 'T_PUBLIC_STATUS_NOT_GRANTED_TO_SERVICE'; END IF;
++ FOR role_name IN SELECT unnest(ARRAY['anon','authenticated','gis_worker','gis_native_worker']) LOOP
++  IF has_function_privilege(role_name,'public.gis_ldd_set_status(uuid,uuid)','EXECUTE') THEN
++   RAISE EXCEPTION 'T_PUBLIC_STATUS_REACHABLE_BY %',role_name; END IF;
++ END LOOP;
++ IF EXISTS(SELECT 1 FROM pg_proc pr JOIN pg_namespace n ON n.oid=pr.pronamespace JOIN pg_roles rl ON rl.oid=pr.proowner
++   WHERE n.nspname='gis' AND (rl.rolname<>'gis_owner' OR pr.proconfig IS NULL OR (NOT pr.prosecdef
++    AND (pr.proname NOT IN ('gee_live_method','gee_live_canonical','gee_live_geometry','safety_policy','https_endpoint')
++     OR pr.provolatile<>'i' OR has_function_privilege('anon',pr.oid,'EXECUTE')
++     OR has_function_privilege('authenticated',pr.oid,'EXECUTE')
++     OR has_function_privilege('service_role',pr.oid,'EXECUTE')
++     OR has_function_privilege('gis_worker',pr.oid,'EXECUTE'))))) THEN
++  RAISE EXCEPTION 'T_PRIVATE_FUNCTION_OWNER_OR_SEARCH_PATH'; END IF;
++END $t$;
++RESET ROLE;
+diff --git a/dev/gis_local/upload_055_local.py b/dev/gis_local/upload_055_local.py
+new file mode 100644
+index 0000000..f005cba
+--- /dev/null
++++ b/dev/gis_local/upload_055_local.py
+@@ -0,0 +1,93 @@
++"""Operator for migration 055 (LDD outside-area review threshold per upload set) on the local T0.
++
++  probe    055 + rolled-back lifecycle on both local databases; the ledger stays at 54.
++  migrate  055 for real, only after a matching probe and an approval file you write.
++  proof    read-only ledger and gate check.
++
++Uses the attested local operator from gee_dashboard_local for runtime proof and SQL
++transport. Nothing here reaches Google or Cloud. Output: <runtime root>/upload-055/.
++"""
++import argparse
++import hashlib
++import importlib.util
++import json
++import logging
++from pathlib import Path
++import sys
++
++HERE = Path(__file__).resolve().parent
++spec = importlib.util.spec_from_file_location('upload_055_dashboard', HERE / 'gee_dashboard_local.py')
++d = importlib.util.module_from_spec(spec); sys.modules[spec.name] = d; spec.loader.exec_module(d)
++MIGRATION = d.REPO / 'green-area-backend/migrations/055_gis_ldd_outside_set.sql'
++LIFECYCLE = HERE / 'upload_055_lifecycle.sql'
++APPROVAL = 'local_apply_055_after_rollback_probe'
++
++
++def digest(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++class OutsideSetLocal(d.DashboardLocal):
++    def __init__(self, root):
++        super().__init__(root)
++        self.output = self.db.runtime.root / 'upload-055'
++        self.output.mkdir(exist_ok=True)
++
++    def run_055(self, *, probe):
++        self.proof(allow=(54,) if probe else (54, 55))
++        sha = digest(MIGRATION)
++        q = d._t1().literal
++        prior = {db: self.sql('SELECT to_jsonb(sha256) FROM gis.schema_migrations WHERE version=55', db, read_only=True)
++            for db in d.DATABASES}
++        if any(old is not None and old != sha for old in prior.values()):
++            raise RuntimeError('APPLIED_CHECKSUM_DRIFT_FORWARD_MIGRATION_REQUIRED')
++        results = {}
++        for db, old in prior.items():
++            if old is not None:
++                results[db] = 'already_applied'
++                continue
++            self.db.proof(db, stage='gis')
++            body = "BEGIN;SET LOCAL lock_timeout='5s';SET LOCAL statement_timeout='60s';"
++            body += "SELECT set_config('gis.runtime_instance'," + q(self.db.instance) + ",true);"
++            body += "SELECT set_config('gis.baseline_fingerprint'," + q(d._t1().legacy_fingerprint()) + ",true);"
++            body += MIGRATION.read_text(encoding='utf-8')
++            body += "\nSET LOCAL ROLE gis_owner;INSERT INTO gis.schema_migrations(version,sha256) VALUES(55," + q(sha) + ");RESET ROLE;"
++            if probe:
++                body += self._prelude(db) + LIFECYCLE.read_text(encoding='utf-8') + "\nSET CONSTRAINTS ALL IMMEDIATE;ROLLBACK;"
++            else:
++                body += "COMMIT;"
++            self.db.transport(db, body)
++            results[db] = 'rolled_back_lifecycle' if probe else 'applied'
++        record = {'sha256': sha, 'lifecycle_sha256': digest(LIFECYCLE), 'runtime_instance': self.db.instance, 'databases': results}
++        (self.output / ('probe.json' if probe else 'migration-055.json')).write_text(json.dumps(record, indent=2), encoding='utf-8')
++        return record
++
++    def migrate_055(self, approval):
++        sha = digest(MIGRATION)
++        value = json.loads(Path(approval).read_text(encoding='utf-8'))
++        if value != {'approval': APPROVAL, 'migration_sha256': sha}:
++            raise RuntimeError('MIGRATION_055_APPROVAL_REQUIRED')
++        probe = json.loads((self.output / 'probe.json').read_text(encoding='utf-8'))
++        if (probe.get('sha256') != sha or probe.get('lifecycle_sha256') != digest(LIFECYCLE)
++                or probe.get('runtime_instance') != self.db.instance
++                or probe.get('databases') != {db: 'rolled_back_lifecycle' for db in d.DATABASES}):
++            raise RuntimeError('MIGRATION_055_PROBE_REQUIRED')
++        return self.run_055(probe=False)
++
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('action', choices=('proof', 'probe', 'migrate'))
++    parser.add_argument('--runtime-dir', type=Path, required=True)
++    parser.add_argument('--approval', type=Path)
++    args = parser.parse_args()
++    for name in ('httpx', 'httpcore', 'postgrest', 'supabase_auth', 'gotrue'):
++        logging.getLogger(name).setLevel(logging.CRITICAL)
++    local = OutsideSetLocal(args.runtime_dir)
++    if args.action == 'proof':
++        value = local.proof(allow=(54, 55))
++    elif args.action == 'probe':
++        value = local.run_055(probe=True)
++    else:
++        value = local.migrate_055(args.approval)
++    print(json.dumps(value))
+diff --git a/docs/gis/ldd-field-policy.md b/docs/gis/ldd-field-policy.md
+index aa5442b..123fb00 100644
+--- a/docs/gis/ldd-field-policy.md
++++ b/docs/gis/ldd-field-policy.md
+@@ -91,6 +91,7 @@ Boundary tolerance (`boundary-tolerance-m-v1`), measured in metres in the parcel
+ - Not within 225 m, but within boundary + 1000 m and with at most 5 % of the parcel beyond 225 m: review.
+ - Anything else: rejected.
+ - Across the whole dataset, if the area outside the raw boundary is more than 1 % of the total and more than 1 ha, the dataset needs review. The 1 ha floor stops one small edge parcel from turning a small dataset into Review Required.
++- When a province/year LDD dataset is uploaded as a split set with a `set_part` tag (`^[A-Za-z0-9._-]{1,64}$`), the worker omits the per-file `BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED` check and still records `statistics.total_area_m2` and `audit.boundary.outside_area_m2`. PostgreSQL (`gis.ldd_set_outside`, migration `055`) aggregates the latest validated edition per `set_part` across the dataset and applies the same > 1 % and > 1 ha rule across the set (also flagging `SET_AREA_UNKNOWN` if any counted part omitted `audit`, and `SET_PART_PENDING` if a newer non-`OUTSIDE_PROVINCE` edition exists for a part), gating preparation and publication via `gis.publication_validation`. Uploads without `set_part` keep the per-file rule unchanged.
+ 
+ Repair (`ldd-geometry-repair-v1`):
+ 
+diff --git a/green-area-backend/gis_runtime.py b/green-area-backend/gis_runtime.py
+index a63f375..223997c 100644
+--- a/green-area-backend/gis_runtime.py
++++ b/green-area-backend/gis_runtime.py
+@@ -206,7 +206,7 @@ class GISRuntime:
+         return actor
+ 
+     def rpc(self, name: str, params: dict):
+-        if name not in {"gis_command", "gis_read", "gis_ldd_command", "gis_ldd_read", "gis_processing_command", "gis_processing_read", "gis_geotiff_command", "gis_geotiff_read",
++        if name not in {"gis_command", "gis_read", "gis_ldd_command", "gis_ldd_read", "gis_ldd_set_status", "gis_processing_command", "gis_processing_read", "gis_geotiff_command", "gis_geotiff_read",
+                 "gis_gee_mock_command", "gis_gee_mock_read",
+                 "gis_ldd_prepare_command", "gis_ldd_prepare_read", "gis_ldd_verify_complete", "gis_ldd_verify_revoke",
+                 "gis_ldd_publication_command", "gis_ldd_published_read", "gis_ldd_published_unavailable",
+diff --git a/green-area-backend/gis_schemas.py b/green-area-backend/gis_schemas.py
+index 0d06a27..3a51f84 100644
+--- a/green-area-backend/gis_schemas.py
++++ b/green-area-backend/gis_schemas.py
+@@ -11,6 +11,7 @@ Label = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min
+ Province = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=120)]
+ Reason = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=500)]
+ SourceLabel = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=255, pattern=r"^[^\x00-\x1f\x7f]+$")]
++SetPart = Annotated[str, StringConstraints(strict=True, pattern=r"^[A-Za-z0-9._-]{1,64}$")]
+ Hash = Annotated[str, StringConstraints(strict=True, pattern=r"^[0-9a-f]{64}$")]
+ Revision = Annotated[int, Field(strict=True, ge=1, le=2147483647)]
+ Month = Annotated[int, Field(strict=True, ge=0, le=12)]
+@@ -184,6 +185,7 @@ class LddUploadQuery(GisInput):
+     crs: Literal['EPSG:32647', 'EPSG:32648', 'EPSG:4326'] = 'EPSG:32647'
+     encoding: Literal['auto', 'utf-8', 'cp874', 'tis-620'] = 'auto'
+     source_label: SourceLabel
++    set_part: SetPart | None = None
+ 
+ 
+ class GeoTiffUploadQuery(GisInput):
+diff --git a/green-area-backend/gis_service.py b/green-area-backend/gis_service.py
+index f3e3db4..51631ba 100644
+--- a/green-area-backend/gis_service.py
++++ b/green-area-backend/gis_service.py
+@@ -151,6 +151,9 @@ class GisService:
+     def ldd_read(self, actor: str, upload_id: UUID):
+         return safe_output(self._rpc("gis_ldd_read", {"p_actor": str(UUID(actor)), "p_upload_id": str(upload_id)}))
+ 
++    def ldd_set_status(self, actor: str, dataset_id: UUID):
++        return safe_output(self._rpc("gis_ldd_set_status", {"p_actor": str(UUID(actor)), "p_dataset": str(dataset_id)}))
++
+     def geotiff_command(self, actor: str, key: UUID, operation: str, payload: dict):
+         return self._command('gis_geotiff_command', actor, key, operation, payload)
+ 
+diff --git a/green-area-backend/gis_worker/ldd_policy.py b/green-area-backend/gis_worker/ldd_policy.py
+index 95adb5d..0858e27 100644
+--- a/green-area-backend/gis_worker/ldd_policy.py
++++ b/green-area-backend/gis_worker/ldd_policy.py
+@@ -150,6 +150,20 @@ def outcome(errors, warnings):
+     return 'accepted'
+ 
+ 
++def set_outside(parts):
++    """Aggregate validated set-part totals and check the dataset outside-area rule."""
++    total = sum(float(part['total_area_m2']) for part in parts)
++    outside = sum(float(part['outside_area_m2']) for part in parts if part.get('outside_area_m2') is not None)
++    unknown = any(part.get('outside_area_m2') is None for part in parts)
++    share = outside / total if total > 0 else None
++    reasons = []
++    if total > 0 and outside > total * DATASET_OUTSIDE_SHARE_MAX and outside > DATASET_OUTSIDE_MIN_M2:
++        reasons.append('BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED')
++    if unknown:
++        reasons.append('SET_AREA_UNKNOWN')
++    return share, bool(reasons), reasons
++
++
+ # ---------------------------------------------------------------- fields
+ def resolve_profile(field_names):
+     """Return (profile_id, {role: actual_field_name}) or raise PolicyError."""
+diff --git a/green-area-backend/gis_worker/ldd_provider.py b/green-area-backend/gis_worker/ldd_provider.py
+index 0b55fa6..51fe266 100644
+--- a/green-area-backend/gis_worker/ldd_provider.py
++++ b/green-area-backend/gis_worker/ldd_provider.py
+@@ -53,6 +53,7 @@ REQUIRED_FIELDS = ('LUL1_CODE', 'LU_CODE', 'Shape_Area')
+ CHECKS = ('source_hash_match', 'archive_safety', 'components', 'crs', 'geometry',
+           'attributes', 'encoding', 'ldd_codes', 'province_bounds', 'dataset_association')
+ HASH = re.compile(r'^[0-9a-f]{64}$')
++SET_PART = re.compile(r'[A-Za-z0-9._-]{1,64}')
+ AUDIT_MAX_SAMPLES, AUDIT_MAX_REPAIRS = 10, 20
+ ENCODINGS = ('auto', 'utf-8', 'cp874', 'tis-620')
+ 
+@@ -67,9 +68,13 @@ def require(condition, code):
+ 
+ 
+ def check_request(value):
+-    require(isinstance(value, dict) and set(value) == {
++    base_keys = {
+         'upload_id', 'manifest', 'input_hash', 'input_revision', 'attempt_number',
+-        'province', 'data_year', 'encoding'}, 'LDD_REQUEST_INVALID')
++        'province', 'data_year', 'encoding'}
++    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
++    if 'set_part' in value:
++        part = value['set_part']
++        require(part is None or (isinstance(part, str) and bool(SET_PART.fullmatch(part))), 'LDD_REQUEST_INVALID')
+     try:
+         require(str(UUID(value['upload_id'])) == value['upload_id'], 'LDD_REQUEST_INVALID')
+     except (ValueError, TypeError, AttributeError):
+@@ -603,7 +608,8 @@ def assess(request, *, storage_root=STORAGE_ROOT, collect=False):
+         require(stats['feature_count'] == count, 'FEATURE_COUNT_MISMATCH')
+         total = stats['total_area_m2']
+         outside = details['boundary']['outside_area_m2']
+-        if total > 0 and outside > total * policy.DATASET_OUTSIDE_SHARE_MAX and outside > policy.DATASET_OUTSIDE_MIN_M2:
++        # Set members defer the dataset outside-area check to the DB set aggregation (migration 055).
++        if not isinstance(request.get('set_part'), str) and total > 0 and outside > total * policy.DATASET_OUTSIDE_SHARE_MAX and outside > policy.DATASET_OUTSIDE_MIN_M2:
+             error('BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED')
+         if policy.repair_limit_exceeded(warnings.get('GEOMETRY_REPAIRED', 0), stats['feature_count'], repaired_change, total):
+             error('GEOMETRY_REPAIR_LIMIT_REVIEW_REQUIRED')
+diff --git a/green-area-backend/gis_worker/ldd_worker.py b/green-area-backend/gis_worker/ldd_worker.py
+index c31d669..261f6ed 100644
+--- a/green-area-backend/gis_worker/ldd_worker.py
++++ b/green-area-backend/gis_worker/ldd_worker.py
+@@ -34,6 +34,8 @@ class LddWorker(GisWorker):
+     def build_native_request(self, job):
+         request = {k: job[k] for k in ('upload_id', 'manifest', 'input_hash', 'input_revision',
+             'attempt_number', 'province', 'data_year', 'encoding')}
++        if job.get('set_part') is not None:
++            request['set_part'] = job['set_part']
+         return check_request(request)
+ 
+     def failure_report(self, request, code):
+diff --git a/green-area-backend/migrations/055_gis_ldd_outside_set.sql b/green-area-backend/migrations/055_gis_ldd_outside_set.sql
+new file mode 100644
+index 0000000..6aebf4a
+--- /dev/null
++++ b/green-area-backend/migrations/055_gis_ldd_outside_set.sql
+@@ -0,0 +1,192 @@
++-- 055 LDD outside-area review threshold computed across a set of uploads for the same dataset.
++-- Uploads of one province/year may arrive split by district/tambon with an optional set_part tag.
++-- Each part is validated individually without the per-file BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED check,
++-- while still recording statistics.total_area_m2 and audit.boundary.outside_area_m2.
++-- gis.ldd_set_outside aggregates the latest validated edition per set_part and gates preparation and
++-- publication through gis.publication_validation. Single-file uploads without set_part behave as before.
++-- The attested operator supplies BEGIN/runtime proof and the INSERT-only ledger entry.
++DO $guard$ BEGIN
++ IF current_database() NOT IN ('postgres','gis_t1_upgrade') OR NOT gis.target_ok()
++ OR NOT EXISTS(SELECT 1 FROM gis.schema_migrations WHERE version=54 AND sha256='288a38b77419fd363149cbfdbadca42acc9ba9912ef428d772aa017e15723862')
++ OR EXISTS(SELECT 1 FROM gis.schema_migrations WHERE version>=55)
++ OR NOT EXISTS(SELECT 1 FROM gis.environment WHERE singleton AND NOT activation_enabled
++ AND runtime_instance=current_setting('gis.runtime_instance',true) AND baseline_fingerprint=current_setting('gis.baseline_fingerprint',true))
++ THEN RAISE EXCEPTION 'GIS_LOCAL_BASELINE_054_REQUIRED';END IF;
++END $guard$;
++GRANT CREATE ON SCHEMA public TO gis_owner;
++SET LOCAL ROLE gis_owner;
++SELECT gis.assert_environment();
++
++ALTER TABLE gis.upload_declarations ADD COLUMN set_part text CHECK(set_part IS NULL OR set_part ~ '^[A-Za-z0-9._-]{1,64}$');
++
++CREATE FUNCTION gis.upload_declare_ldd(p_edition uuid,p_source jsonb,p_set_part text,p_actor uuid) RETURNS void
++LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,gis AS $f$
++DECLARE source_value text; old gis.upload_declarations%ROWTYPE; d gis.datasets%ROWTYPE;
++BEGIN
++ IF jsonb_typeof(p_source) IS DISTINCT FROM 'string' OR length(btrim(p_source#>>'{}')) NOT BETWEEN 1 AND 255
++ OR (p_source#>>'{}') ~ '[[:cntrl:]]' THEN RAISE EXCEPTION 'GIS_UPLOAD_SOURCE_REQUIRED'; END IF;
++ source_value:=btrim(p_source#>>'{}');
++ IF p_set_part IS NOT NULL AND p_set_part !~ '^[A-Za-z0-9._-]{1,64}$' THEN RAISE EXCEPTION 'GIS_INVALID_PAYLOAD'; END IF;
++ SELECT ds.* INTO d FROM gis.editions e JOIN gis.datasets ds ON ds.id=e.dataset_id WHERE e.id=p_edition;
++ IF NOT FOUND OR d.kind<>'ldd_shapefile' THEN RAISE EXCEPTION 'GIS_LDD_DATASET_REQUIRED'; END IF;
++ SELECT * INTO old FROM gis.upload_declarations WHERE edition_id=p_edition;
++ IF FOUND THEN
++  IF old.source_label IS DISTINCT FROM source_value OR old.set_part IS DISTINCT FROM p_set_part THEN
++   RAISE EXCEPTION 'GIS_UPLOAD_DECLARATION_CONFLICT'; END IF;
++ ELSE
++  INSERT INTO gis.upload_declarations(edition_id,source_label,acquisition_date,set_part,declared_by)
++   VALUES(p_edition,source_value,NULL,p_set_part,p_actor);
++ END IF;
++END $f$;
++
++CREATE OR REPLACE FUNCTION gis.ldd_command(p_actor uuid,p_request_id uuid,p_operation text,p_payload jsonb,p_backend_sandbox boolean)
++RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,gis AS $f$
++DECLARE value jsonb; edition uuid; part_value text;
++BEGIN
++ IF p_operation IS DISTINCT FROM 'upload' THEN RETURN gis.u049_previous_ldd_command(p_actor,p_request_id,p_operation,p_payload,p_backend_sandbox); END IF;
++ IF jsonb_typeof(p_payload)='object' AND p_payload ? 'set_part' AND p_payload->'set_part'<>'null'::jsonb THEN
++  IF jsonb_typeof(p_payload->'set_part') IS DISTINCT FROM 'string' OR (p_payload->>'set_part') !~ '^[A-Za-z0-9._-]{1,64}$' THEN
++   PERFORM gis.authorize(p_actor,false);
++   RAISE EXCEPTION 'GIS_INVALID_PAYLOAD';
++  END IF;
++  part_value:=p_payload->>'set_part';
++ END IF;
++ value:=gis.u049_previous_ldd_command(p_actor,p_request_id,p_operation,CASE WHEN jsonb_typeof(p_payload)='object' THEN p_payload-'source_label'-'set_part' ELSE p_payload END,p_backend_sandbox);
++ edition:=(value->'body'->>'edition_id')::uuid;
++ PERFORM gis.upload_declare_ldd(edition,p_payload->'source_label',part_value,p_actor);
++ RETURN jsonb_set(value,'{body}',(value->'body')||gis.upload_declaration_row(edition)
++  ||jsonb_build_object('set_part',(SELECT set_part FROM gis.upload_declarations WHERE edition_id=edition)));
++END $f$;
++
++ALTER FUNCTION gis.queue_protocol_kind(text,jsonb,text) RENAME TO u055_previous_queue_protocol_kind;
++CREATE FUNCTION gis.queue_protocol_kind(p_action text,p_payload jsonb,p_protocol text) RETURNS jsonb
++LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,gis AS $f$
++DECLARE result jsonb;
++BEGIN
++ result:=gis.u055_previous_queue_protocol_kind(p_action,p_payload,p_protocol);
++ IF p_protocol='ldd' AND p_action='claim' AND jsonb_typeof(result->'job')='object' THEN
++  result:=jsonb_set(result,'{job}',(result->'job')||jsonb_build_object('set_part',
++   (SELECT set_part FROM gis.upload_declarations WHERE edition_id=(result->'job'->>'edition_id')::uuid)));
++ END IF;
++ RETURN result;
++END $f$;
++
++-- Preparation re-runs the native assessment from this packet, so a set part carries set_part there too;
++-- a single-file packet is unchanged.
++ALTER FUNCTION gis.ldd_prepare_packet(uuid) RENAME TO u055_previous_ldd_prepare_packet;
++CREATE FUNCTION gis.ldd_prepare_packet(p_job uuid) RETURNS jsonb
++LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,gis AS $f$
++DECLARE packet jsonb; part_value text;
++BEGIN
++ packet:=gis.u055_previous_ldd_prepare_packet(p_job);
++ SELECT d.set_part INTO part_value FROM gis.upload_declarations d WHERE d.edition_id=(packet->>'edition_id')::uuid;
++ IF part_value IS NOT NULL THEN
++  packet:=jsonb_set(packet,'{validation}',(packet->'validation')||jsonb_build_object('set_part',part_value));
++ END IF;
++ RETURN packet;
++END $f$;
++
++CREATE FUNCTION gis.ldd_set_outside(p_dataset uuid) RETURNS jsonb
++LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,gis AS $f$
++DECLARE parts_count integer:=0; parts_list jsonb:='[]'::jsonb;
++ total_m2 numeric:=0; outside_m2 numeric:=0; share_val numeric:=NULL;
++ area_unknown boolean:=false; has_pending boolean:=false;
++ reasons text[]:=ARRAY[]::text[];
++BEGIN
++ PERFORM gis.assert_environment();
++ WITH set_editions AS (
++  SELECT e.id,e.state,e.validated_result_id,e.created_at,d.set_part
++  FROM gis.editions e
++  JOIN gis.upload_declarations d ON d.edition_id=e.id
++  WHERE e.dataset_id=p_dataset AND d.set_part IS NOT NULL
++ ),
++ counted AS (
++  SELECT DISTINCT ON (s.set_part)
++   s.set_part,s.id AS edition_id,s.created_at,
++   CASE WHEN jsonb_typeof(r.report->'statistics'->'total_area_m2')='number'
++    THEN (r.report->'statistics'->>'total_area_m2')::numeric ELSE 0 END AS part_total_m2,
++   CASE WHEN jsonb_typeof(r.report->'audit'->'boundary'->'outside_area_m2')='number'
++    THEN (r.report->'audit'->'boundary'->>'outside_area_m2')::numeric ELSE NULL END AS part_outside_m2
++  FROM set_editions s
++  JOIN gis.results r ON r.id=s.validated_result_id AND r.edition_id=s.id
++  WHERE s.state='validated'
++  ORDER BY s.set_part,s.created_at DESC,s.id DESC
++ )
++ SELECT count(*)::integer,
++  COALESCE(jsonb_agg(c.set_part ORDER BY c.set_part),'[]'::jsonb),
++  COALESCE(sum(c.part_total_m2),0),
++  COALESCE(sum(COALESCE(c.part_outside_m2,0)),0),
++  COALESCE(bool_or(c.part_outside_m2 IS NULL),false),
++  EXISTS(
++   SELECT 1 FROM set_editions s
++   LEFT JOIN counted c2 ON c2.set_part=s.set_part
++   LEFT JOIN LATERAL (
++    SELECT a.validation_report->>'error_code' AS error_code
++    FROM gis.jobs j JOIN gis.attempts a ON a.job_id=j.id
++    WHERE j.edition_id=s.id AND j.kind='validate_ldd_edition'
++    ORDER BY j.created_at DESC,j.id DESC,a.attempt_no DESC,a.id DESC LIMIT 1
++   ) lat ON true
++   WHERE s.state<>'validated'
++    AND (c2.edition_id IS NULL OR (s.created_at,s.id)>(c2.created_at,c2.edition_id))
++    AND lat.error_code IS DISTINCT FROM 'OUTSIDE_PROVINCE'
++  )
++ INTO parts_count,parts_list,total_m2,outside_m2,area_unknown,has_pending
++ FROM counted c;
++
++ IF total_m2>0 THEN share_val:=outside_m2/total_m2; END IF;
++ IF total_m2>0 AND outside_m2>total_m2*0.01 AND outside_m2>10000 THEN
++  reasons:=array_append(reasons,'BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED');
++ END IF;
++ IF area_unknown THEN reasons:=array_append(reasons,'SET_AREA_UNKNOWN'); END IF;
++ IF has_pending THEN reasons:=array_append(reasons,'SET_PART_PENDING'); END IF;
++ RETURN jsonb_build_object(
++  'parts',parts_count,
++  'set_parts',parts_list,
++  'total_area_m2',total_m2,
++  'outside_area_m2',outside_m2,
++  'share',share_val,
++  'share_max',0.01,
++  'min_m2',10000,
++  'flagged',cardinality(reasons)>0,
++  'reasons',to_jsonb(reasons));
++END $f$;
++
++CREATE FUNCTION public.gis_ldd_set_status(p_actor uuid,p_dataset uuid) RETURNS jsonb
++LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,gis AS $f$
++DECLARE d gis.datasets%ROWTYPE;
++BEGIN
++ PERFORM gis.authorize(p_actor,false);
++ SELECT * INTO d FROM gis.datasets WHERE id=p_dataset;
++ IF NOT FOUND THEN RAISE EXCEPTION 'GIS_NOT_FOUND'; END IF;
++ IF d.kind<>'ldd_shapefile' OR d.purpose<>'landuse' OR d.month<>0 THEN RAISE EXCEPTION 'GIS_LDD_DATASET_REQUIRED'; END IF;
++ RETURN gis.ldd_set_outside(d.id);
++END $f$;
++
++ALTER FUNCTION gis.publication_validation(uuid) RENAME TO u055_previous_publication_validation;
++CREATE FUNCTION gis.publication_validation(p_edition uuid) RETURNS jsonb
++LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,gis AS $f$
++DECLARE ds uuid;
++BEGIN
++ PERFORM gis.assert_environment();
++ SELECT e.dataset_id INTO ds FROM gis.editions e
++  JOIN gis.upload_declarations d ON d.edition_id=e.id
++  WHERE e.id=p_edition AND d.set_part IS NOT NULL;
++ IF FOUND AND (gis.ldd_set_outside(ds)->>'flagged')::boolean IS TRUE THEN
++  RETURN NULL;
++ END IF;
++ RETURN gis.u055_previous_publication_validation(p_edition);
++END $f$;
++
++DO $acl$ DECLARE f record;BEGIN
++ FOR f IN SELECT p.oid::regprocedure AS sig FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
++ WHERE (n.nspname='gis' AND p.proname IN ('upload_declare_ldd','ldd_command','queue_protocol_kind',
++   'u055_previous_queue_protocol_kind','ldd_set_outside','publication_validation','u055_previous_publication_validation',
++   'ldd_prepare_packet','u055_previous_ldd_prepare_packet'))
++  OR (n.nspname='public' AND p.proname='gis_ldd_set_status') LOOP
++ EXECUTE format('REVOKE ALL ON FUNCTION %s FROM PUBLIC,anon,authenticated,service_role,gis_worker,gis_native_worker,gis_gee_mock_worker,gis_gee_live_worker,gis_gee_safety_worker,gis_gee_transport_recorder,gis_gee_https_worker,gis_gee_https_recorder',f.sig);
++ END LOOP;
++END $acl$;
++GRANT EXECUTE ON FUNCTION public.gis_ldd_set_status(uuid,uuid) TO service_role;
++RESET ROLE;
++REVOKE CREATE ON SCHEMA public FROM gis_owner;
++NOTIFY pgrst,'reload schema';
+diff --git a/green-area-backend/routers/gis.py b/green-area-backend/routers/gis.py
+index 7dd7e91..0ab3cac 100644
+--- a/green-area-backend/routers/gis.py
++++ b/green-area-backend/routers/gis.py
+@@ -230,9 +230,12 @@ async def upload_ldd(dataset_id: UUID, request: Request, actor: Actor, service:
+     # Stable, server-generated identity for a retried upload; no client path or
+     # arbitrary object name ever enters storage or the native worker.
+     upload_id = uuid5(UUID('3ab9bdd7-4f76-42d8-a092-b3bb55154187'), f'{actor}:{dataset_id}:{key}')
+-    return service.ldd_command(actor, key, 'upload', {'dataset_id': str(dataset_id), 'expected_revision': query.expected_revision,
++    payload = {'dataset_id': str(dataset_id), 'expected_revision': query.expected_revision,
+         'upload_id': str(upload_id), **stored, 'crs': query.crs, 'encoding': query.encoding,
+-        'source_label': query.source_label})
++        'source_label': query.source_label}
++    if query.set_part is not None:
++        payload['set_part'] = query.set_part
++    return service.ldd_command(actor, key, 'upload', payload)
+ 
+ 
+ @router.get('/ldd-uploads/{upload_id}')
+@@ -240,6 +243,11 @@ def ldd_upload_metadata(upload_id: UUID, actor: Actor, service: Service):
+     return service.ldd_read(actor, upload_id)
+ 
+ 
++@router.get('/datasets/{dataset_id}/ldd-set-status')
++def ldd_set_status(dataset_id: UUID, actor: Actor, service: Service):
++    return service.ldd_set_status(actor, dataset_id)
++
++
+ @router.post('/datasets/{dataset_id}/geotiff-uploads', status_code=201)
+ async def upload_geotiff(dataset_id: UUID, request: Request, actor: Actor, service: Service, key: Key,
+                          query: Annotated[GeoTiffUploadQuery, Query()]):
+diff --git a/green-area-backend/tests/test_gis_runtime_unit.py b/green-area-backend/tests/test_gis_runtime_unit.py
+index 59b8a5f..8e83f2d 100644
+--- a/green-area-backend/tests/test_gis_runtime_unit.py
++++ b/green-area-backend/tests/test_gis_runtime_unit.py
+@@ -134,6 +134,8 @@ def test_private_and_worker_rpc_names_are_not_backend_endpoints():
+     instance, _, service=runtime()
+     with pytest.raises(HTTPException):instance.rpc('gis_worker',{})
+     assert service.calls==[]
++    assert instance.rpc('gis_ldd_set_status',{'p_actor':ACTOR,'p_dataset':ACTOR})=={'ok':True}
++    assert service.calls[-1]=='gis_ldd_set_status'
+ 
+ 
+ # One target proof per GIS read request (docs/gis/w5-ldd-publication-design.md 6.4).
+diff --git a/green-area-backend/tests/test_ldd_native.py b/green-area-backend/tests/test_ldd_native.py
+index 5273294..01bf72a 100644
+--- a/green-area-backend/tests/test_ldd_native.py
++++ b/green-area-backend/tests/test_ldd_native.py
+@@ -525,3 +525,23 @@ def test_ldd_native_request_no_paths_or_extra_keys():
+     failure = LddWorker(Client()).failure_report(req, 'NATIVE_TIMEOUT')
+     assert failure['valid'] is False and failure['error_code'] == 'NATIVE_TIMEOUT'
+     assert not {'access_token', 'path', 'url'} & failure.keys()
++
++
++@pytest.mark.parametrize('part', [None, 'amp01', 'Pak_Chong-01.v2', 'x' * 64])
++def test_check_request_accepts_optional_set_part(part):
++    req = request(set_part=part)
++    assert ldd.check_request(req)['set_part'] == part
++
++
++@pytest.mark.parametrize('part', ['', ' ', 'bad space', '../x', 'a/b', 'x' * 65, 123, True, 'a\n'])
++def test_check_request_rejects_invalid_set_part(part):
++    with pytest.raises(ldd.LddError, match='LDD_REQUEST_INVALID'):
++        ldd.check_request(request(set_part=part))
++
++
++def test_ldd_worker_passes_non_null_set_part_only():
++    req = request()
++    worker = LddWorker(Client())
++    assert 'set_part' not in worker.build_native_request({**req, 'set_part': None, 'id': ID})
++    built = worker.build_native_request({**req, 'set_part': 'tambon-01', 'id': ID})
++    assert built['set_part'] == 'tambon-01'
+diff --git a/green-area-backend/tests/test_ldd_policy.py b/green-area-backend/tests/test_ldd_policy.py
+index b0b10b5..19ab5dc 100644
+--- a/green-area-backend/tests/test_ldd_policy.py
++++ b/green-area-backend/tests/test_ldd_policy.py
+@@ -253,3 +253,57 @@ def test_policy_codes_fit_the_migration_034_report_pattern():
+     for code in policy.FATAL | policy.REVIEW | policy.MINOR:
+         assert re.fullmatch(r'[A-Z0-9_]{1,60}', code)
+     assert not (policy.FATAL & policy.REVIEW) and not (policy.MINOR & (policy.FATAL | policy.REVIEW))
++
++
++PAKCHONG_TAMBONS = [
++    (177300651, 4494495), (121390889, 280665), (155873096, 2340872), (142707071, 0),
++    (384242879, 4511120), (163584965, 6694), (127341885, 0), (109818830, 0),
++    (107620038, 0), (111229301, 0), (106352700, 0), (221883960, 5169406),
++]
++
++
++def test_set_outside_full_partial_missing_audit_and_c21_pakchong():
++    assert policy.set_outside([]) == (None, False, [])
++    # Full set and partial set (case a): combined share <= 1% passes even if one part > 1%.
++    share, flagged, reasons = policy.set_outside([
++        {'total_area_m2': 1_000_000, 'outside_area_m2': 15_000},
++        {'total_area_m2': 1_000_000, 'outside_area_m2': 0},
++    ])
++    assert share == pytest.approx(0.0075) and not flagged and reasons == []
++    # Combined > 1% AND > 10,000 m2 is flagged; combined > 1% but <= 10,000 m2 stays unflagged.
++    share, flagged, reasons = policy.set_outside([
++        {'total_area_m2': 1_000_000, 'outside_area_m2': 8_000},
++        {'total_area_m2': 1_000_000, 'outside_area_m2': 14_000},
++    ])
++    assert share == pytest.approx(0.011) and flagged and reasons == ['BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED']
++    share, flagged, reasons = policy.set_outside([{'total_area_m2': 50_000, 'outside_area_m2': 5_000}])
++    assert share == pytest.approx(0.1) and not flagged and reasons == []
++    # C21 Pak Chong 12 tambons: 4 individual files exceed 1%, combined set is ~0.8709% (< 1%).
++    assert sum(policy.set_outside([{'total_area_m2': t, 'outside_area_m2': o}])[1] for t, o in PAKCHONG_TAMBONS) == 4
++    share, flagged, reasons = policy.set_outside([
++        {'total_area_m2': t, 'outside_area_m2': o} for t, o in PAKCHONG_TAMBONS
++    ])
++    assert share == pytest.approx(16803252 / 1929346264)
++    assert share < 0.01 and not flagged and reasons == []
++    # Missing audit on any counted part flags SET_AREA_UNKNOWN.
++    _, flagged, reasons = policy.set_outside([
++        {'total_area_m2': 1_000_000, 'outside_area_m2': 0},
++        {'total_area_m2': 500_000, 'outside_area_m2': None},
++    ])
++    assert flagged and reasons == ['SET_AREA_UNKNOWN']
++    _, flagged, reasons = policy.set_outside([
++        {'total_area_m2': 1_000_000, 'outside_area_m2': 20_000},
++        {'total_area_m2': 500_000, 'outside_area_m2': None},
++    ])
++    assert flagged and set(reasons) == {'BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED', 'SET_AREA_UNKNOWN'}
++
++
++def test_set_outside_constants_match_migration_055():
++    from pathlib import Path
++    import re
++    sql = (Path(__file__).resolve().parents[1] / 'migrations/055_gis_ldd_outside_set.sql').read_text(encoding='utf-8')
++    threshold = re.search(r'outside_m2\s*>\s*total_m2\s*\*\s*([0-9.]+)\s+AND\s+outside_m2\s*>\s*([0-9.]+)', sql)
++    summary = re.search(r"'share_max'\s*,\s*([0-9.]+)\s*,\s*'min_m2'\s*,\s*([0-9.]+)", sql)
++    assert threshold is not None and summary is not None
++    assert float(threshold.group(1)) == float(summary.group(1)) == policy.DATASET_OUTSIDE_SHARE_MAX
++    assert float(threshold.group(2)) == float(summary.group(2)) == policy.DATASET_OUTSIDE_MIN_M2
+diff --git a/green-area-backend/tests/test_ldd_policy_native.py b/green-area-backend/tests/test_ldd_policy_native.py
+index f646dee..d9b9b45 100644
+--- a/green-area-backend/tests/test_ldd_policy_native.py
++++ b/green-area-backend/tests/test_ldd_policy_native.py
+@@ -51,16 +51,16 @@ def make_zip(features, *, schema=None, crs=32647):
+         return output.getvalue()
+ 
+ 
+-def request(raw, crs='EPSG:32647', province=PROVINCE):
++def request(raw, crs='EPSG:32647', province=PROVINCE, **extra):
+     return {'upload_id': ID, 'manifest': {'schema_version': 1, 'provider': 'real',
+         'sha256': hashlib.sha256(raw).hexdigest(), 'byte_size': len(raw), 'provenance': 'local-ldd-upload-v1',
+         'crs': crs, 'data_kind': 'polygon', 'attributes': list(ldd.REQUIRED_FIELDS)},
+         'input_hash': 'a' * 64, 'input_revision': 1, 'attempt_number': 1, 'province': province,
+-        'data_year': 2025, 'encoding': 'auto'}
++        'data_year': 2025, 'encoding': 'auto', **extra}
+ 
+ 
+-def run(tmp_path, raw, crs='EPSG:32647', collect=False, province=PROVINCE):
+-    req = request(raw, crs, province)
++def run(tmp_path, raw, crs='EPSG:32647', collect=False, province=PROVINCE, **extra):
++    req = request(raw, crs, province, **extra)
+     (tmp_path / (req['manifest']['sha256'] + '.zip')).write_bytes(raw)
+     return ldd.assess(req, storage_root=tmp_path, collect=collect)
+ 
+@@ -330,6 +330,22 @@ def test_dataset_outside_share_needs_both_share_and_absolute_area(tmp_path, bkk,
+     assert details['outcome'] == 'review_required'
+ 
+ 
++def test_set_member_defers_dataset_outside_share_check_while_reporting_areas(tmp_path, bkk, monkeypatch):
++    cases = edge_cases(bkk)
++    raw = make_zip([parcel(cases['slightly'])])
++    monkeypatch.setattr(policy, 'DATASET_OUTSIDE_MIN_M2', 0.0)
++    single_dir = tmp_path / 'single'; single_dir.mkdir()
++    single_report, single_details = run(single_dir, raw)
++    assert not single_report['valid'] and single_report['error_code'] == 'BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED'
++    assert single_details['outcome'] == 'review_required'
++
++    part_dir = tmp_path / 'part'; part_dir.mkdir()
++    part_report, part_details = run(part_dir, raw, set_part='pakchong-01')
++    assert part_report['valid'] and part_details['outcome'] == 'accepted_with_warnings'
++    assert 'province_bounds' in part_report['checks'] and 'geometry' in part_report['checks']
++    assert part_report['statistics']['total_area_m2'] > 0 and part_details['boundary']['outside_area_m2'] > 0
++
++
+ def test_parcel_accepted_by_the_old_0002_degree_buffer_is_not_newly_rejected(tmp_path, ocha):
+     # Since migration 054 no province gives both validators the same outline: v2 reads the OCHA (or the
+     # producer's) outline, the frozen pre-v2 validator the GADM one. The edge case is cut against the OCHA
+diff --git a/green-area-backend/tests/test_ldd_upload_api.py b/green-area-backend/tests/test_ldd_upload_api.py
+index 4c07f67..394b1fe 100644
+--- a/green-area-backend/tests/test_ldd_upload_api.py
++++ b/green-area-backend/tests/test_ldd_upload_api.py
+@@ -109,6 +109,10 @@ class FakeRuntime:
+             return {'status': 201, 'body': payload['p_payload']}
+         if name == 'gis_ldd_read':
+             return {'upload_id': payload['p_upload_id'], 'sha256': 'a' * 64, 'lease_token': 'not-a-real-secret'}
++        if name == 'gis_ldd_set_status':
++            return {'parts': 2, 'set_parts': ['p1', 'p2'], 'total_area_m2': 2000000, 'outside_area_m2': 1000,
++                    'share': 0.0005, 'share_max': 0.01, 'min_m2': 10000, 'flagged': False, 'reasons': [],
++                    'worker_id': 'not-a-real-secret'}
+         raise AssertionError('unexpected unit RPC')
+ 
+ 
+@@ -440,3 +444,62 @@ def test_upload_metadata_uses_authorized_rpc_and_sanitizes_hidden_fields(api, ru
+     assert response.status_code == 200 and response.json()['upload_id'] == KEY
+     assert 'lease_token' not in response.json()
+     assert runtime.calls[-1] == ('gis_ldd_read', {'p_actor': ACTOR, 'p_upload_id': KEY})
++
++
++def test_upload_ldd_passes_set_part_only_when_given(api, store, runtime, monkeypatch):
++    async def fake_receive(*_args, **_kwargs):
++        return {'sha256': 'a' * 64, 'byte_size': 10}
++    monkeypatch.setattr(store, 'receive', fake_receive)
++    r1 = upload(api, b'zip-bytes')
++    assert r1.status_code == 201
++    p1 = [p for name, p in runtime.calls if name == 'gis_ldd_command'][-1]['p_payload']
++    assert 'set_part' not in p1
++
++    r2 = api.post(f'/gis/datasets/{DATASET}/ldd-uploads?expected_revision=3&source_label=synthetic-test-source&set_part=Pak_Chong-01.shp',
++        content=b'zip-bytes', headers={'Content-Type': 'application/zip'})
++    assert r2.status_code == 201
++    p2 = [p for name, p in runtime.calls if name == 'gis_ldd_command'][-1]['p_payload']
++    assert p2['set_part'] == 'Pak_Chong-01.shp'
++
++
++@pytest.mark.parametrize('bad_part', ['', 'bad space', '../x', 'a/b', 'x' * 65])
++def test_upload_ldd_rejects_invalid_set_part_before_consuming_stream(api, store, runtime, monkeypatch, bad_part):
++    async def forbidden(*_args, **_kwargs):
++        raise AssertionError('stream consumed with invalid set_part')
++    monkeypatch.setattr(store, 'receive', forbidden)
++    response = api.post(f'/gis/datasets/{DATASET}/ldd-uploads',
++        params={'expected_revision': 3, 'source_label': 'synthetic-test-source', 'set_part': bad_part},
++        content=b'zip-bytes', headers={'Content-Type': 'application/zip'})
++    assert response.status_code == 422 and runtime.calls == []
++
++
++def test_ldd_set_status_endpoint_authorizes_and_sanitizes(api, runtime):
++    response = api.get(f'/gis/datasets/{DATASET}/ldd-set-status')
++    assert response.status_code == 200
++    body = response.json()
++    assert body['parts'] == 2 and body['set_parts'] == ['p1', 'p2'] and body['flagged'] is False
++    assert 'worker_id' not in body
++    assert runtime.calls[-1] == ('gis_ldd_set_status', {'p_actor': ACTOR, 'p_dataset': DATASET})
++
++    api.headers.pop('Authorization')
++    assert api.get(f'/gis/datasets/{DATASET}/ldd-set-status').status_code == 401
++
++
++@pytest.mark.parametrize('code,expected_status', [
++    ('GIS_FORBIDDEN', 403),
++    ('GIS_NOT_FOUND', 404),
++    ('GIS_LDD_DATASET_REQUIRED', 422),
++])
++def test_ldd_set_status_maps_rpc_errors(api, runtime, monkeypatch, code, expected_status):
++    def fail_rpc(name, payload):
++        if name == 'gis_ldd_set_status':
++            raise gis_error(expected_status, code, 'unit error')
++        return FakeRuntime.rpc(runtime, name, payload)
++    monkeypatch.setattr(runtime, 'rpc', fail_rpc)
++    response = api.get(f'/gis/datasets/{DATASET}/ldd-set-status')
++    assert response.status_code == expected_status and response.json()['detail']['code'] == code
++
++
++def test_ldd_set_status_rejects_invalid_dataset_uuid(api, runtime):
++    response = api.get('/gis/datasets/not-a-uuid/ldd-set-status')
++    assert response.status_code == 422 and runtime.calls == []
