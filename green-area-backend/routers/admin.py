@@ -19,7 +19,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from dependencies import (current_admin, get_supabase, internal_error,
-                          require_admin_or_user, supa_call)
+                          require_admin, supa_call)
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 logger = logging.getLogger(__name__)
@@ -131,7 +131,7 @@ def set_user_role(user_id: str, body: RoleUpdate,
                      is_me=bool(admin and admin["id"] == user_id))
 
 
-@router.get("/saved-areas", dependencies=[Depends(require_admin_or_user)])
+@router.get("/saved-areas", dependencies=[Depends(require_admin)])
 def list_all_saved_areas(province: str | None = None):
     """พื้นที่ที่ผู้ใช้ทุกคนบันทึกไว้ — สำหรับผู้ดูแลระบบตรวจสอบและลบของที่ไม่เหมาะสม
 

@@ -24,7 +24,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-from dependencies import (supa_call, require_admin_or_user, require_user, ensure_province,
+from dependencies import (supa_call, require_admin, require_user, ensure_province,
                           PROVINCE_GEOMETRIES, resolve_year,
                           YearParam, OptionalYearParam, WHO_STANDARD_M2)
 from routers import ndvi, lst, recommend, maps, saved, account, admin
@@ -127,7 +127,7 @@ app.include_router(recommend.router, dependencies=[Depends(require_user)])
 app.include_router(maps.router, dependencies=[Depends(require_user)])
 app.include_router(saved.router, dependencies=[Depends(require_user)])
 app.include_router(account.router)
-# admin.router กั้นสิทธิ์เองรายรายการ (current_admin / require_admin_or_user)
+# admin.router กั้นสิทธิ์เองรายรายการ (current_admin / require_admin)
 # จึงไม่ผูก require_user ระดับ router เหมือนตัวอื่น
 app.include_router(admin.router)
 
@@ -250,7 +250,7 @@ CACHE_TABLES = (
 )
 
 
-@app.delete("/cache", dependencies=[Depends(require_admin_or_user)])
+@app.delete("/cache", dependencies=[Depends(require_admin)])
 def clear_cache(request: Request):
     client = request.client.host if request.client else "unknown"
     logger.warning("🗑️  ADMIN cache clear (ALL %d tables) จาก %s", len(CACHE_TABLES), client)
@@ -259,7 +259,7 @@ def clear_cache(request: Request):
     return {"message": "✅ Cache cleared", "tables": list(CACHE_TABLES)}
 
 
-@app.delete("/cache/{province_name}", dependencies=[Depends(require_admin_or_user)])
+@app.delete("/cache/{province_name}", dependencies=[Depends(require_admin)])
 def clear_province_cache(province_name: str, request: Request):
     # Whitelist check — กัน admin พิมพ์ผิดแล้วลบ 0 row เงียบๆ
     ensure_province(province_name)

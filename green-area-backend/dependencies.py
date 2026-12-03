@@ -216,8 +216,8 @@ def current_admin(x_admin_token: str | None = Header(default=None),
     raise HTTPException(status_code=401, detail="Unauthorized")
 
 
-def require_admin_or_user(x_admin_token: str | None = Header(default=None),
-                          authorization: str | None = Header(default=None)) -> None:
+def require_admin(x_admin_token: str | None = Header(default=None),
+                  authorization: str | None = Header(default=None)) -> None:
     """เหมือน current_admin แต่ไม่คืนตัวตน — ใช้เป็น dependency กั้น endpoint เฉย ๆ"""
     current_admin(x_admin_token, authorization)
 

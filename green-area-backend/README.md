@@ -125,7 +125,7 @@ Threshold) — ฤดูใช้นิยามกรมอุตุนิย�
 | `tests/test_recommend_metrics.py` | recommend compute payload — อ่านตารางถูกระดับ (province vs district + district filter) + คืน `None` เมื่อ cache ว่าง/DB error |
 | `tests/test_ndvi_quality.py` | คุณภาพ/ความไม่แน่นอนของ NDVI composite — สรุปช่วงวัน/เดือน/ฤดู (นิยาม TMD) จาก `system:time_start`, standard error ของ median + พื้น σ ของเซนเซอร์ (กันเคส n=1 ดูแม่นสมบูรณ์), จัดระดับตามเกณฑ์ GCOS-245, ข้อความเตือนเมื่อใช้เกณฑ์เมฆสำรอง |
 | `tests/test_landuse.py` · `test_ldd.py` | mapping Dynamic World 9 คลาส → 5 ประเภท LDD + ตาราง 96 ประเภท LDD 1:25,000 + guidance ต่อประเภท |
-| `tests/test_auth_dependencies.py` | `require_user` (verify JWT local/fallback, token หมดอายุ/ปลอม) + `require_admin_or_user` (admin token / role=admin) |
+| `tests/test_auth_dependencies.py` | `require_user` (verify JWT local/fallback, token หมดอายุ/ปลอม) + `require_admin` (admin token / role=admin) |
 | `tests/test_keyed_lock.py` | per-key compute lock — กัน GEE cache stampede (ล็อกต่อ key ไม่บล็อกทั้งระบบ) |
 | `tests/test_endpoints.py` | API endpoints (`/`, `/compare`, `/cache`, `/analysis/ranking`, `/timelapse` ทั้ง NDVI/LST, `/analysis/cooling`, POST `/analysis/custom-area` + `/recommend/custom-area` validation, `/saved-areas` CRUD + ownership/admin auth) + auth gate (endpoint ที่ต้องล็อกอิน reject anonymous · `/ranking` + `/health` ยัง public) ผ่าน FastAPI `TestClient` + mock `supa_call` |
 | `tests/test_ttl_cache.py` | `TTLCache` (shared tile-URL cache) — hit/miss, TTL expiry, size-bounded eviction, thread-safe concurrent `set()` |
