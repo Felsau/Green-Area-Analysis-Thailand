@@ -16,6 +16,7 @@ export function useMapLayers({
   province, district, trend, recommend, raster, swipe, draw,
   showingDistricts, viewState, setViewState, setTooltip, setSidebarTab,
   selectProvince, viewportBounds, onSwipeTileLoad, satelliteBase, selectedYear,
+  sufficiencyByProvince = null,
 }) {
   const baseLayers = useMemo(() => buildMapLayers({
     thailandData, ndviCache: effectiveNdviCache, timelapseMetric,
@@ -50,6 +51,8 @@ export function useMapLayers({
     drawActive:       draw.drawActive,
     // แผนที่ฐานเป็นภาพถ่ายดาวเทียม → choropleth บางลง/แบนราบ (ดู utils/mapLayers/index.js)
     satelliteBase,
+    // ระบายสีจังหวัดตามระดับเกณฑ์ 3-30-300 (null = สเกล NDVI ตามเดิม)
+    sufficiencyByProvince,
     // Intentional partial deps — only re-layer on data/selection/zoom changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [
@@ -60,6 +63,7 @@ export function useMapLayers({
     viewState.zoom,
     recommend.recommendData, recommend.recommendVisible,
     raster.tileInfo, swipe.active, draw.drawActive, satelliteBase, selectedYear,
+    sufficiencyByProvince,
   ]);
 
   // Swipe layers built separately so panning (which changes viewportBounds) only

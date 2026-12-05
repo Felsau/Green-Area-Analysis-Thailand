@@ -1,3 +1,5 @@
+import { SUFFICIENCY_LEVELS, SUFFICIENCY_LEGS, SUFFICIENCY_IS_DRAFT } from '../utils/sufficiency';
+
 // Color key for the province choropleth (NDVI greenness) drawn on the map.
 // Mirrors the buckets in colorUtils.js (getNdviRgba).
 const NDVI_STOPS = [
@@ -73,6 +75,31 @@ export default function MapLegend({ overlay = 'none', tileInfo = null, choroplet
         <div className="legend-gradient__scale">
           <span>{tileInfo.min}{unit}</span>
           <span>{tileInfo.max}{unit}</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (choropleth === 'sufficiency') {
+    return (
+      <div className="legend-card" aria-label="คำอธิบายสีระดับตามเกณฑ์ 3-30-300">
+        <div className="legend-card__title">
+          เกณฑ์ 3-30-300{SUFFICIENCY_IS_DRAFT ? ' ฉบับร่าง' : ''}
+        </div>
+        {[...SUFFICIENCY_LEVELS].reverse().map(l => (
+          <div className="legend-card__row" key={l.id}>
+            <span className="legend-card__swatch" style={{ background: l.color }} />
+            <span className="legend-card__label">{l.label}</span>
+          </div>
+        ))}
+        <div className="legend-card__row">
+          <span className="legend-card__swatch legend-card__swatch--empty" />
+          <span className="legend-card__label">ยังไม่มีข้อมูล</span>
+        </div>
+        <div className="legend-card__row">
+          <span className="legend-card__label" style={{ fontSize: '0.85em', opacity: 0.8 }}>
+            เกณฑ์: {SUFFICIENCY_LEGS.map(g => g.short).join(' และ ')}
+          </span>
         </div>
       </div>
     );

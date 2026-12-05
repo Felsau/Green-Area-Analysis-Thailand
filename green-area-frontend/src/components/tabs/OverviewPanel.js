@@ -4,6 +4,8 @@ import { exportRankingCsv } from '../../utils/exportUtils';
 import ExportBar from '../ui/ExportBar';
 import { Note } from '../ui/Metric';
 import { splitLeastMost } from '../../utils/rankingRows';
+import SufficiencySection from './overview/SufficiencySection';
+import PopulationHeatScatter from './overview/PopulationHeatScatter';
 
 // 77 — total Thai provinces. The ranking only covers provinces that already have
 // cached data, so we show coverage (X/77) to avoid implying it's the whole country.
@@ -14,9 +16,11 @@ export default function OverviewPanel({ data, handlers }) {
     rankingData = [], rankingStats = null, rankingLoading = false, selectedYear,
     ndviCache, provinceList = [],
     computing = false, computeProgress = { done: 0, total: 0, failed: 0 },
+    choropleth = 'ndvi', sufficiencyData = [], sufficiencyLoading = false,
   } = data;
   const {
     onFetchRanking, setSelectedYear, onComputeMissing, onCancelCompute,
+    setChoropleth,
   } = handlers;
 
   const cacheCount = Object.keys(ndviCache || {}).length;
@@ -137,6 +141,17 @@ export default function OverviewPanel({ data, handlers }) {
               </div>
             )}
           </section>
+
+          {rankingData.length > 0 && (
+            <SufficiencySection
+              sufficiencyData={sufficiencyData}
+              loading={sufficiencyLoading}
+              choropleth={choropleth}
+              onChoroplethChange={setChoropleth}
+            />
+          )}
+
+          <PopulationHeatScatter rankingData={rankingData} year={selectedYear} />
 
           {rankingData.length > 0 && (
             <section className="section">
