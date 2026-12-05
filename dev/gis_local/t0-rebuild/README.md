@@ -168,6 +168,8 @@ probe ของ 044 ต้องมีแถวใน `gis.officers` ทุก�
 - ที่ migration 043 (ตอนรันขั้นนี้จริง) ข้อ `private_functions...` ยังไม่เจอฟังก์ชันเหล่านั้น จึงคาดว่าได้ 85 Pass / 0 Fail แต่ **ยังไม่ได้รันซ้ำที่จุดนั้น**
 
 ## 11. 044–047 (probe แล้ว migrate ทีละตัว)
+> **อัปเดต 5 ธ.ค. 2569 (หลัง merge legacy-v2):** ใช้ขั้น 11 ฉบับใหม่ ขั้น 12b (053–054) และผลขั้น 13 ฉบับใหม่ใน `README-sections-11-12b-13.md` แทน probe ของ 044–047 ต้องเรียกผ่าน `legacy_v1_probe.py` ไม่อย่างนั้นจะล้มด้วย `GIS_GEE_LIVE_INPUT_HASH_MISMATCH` ส่วนขั้น 13 ต้องได้ 28 migration (27–54)
+
 ```powershell
 & $py -I -B dev\gis_local\gee_live_local.py probe --runtime-dir $rt --review dev\gis_local\gee-live-review.json
 & $py -I -B dev\gis_local\gee_live_local.py migrate --runtime-dir $rt --review dev\gis_local\gee-live-review.json
@@ -218,6 +220,8 @@ probe ของ 044 ต้องมีแถวใน `gis.officers` ทุก�
 | 052 | `329ce1a52a47db9735a8fca99488e00f0881c0403a4878268f07c77f6f229875` |
 
 ## 13. ตรวจ readiness แบบ READ ONLY ทั้งสองฐาน
+> **อัปเดต 5 ธ.ค. 2569 (หลัง merge legacy-v2):** ใช้ขั้น 11 ฉบับใหม่ ขั้น 12b (053–054) และผลขั้น 13 ฉบับใหม่ใน `README-sections-11-12b-13.md` แทน probe ของ 044–047 ต้องเรียกผ่าน `legacy_v1_probe.py` ไม่อย่างนั้นจะล้มด้วย `GIS_GEE_LIVE_INPUT_HASH_MISMATCH` ส่วนขั้น 13 ต้องได้ 28 migration (27–54)
+
 ```powershell
 $sql = "BEGIN READ ONLY; SET LOCAL ROLE service_role; SELECT r->>'database_name' AS db, r->>'cluster_name' AS cluster_name, r->>'mode' AS mode, r->>'activation_enabled' AS activation_enabled, jsonb_array_length(r->'migration_versions') AS n_migrations FROM public.gis_readiness() r; ROLLBACK;"
 $ver = "BEGIN READ ONLY; SELECT 'installed migrations (' || count(*) || '): ' || string_agg(version::text, ',' ORDER BY version) FROM gis.schema_migrations; ROLLBACK;"
