@@ -29,6 +29,7 @@ OFFLINE_BOUNDARY_WAIT_SECONDS = 12
 # v0 identity of the reviewed legacy-v1 sources, exactly as pinned in manifests
 # by applied migration 035. Derived from the approved method definition; the
 # files themselves are verified under source-text-lf-sha256-v1 (LF/CRLF safe).
+# Historical value: new manifests are built under methods.CURRENT (legacy-v2).
 LEGACY_SHA = methods.legacy_identity_map(methods.LEGACY_V1)
 CATALOG = {
     ('ndvi', 'standard'): ('67d90bb99607073a2fcd61455c2b2bd13c98e0e53df6ada6bf4793f4830caabf', 2904),
@@ -53,8 +54,25 @@ def require(value, code='PROCESSING_INPUT_INVALID'):
         raise ProcessingError(code)
 
 
-def source_spec(metric, scenario):
+def cloud_mask_label(metric, defn):
+    """Manifest label of a definition's cloud masking, derived from its reviewed values.
+
+    legacy-v1 gives exactly the labels applied migration 035 writes.
+    """
+    k = defn.masks
+    if metric == 'ndvi':
+        monthly = f'monthly{k["ndvi_monthly_scene_cloud_lt"]}'
+        if k.get('ndvi_monthly_fallback_cloud_lt') is not None:
+            monthly += f'-fallback{k["ndvi_monthly_fallback_cloud_lt"]}'
+        return (f's2-cloud-score-plus-{k["ndvi_clear_score_gte"]}-scene{k["ndvi_annual_scene_cloud_lt"]}'
+                f'-fallback{k["ndvi_annual_fallback_cloud_lt"]}-{monthly}')
+    return 'landsat-qa-bits' + '-'.join(str(b) for b in k['lst_qa_mask_bits']) + f'-scene{k["lst_scene_cloud_lt"]}'
+
+
+def source_spec(metric, scenario, defn=None):
+    """Manifest source fields for ``defn`` (default: the definition new work uses)."""
     require((metric, scenario) in CATALOG)
+    defn = methods.CURRENT if defn is None else defn
     sha, size = CATALOG[(metric, scenario)]
     ndvi = metric == 'ndvi'
     return {'fixture_id': f'p3-{metric}-{scenario.replace("_", "-")}-v1', 'sha256': sha, 'byte_size': size,
@@ -62,8 +80,8 @@ def source_spec(metric, scenario):
         'units': 'unitless' if ndvi else 'celsius', 'resolution': 10 if ndvi else 30,
         'source_collections': ['COPERNICUS/S2_SR_HARMONIZED','GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED'] if ndvi
             else ['LANDSAT/LC08/C02/T1_L2','LANDSAT/LC09/C02/T1_L2'],
-        'cloud_mask': 's2-cloud-score-plus-0.6-scene20-fallback80-monthly80' if ndvi else 'landsat-qa-bits3-4-scene40',
-        'legacy_pipeline_sha256': dict(LEGACY_SHA)}
+        'cloud_mask': cloud_mask_label(metric, defn),
+        'legacy_pipeline_sha256': methods.legacy_identity_map(defn)}
 
 
 def check_request(value):
@@ -87,8 +105,11 @@ def check_request(value):
     start = date(m['data_year'], m['month'] or 1, 1)
     end = date(m['data_year'] + 1, 1, 1) if m['month'] in (0,12) else date(m['data_year'], m['month'] + 1, 1)
     require(m['start_date'] == start.isoformat() and m['end_date'] == end.isoformat())
-    source = source_spec(m['metric'], m['scenario'])
-    require(all(m[k] == v for k, v in source.items()))
+    # Any approved definition's identity is a well-formed manifest (a recorded
+    # legacy-v1 job can still be reported on); whether it may be *computed* is
+    # decided against the sources on disk in OfflineProcessingAdapter.compute.
+    require(any(all(m[k] == v for k, v in source_spec(m['metric'], m['scenario'], defn).items())
+                for defn in methods.APPROVED.values() if defn.status == 'approved'))
     require(type(m['byte_size']) is int and type(m['resolution']) is int)
     require(isinstance(value['input_hash'], str) and HASH.fullmatch(value['input_hash'])
         and type(value['input_revision']) is int and value['input_revision'] == 1
@@ -126,6 +147,90 @@ def _filters(function, field):
         and isinstance(call.args[1], ast.Constant)]
 
 
+def _lt_calls(function, field):
+    """Every ``*.lt(field, <anything>)`` call in ``function``."""
+    return [call for call in ast.walk(function)
+        if isinstance(call, ast.Call) and isinstance(call.func, ast.Attribute) and call.func.attr == 'lt'
+        and len(call.args) == 2 and isinstance(call.args[0], ast.Constant) and call.args[0].value == field]
+
+
+def _calls(function, name):
+    return [call for call in ast.walk(function)
+        if isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id == name]
+
+
+def _assigned(tree, name):
+    values = [n.value for n in tree.body if isinstance(n, ast.Assign)
+        and any(isinstance(t, ast.Name) and t.id == name for t in n.targets)]
+    require(len(values) == 1, 'PROCESSING_LEGACY_SPEC_INVALID')
+    return values[0]
+
+
+def _same_expression(node, text):
+    return ast.dump(node) == ast.dump(ast.parse(text, mode='eval').body)
+
+
+def _landsat_bits_v1(gee_utils):
+    """legacy-v1: one ``qa.bitwiseAnd(1 << n)`` call per masked bit."""
+    bits = []
+    for call in ast.walk(_function(gee_utils, '_mask_landsat_clouds')):
+        if isinstance(call, ast.Call) and isinstance(call.func, ast.Attribute) and call.func.attr == 'bitwiseAnd':
+            require(len(call.args) == 1 and isinstance(call.args[0], ast.BinOp), 'PROCESSING_LEGACY_SPEC_INVALID')
+            expr = call.args[0]
+            require(isinstance(expr.op, ast.LShift) and isinstance(expr.left, ast.Constant) and expr.left.value == 1
+                and isinstance(expr.right, ast.Constant) and type(expr.right.value) is int, 'PROCESSING_LEGACY_SPEC_INVALID')
+            bits.append(expr.right.value)
+    return sorted(bits)
+
+
+def _landsat_bits_v2(gee_utils):
+    """legacy-v2: one ``qa.bitwiseAnd(_LANDSAT_CLOUD_BITMASK).eq(0)`` over a literal bit tuple."""
+    calls = [call for call in ast.walk(_function(gee_utils, '_mask_landsat_clouds'))
+        if isinstance(call, ast.Call) and isinstance(call.func, ast.Attribute) and call.func.attr == 'bitwiseAnd']
+    require(len(calls) == 1 and len(calls[0].args) == 1 and isinstance(calls[0].args[0], ast.Name)
+        and calls[0].args[0].id == '_LANDSAT_CLOUD_BITMASK', 'PROCESSING_LEGACY_SPEC_INVALID')
+    require(_same_expression(_assigned(gee_utils, '_LANDSAT_CLOUD_BITMASK'),
+                             'sum(1 << b for b in _LANDSAT_CLOUD_BITS)'), 'PROCESSING_LEGACY_SPEC_INVALID')
+    node = _assigned(gee_utils, '_LANDSAT_CLOUD_BITS')
+    require(isinstance(node, ast.Tuple) and node.elts and all(isinstance(v, ast.Constant) and type(v.value) is int
+        and 0 <= v.value < 16 for v in node.elts), 'PROCESSING_LEGACY_SPEC_INVALID')
+    bits = [v.value for v in node.elts]
+    require(len(set(bits)) == len(bits), 'PROCESSING_LEGACY_SPEC_INVALID')
+    return sorted(bits)
+
+
+def _s2_clouds_v1(gee_utils, ndvi, annual, monthly):
+    """legacy-v1: thresholds live in ndvi/compute.py; monthly filters inline."""
+    field = methods.S2_SCENE_CLOUD_PROPERTY
+    monthly_filters = _filters(monthly, field)
+    require(len(monthly_filters) == 1, 'PROCESSING_LEGACY_SPEC_INVALID')
+    return {'annual_cloud': _constant(ndvi, 'S2_CLOUD_FILTER_PCT'),
+            'annual_cloud_fallback': _constant(ndvi, 'S2_CLOUD_FILTER_FALLBACK_PCT'),
+            'monthly_cloud': monthly_filters[0]}
+
+
+def _s2_clouds_v2(gee_utils, ndvi, annual, monthly):
+    """legacy-v2: gee_utils owns the scene filter; both NDVI paths call s2_clean_collection."""
+    field = methods.S2_SCENE_CLOUD_PROPERTY
+    scenes = _function(gee_utils, '_s2_scenes')
+    filters = _lt_calls(scenes, field)
+    require(len(filters) == 1 and isinstance(filters[0].args[1], ast.Name)
+        and filters[0].args[1].id == 'cloud_pct', 'PROCESSING_LEGACY_SPEC_INVALID')
+    order = [c.args[2].id for c in _calls(_function(gee_utils, 's2_clean_collection'), '_s2_scenes')
+        if len(c.args) == 4 and isinstance(c.args[2], ast.Name)]
+    require(order == ['S2_CLOUD_FILTER_PCT', 'S2_CLOUD_FILTER_FALLBACK_PCT'], 'PROCESSING_LEGACY_SPEC_INVALID')
+    # The pinned NDVI functions must not filter scenes themselves, and must take both paths through gee_utils.
+    require(not _lt_calls(annual, field) and not _lt_calls(monthly, field), 'PROCESSING_LEGACY_SPEC_INVALID')
+    require([len(c.args) for c in _calls(annual, 's2_clean_collection')] == [2]
+        and [len(c.args) for c in _calls(monthly, 's2_clean_collection')] == [3], 'PROCESSING_LEGACY_SPEC_INVALID')
+    strict, fallback = _constant(gee_utils, 'S2_CLOUD_FILTER_PCT'), _constant(gee_utils, 'S2_CLOUD_FILTER_FALLBACK_PCT')
+    return {'annual_cloud': strict, 'annual_cloud_fallback': fallback,
+            'monthly_cloud': strict, 'monthly_cloud_fallback': fallback}
+
+
+_LAYOUTS = {'legacy-v1': (_landsat_bits_v1, _s2_clouds_v1), 'legacy-v2': (_landsat_bits_v2, _s2_clouds_v2)}
+
+
 def _legacy_sources(legacy_root):
     """Raw bytes of the fixed legacy files and the one approved definition they match."""
     raw = {}
@@ -144,12 +249,15 @@ def _legacy_sources(legacy_root):
 def legacy_spec(legacy_root=LEGACY_ROOT, *, with_definition=False):
     """Read fixed, hash-bound calculation specifications as AST *data* only.
 
-    The sources must match an approved method definition (hash scheme
-    source-text-lf-sha256-v1) before any parsing, and the parsed values must
-    equal that definition's reviewed scientific expectations.
+    The sources must match an approved method definition before any parsing
+    (legacy-v1: whole-file source-text-lf-sha256-v1; legacy-v2: function-level
+    python-ast-subset-sha256-v1), and the parsed values must equal that
+    definition's reviewed scientific expectations.
     """
     defn, raw = _legacy_sources(legacy_root)
     want = defn.scientific_expected
+    require(defn.source_layout in _LAYOUTS, 'PROCESSING_LEGACY_SPEC_INVALID')
+    landsat_bits, s2_clouds = _LAYOUTS[defn.source_layout]
     trees = {methods.LEGACY_FILE_NAMES[path]: ast.parse(data.decode('utf-8-sig')) for path, data in raw.items()}
     g, n, l = (trees[name] for name in ('gee_utils.py','ndvi_compute.py','lst.py'))
     score = _constant(g, '_CS_CLEAR_THRESHOLD')
@@ -174,28 +282,22 @@ def legacy_spec(legacy_root=LEGACY_ROOT, *, with_definition=False):
         node = node.func.value
     expected_chain = [('rename','LST'), *reversed(want['lst_operations']), ('select','ST_B10')]
     require(chain == expected_chain, 'PROCESSING_LEGACY_SPEC_INVALID')
-    bits = []
-    for call in ast.walk(_function(g, '_mask_landsat_clouds')):
-        if isinstance(call, ast.Call) and isinstance(call.func, ast.Attribute) and call.func.attr == 'bitwiseAnd':
-            require(len(call.args) == 1 and isinstance(call.args[0], ast.BinOp), 'PROCESSING_LEGACY_SPEC_INVALID')
-            expr = call.args[0]
-            require(isinstance(expr.op, ast.LShift) and isinstance(expr.left, ast.Constant) and expr.left.value == 1
-                and isinstance(expr.right, ast.Constant) and type(expr.right.value) is int, 'PROCESSING_LEGACY_SPEC_INVALID')
-            bits.append(expr.right.value)
-    require(sorted(bits) == list(want['lst_mask_bits'])
+    bits = landsat_bits(g)
+    require(bits == list(want['lst_mask_bits'])
         and _filters(_function(g, 'get_lst_col'),'CLOUD_COVER') == [want['lst_cloud']]
         and _filters(_function(l, '_compute_lst_monthly'),'CLOUD_COVER') == [want['lst_cloud']], 'PROCESSING_LEGACY_SPEC_INVALID')
-    require(_filters(monthly,'CLOUDY_PIXEL_PERCENTAGE') == [want['monthly_cloud']], 'PROCESSING_LEGACY_SPEC_INVALID')
     divide = [c.args[0].value for c in ast.walk(_function(g,'_mask_s2_csplus')) if isinstance(c,ast.Call)
         and isinstance(c.func,ast.Attribute) and c.func.attr=='divide' and len(c.args)==1 and isinstance(c.args[0],ast.Constant)]
     require(divide == [want['reflectance_divisor']], 'PROCESSING_LEGACY_SPEC_INVALID')
-    require(_constant(n,'S2_CLOUD_FILTER_PCT') == want['annual_cloud']
-        and _constant(n,'S2_CLOUD_FILTER_FALLBACK_PCT') == want['annual_cloud_fallback'], 'PROCESSING_LEGACY_SPEC_INVALID')
+    clouds = s2_clouds(g, n, annual, monthly)
+    # Exactly the reviewed cloud values, no more and no fewer (v1 has no monthly fallback).
+    require(clouds == {k: want[k] for k in clouds}
+        and set(clouds) == {k for k in want if k.endswith(('_cloud', '_cloud_fallback')) and k != 'lst_cloud'},
+        'PROCESSING_LEGACY_SPEC_INVALID')
     spec = {'ndvi_bands': band_orders[0], 'cs_threshold': score, 'reflectance_divisor': divide[0],
-        'annual_cloud': _constant(n,'S2_CLOUD_FILTER_PCT'), 'annual_cloud_fallback': _constant(n,'S2_CLOUD_FILTER_FALLBACK_PCT'),
-        'monthly_cloud': _filters(monthly,'CLOUDY_PIXEL_PERCENTAGE')[0],
+        **clouds,
         'lst_cloud': _filters(_function(g,'get_lst_col'),'CLOUD_COVER')[0],
-        'lst_mask_bits': sorted(bits), 'lst_operations': list(reversed(chain))[1:-1]}
+        'lst_mask_bits': bits, 'lst_operations': list(reversed(chain))[1:-1]}
     return (spec, defn) if with_definition else spec
 
 
@@ -234,9 +336,12 @@ class OfflineProcessingAdapter:
         require(len(scenes) <= 24, 'PROCESSING_FIXTURE_INVALID')
         if m['metric'] == 'ndvi':
             limit = spec['annual_cloud'] if m['month'] == 0 else spec['monthly_cloud']
+            # Fallback is decided on scene count before pixel masking, as in
+            # gee_utils.s2_clean_collection (v2: annual and monthly; v1: annual only).
+            fallback = spec['annual_cloud_fallback'] if m['month'] == 0 else spec.get('monthly_cloud_fallback')
             filtered = [s for s in scenes if s['cloud_pct'] < limit]
-            if not filtered and m['month'] == 0:
-                filtered = [s for s in scenes if s['cloud_pct'] < spec['annual_cloud_fallback']]
+            if not filtered and fallback is not None:
+                filtered = [s for s in scenes if s['cloud_pct'] < fallback]
             values = []
             red, nir = spec['ndvi_bands'][1], spec['ndvi_bands'][0]
             for p in range(4):

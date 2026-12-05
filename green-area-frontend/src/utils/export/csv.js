@@ -75,7 +75,7 @@ export const exportStatsCsv = (data) => {
   const {
     selectedProvince, selectedProvinceEN, selectedDistrict,
     provinceArea, districtArea,
-    ndviStats, ndviMonthly, lstStats, lstMonthly,
+    ndviStats, ndviMonthly, urbanStats, lstStats, lstMonthly,
     districtNdviStats, districtNdviMonthly, districtLstStats, districtLstMonthly,
   } = data;
 
@@ -94,12 +94,15 @@ export const exportStatsCsv = (data) => {
     rows.push(['NDVI Max', ndviStats.ndvi_max]);
     rows.push(['Green Area (%)', ndviStats.green_area_pct]);
     rows.push(['Green Area (km²)', ndviStats.green_area_km2]);
+    // ค่าหลักบนจอคือเขตเมือง ค่าทั้งจังหวัดเป็นค่ากำกับ (StatsTab) — ติดป้ายขอบเขตทั้งสองแถว
+    if (urbanStats?.m2_per_person_urban != null)
+      rows.push(['Green Area m²/คน (เขตเมือง)', urbanStats.m2_per_person_urban]);
     if (ndviStats.green_area_m2_per_person != null)
-      rows.push(['Green Area m²/คน', ndviStats.green_area_m2_per_person]);
+      rows.push(['Green Area m²/คน (ทั้งจังหวัด)', ndviStats.green_area_m2_per_person]);
     if (ndviStats.population) rows.push(['ประชากร', ndviStats.population]);
     // ไม่ export who_status (ข้อความใน DB ที่กำลังเลิกใช้) — คิดสดจากตัวเลขแทน
     if (ndviStats.green_area_m2_per_person != null)
-      rows.push(['เทียบค่าอ้างอิง WHO 9 m²/คน',
+      rows.push(['เทียบค่าอ้างอิง 10 m²/คน (Green Bangkok 2030)',
         describeVsWhoReference(ndviStats.green_area_m2_per_person, WHO_REFERENCE_M2)]);
     canopyRows(ndviStats.canopy).forEach(r => rows.push(r));
     dataQualityRows(ndviStats.data_quality).forEach(r => rows.push(r));
@@ -198,7 +201,7 @@ export const exportRankingCsv = (data) => {
   const rows = [['อันดับจังหวัด', `ปี ${rankingYear}`]];
   if (rankingStats) {
     rows.push(['ทั้งหมด', rankingStats.total]);
-    rows.push(['สูงกว่าค่าอ้างอิง WHO 9 m²/คน', rankingStats.whoPass]);
+    rows.push(['สูงกว่าค่าอ้างอิง 10 m²/คน', rankingStats.whoPass]);
     rows.push(['ต่ำกว่าค่าอ้างอิง', rankingStats.whoFail]);
   }
   rows.push([]);
@@ -217,7 +220,7 @@ export const exportRankingCsv = (data) => {
 export const exportRecommendCsv = (data) => {
   const { recommendData, selectedProvinceEN, selectedDistrict } = data;
   if (!recommendData) return;
-  const rows = [['AI Planting Recommendation', selectedProvinceEN, selectedDistrict || '']];
+  const rows = [['Planting recommendation', selectedProvinceEN, selectedDistrict || '']];
   rows.push(['น้ำหนัก NDVI', recommendData.weights?.ndvi]);
   rows.push(['น้ำหนัก LST', recommendData.weights?.lst]);
   rows.push(['น้ำหนัก ประชากร', recommendData.weights?.population]);

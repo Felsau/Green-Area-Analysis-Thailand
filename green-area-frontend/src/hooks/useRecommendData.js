@@ -67,7 +67,7 @@ export function useRecommendData() {
       // 4xx → server บอกเหตุชัดเจน แสดง detail ตรงๆ · 5xx/network → generic
       pushError(err?.status >= 400 && err?.status < 500
         ? err.message
-        : 'วิเคราะห์ AI Recommend ไม่สำเร็จ — ลองอีกครั้ง');
+        : 'วิเคราะห์แนะนำจุดปลูกไม่สำเร็จ — ลองอีกครั้ง');
     } finally {
       // เคลียร์ ref เฉพาะถ้า controller ตัวนี้ยังเป็นตัวล่าสุด
       if (inflightRef.current === controller) {

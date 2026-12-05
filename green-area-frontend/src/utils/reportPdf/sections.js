@@ -45,11 +45,11 @@ export const conclusionsSection = ({ ndvi, lst, deficitInfo, comparison }) => {
   const lines = [];
 
   if (ndvi.ndvi_mean != null) {
-    const interp = ndvi.ndvi_mean >= 0.5 ? 'หนาแน่นสูง'
+    const interp = ndvi.ndvi_mean >= 0.6 ? 'หนาแน่น'
                 : ndvi.ndvi_mean >= 0.3 ? 'ปานกลาง'
                 : ndvi.ndvi_mean >= 0.15 ? 'น้อย'
                 : 'ต่ำมาก';
-    const detail = ndvi.ndvi_mean >= 0.5
+    const detail = ndvi.ndvi_mean >= 0.6
       ? 'สอดคล้องกับลักษณะพื้นที่ที่มีป่าหรือเกษตรเข้มข้น เช่น ภูเขา/พื้นที่นอกเมือง'
       : ndvi.ndvi_mean >= 0.3
       ? 'พื้นที่ส่วนใหญ่เป็นเกษตร ทุ่งหญ้า หรือเรือนยอดเปิดโปร่ง'
@@ -61,7 +61,7 @@ export const conclusionsSection = ({ ndvi, lst, deficitInfo, comparison }) => {
 
   if (ndvi.green_area_pct != null) {
     const denseTxt = ndvi.dense_area_pct != null
-      ? ` ในจำนวนนี้เป็น <b>ป่าหนา (NDVI &gt; 0.5) ${fmt(ndvi.dense_area_pct, 1)}%</b>`
+      ? ` ในจำนวนนี้เป็น <b>พืชพรรณหนาแน่น (NDVI ≥ 0.6) ${fmt(ndvi.dense_area_pct, 1)}%</b>`
       : '';
     lines.push(
       `พื้นที่สีเขียว (NDVI &gt; 0.3) ครอบคลุม <b>${fmt(ndvi.green_area_pct, 1)}%</b> ของพื้นที่ทั้งหมด${denseTxt} · ` +
@@ -111,7 +111,7 @@ export const limitationsSection = () => {
     ${sectionTitle('ข้อจำกัดของการวิเคราะห์ (Limitations)', { color: COLOR.orange })}
     <div style="margin:0 40px 12px;">
       <ol style="padding-left:24px;margin:0;color:${COLOR.text};font-size:10pt;line-height:1.7;">
-        ${li(`<b>มาตรฐาน WHO 9 m²/คน</b> หมายถึงพื้นที่สีเขียวที่ประชาชน <b>เข้าถึงได้</b> เช่น สวนสาธารณะหรือพื้นที่นันทนาการในเมือง — ไม่ใช่พื้นที่ NDVI &gt; 0.3 ทั้งหมดที่รวมป่าเขาและเกษตรในชนบท การประเมินตามรายงานนี้จึงมักให้ตัวเลขสูงเกินจริงสำหรับการวางแผนพื้นที่นันทนาการ`)}
+        ${li(`<b>ค่าอ้างอิง 10 m²/คน</b> มาจากเป้าหมายโครงการ Green Bangkok 2030 ของกรุงเทพมหานคร ซึ่งนับพื้นที่สีเขียวในเมือง เช่น สวนสาธารณะหรือพื้นที่นันทนาการ — ไม่ใช่พื้นที่ NDVI &gt; 0.3 ทั้งหมดที่รวมป่าเขาและเกษตรในชนบท การประเมินตามรายงานนี้จึงมักให้ตัวเลขสูงเกินจริงสำหรับการวางแผนพื้นที่นันทนาการ ส่วนค่า 9 m²/คน ที่มักอ้างว่าเป็นมาตรฐาน WHO ไม่พบในเอกสารต้นทางของ WHO รายงานนี้จึงไม่ใช้ค่านั้น`)}
         ${li(`<b>เกณฑ์ NDVI &gt; 0.3 เป็น binary classification</b> ที่ไม่แยกแยะ ป่า / เกษตร / ทุ่งหญ้า / สวนผลไม้ ซึ่งมีการจัดการและประโยชน์เชิงนิเวศต่างกัน — ควรใช้ Land Cover map (เช่น ESA WorldCover, MODIS MCD12Q1) ร่วมเพื่อแยกประเภท`)}
         ${li(`<b>การวิเคราะห์เป็นรายปีเดียว</b> และอาจเป็นปีบางส่วน (เช่น ม.ค.–พ.ค. 2569) — ค่ารายปียังไม่สมบูรณ์เมื่อยังไม่ครบทุกฤดูกาล ทำให้แนวโน้มฤดูแล้ง/ฝนสะท้อนไม่ครบ`)}
         ${li(`<b>เมฆและช่องว่างของ revisit</b> — Sentinel-2 (5 วัน) และ Landsat (8 วันรวมทั้ง 8 และ 9) อาจไม่มีภาพที่ผ่านเกณฑ์เมฆในบางเดือน โดยเฉพาะในฤดูฝน — เดือนที่แสดง N/A ในกราฟคือเดือนเหล่านี้`)}
@@ -141,6 +141,8 @@ export const referencesSection = () => {
           ${ref(`Tatem, A.J. (2017). <i>WorldPop, open data for spatial demography.</i> Scientific Data, 4, 170004. doi:10.1038/sdata.2017.4`)}
           ${ref(`Global Administrative Areas (2022). <i>GADM database of Global Administrative Areas, version 4.1.</i> https://gadm.org/`)}
           ${ref(`World Health Organization Regional Office for Europe (2017). <i>Urban green spaces: a brief for action.</i> WHO Regional Office for Europe, Copenhagen.`)}
+          ${ref(`C40 Cities (2020). <i>The Green Bangkok 2030 Project.</i> https://www.c40.org/case-studies/the-green-bangkok-2030-project/`)}
+          ${ref(`สำนักงานนโยบายและแผนทรัพยากรธรรมชาติและสิ่งแวดล้อม (2566, 3 พฤศจิกายน). <i>ชวนดู 4 ต้นแบบการเปลี่ยนพื้นที่รกร้างให้กลายเป็นพื้นที่สีเขียวในเมือง.</i> https://www.onep.go.th/?p=86060`)}
           ${ref(`Gorelick, N., Hancher, M., Dixon, M., et al. (2017). <i>Google Earth Engine: Planetary-scale geospatial analysis for everyone.</i> Remote Sensing of Environment, 202, 18–27. doi:10.1016/j.rse.2017.06.031`)}
           ${ref(`Tucker, C.J. (1979). <i>Red and photographic infrared linear combinations for monitoring vegetation.</i> Remote Sensing of Environment, 8(2), 127–150.`)}
         </ol>

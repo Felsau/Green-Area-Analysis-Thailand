@@ -3,6 +3,9 @@ import { WHO_CAVEAT_SHORT } from '../../utils/greenMetric';
 import { exportRankingCsv } from '../../utils/exportUtils';
 import ExportBar from '../ui/ExportBar';
 import { Note } from '../ui/Metric';
+import { splitLeastMost } from '../../utils/rankingRows';
+import SufficiencySection from './overview/SufficiencySection';
+import PopulationHeatScatter from './overview/PopulationHeatScatter';
 
 // 77 — total Thai provinces. The ranking only covers provinces that already have
 // cached data, so we show coverage (X/77) to avoid implying it's the whole country.
@@ -13,9 +16,11 @@ export default function OverviewPanel({ data, handlers }) {
     rankingData = [], rankingStats = null, rankingLoading = false, selectedYear,
     ndviCache, provinceList = [],
     computing = false, computeProgress = { done: 0, total: 0, failed: 0 },
+    choropleth = 'ndvi', sufficiencyData = [], sufficiencyLoading = false,
   } = data;
   const {
     onFetchRanking, setSelectedYear, onComputeMissing, onCancelCompute,
+    setChoropleth,
   } = handlers;
 
   const cacheCount = Object.keys(ndviCache || {}).length;
@@ -74,7 +79,7 @@ export default function OverviewPanel({ data, handlers }) {
             </div>
             <div className="kv-row">
               <div className="kv">
-                <div className="kv__label">สูงกว่าค่าอ้างอิง WHO</div>
+                <div className="kv__label">สูงกว่าค่าอ้างอิง 10 m²/คน</div>
                 <div className="kv__value">{rankingStats.whoPass}</div>
                 <div className="kv__hint">{passPct}% ของที่จัดอันดับ</div>
               </div>
@@ -138,12 +143,23 @@ export default function OverviewPanel({ data, handlers }) {
           </section>
 
           {rankingData.length > 0 && (
+            <SufficiencySection
+              sufficiencyData={sufficiencyData}
+              loading={sufficiencyLoading}
+              choropleth={choropleth}
+              onChoroplethChange={setChoropleth}
+            />
+          )}
+
+          <PopulationHeatScatter rankingData={rankingData} year={selectedYear} />
+
+          {rankingData.length > 0 && (
             <section className="section">
               <div className="section__head">
                 <span className="section__title">ห้าจังหวัดที่มีพื้นที่สีเขียวในเขตเมืองต่อคนน้อยที่สุด</span>
               </div>
               <div className="rank-table">
-                {rankingData.slice(0, 5).map(r => (
+                {splitLeastMost(rankingData).least.map(r => (
                   <div className="rank-row" key={r.province}>
                     <span className="rank-row__num">{String(r.rank).padStart(2, '0')}</span>
                     <span className="rank-row__name">{PROVINCE_TH[r.province] || r.province}</span>
@@ -154,13 +170,13 @@ export default function OverviewPanel({ data, handlers }) {
             </section>
           )}
 
-          {rankingData.length > 0 && (
+          {splitLeastMost(rankingData).most.length > 0 && (
             <section className="section">
               <div className="section__head">
                 <span className="section__title">ห้าจังหวัดที่มีพื้นที่สีเขียวในเขตเมืองต่อคนมากที่สุด</span>
               </div>
               <div className="rank-table">
-                {[...rankingData].reverse().slice(0, 5).map(r => (
+                {splitLeastMost(rankingData).most.map(r => (
                   <div className="rank-row" key={r.province}>
                     <span className="rank-row__num">{String(r.rank).padStart(2, '0')}</span>
                     <span className="rank-row__name">{PROVINCE_TH[r.province] || r.province}</span>
@@ -183,6 +199,7 @@ export default function OverviewPanel({ data, handlers }) {
       {rankingStats && (
         <ExportBar
           targetId="export-ranking"
+          disabled={rankingLoading}
           baseName={`ranking_${selectedYear}`}
           onCsv={() => exportRankingCsv({ rankingData, rankingYear: selectedYear, rankingStats })}
           onPdf={() => import('../../utils/reportPdf').then(m => m.buildRankingReport({ rankingData, rankingYear: selectedYear, rankingStats }))}

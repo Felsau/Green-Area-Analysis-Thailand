@@ -227,14 +227,15 @@ class TestEndpointHelper:
 
     def test_cache_value_without_reference_is_not_stale(self):
         """None ใน cache = stale → ลบ row แล้วคำนวณ GEE ใหม่ทุกครั้งที่เปิด"""
-        from dependencies import CURRENT_CACHE_VERSION
+        # _is_stale ของ NDVI รายปีเทียบกับ NDVI_ANNUAL_CACHE_VERSION (แยกจาก CURRENT_CACHE_VERSION ตั้งแต่ main)
+        from dependencies import NDVI_ANNUAL_CACHE_VERSION
         from routers.ndvi import _is_stale
         from routers.ndvi.endpoints import _validation_for_cache
         result = self._result()
         out = _validation_for_cache(result, None, 2021)
         assert out["available"] is False and out["year"] == 2021
         assert "extra_area_sums" not in result and "total_area_m2_raw" not in result
-        row = {"cache_version": CURRENT_CACHE_VERSION, "green_area_pct": 82.8, "total_area_km2": 1.0,
+        row = {"cache_version": NDVI_ANNUAL_CACHE_VERSION, "green_area_pct": 82.8, "total_area_km2": 1.0,
                "data_quality": {}, "canopy": {}, "validation": out, "ndvi_min": 0.1}
         assert _is_stale(row, require_validation=True) is False
         assert _is_stale({**row, "validation": None}, require_validation=True) is True

@@ -4,6 +4,7 @@
 import { GeoJsonLayer } from '@deck.gl/layers';
 import { PROVINCE_TH } from '../../constants';
 import { getNdviRgba, getLstRgba } from '../../colorUtils';
+import { getSufficiencyRgba } from '../sufficiency';
 
 // LST ~20–45°C → 0–30000 m (สูง = ร้อน) ให้ extrusion เทียบเคียงสเกล NDVI เดิม
 const lstElevation = (v) => Math.max(0, Math.min(1, (v - 20) / 25)) * 30000;
@@ -12,11 +13,14 @@ export const provinceLayers = (ctx) => {
   const {
     thailandData, ndviCache, selectedProvinceEN, showingDistricts,
     selectProvince, setTooltip, rasterActive, timelapseMetric, drawActive,
-    satelliteBase,
+    satelliteBase, sufficiencyByProvince,
   } = ctx;
   if (!thailandData) return [];
 
   const isLst = timelapseMetric === 'lst';
+  // ระบายตามระดับเกณฑ์ 3-30-300 (utils/sufficiency.js) — ไม่ใช้ตอน time-lapse
+  // เพราะ time-lapse เล่นค่ารายปีของ NDVI/LST ทับอยู่
+  const isSufficiency = !timelapseMetric && !!sufficiencyByProvince;
 
   return [
     new GeoJsonLayer({
@@ -44,6 +48,7 @@ export const provinceLayers = (ctx) => {
         // แต่ยังเห็นเรือนยอด/สิ่งปลูกสร้างจริงทะลุขึ้นมา
         const alpha = satelliteBase ? 115 : 200;
         if (f.properties.name === selectedProvinceEN) return [26, 115, 232, satelliteBase ? 130 : 230];
+        if (isSufficiency) return getSufficiencyRgba(sufficiencyByProvince[f.properties.name], alpha);
         const v = ndviCache[f.properties.name];
         return isLst ? getLstRgba(v, alpha) : getNdviRgba(v, alpha);
       },
@@ -88,7 +93,7 @@ export const provinceLayers = (ctx) => {
       updateTriggers: {
         extruded:     [showingDistricts, rasterActive, satelliteBase],
         getElevation: [ndviCache, showingDistricts, rasterActive, isLst, satelliteBase],
-        getFillColor: [ndviCache, selectedProvinceEN, showingDistricts, rasterActive, isLst, satelliteBase],
+        getFillColor: [ndviCache, selectedProvinceEN, showingDistricts, rasterActive, isLst, satelliteBase, isSufficiency, sufficiencyByProvince],
         getLineColor: [selectedProvinceEN, showingDistricts, rasterActive, satelliteBase],
       },
     }),

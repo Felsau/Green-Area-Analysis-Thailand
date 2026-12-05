@@ -47,9 +47,13 @@ def test_science_and_missing_are_distinct(product, month, scenario, status):
         assert any(name.endswith('divide') and args == (10000,) for name, args, _ in calls)
         assert any(name.endswith('gte') and args == (0.6,) for name, args, _ in calls)
         assert any(name.endswith('gte') and args == (0,) for name, args, _ in calls) == (month == 0)
+        # legacy-v2: annual and monthly both fall back from < 20 % to < 80 % scenes.
+        assert sorted(args[1] for name, args, _ in calls if name.endswith('Filter.lt')) == [20, 80]
     else:
-        for suffix, value in [('multiply', 0.00341802), ('add', 149.0), ('subtract', 273.15), ('bitwiseAnd', 8), ('bitwiseAnd', 16)]:
+        # legacy-v2 QA mask: bits 1-4 in one bitmask (2+4+8+16), as gee_utils.py masks them.
+        for suffix, value in [('multiply', 0.00341802), ('add', 149.0), ('subtract', 273.15), ('bitwiseAnd', 30)]:
             assert any(name.endswith(suffix) and args == (value,) for name, args, _ in calls)
+        assert not any(name.endswith('bitwiseAnd') and args in ((8,), (16,)) for name, args, _ in calls)
 
 
 def test_live_rejected_before_auth_sdk_or_transport_and_runtime_cannot_be_enabled_by_payload():

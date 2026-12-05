@@ -9,15 +9,16 @@ from datetime import datetime, timezone
 import ee
 
 from canopy import build_canopy, canopy_area_bands
-from dependencies import CURRENT_CACHE_VERSION, WHO_STANDARD_M2, MONTH_NAMES
-from gee_utils import clean_s2_collection
+from dependencies import NDVI_ANNUAL_CACHE_VERSION, WHO_STANDARD_M2, MONTH_NAMES
+from gee_utils import (S2_CLOUD_FILTER_FALLBACK_PCT,  # noqa: F401  re-exported for tests
+                       S2_CLOUD_FILTER_PCT, s2_clean_collection)
 
 
 def _is_stale(row: dict, require_validation: bool = False) -> bool:
     """Cache row ที่ควร invalidate และคำนวณใหม่.
 
     เกณฑ์ (เรียงตาม priority):
-      1. cache_version < CURRENT_CACHE_VERSION → schema/logic เปลี่ยน, recompute
+      1. cache_version < NDVI_ANNUAL_CACHE_VERSION → schema/logic เปลี่ยน, recompute
       2. ขาด field สำคัญ (green_area_pct, total_area_km2)
       3. NDVI Min ต่ำกว่า −0.05 = cache ก่อนยุค water mask (legacy heuristic)
 
@@ -30,7 +31,7 @@ def _is_stale(row: dict, require_validation: bool = False) -> bool:
     flag row ของอำเภอจะ stale ตลอดกาล = recompute ทุกครั้งที่เปิด (GEE quota ไหม้)
     """
     # ใช้ .get default = 1 สำหรับ row จาก legacy schema ที่ยังไม่มี column
-    if row.get("cache_version", 1) < CURRENT_CACHE_VERSION:
+    if row.get("cache_version", 1) < NDVI_ANNUAL_CACHE_VERSION:
         return True
     if row.get("green_area_pct") is None or row.get("total_area_km2") is None:
         return True
@@ -56,14 +57,14 @@ def _is_stale(row: dict, require_validation: bool = False) -> bool:
 
 
 def compute_who_status(green_area_m2, population):
-    """คำนวณ m²/คน + ข้อความบรรยายค่า เทียบ *ค่าอ้างอิง* WHO 9 m²/คน
+    """คำนวณ m²/คน + ข้อความบรรยายค่า เทียบ *ค่าอ้างอิง* 10 m²/คน (เป้าหมาย Green Bangkok 2030)
 
     Return tuple (m2_per_person, status_text) — ทั้งสองเป็น None ถ้าข้อมูลไม่พอ
 
     ห้ามตัดสิน "ผ่าน/ไม่ผ่านมาตรฐาน" จากค่านี้ — `green_area_m2` มาจากการนับ
     pixel ที่ NDVI > 0.3 ซึ่งเป็นพืชพรรณ *ทุกชนิด* (ต้นไม้ริมถนน สนามหญ้า ที่รกร้าง
-    รวมป่าและเกษตรถ้าเป็นค่าระดับจังหวัด) ส่วนเกณฑ์ WHO 9 m²/คน หมายถึงพื้นที่สีเขียว
-    *สาธารณะที่เข้าถึงได้* ซึ่งเล็กกว่ามาก — คนละปริมาณกัน
+    รวมป่าและเกษตรถ้าเป็นค่าระดับจังหวัด) ส่วนเป้าหมาย 10 m²/คน หมายถึงพื้นที่สีเขียว
+    *ในเมือง* เช่น สวนสาธารณะ ซึ่งเล็กกว่ามาก — คนละปริมาณกัน
     วัดจริง 6 ส.ค. 2569: ค่าต่ำสุดของประเทศคือกรุงเทพฯ 87 m²/คน (เฉพาะในเขต built-up
     ก็ยังได้ 30.1) จึงไม่มีจังหวัดไหน "ไม่ผ่าน" ได้เลย ทั้งที่ทราบกันว่ากรุงเทพฯ
     ขาดแคลนสวนสาธารณะ → เหตุผลเต็มอยู่ที่ green-area-frontend/src/utils/greenMetric.js
@@ -77,7 +78,7 @@ def compute_who_status(green_area_m2, population):
         return None, None
     m2_per_person = round(green_area_m2 / population, 2)
     # บรรยายอย่างเดียว — ไม่มีคำว่าผ่าน/ไม่ผ่าน และไม่มี emoji ตัดสิน
-    status = f"พืชพรรณ {m2_per_person:.2f} m²/คน (ค่าอ้างอิง WHO {WHO_STANDARD_M2})"
+    status = f"พืชพรรณ {m2_per_person:.2f} m²/คน (ค่าอ้างอิง {WHO_STANDARD_M2} m²/คน)"
     return m2_per_person, status
 
 
@@ -90,8 +91,8 @@ def compute_who_status(green_area_m2, population):
 # รายงาน 2 ตัวชี้วัดที่แยกจากกัน (ไม่เอามาถัวเฉลี่ยเป็นคะแนนเดียว):
 #   1. ความไม่แน่นอนเชิงปริมาณของค่ากลางรายปี → เทียบเกณฑ์ GCOS-245
 #   2. ความเป็นตัวแทนของฤดูกาล → เทียบนิยามฤดูของกรมอุตุนิยมวิทยา
-S2_CLOUD_FILTER_PCT = 20           # เกณฑ์หลัก — รับเฉพาะภาพที่เมฆทั้งภาพ < 20%
-S2_CLOUD_FILTER_FALLBACK_PCT = 80  # เกณฑ์สำรอง เมื่อทั้งปีไม่มีภาพผ่านเกณฑ์หลัก
+# เกณฑ์เมฆย้ายไปนิยามที่ gee_utils แล้ว (ใช้ร่วมกันทั้งระบบ) — re-export ชื่อเดิมไว้
+# เพราะ build_data_quality ด้านล่างและ tests อ้างถึงชื่อนี้อยู่
 
 # การจัดระดับใช้ "เกณฑ์ที่อ้างอิงได้" ไม่ใช่ตัวเลขที่ตั้งเอง (ดูรายละเอียดแต่ละค่า
 # ด้านล่าง) · หลักการมาจาก QA4EO (CEOS/GEO): ผลิตภัณฑ์ EO ทุกชิ้นต้องแนบ Quality
@@ -280,24 +281,20 @@ def _compute_ndvi_annual(geom: ee.Geometry, year: int, scale: int,
     limit exceeded' — ให้ฝั่งนั้นตั้ง tileScale ของตัวเองได้
     · None (default) = production path เดิม ไม่มีต้นทุน compute เพิ่ม
     """
-    def s2_col(cloud_pct):
-        return clean_s2_collection(
-            ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
-            .filterBounds(geom)
-            .filterDate(f'{year}-01-01', f'{year + 1}-01-01')  # end exclusive — รวม 31 ธ.ค.
-            .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', cloud_pct)))
+    # เกณฑ์เมฆ + การถอยไปเกณฑ์สำรองอยู่ใน gee_utils.s2_clean_collection ที่เดียว
+    # (ตัวเดียวกับที่ ndvi_deficit ของคะแนนความสำคัญ/urban/tiles/กราฟรายเดือนใช้) —
+    # เดิมที่นี่ใช้ < 20% แต่ที่อื่นใช้ < 80% ค่าที่แสดงกับค่าที่ใช้ตัดสินจึงคนละ composite
+    col, used_cloud_pct = s2_clean_collection(geom, year)
 
-    # ดึง system:time_start ของทุกภาพในคราวเดียว — ได้ทั้งจำนวนภาพ (แทน size()
-    # ที่เดิมเรียก ไม่เพิ่ม round-trip) และช่วงวัน/เดือนที่ composite ครอบคลุม (NFR-07)
-    cloud_filter_pct = S2_CLOUD_FILTER_PCT
-    col = s2_col(cloud_filter_pct)
-    times_ms = col.aggregate_array('system:time_start').getInfo()
+    # ดึง system:time_start ของทุกภาพ + เกณฑ์เมฆที่ถูกเลือกจริง ในคราวเดียว — ได้ทั้ง
+    # จำนวนภาพ และช่วงวัน/เดือนที่ composite ครอบคลุม (NFR-07) · การถอยไปเกณฑ์สำรอง
+    # ตัดสินฝั่ง server แล้ว จึงเหลือ round-trip เดียว (เดิมต้องยิงซ้ำเมื่อรอบแรกว่าง)
+    info = ee.Dictionary({'times': col.aggregate_array('system:time_start'),
+                          'cloud_pct': used_cloud_pct}).getInfo()
+    times_ms = info.get('times') or []
+    cloud_filter_pct = int(info['cloud_pct'])
     if not times_ms:
-        cloud_filter_pct = S2_CLOUD_FILTER_FALLBACK_PCT
-        col = s2_col(cloud_filter_pct)
-        times_ms = col.aggregate_array('system:time_start').getInfo()
-        if not times_ms:
-            return None
+        return None
 
     median = col.median().clip(geom)
     ndvi_raw = median.normalizedDifference(['B8', 'B4']).rename('NDVI')
@@ -333,9 +330,9 @@ def _compute_ndvi_annual(geom: ee.Geometry, year: int, scale: int,
         times_ms, stats.get('clear_obs_mean'), stats.get('clear_obs_min'),
         stats.get('ndvi_sd_mean'), ndvi_mean, cloud_filter_pct)
 
-    # Two thresholds: 0.3 (vegetation incl. crops) and 0.5 (dense forest)
+    # Two thresholds: > 0.3 (vegetation incl. crops) and >= 0.6 (dense vegetation)
     green_mask = ndvi_raw.gt(0.3)
-    dense_mask = ndvi_raw.gt(0.5)
+    dense_mask = ndvi_raw.gte(0.6)
 
     # total/green/dense area + band เรือนยอดของ FR-17 รวมเป็นก้อนเดียวแล้ว reduceRegion
     # รอบเดียว — ลด GEE round-trip เหลือ 1 (pattern เดียวกับ urban.py) · canopy จึงแทบ
@@ -383,12 +380,10 @@ def _compute_ndvi_monthly(geom: ee.Geometry, year: int, scale: int):
     """NDVI 12 เดือน รวมใน 1 round-trip ด้วย ee.List.sequence(server-side map)."""
     def by_month(m):
         m_int = ee.Number(m).toInt()
-        col = clean_s2_collection(
-            ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
-            .filterBounds(geom)
-            .filter(ee.Filter.calendarRange(m_int, m_int, 'month'))
-            .filter(ee.Filter.calendarRange(year, year, 'year'))
-            .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 80)))
+        # เกณฑ์เมฆเดียวกับค่ารายปี (ถอยไปเกณฑ์สำรองรายเดือนเองถ้าเดือนนั้นไม่มีภาพ
+        # ผ่านเกณฑ์หลัก) — เดิมตรึง < 80% ตายตัว ทำให้กราฟรายเดือนกับค่ารายปีมาจาก
+        # ชุดภาพคนละเกณฑ์ โดยที่ data_quality รายงานเกณฑ์ของค่ารายปีอย่างเดียว
+        col, _ = s2_clean_collection(geom, year, m_int)
         # เติม B8/B4 placeholder กัน normalizedDifference พังตอน col ว่าง
         median = col.median().addBands(
             ee.Image.constant([0, 0]).rename(['B8', 'B4']).selfMask(),

@@ -41,6 +41,9 @@
 # Migrations 047-052 are checksum-bound by the ledger like 027-046 above.
 /green-area-backend/migrations/04[7-9]_*.sql -text
 /green-area-backend/migrations/05[0-2]_*.sql -text
+# 053/054 (method legacy-v2) are not applied yet; keep their bytes fixed for the ledger checksum like 027-052.
+/green-area-backend/migrations/053_*.sql -text
+/green-area-backend/migrations/054_*.sql -text
 # Hash-pinned validator assets (ldd_provider pins them; migration 051 pins the boundary one). A line-ending
 # conversion on a Windows checkout would change their bytes and make every LDD validation fail.
 /green-area-backend/gis_worker/ldd_codes.json -text

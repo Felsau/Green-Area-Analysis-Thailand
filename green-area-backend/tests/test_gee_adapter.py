@@ -231,7 +231,8 @@ def test_method_parameters_match_actual_legacy_ast_without_importing_startup(tmp
     assert annual.reflectance_divisor == spec['reflectance_divisor']
     assert annual.scene_cloud_lt == spec['annual_cloud']
     assert annual.fallback_cloud_lt == spec['annual_cloud_fallback']
-    assert monthly.scene_cloud_lt == spec['monthly_cloud'] and monthly.fallback_cloud_lt is None
+    # legacy-v2: monthly NDVI uses the annual scene filter with its own scene-count fallback.
+    assert monthly.scene_cloud_lt == spec['monthly_cloud'] and monthly.fallback_cloud_lt == spec['monthly_cloud_fallback']
     assert annual.mask_negative_ndvi and not monthly.mask_negative_ndvi
     assert lst.qa_mask_bits == tuple(spec['lst_mask_bits']) and lst.scene_cloud_lt == spec['lst_cloud']
     assert [v for _, v in spec['lst_operations']] == [lst.st_multiplier, lst.st_offset_kelvin, lst.celsius_subtract]

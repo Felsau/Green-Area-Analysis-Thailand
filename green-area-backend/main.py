@@ -24,10 +24,10 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-from dependencies import (supa_call, require_admin_or_user, require_user, ensure_province,
+from dependencies import (supa_call, require_admin, require_user, ensure_province,
                           PROVINCE_GEOMETRIES, resolve_year,
                           YearParam, OptionalYearParam, WHO_STANDARD_M2)
-from routers import ndvi, lst, recommend, maps, saved, account
+from routers import ndvi, lst, recommend, maps, saved, account, admin
 from schemas import RankingResponse, TimelapseResponse
 from gis_app import mount_gis, gis_rate_limit_handler
 from gis_deployment import runtime_from_env
@@ -148,6 +148,9 @@ app.include_router(recommend.router, dependencies=[Depends(require_user)])
 app.include_router(maps.router, dependencies=[Depends(require_user)])
 app.include_router(saved.router, dependencies=[Depends(require_user)])
 app.include_router(account.router)
+# admin.router กั้นสิทธิ์เองรายรายการ (current_admin / require_admin)
+# จึงไม่ผูก require_user ระดับ router เหมือนตัวอื่น
+app.include_router(admin.router)
 
 
 @app.get("/health")
@@ -268,7 +271,7 @@ CACHE_TABLES = (
 )
 
 
-@app.delete("/cache", dependencies=[Depends(require_admin_or_user)])
+@app.delete("/cache", dependencies=[Depends(require_admin)])
 def clear_cache(request: Request):
     client = request.client.host if request.client else "unknown"
     logger.warning("🗑️  ADMIN cache clear (ALL %d tables) จาก %s", len(CACHE_TABLES), client)
@@ -277,7 +280,7 @@ def clear_cache(request: Request):
     return {"message": "✅ Cache cleared", "tables": list(CACHE_TABLES)}
 
 
-@app.delete("/cache/{province_name}", dependencies=[Depends(require_admin_or_user)])
+@app.delete("/cache/{province_name}", dependencies=[Depends(require_admin)])
 def clear_province_cache(province_name: str, request: Request):
     # Whitelist check — กัน admin พิมพ์ผิดแล้วลบ 0 row เงียบๆ
     ensure_province(province_name)
@@ -358,7 +361,7 @@ def get_ranking(year: OptionalYearParam = None):
     ranked = sorted(rankable, key=lambda x: x["m2_per_person_urban"])
     for i, row in enumerate(ranked):
         row["rank"] = i + 1
-    # นับว่ากี่จังหวัดอยู่เหนือ/ใต้ค่าอ้างอิง WHO 9 m²/คน ไม่ใช่การตัดสินผ่าน/ไม่ผ่าน
+    # นับว่ากี่จังหวัดอยู่เหนือ/ใต้ค่าอ้างอิง 10 m²/คน ไม่ใช่การตัดสินผ่าน/ไม่ผ่าน
     above = sum(1 for r in rankable if r["m2_per_person_urban"] >= WHO_STANDARD_M2)
     below = len(rankable) - above
     return {

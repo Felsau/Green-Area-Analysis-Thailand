@@ -187,7 +187,7 @@ export const monthlyBarChart = ({
 
           ${refY != null ? `
             <div style="position:absolute;left:0;right:0;top:${refY}px;border-top:1.5px dashed #ef4444;"></div>
-            <div style="position:absolute;right:4px;top:${refY - 14}px;font-size:8pt;color:#ef4444;font-weight:700;">WHO ${valueFmt(refLine)}</div>
+            <div style="position:absolute;right:4px;top:${refY - 14}px;font-size:8pt;color:#ef4444;font-weight:700;">อ้างอิง ${valueFmt(refLine)}</div>
           ` : ''}
 
           <div style="position:absolute;left:0;right:0;bottom:0;top:0;display:flex;align-items:flex-end;gap:3px;padding:0 4px;">
