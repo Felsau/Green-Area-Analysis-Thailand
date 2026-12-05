@@ -340,7 +340,7 @@ def get_ranking(year: OptionalYearParam = None):
     ranked = sorted(rankable, key=lambda x: x["m2_per_person_urban"])
     for i, row in enumerate(ranked):
         row["rank"] = i + 1
-    # นับว่ากี่จังหวัดอยู่เหนือ/ใต้ค่าอ้างอิง WHO 9 m²/คน ไม่ใช่การตัดสินผ่าน/ไม่ผ่าน
+    # นับว่ากี่จังหวัดอยู่เหนือ/ใต้ค่าอ้างอิง 10 m²/คน ไม่ใช่การตัดสินผ่าน/ไม่ผ่าน
     above = sum(1 for r in rankable if r["m2_per_person_urban"] >= WHO_STANDARD_M2)
     below = len(rankable) - above
     return {

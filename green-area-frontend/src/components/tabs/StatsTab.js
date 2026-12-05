@@ -249,14 +249,14 @@ export default function StatsTab({ data, handlers }) {
 
       {/* หลักฐานเชิงสถิติทั้งหมดยุบไว้ใต้หัวข้อเดียว ปิดไว้เป็นค่าเริ่มต้น —
           ทั้งคุณภาพภาพดาวเทียม (NFR-07), ผลเทียบ WorldCover (NFR-08) และการเทียบ
-          ค่าอ้างอิง WHO ซึ่งวัดคนละปริมาณกับตัวชี้วัดนี้ (ดู utils/greenMetric.js)
+          ค่าอ้างอิง 10 m²/คน ซึ่งวัดคนละปริมาณกับตัวชี้วัดนี้ (ดู utils/greenMetric.js)
           สามอย่างนี้ตอบคำถาม "เชื่อเลขนี้ได้แค่ไหน" ไม่ใช่ "ต้องทำอะไรต่อ" */}
       <DataTrustSection
         dataQuality={ndviStats?.data_quality}
         validation={ndviStats?.validation}
         hasEvidence={!!ndviStats}
       >
-        {/* เกณฑ์ 3-30-300 (FR-17) และค่าอ้างอิง WHO อยู่ในกองเดียวกับหลักฐานคุณภาพ
+        {/* เกณฑ์ 3-30-300 (FR-17) และค่าอ้างอิง m²/คน อยู่ในกองเดียวกับหลักฐานคุณภาพ
             ข้อมูล — ทั้งสามอย่างเป็น "การตีความค่าเทียบเกณฑ์ภายนอก" ไม่ใช่ตัวค่าเอง */}
         <CanopyNote canopy={ndviStats?.canopy} areaKm2={ndviStats?.total_area_km2} />
         <GreenDeficitNote ndviStats={ndviStats} urbanStats={urbanStats} />

@@ -11,7 +11,7 @@ import { meanUrbanNdvi, splitIndexRows } from '../utils/rankingRows';
 
 const FEATURES = [
   ['สถิติเชิงพื้นที่', 'Spatial statistics',
-   'NDVI · LST · พื้นที่สีเขียวต่อหัวเทียบค่าอ้างอิง WHO ระดับจังหวัดถึงอำเภอ'],
+   'NDVI · LST · พื้นที่สีเขียวต่อหัวเทียบค่าอ้างอิง 10 m²/คน ระดับจังหวัดถึงอำเภอ'],
   ['แนวโน้ม + พยากรณ์', 'Trends & forecast',
    'ย้อนหลังหลายปี พร้อมพยากรณ์ 3 ปีด้วย OLS regression และช่วงเชื่อมั่น 95%'],
   ['เทียบภาพดาวเทียม', 'Satellite compare',
@@ -64,7 +64,7 @@ function IndexRow({ r, i, onEnter }) {
       href="#dashboard"
       role="row"
       onClick={(e) => { e.preventDefault(); onEnter(); }}
-      aria-label={`${r.th} — ${r.val} ตารางเมตรต่อคน${r.warn ? ' (ต่ำกว่าค่าอ้างอิง WHO)' : ''}`}
+      aria-label={`${r.th} — ${r.val} ตารางเมตรต่อคน${r.warn ? ' (ต่ำกว่าค่าอ้างอิง 10 ตร.ม./คน)' : ''}`}
     >
       <span className="c__row-rank" role="cell">{String(r.rank).padStart(2, '0')}</span>
       <span className="c__row-name" role="cell">
@@ -113,7 +113,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
   }, []);
 
   // backend ranks ascending (rank 1 = lowest m²/person). Build a "greenest few"
-  // head and a "lowest few" tail for the editorial index, with real WHO flags.
+  // head and a "lowest few" tail for the editorial index, with real reference-line flags.
   const { topRows, lowRows, total, whoFail } = useMemo(() => {
     const data = ranking?.data ?? [];
     if (!data.length) return { topRows: [], lowRows: [], total: 0, whoFail: 0 };
@@ -343,7 +343,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
                   <h2 className="c__h2" id="methodHeading">แหล่งข้อมูลและกระบวนการ</h2>
                 </div>
                 {whoFail > 0 && (
-                  <p className="c__sec-note">{whoFail} จังหวัดมีพืชพรรณในเขตเมืองต่ำกว่าค่าอ้างอิง WHO (9 ตร.ม./คน)</p>
+                  <p className="c__sec-note">{whoFail} จังหวัดมีพืชพรรณในเขตเมืองต่ำกว่าค่าอ้างอิง 10 ตร.ม./คน (เป้าหมาย Green Bangkok 2030)</p>
                 )}
               </div>
               <div className="c__method-grid c-reveal c-reveal--delay-1">

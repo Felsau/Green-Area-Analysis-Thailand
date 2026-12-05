@@ -79,7 +79,7 @@ export default function OverviewPanel({ data, handlers }) {
             </div>
             <div className="kv-row">
               <div className="kv">
-                <div className="kv__label">สูงกว่าค่าอ้างอิง WHO</div>
+                <div className="kv__label">สูงกว่าค่าอ้างอิง 10 m²/คน</div>
                 <div className="kv__value">{rankingStats.whoPass}</div>
                 <div className="kv__hint">{passPct}% ของที่จัดอันดับ</div>
               </div>

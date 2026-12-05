@@ -102,7 +102,7 @@ export const exportStatsCsv = (data) => {
     if (ndviStats.population) rows.push(['ประชากร', ndviStats.population]);
     // ไม่ export who_status (ข้อความใน DB ที่กำลังเลิกใช้) — คิดสดจากตัวเลขแทน
     if (ndviStats.green_area_m2_per_person != null)
-      rows.push(['เทียบค่าอ้างอิง WHO 9 m²/คน',
+      rows.push(['เทียบค่าอ้างอิง 10 m²/คน (Green Bangkok 2030)',
         describeVsWhoReference(ndviStats.green_area_m2_per_person, WHO_REFERENCE_M2)]);
     canopyRows(ndviStats.canopy).forEach(r => rows.push(r));
     dataQualityRows(ndviStats.data_quality).forEach(r => rows.push(r));
@@ -201,7 +201,7 @@ export const exportRankingCsv = (data) => {
   const rows = [['อันดับจังหวัด', `ปี ${rankingYear}`]];
   if (rankingStats) {
     rows.push(['ทั้งหมด', rankingStats.total]);
-    rows.push(['สูงกว่าค่าอ้างอิง WHO 9 m²/คน', rankingStats.whoPass]);
+    rows.push(['สูงกว่าค่าอ้างอิง 10 m²/คน', rankingStats.whoPass]);
     rows.push(['ต่ำกว่าค่าอ้างอิง', rankingStats.whoFail]);
   }
   rows.push([]);

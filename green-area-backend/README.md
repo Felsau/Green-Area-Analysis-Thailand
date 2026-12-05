@@ -35,7 +35,7 @@ admin (`DELETE /cache`) รับได้ทั้ง `X-Admin-Token` หรื
 | GET | `/analysis/cooling/{province}` | ศักยภาพลดความร้อน (NDVI ↔ LST) |
 | GET | `/analysis/context/{province}` | ค่าเฉลี่ยของจังหวัดที่มี cache (ทั้งจังหวัด) + อันดับ m²/คน จาก urban subset — ใช้ในรายงาน PDF |
 | GET | `/analysis/timeseries/{province}` | NDVI+LST รายปีจาก cache + Mann-Kendall + forecast 3 ปี (95% PI) |
-| POST | `/analysis/custom-area` | วิเคราะห์ polygon ที่วาดเอง — NDVI/green/ป่าทึบ + ประชากร (WorldPop จริง) + WHO m²/คน + LST |
+| POST | `/analysis/custom-area` | วิเคราะห์ polygon ที่วาดเอง — NDVI/green/ป่าทึบ + ประชากร (WorldPop จริง) + m²/คน เทียบค่าอ้างอิง 10 + LST |
 | GET | `/analysis/ranking?year=2026` | อันดับจังหวัดตาม m²/คน ใน**เขต built-up** (อ่านจาก `urban_ndvi_annual`) — **ไม่ต้องล็อกอิน** (teaser หน้า Landing) |
 | GET | `/maps/{province}/ndvi-tiles` · `lst-tiles` · `landuse-tiles` | raster tile URL (XYZ) ซ้อนบนแผนที่ |
 | GET | `/maps/{province}/ndvi-diff-tiles` · `lst-diff-tiles` | tile ส่วนต่าง 2 ปี (swipe compare) |
@@ -88,7 +88,7 @@ Threshold) — ฤดูใช้นิยามกรมอุตุนิย�
 ตัวชี้วัดเรือนยอดไม้เทียบเกณฑ์ **30% ของกฎ 3-30-300** (FR-17 · `[R2]`) — สร้างใน
 `canopy.py::build_canopy` โดย `canopy_area_bands` เกาะ `reduceRegion` ก้อนเดียวกับ NDVI
 จึงไม่เพิ่ม round-trip ไป GEE · **ต่างจาก `green_area_pct`**: ตัวนั้นคือ NDVI > 0.3 =
-พืชพรรณทุกชนิด (ตอบ WHO m²/คน) ส่วนตัวนี้นับเฉพาะคลาสต้นไม้จากการจำแนก land cover
+พืชพรรณทุกชนิด (ตอบค่า m²/คน) ส่วนตัวนี้นับเฉพาะคลาสต้นไม้จากการจำแนก land cover
 
 - **ค่าระดับ** มาจาก ESA WorldCover v200 ซึ่งมี epoch เดียว (2021) → *ไม่เปลี่ยนตามปีที่
   เลือก* จึงต้องแสดง `epoch_year` คู่กับตัวเลขเสมอ
@@ -121,7 +121,7 @@ Threshold) — ฤดูใช้นิยามกรมอุตุนิย�
 | ไฟล์ | ครอบคลุม |
 |---|---|
 | `tests/test_stats_utils.py` | `linregress` (slope/r) + Mann-Kendall trend significance + `forecast_linear` (OLS projection + 95% prediction interval) |
-| `tests/test_pure_helpers.py` | `_is_stale` (cache invalidation), WHO status (9 m²/คน), normalize weights, validate geojson path, estimate impact (จำนวนต้นไม้ / cooling / CO₂ / รถยนต์ + สัมประสิทธิ์พันธุ์ไม้ไทย), validate polygon + geodesic area (custom-area) |
+| `tests/test_pure_helpers.py` | `_is_stale` (cache invalidation), reference status (10 m²/คน), normalize weights, validate geojson path, estimate impact (จำนวนต้นไม้ / cooling / CO₂ / รถยนต์ + สัมประสิทธิ์พันธุ์ไม้ไทย), validate polygon + geodesic area (custom-area) |
 | `tests/test_recommend_metrics.py` | recommend compute payload — อ่านตารางถูกระดับ (province vs district + district filter) + คืน `None` เมื่อ cache ว่าง/DB error |
 | `tests/test_ndvi_quality.py` | คุณภาพ/ความไม่แน่นอนของ NDVI composite — สรุปช่วงวัน/เดือน/ฤดู (นิยาม TMD) จาก `system:time_start`, standard error ของ median + พื้น σ ของเซนเซอร์ (กันเคส n=1 ดูแม่นสมบูรณ์), จัดระดับตามเกณฑ์ GCOS-245, ข้อความเตือนเมื่อใช้เกณฑ์เมฆสำรอง |
 | `tests/test_landuse.py` · `test_ldd.py` | mapping Dynamic World 9 คลาส → 5 ประเภท LDD + ตาราง 96 ประเภท LDD 1:25,000 + guidance ต่อประเภท |
