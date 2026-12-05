@@ -10,10 +10,12 @@
 // เกณฑ์ m²/คนที่มีแหล่งอ้างอิงทุกตัว (ต่ำสุด กทม. ~36 ค่ากลาง ~950 m²/คน ปี 2025)
 // ระดับจึงเป็น "ระดับของค่าที่วัดได้" ไม่ใช่คำตัดสินว่าจังหวัดผ่านหรือไม่ผ่าน
 //
-// ⚠️ เส้นผ่านของขา 300 ม. ยังเป็นฉบับร่าง: กฎเขียนว่า "ทุกคน" จึงตั้งไว้ 100% ระหว่างรอเคาะ
+// เส้นผ่านของขา 300 ม. = 100% ตามตัวกฎที่เขียนว่า "ทุกคน" (เจ้าของเคาะ 5 ธ.ค. 2569)
+// ผล warm 77 จังหวัด: 73.1-99.5% จึงยังไม่มีจังหวัดใดถึง แผงสรุปจึงแสดงช่วงค่าที่วัดได้คู่ด้วย (legSummary)
+// ถ้าพบแหล่งอ้างอิงที่กำหนดสัดส่วนอื่น ให้แก้ target ที่นี่พร้อมแหล่งอ้างอิงใน source
 // แก้ค่าที่ไฟล์นี้ที่เดียว ทุกจุดบนหน้าเว็บ (แผงสรุปประเทศ สีแผนที่ คำอธิบายสี) อ่านจากที่นี่
 
-export const SUFFICIENCY_IS_DRAFT = true;
+export const SUFFICIENCY_IS_DRAFT = false;
 
 export const SUFFICIENCY_LEGS = [
   {
@@ -79,6 +81,21 @@ export function countByLevel(rows = []) {
 export function legCoverage(rows = []) {
   return Object.fromEntries(SUFFICIENCY_LEGS.map(leg =>
     [leg.id, rows.filter(r => isNum(r?.[leg.key])).length]));
+}
+
+/** สรุปค่าจริงของแต่ละขา: n · passed (จำนวนที่ถึงเส้น) · min · median · max (null ถ้าไม่มีข้อมูล)
+ *  ใช้แสดงตัวเลขจริงคู่กับจำนวนที่ผ่าน เพราะขา 300 ม. ตั้งเส้นไว้ 100% อาจไม่มีจังหวัดใดถึง */
+export function legSummary(rows = []) {
+  return Object.fromEntries(SUFFICIENCY_LEGS.map(leg => {
+    const vs = rows.map(r => r?.[leg.key]).filter(isNum).sort((a, b) => a - b);
+    const n = vs.length;
+    if (!n) return [leg.id, { n: 0, passed: 0, min: null, median: null, max: null }];
+    const mid = Math.floor(n / 2);
+    const median = n % 2 ? vs[mid] : (vs[mid - 1] + vs[mid]) / 2;
+    return [leg.id, {
+      n, passed: vs.filter(v => v >= leg.target).length, min: vs[0], median, max: vs[n - 1],
+    }];
+  }));
 }
 
 const hexToRgb = (hex) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));

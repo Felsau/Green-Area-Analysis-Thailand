@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   SUFFICIENCY_LEVELS, SUFFICIENCY_LEGS, legStatus, sufficiencyLevel, countByLevel,
-  legCoverage, getSufficiencyRgba, pearson, spearman, joinPopulationLst,
+  legCoverage, legSummary, getSufficiencyRgba, pearson, spearman, joinPopulationLst,
 } from './sufficiency';
 
 describe('3-30-300 sufficiency levels', () => {
@@ -46,6 +46,19 @@ describe('3-30-300 sufficiency levels', () => {
   it('uses the level colour on the map and grey when there is no data', () => {
     expect(getSufficiencyRgba({ canopy_pct: 10 }, 200)).toEqual([0x99, 0xf6, 0xe4, 200]);
     expect(getSufficiencyRgba({}, 100)).toEqual([225, 228, 222, 100]);
+  });
+
+  it('summarises the measured range of each leg next to the pass count', () => {
+    const s = legSummary([
+      { canopy_pct: 10, access_pct: 99.5 },
+      { canopy_pct: 40, access_pct: 73.1 },
+      { canopy_pct: 30, access_pct: null },
+      { canopy_pct: 20, access_pct: 92.1 },
+    ]);
+    expect(s.canopy).toEqual({ n: 4, passed: 2, min: 10, median: 25, max: 40 });
+    // เส้น 100% ตามตัวกฎ: ยังไม่มีจังหวัดใดถึง แต่ยังเห็นค่าจริง
+    expect(s.access).toEqual({ n: 3, passed: 0, min: 73.1, median: 92.1, max: 99.5 });
+    expect(legSummary([]).access).toEqual({ n: 0, passed: 0, min: null, median: null, max: null });
   });
 });
 

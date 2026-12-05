@@ -3,7 +3,7 @@
 // ขา/เส้นผ่าน/แหล่งอ้างอิงทั้งหมดมาจาก utils/sufficiency.js
 import { Note } from '../../ui/Metric';
 import {
-  SUFFICIENCY_LEVELS, SUFFICIENCY_LEGS, SUFFICIENCY_IS_DRAFT, countByLevel, legCoverage,
+  SUFFICIENCY_LEVELS, SUFFICIENCY_LEGS, SUFFICIENCY_IS_DRAFT, countByLevel, legCoverage, legSummary,
 } from '../../../utils/sufficiency';
 
 export default function SufficiencySection({
@@ -11,6 +11,8 @@ export default function SufficiencySection({
 }) {
   const { counts, noData, partial } = countByLevel(sufficiencyData);
   const coverage = legCoverage(sufficiencyData);
+  const summary = legSummary(sufficiencyData);
+  const pct = v => `${v.toFixed(1)}%`;
   const total = sufficiencyData.length;
   const mapOn = choropleth === 'sufficiency';
 
@@ -28,6 +30,11 @@ export default function SufficiencySection({
             <span className="rank-row__name">
               {leg.label}
               <div className="helper">อ้างอิง: {leg.source}</div>
+              {summary[leg.id].n > 0 && (
+                <div className="helper">
+                  ถึงเกณฑ์ {summary[leg.id].passed} จังหวัด · ค่าที่วัดได้ {pct(summary[leg.id].min)}–{pct(summary[leg.id].max)} (ค่ากลาง {pct(summary[leg.id].median)})
+                </div>
+              )}
             </span>
             <span className="rank-row__val helper">
               มีข้อมูล {coverage[leg.id]}/{total}
@@ -77,6 +84,7 @@ export default function SufficiencySection({
         เรือนยอดไม้คิดทั้งจังหวัด ไม่ใช่เฉพาะเขตเมือง และนับสวนยางหรือสวนผลไม้เป็นต้นไม้ด้วย
         ส่วนการเข้าถึงวัดระยะถึงต้นไม้ทุกขนาด ไม่ใช่สวนสาธารณะขนาด 0.5 เฮกตาร์ตามนิยามของ WHO
         {partial > 0 && ` · มี ${partial} จังหวัดที่ยังมีข้อมูลไม่ครบทั้ง 2 เกณฑ์ ระดับจึงนับจากเกณฑ์ที่มีข้อมูลเท่านั้น`}
+        {' · เกณฑ์ 300 ม. ใช้ 100% ตามตัวกฎที่เขียนว่าประชากรทุกคน'}
         {SUFFICIENCY_IS_DRAFT && ' · เส้นผ่านของเกณฑ์ 300 ม. ยังเป็นฉบับร่าง'}
       </Note>
     </section>
