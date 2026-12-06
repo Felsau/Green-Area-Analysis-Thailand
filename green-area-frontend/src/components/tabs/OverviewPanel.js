@@ -66,7 +66,7 @@ export default function OverviewPanel({ data, handlers }) {
           </button>
         </div>
         {cacheCount > 0 && (
-          <div className="helper">{cacheCount} จังหวัดอยู่ในแคชแล้ว · แสดงเป็น 3D บนแผนที่</div>
+          <div className="helper">{cacheCount} จังหวัดอยู่ในแคชแล้ว</div>
         )}
       </section>
 

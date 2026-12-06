@@ -1,13 +1,12 @@
-// Province choropleth — extruded NDVI GeoJsonLayer + click/hover handlers.
+// Province choropleth — flat GeoJsonLayer + click/hover handlers.
 // ตอน time-lapse LST (timelapseMetric='lst') ค่าใน ndviCache เป็น °C —
-// สลับสเกลสี/ความสูงให้ตรง metric
+// สลับสเกลสีให้ตรง metric
+// แผนที่แบน (ไม่มีแท่ง 3D) โดยตั้งใจ: แท่งที่มีแสงเงาทำให้สีเพี้ยนจากคำอธิบายสัญลักษณ์
+// บังจังหวัดเล็ก และความสูงไม่มีคำอธิบายบนหน้าจอ (ทดสอบแบบผู้ใช้ 6 ธ.ค. 2569)
 import { GeoJsonLayer } from '@deck.gl/layers';
 import { PROVINCE_TH } from '../../constants';
 import { getNdviRgba, getLstRgba } from '../../colorUtils';
-import { getSufficiencyRgba } from '../sufficiency';
-
-// LST ~20–45°C → 0–30000 m (สูง = ร้อน) ให้ extrusion เทียบเคียงสเกล NDVI เดิม
-const lstElevation = (v) => Math.max(0, Math.min(1, (v - 20) / 25)) * 30000;
+import { getSufficiencyRgba, sufficiencyLevel } from '../sufficiency';
 
 export const provinceLayers = (ctx) => {
   const {
@@ -26,16 +25,7 @@ export const provinceLayers = (ctx) => {
     new GeoJsonLayer({
       id: 'thailand-provinces',
       data: thailandData,
-      // flat when drilled into districts OR a raster overlay/swipe is shown —
-      // และตอนใช้ภาพถ่ายดาวเทียมด้วย เพราะแท่ง 3D จะบังภาพพื้นดินที่ตั้งใจจะดู
-      extruded: !showingDistricts && !rasterActive && !satelliteBase,
-      wireframe: false,
-      getElevation: (f) => {
-        if (showingDistricts || rasterActive || satelliteBase) return 0;
-        const v = ndviCache[f.properties.name];
-        if (v == null) return 0;
-        return isLst ? lstElevation(v) : Math.max(0, v) * 30000;
-      },
+      extruded: false,
       getFillColor: (f) => {
         // raster overlay: transparent fill so the pixel data underneath stays clean.
         // The layer is kept (not dropped) so clicks/hover still pick provinces.
@@ -88,11 +78,13 @@ export const provinceLayers = (ctx) => {
           nameTH: PROVINCE_TH[object.properties.name] || object.properties.name,
           nameEN: object.properties.name,
           ...(isLst ? { lst: v } : { ndvi: v }),
+          // แผนที่ระบายตามระดับ 3-30-300 → บอกระดับในกล่องด้วย ไม่งั้นสีกับตัวเลขบอกคนละเรื่อง
+          ...(isSufficiency
+            ? { sufficiency: sufficiencyLevel(sufficiencyByProvince[object.properties.name])?.label ?? 'ยังไม่มีข้อมูล' }
+            : {}),
         });
       },
       updateTriggers: {
-        extruded:     [showingDistricts, rasterActive, satelliteBase],
-        getElevation: [ndviCache, showingDistricts, rasterActive, isLst, satelliteBase],
         getFillColor: [ndviCache, selectedProvinceEN, showingDistricts, rasterActive, isLst, satelliteBase, isSufficiency, sufficiencyByProvince],
         getLineColor: [selectedProvinceEN, showingDistricts, rasterActive, satelliteBase],
       },

@@ -109,7 +109,7 @@ export const INITIAL_VIEW_STATE = {
   longitude: 101.0,
   latitude: 13.0,
   zoom: 5.5,
-  pitch: 25,
+  pitch: 0,
   bearing: 0,
 };
 

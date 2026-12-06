@@ -1,6 +1,6 @@
 # Green Area Frontend
 
-React 19 + Vite + DeckGL + MapLibre — แผนที่ 3D extrusion ของพื้นที่สีเขียวประเทศไทย
+React 19 + Vite + DeckGL + MapLibre — แผนที่ระบายสีพื้นที่สีเขียวประเทศไทย
 
 ดู [../README.md](../README.md) สำหรับ architecture และ setup ทั้งหมด — ไฟล์นี้เก็บเฉพาะ
 รายละเอียดเฉพาะ frontend

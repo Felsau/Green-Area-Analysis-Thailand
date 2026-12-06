@@ -289,7 +289,7 @@ export default function Dashboard({
   }, []);
 
   // Single raster overlay — exit swipe + flatten to top-down so the pixel data
-  // reads cleanly (3D extrusion is for the choropleth, not the raster).
+  // reads cleanly.
   const enableOverlay = useCallback((kind) => {
     swipe.reset();
     raster.setOverlay(kind);
@@ -319,7 +319,7 @@ export default function Dashboard({
     const zoom = Math.min(10, Math.max(6, Math.log2(4 / maxSpan) + 7));
     setViewState({
       longitude: (minLng + maxLng) / 2, latitude: (minLat + maxLat) / 2,
-      zoom, pitch: 40, bearing: 0,
+      zoom, pitch: 0, bearing: 0,
       transitionDuration: 800, transitionInterpolator: new FlyToInterpolator(),
     });
     // Intentional partial deps — hook fns are stable (setters + refs); listing the
@@ -467,11 +467,12 @@ export default function Dashboard({
       </aside>
 
       <div className="canvas" ref={canvasRef}>
+        {/* แผนที่แบน: ปิดการหมุน/เอียง ทิศเหนืออยู่บนเสมอ */}
         <DeckGL
           viewState={viewState}
           onViewStateChange={handleViewStateChange}
           onClick={handleMapClick}
-          controller={true}
+          controller={{ dragRotate: false, touchRotate: false }}
           layers={layers}
           getCursor={getCursor}
           glOptions={{ preserveDrawingBuffer: true }}

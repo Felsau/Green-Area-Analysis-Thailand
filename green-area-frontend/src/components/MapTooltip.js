@@ -16,6 +16,15 @@ export default function MapTooltip({ tooltip }) {
       <div style={{ fontSize: 11, color: '#6b736d', marginTop: 1 }}>
         {tooltip.nameEN}
       </div>
+      {tooltip.sufficiency && (
+        <div style={{
+          fontSize: 11.5, color: '#0f766e',
+          marginTop: 4, paddingTop: 4,
+          borderTop: '1px dotted #e1e3df',
+        }}>
+          3-30-300: {tooltip.sufficiency}
+        </div>
+      )}
       {tooltip.ndvi != null && (
         <div style={{
           fontSize: 11.5, color: '#1f6f43',
