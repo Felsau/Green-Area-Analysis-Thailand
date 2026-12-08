@@ -1,0 +1,136 @@
+C28 backend after merge (staged, before merge commit)  2026-12-08 20:22:40  branch=07_11-chayakorn-c25 HEAD=4432543 MERGE_HEAD=44b7f82 python=<gis-w5-work>/venv-c22 env: GIS_NATIVE_RUNTIME unset
+........................................................................ [  3%]
+........................................................................ [  6%]
+........................................................................ [  9%]
+........................................................................ [ 12%]
+..........sssssssssssssss............................................... [ 15%]
+.............................sssssssssssssssssssssssssssssssssssssssssss [ 18%]
+ssssssss.........ss..................................................... [ 21%]
+........................................................................ [ 24%]
+.....................ssssssssssss....................................... [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 66%]
+....s................................................................... [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+..................F...F................................................. [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+....................................................................     [100%]
+================================== FAILURES ===================================
+_ test_v2_binding_ignores_comments_docstrings_and_unrelated_code[gee_utils.py-<lambda>2] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-15/test_v2_binding_ignores_commen2')
+path = 'gee_utils.py', change = <function <lambda> at 0x000002832A1EAE80>
+
+    @pytest.mark.parametrize('path,change', [
+        ('gee_utils.py', lambda raw: raw + b'\n# a new comment at the end of the file\n'),
+        ('gee_utils.py', lambda raw: raw + b'\n\ndef unrelated_dashboard_helper(x):\n    return x * 2\n'),
+        ('gee_utils.py', lambda raw: raw.replace(b'import ee\n', b'import ee\n\n# moved one line down\n\n', 1)),
+        ('gee_utils.py', lambda raw: raw.replace(b'"""Mask ', b'"""Docstring wording changed. Mask ', 1)),
+        ('routers/ndvi/compute.py', lambda raw: raw.replace(b'def compute_who_status(green_area_m2, population):',
+                                                            b'def compute_who_status(green_area_m2, population, extra=None):', 1)),
+        ('routers/lst.py', lambda raw: raw + b'\n\ndef another_endpoint_helper():\n    return None\n'),
+        ('routers/lst.py', lambda raw: lf(raw).replace(b'\n', b'\r\n')),
+    ])
+    def test_v2_binding_ignores_comments_docstrings_and_unrelated_code(tmp_path, path, change):
+        sources = _v2_sources({path: change})
+>       assert sources[path] != (BACKEND / path).read_bytes(), 'test precondition: the file really changed'
+E       AssertionError: test precondition: the file really changed
+E       assert b'import ee\r\n\r\n# Sentinel-2 cloud masking \xe2\x80\x94 Cloud Score+\r\n# \xe0\xb9\x80\xe0\xb8\xa5\xe0\xb8\xb4\xe0\...return round(v, 2) if v is not None else None\r\n\r\n    return _c(\'LST_mean\'), _c(\'LST_min\'), _c(\'LST_max\')\r\n' != b'import ee\r\n\r\n# Sentinel-2 cloud masking \xe2\x80\x94 Cloud Score+\r\n# \xe0\xb9\x80\xe0\xb8\xa5\xe0\xb8\xb4\xe0\...return round(v, 2) if v is not None else None\r\n\r\n    return _c(\'LST_mean\'), _c(\'LST_min\'), _c(\'LST_max\')\r\n'
+E        +  where b'import ee\r\n\r\n# Sentinel-2 cloud masking \xe2\x80\x94 Cloud Score+\r\n# \xe0\xb9\x80\xe0\xb8\xa5\xe0\xb8\xb4\xe0\...return round(v, 2) if v is not None else None\r\n\r\n    return _c(\'LST_mean\'), _c(\'LST_min\'), _c(\'LST_max\')\r\n' = read_bytes()
+E        +    where read_bytes = (WindowsPath('<green-area-c17>/green-area-backend') / 'gee_utils.py').read_bytes
+
+tests\test_source_integrity.py:421: AssertionError
+_ test_v2_binding_ignores_comments_docstrings_and_unrelated_code[routers/lst.py-<lambda>1] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-15/test_v2_binding_ignores_commen6')
+path = 'routers/lst.py', change = <function <lambda> at 0x000002832A1EB100>
+
+    @pytest.mark.parametrize('path,change', [
+        ('gee_utils.py', lambda raw: raw + b'\n# a new comment at the end of the file\n'),
+        ('gee_utils.py', lambda raw: raw + b'\n\ndef unrelated_dashboard_helper(x):\n    return x * 2\n'),
+        ('gee_utils.py', lambda raw: raw.replace(b'import ee\n', b'import ee\n\n# moved one line down\n\n', 1)),
+        ('gee_utils.py', lambda raw: raw.replace(b'"""Mask ', b'"""Docstring wording changed. Mask ', 1)),
+        ('routers/ndvi/compute.py', lambda raw: raw.replace(b'def compute_who_status(green_area_m2, population):',
+                                                            b'def compute_who_status(green_area_m2, population, extra=None):', 1)),
+        ('routers/lst.py', lambda raw: raw + b'\n\ndef another_endpoint_helper():\n    return None\n'),
+        ('routers/lst.py', lambda raw: lf(raw).replace(b'\n', b'\r\n')),
+    ])
+    def test_v2_binding_ignores_comments_docstrings_and_unrelated_code(tmp_path, path, change):
+        sources = _v2_sources({path: change})
+>       assert sources[path] != (BACKEND / path).read_bytes(), 'test precondition: the file really changed'
+E       AssertionError: test precondition: the file really changed
+E       assert b'from fastapi import APIRouter, HTTPException\r\nimport logging\r\nimport ee\r\n\r\nfrom dependencies import (supa_ca....error("\xe2\x9d\x8c LST error [%s/%d]", province_name, year, exc_info=True)\r\n            raise internal_error()\r\n' != b'from fastapi import APIRouter, HTTPException\r\nimport logging\r\nimport ee\r\n\r\nfrom dependencies import (supa_ca....error("\xe2\x9d\x8c LST error [%s/%d]", province_name, year, exc_info=True)\r\n            raise internal_error()\r\n'
+E        +  where b'from fastapi import APIRouter, HTTPException\r\nimport logging\r\nimport ee\r\n\r\nfrom dependencies import (supa_ca....error("\xe2\x9d\x8c LST error [%s/%d]", province_name, year, exc_info=True)\r\n            raise internal_error()\r\n' = read_bytes()
+E        +    where read_bytes = (WindowsPath('<green-area-c17>/green-area-backend') / 'routers/lst.py').read_bytes
+
+tests\test_source_integrity.py:421: AssertionError
+============================== warnings summary ===============================
+..\..\gis-w5-work\venv-c22\Lib\site-packages\google\api_core\_python_version_support.py:255
+  <gis-w5-work>\venv-c22\Lib\site-packages\google\api_core\_python_version_support.py:255: FutureWarning: You are using a Python version (3.11.9) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+    warnings.warn(message, FutureWarning)
+
+..\..\gis-w5-work\venv-c22\Lib\site-packages\rasterio\transform.py:178: 5 warnings
+tests/test_geotiff_bands_native.py: 1 warning
+tests/test_geotiff_native.py: 37 warnings
+tests/test_geotiff_prepare_native.py: 28 warnings
+tests/test_geotiff_publication_native.py: 12 warnings
+  <gis-w5-work>\venv-c22\Lib\site-packages\rasterio\transform.py:178: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    return Affine.translation(west, north) * Affine.scale(xsize, -ysize)
+
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[ndvi_ready-0-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[ndvi_ready-0-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_celsius_ready-20-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_celsius_ready-20-0]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_kelvin_ready-20-1]
+tests/test_geotiff_publication_native.py::test_actual_raster_summary_png_and_once_conversion[lst_kelvin_ready-20-1]
+tests/test_geotiff_publication_native.py::test_explicit_matching_month_remains_unverified
+tests/test_geotiff_publication_native.py::test_display_mercator_asymmetric_grid_known_nearest_positions
+tests/test_geotiff_publication_native.py::test_display_mercator_asymmetric_grid_known_nearest_positions
+  <gis-w5-work>\venv-c22\Lib\site-packages\rasterio\transform.py:189: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    return Affine.translation(west, north) * Affine.scale(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [3] tests\test_gee_credential_boundary.py:135: Linux kernel boundary
+SKIPPED [1] tests\test_gee_credential_boundary.py:144: Linux kernel boundary
+SKIPPED [1] tests\test_gee_credential_boundary.py:158: Linux thread-wide kernel installation boundary
+SKIPPED [1] tests\test_gee_credential_boundary.py:174: Linux credential-bearing IPC
+SKIPPED [2] tests\test_gee_credential_boundary.py:181: Linux UID credential parser checks
+SKIPPED [7] tests\test_gee_credential_boundary.py:201: Isolated Linux root supervisor drops child UIDs
+SKIPPED [1] tests\test_gee_credential_boundary.py:428: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [1] tests\test_gee_credential_boundary.py:521: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [2] tests\test_gee_credential_boundary.py:530: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [4] tests\test_gee_credential_boundary.py:541: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [13] tests\test_gee_credential_boundary.py:553: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [5] tests\test_gee_credential_boundary.py:575: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [1] tests\test_gee_credential_boundary.py:588: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [1] tests\test_gee_credential_boundary.py:621: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [20] tests\test_gee_credential_boundary.py:628: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [1] tests\test_gee_credential_boundary.py:658: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [2] tests\test_gee_credential_boundary.py:668: Linux SCM_CREDENTIALS socket IPC
+SKIPPED [1] tests\test_gee_credential_boundary.py:796: Linux /proc
+SKIPPED [1] tests\test_gee_credential_boundary.py:817: Linux non-root process self-measurement
+SKIPPED [8] tests\test_gee_execution_safety.py:143: real isolated child requires Linux
+SKIPPED [1] tests\test_gee_execution_safety.py:154: real isolated child requires Linux
+SKIPPED [1] tests\test_gee_execution_safety.py:161: real isolated child requires Linux
+SKIPPED [2] tests\test_gee_execution_safety.py:168: real isolated child requires Linux
+SKIPPED [1] tests\test_ldd_policy_native.py:581: frozen artifact bytes are only meaningful inside the pinned worker runtime; set GIS_NATIVE_RUNTIME=pinned when running there
+2 failed, 2289 passed, 81 skipped, 93 warnings in 123.30s (0:02:03)
+exit=1

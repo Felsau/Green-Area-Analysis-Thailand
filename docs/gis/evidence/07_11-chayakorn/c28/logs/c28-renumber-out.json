@@ -1,0 +1,91 @@
+{
+ "renames": [
+  [
+   "green-area-backend/migrations/055_gis_ldd_outside_set.sql",
+   "green-area-backend/migrations/057_gis_ldd_outside_set.sql"
+  ],
+  [
+   "dev/gis_local/t0-rebuild/upload-055-approval.json",
+   "dev/gis_local/t0-rebuild/upload-057-approval.json"
+  ],
+  [
+   "dev/gis_local/upload_055_local.py",
+   "dev/gis_local/upload_057_local.py"
+  ],
+  [
+   "dev/gis_local/upload_055_lifecycle.sql",
+   "dev/gis_local/upload_057_lifecycle.sql"
+  ],
+  [
+   "green-area-backend/migrations/054_gis_ldd_boundary_asset_v3.sql",
+   "green-area-backend/migrations/056_gis_ldd_boundary_asset_v3.sql"
+  ],
+  [
+   "dev/gis_local/t0-rebuild/upload-054-approval.json",
+   "dev/gis_local/t0-rebuild/upload-056-approval.json"
+  ],
+  [
+   "dev/gis_local/upload_054_local.py",
+   "dev/gis_local/upload_056_local.py"
+  ],
+  [
+   "dev/gis_local/upload_054_lifecycle.sql",
+   "dev/gis_local/upload_056_lifecycle.sql"
+  ],
+  [
+   "green-area-backend/migrations/053_gis_ldd_boundary_asset_v2.sql",
+   "green-area-backend/migrations/055_gis_ldd_boundary_asset_v2.sql"
+  ],
+  [
+   "dev/gis_local/t0-rebuild/upload-053-approval.json",
+   "dev/gis_local/t0-rebuild/upload-055-approval.json"
+  ],
+  [
+   "dev/gis_local/upload_053_local.py",
+   "dev/gis_local/upload_055_local.py"
+  ],
+  [
+   "dev/gis_local/upload_053_lifecycle.sql",
+   "dev/gis_local/upload_055_lifecycle.sql"
+  ]
+ ],
+ "replacements": {
+  ".gitattributes": 4,
+  "dev/gis_local/build_ldd_boundaries.py": 1,
+  "dev/gis_local/t0-rebuild/README.md": 25,
+  "dev/gis_local/t0-rebuild/upload-055-approval.json": 2,
+  "dev/gis_local/t0-rebuild/upload-056-approval.json": 2,
+  "dev/gis_local/t0-rebuild/upload-057-approval.json": 2,
+  "dev/gis_local/upload_055_lifecycle.sql": 5,
+  "dev/gis_local/upload_055_local.py": 24,
+  "dev/gis_local/upload_056_lifecycle.sql": 8,
+  "dev/gis_local/upload_056_local.py": 24,
+  "dev/gis_local/upload_057_lifecycle.sql": 26,
+  "dev/gis_local/upload_057_local.py": 24,
+  "docs/gis/ldd-field-policy.md": 4,
+  "green-area-backend/gis_worker/ldd_provider.py": 3,
+  "green-area-backend/migrations/055_gis_ldd_boundary_asset_v2.sql": 9,
+  "green-area-backend/migrations/056_gis_ldd_boundary_asset_v3.sql": 14,
+  "green-area-backend/migrations/057_gis_ldd_outside_set.sql": 14,
+  "green-area-backend/tests/test_ldd_native.py": 7,
+  "green-area-backend/tests/test_ldd_policy.py": 2,
+  "green-area-backend/tests/test_ldd_policy_native.py": 2
+ },
+ "sha": {
+  "055": {
+   "old_number": "053",
+   "old_sha256": "7db4320ec7b651a0c823d483469771e9af176829b5c5fbb87a713f707a0fe9a3",
+   "new_sha256": "dfd4d64fb0a0e409a43fa48713891b64726d8212c592fa9846ff33af717417a5"
+  },
+  "056": {
+   "old_number": "054",
+   "old_sha256": "288a38b77419fd363149cbfdbadca42acc9ba9912ef428d772aa017e15723862",
+   "new_sha256": "51b05b3c6d4d941d36d501accec8658d0e408c7b3bcf1b40928777d4ef5e592e"
+  },
+  "057": {
+   "old_number": "055",
+   "old_sha256": "23d08f4aad9c6a1b0407146d6998b3f2f909581e5ba60e26301bc981908aaa33",
+   "new_sha256": "e1154efb41d87ae851c21e5123ec05be280eafabf3938182b8bddd85a333c79a"
+  }
+ }
+}

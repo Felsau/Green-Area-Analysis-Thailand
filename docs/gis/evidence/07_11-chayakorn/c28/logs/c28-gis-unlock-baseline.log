@@ -1,0 +1,10 @@
+Same tests on a clean worktree of origin/gis-unlock 44b7f82 (no C25 code) 2026-12-08 20:26:48 python=<gis-w5-work>/venv-c22 · checkout core.autocrlf=true
+$ cd green-area-backend; python -m pytest -q -p no:cacheprovider tests/test_source_integrity.py
+=========================== short test summary info ===========================
+FAILED tests/test_source_integrity.py::test_v2_binding_ignores_comments_docstrings_and_unrelated_code[gee_utils.py-<lambda>2]
+FAILED tests/test_source_integrity.py::test_v2_binding_ignores_comments_docstrings_and_unrelated_code[routers/lst.py-<lambda>1]
+2 failed, 77 passed in 2.41s
+$ python -m pytest -q -p no:cacheprovider dev/gis_local/tests
+=========================== short test summary info ===========================
+FAILED dev/gis_local/tests/test_method_v2_local.py::test_lifecycle_sql_leaves_the_transaction_to_the_runner_and_the_before_part_predates_054
+1 failed, 369 passed, 37 subtests passed in 3.29s

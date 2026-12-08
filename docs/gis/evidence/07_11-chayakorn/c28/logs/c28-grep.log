@@ -1,0 +1,43 @@
+C28 git grep at dd51351 (merge) 2026-12-08 20:26:02
+
+$ git grep -n -E "05[345]_gis_ldd|053_gis_ldd_boundary|054_gis_ldd_boundary|055_gis_ldd_outside" HEAD
+exit=1 (1 = no match)
+
+$ git grep -n -E "upload[_-]05[34][_-]|upload_055_lifecycle.*outside|u05[34]_previous_validate|u055_previous_(queue|publication|ldd_prepare)|local_apply_05[34]_after|MIGRATION_05[34]_|LIFECYCLE_05[345]_PASS|BASELINE_05[23]_REQUIRED" HEAD -- . ":!dev/gis_local/method_*" ":!dev/gis_local/manifest_*" ":!green-area-backend/migrations/05[34]_*" ":!dev/gis_local/t0-rebuild/method-053-approval.json" ":!dev/gis_local/t0-rebuild/manifest-054-approval.json" ":!dev/gis_local/tests/test_method_v2_local.py" ":!dev/gis_local/t0-rebuild/README-sections-11-12b-13.md"
+exit=1 (1 = no match)
+
+$ git grep -n -E "(migration|Migration) 05[345]\b|\b05[345]\b" HEAD -- <files our branch changed since 7501cc8, renamed paths>
+HEAD:.gitattributes:44:# 053/054 (method legacy-v2) are not applied yet; keep their bytes fixed for the ledger checksum like 027-052.
+HEAD:.gitattributes:47:# 055-057 (LDD boundary asset v2/v3, outside-area set; 053-055 before C28) are checksum-bound the same way.
+HEAD:dev/gis_local/t0-rebuild/README.md:172:> **อัปเดต 5 ธ.ค. 2569 (หลัง merge legacy-v2):** ใช้ขั้น 11 ฉบับใหม่ ขั้น 12b (053–054) และผลขั้
+HEAD:dev/gis_local/t0-rebuild/README.md:197:## 12. 048–052 และ 055–057 (probe แล้ว migrate ด้วยไฟล์อนุมัติ · 053–054 ของหัวหน้าอยู่ในข�
+HEAD:dev/gis_local/t0-rebuild/README.md:209:# 053-054 (method/manifest legacy-v2 ของหัวหน้า) ลงตามขั้น 12b ใน README-sections-11-12b-13.md ก่อน แล้วจึง 055
+HEAD:dev/gis_local/t0-rebuild/README.md:211:& $py -I -B dev\gis_local\upload_055_local.py migrate --runtime-dir $rt --approval dev\gis_local\t0-rebuild\upload-055-approval.json
+HEAD:dev/gis_local/t0-rebuild/README.md:220:- C28 (ใบงานหัวหน้าลงวันที่ 6 ธ.ค. 2569): migration ของเรา 053/054/055 เปลี่ยนเลขเป็น 055/05
+HEAD:dev/gis_local/t0-rebuild/README.md:231:| 055 | `dfd4d64fb0a0e409a43fa48713891b64726d8212c592fa9846ff33af717417a5` |
+HEAD:dev/gis_local/t0-rebuild/README.md:236:> **อัปเดต 5 ธ.ค. 2569 (หลัง merge legacy-v2):** ใช้ขั้น 11 ฉบับใหม่ ขั้น 12b (053–054) และผลขั้
+HEAD:dev/gis_local/upload_055_lifecycle.sql:1:-- 055 rolled-back lifecycle (caller: BEGIN; migration; ledger; this; ROLLBACK).
+HEAD:dev/gis_local/upload_055_lifecycle.sql:3:-- A report may name the 41-province asset (055), the 24-province asset (051) or the GADM asset (034).
+HEAD:dev/gis_local/upload_055_local.py:1:"""Operator for migration 055 (LDD validation accepts the 41-province boundary asset) on the local T0.
+HEAD:dev/gis_local/upload_055_local.py:3:  probe    055 + rolled-back lifecycle on both local databases; the ledger stays at 52.
+HEAD:dev/gis_local/upload_055_local.py:4:  migrate  055 for real, only after a matching probe and an approval file you write.
+HEAD:dev/gis_local/upload_055_local.py:8:transport. Nothing here reaches Google or Cloud. Output: <runtime root>/upload-055/.
+HEAD:dev/gis_local/upload_055_local.py:33:        self.output = self.db.runtime.root / 'upload-055'
+HEAD:dev/gis_local/upload_055_local.py:62:        (self.output / ('probe.json' if probe else 'migration-055.json')).write_text(json.dumps(record, indent=2), encoding='utf-8')
+HEAD:dev/gis_local/upload_056_lifecycle.sql:3:-- A report may name the asset with OCHA outlines (056), the 41-province asset (055), the 24-province asset (051)
+HEAD:dev/gis_local/upload_056_lifecycle.sql:66: -- The functions stay closed to every API and worker role, the 055 and 051 ones underneath included.
+HEAD:docs/gis/ldd-field-policy.md:85:- The database accepts the 24-province asset's hash from migration 051 on, the 41-province one (other 36 GADM) from 055 and the current one (other 36 OCHA) from 056; migration 034 adm
+HEAD:green-area-backend/gis_worker/ldd_provider.py:33:# --ocha-zip. Migration 056 lets the database accept this hash (055 accepted the 41-province asset whose
+HEAD:green-area-backend/migrations/055_gis_ldd_boundary_asset_v2.sql:1:-- 055 LDD validation reports may name the 41-province boundary asset.
+HEAD:green-area-backend/migrations/056_gis_ldd_boundary_asset_v3.sql:3:-- 055 (byte for byte) and replaces the GADM outline of the other 36 with the OCHA cod-ab-tha ADM1 outline
+HEAD:green-area-backend/migrations/056_gis_ldd_boundary_asset_v3.sql:5:-- ocha-cod-ab, adm1_pcode kept). 055 is left as applied (its sha256 is bound by the ledger and the approval
+HEAD:green-area-backend/migrations/056_gis_ldd_boundary_asset_v3.sql:7:-- A report naming the new asset is checked exactly as a report naming the 055 asset: the previous function is
+HEAD:green-area-backend/migrations/056_gis_ldd_boundary_asset_v3.sql:8:-- called with that hash, so every rule of 034/049/050/051/055 applies unchanged, and the stored report keeps
+HEAD:green-area-backend/migrations/056_gis_ldd_boundary_asset_v3.sql:9:-- the hash it carried. The 055, 24-province and GADM hashes are still accepted; any other is refused.
+HEAD:green-area-backend/tests/test_ldd_native.py:120:BOUNDARY_LDD41_SHA256 = '49473e7e59aeecfe4b3dff1c9b6ebc21ffe859fa76de47c46c45e1d55dae93a3'   # the 41-province asset 055 admits
+HEAD:green-area-backend/tests/test_ldd_native.py:133:    """055 (053 before C28) names the 41-province asset, the 24-province asset and the migration it follows."""
+HEAD:green-area-backend/tests/test_ldd_native.py:136:    # C28: it now follows the leader's 054 (gis-unlock), which arrives with the merge of origin/gis-unlock.
+exit=0
+
+old sha of our 053/054/055 anywhere:
+exit=1 (1 = no match)

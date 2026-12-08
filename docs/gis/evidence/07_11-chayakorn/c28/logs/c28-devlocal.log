@@ -1,0 +1,17 @@
+C28 dev/gis_local tests  2026-12-08 20:25:31  HEAD=dd51351 python=<gis-w5-work>/venv-c22 cwd=<green-area-c17>
+.........................F.............................................. [ 77%]
+........................................................... [ 93%]
+.......................                          [100%]
+================================== FAILURES ===================================
+_ test_lifecycle_sql_leaves_the_transaction_to_the_runner_and_the_before_part_predates_054 _
+
+    def test_lifecycle_sql_leaves_the_transaction_to_the_runner_and_the_before_part_predates_054():
+        files = [m.STEPS[53]['lifecycle'], m.STEPS[54]['before'], m.STEPS[54]['lifecycle']]
+        for path in files:
+            raw = path.read_bytes()
+>           assert b'\r' not in raw
+E           assert b'\r' not in b"-- 053 rolled-back lifecycle (caller: BEGIN; settings; migration; ledger; this; ROLLBACK).\r\n-- Settings from the c...ns)<>53 THEN RAISE EXCEPTION 'T_LEDGER'; END IF;\r\n RAISE NOTICE 'LIFECYCLE_053_PASS';\r\nEND $t$;\r\nRESET ROLE;\r\n"
+
+dev\gis_local\tests\test_method_v2_local.py:122: AssertionError
+1 failed, 369 passed, 37 subtests passed in 4.23s
+exit=1
