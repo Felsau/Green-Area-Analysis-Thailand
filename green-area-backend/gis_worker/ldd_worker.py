@@ -33,7 +33,7 @@ class LddWorker(GisWorker):
 
     def build_native_request(self, job):
         request = {k: job[k] for k in ('upload_id', 'manifest', 'input_hash', 'input_revision',
-            'attempt_number', 'province', 'data_year', 'encoding')}
+            'attempt_number', 'province', 'data_year', 'encoding', 'outside_policy')}
         if job.get('set_part') is not None:
             request['set_part'] = job['set_part']
         return check_request(request)

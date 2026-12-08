@@ -28,7 +28,8 @@ def request(raw=None, **values):
         'provenance': 'local-ldd-upload-v1', 'crs': 'EPSG:32647', 'data_kind': 'polygon',
         'attributes': list(ldd.REQUIRED_FIELDS)}, 'input_hash': 'a' * 64,
         'input_revision': 1, 'attempt_number': 1, 'province': 'Bangkok Metropolis',
-        'data_year': 2026, 'encoding': 'auto', **values}
+        'data_year': 2026, 'encoding': 'auto',
+        'outside_policy': {'share_max': 0.01, 'min_m2': 10000}, **values}
 
 
 def store(tmp_path, raw, req=None):
@@ -546,3 +547,22 @@ def test_ldd_worker_passes_non_null_set_part_only():
     assert 'set_part' not in worker.build_native_request({**req, 'set_part': None, 'id': ID})
     built = worker.build_native_request({**req, 'set_part': 'tambon-01', 'id': ID})
     assert built['set_part'] == 'tambon-01'
+    assert built['outside_policy'] == req['outside_policy']
+
+
+def test_check_request_rejects_missing_or_invalid_outside_policy():
+    missing = request()
+    missing.pop('outside_policy')
+    with pytest.raises(ldd.LddError, match='LDD_REQUEST_INVALID'):
+        ldd.check_request(missing)
+    for bad in [
+        None, [], 'bad', {}, {'share_max': 0.01}, {'min_m2': 10000},
+        {'share_max': 0.01, 'min_m2': 10000, 'extra': 1},
+        {'share_max': 0, 'min_m2': 10000}, {'share_max': 1, 'min_m2': 10000},
+        {'share_max': -0.1, 'min_m2': 10000}, {'share_max': True, 'min_m2': 10000},
+        {'share_max': float('nan'), 'min_m2': 10000},
+        {'share_max': 0.01, 'min_m2': -1}, {'share_max': 0.01, 'min_m2': False},
+        {'share_max': 0.01, 'min_m2': float('inf')},
+    ]:
+        with pytest.raises(ldd.LddError, match='LDD_REQUEST_INVALID'):
+            ldd.check_request(request(outside_policy=bad))

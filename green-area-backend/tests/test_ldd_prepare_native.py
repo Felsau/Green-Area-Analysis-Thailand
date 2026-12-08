@@ -15,7 +15,8 @@ def request(raw=None, **changes):
     raw = raw or (ROOT/'ldd_valid.zip').read_bytes()
     validation={'upload_id':ID,'manifest':{'schema_version':1,'provider':'real','sha256':hashlib.sha256(raw).hexdigest(),
         'byte_size':len(raw),'provenance':'local-ldd-upload-v1','crs':'EPSG:32647','data_kind':'polygon','attributes':list(ldd.REQUIRED_FIELDS)},
-        'input_hash':'a'*64,'input_revision':1,'attempt_number':1,'province':'Bangkok Metropolis','data_year':2026,'encoding':'auto'}
+        'input_hash':'a'*64,'input_revision':1,'attempt_number':1,'province':'Bangkok Metropolis','data_year':2026,'encoding':'auto',
+        'outside_policy':{'share_max':0.01,'min_m2':10000}}
     return {'validation':validation,'dataset_id':ID,'edition_id':ID,'validation_result_id':ID,'job_id':ID,'method_version':prep.METHOD,**changes}
 
 

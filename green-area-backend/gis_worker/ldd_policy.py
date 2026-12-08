@@ -108,8 +108,6 @@ def select_land_use_layer(names):
 BOUNDARY_MINOR_M = 225.0
 BOUNDARY_REVIEW_M = 1000.0        # beyond this nothing is accepted or reviewed
 BOUNDARY_REVIEW_PART_MAX = 0.05   # share of a parcel beyond MINOR that may still be reviewed
-DATASET_OUTSIDE_SHARE_MAX = 0.01  # area outside the raw boundary / total ...
-DATASET_OUTSIDE_MIN_M2 = 10000.0  # ... and more than 1 ha in absolute terms, else review
 
 REPAIR_AREA_REL_MAX = 0.001       # per parcel: |after-before| / before
 REPAIR_AREA_ABS_MAX_M2 = 1.0      # ... or at most 1 m2
@@ -150,14 +148,14 @@ def outcome(errors, warnings):
     return 'accepted'
 
 
-def set_outside(parts):
+def set_outside(parts, outside_policy):
     """Aggregate validated set-part totals and check the dataset outside-area rule."""
     total = sum(float(part['total_area_m2']) for part in parts)
     outside = sum(float(part['outside_area_m2']) for part in parts if part.get('outside_area_m2') is not None)
     unknown = any(part.get('outside_area_m2') is None for part in parts)
     share = outside / total if total > 0 else None
     reasons = []
-    if total > 0 and outside > total * DATASET_OUTSIDE_SHARE_MAX and outside > DATASET_OUTSIDE_MIN_M2:
+    if total > 0 and outside > total * float(outside_policy['share_max']) and outside > float(outside_policy['min_m2']):
         reasons.append('BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED')
     if unknown:
         reasons.append('SET_AREA_UNKNOWN')
@@ -376,12 +374,12 @@ def declared_area_tier(declared, area):
     return 'AREA_DECLARED_MISMATCH_REVIEW_REQUIRED'
 
 
-def policy_summary():
+def policy_summary(outside_policy):
     return {'policy_version': POLICY_VERSION, 'area_method': AREA_METHOD, 'geometry_policy': GEOMETRY_POLICY,
             'boundary_policy': BOUNDARY_POLICY, 'code_policy': CODE_POLICY,
             'boundary_minor_m': BOUNDARY_MINOR_M, 'boundary_review_m': BOUNDARY_REVIEW_M,
-            'boundary_review_part_max': BOUNDARY_REVIEW_PART_MAX, 'dataset_outside_share_max': DATASET_OUTSIDE_SHARE_MAX,
-            'dataset_outside_min_m2': DATASET_OUTSIDE_MIN_M2, 'repair_method': 'shapely.make_valid(method=structure)',
+            'boundary_review_part_max': BOUNDARY_REVIEW_PART_MAX, 'dataset_outside_share_max': outside_policy['share_max'],
+            'dataset_outside_min_m2': outside_policy['min_m2'], 'repair_method': 'shapely.make_valid(method=structure)',
             'repair_area_rel_max': REPAIR_AREA_REL_MAX, 'repair_area_abs_max_m2': REPAIR_AREA_ABS_MAX_M2,
             'repair_count_share_max': REPAIR_COUNT_SHARE_MAX, 'repair_count_min_allowed': REPAIR_COUNT_MIN_ALLOWED,
             'declared_match_rel': DECLARED_MATCH_REL, 'declared_minor_rel': DECLARED_MINOR_REL}

@@ -112,7 +112,8 @@ class FakeRuntime:
         if name == 'gis_ldd_set_status':
             return {'parts': 2, 'set_parts': ['p1', 'p2'], 'total_area_m2': 2000000, 'outside_area_m2': 1000,
                     'share': 0.0005, 'share_max': 0.01, 'min_m2': 10000, 'flagged': False, 'reasons': [],
-                    'worker_id': 'not-a-real-secret'}
+                    'part_status': [{'set_part': 'p1', 'status': 'counted', 'edition_id': DATASET, 'uploaded_at': '2026-01-01T00:00:00Z'}],
+                    'failed_files': [], 'withdrawn_parts': [], 'worker_id': 'not-a-real-secret'}
         raise AssertionError('unexpected unit RPC')
 
 
@@ -478,6 +479,7 @@ def test_ldd_set_status_endpoint_authorizes_and_sanitizes(api, runtime):
     assert response.status_code == 200
     body = response.json()
     assert body['parts'] == 2 and body['set_parts'] == ['p1', 'p2'] and body['flagged'] is False
+    assert body['failed_files'] == [] and body['withdrawn_parts'] == [] and len(body['part_status']) == 1
     assert 'worker_id' not in body
     assert runtime.calls[-1] == ('gis_ldd_set_status', {'p_actor': ACTOR, 'p_dataset': DATASET})
 

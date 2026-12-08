@@ -27,6 +27,7 @@ const lddMessages = {
   GIS_GEOTIFF_QUOTA: 'พื้นที่ Local สำหรับ GeoTIFF เต็ม',
   GIS_GEOTIFF_IMMUTABLE: 'GeoTIFF ต้นฉบับแก้ไขไม่ได้ ให้อัปโหลดเป็นฉบับใหม่',
   GIS_GEOTIFF_DATASET_REQUIRED: 'Dataset NDVI/LST ไม่ตรงกับ Profile ของไฟล์',
+  GIS_SET_CHANGED_DURING_PREPARE: 'มีส่วนของชุดจังหวัดถูกเพิ่ม แก้ หรือถอน ระหว่างที่กำลังเตรียมข้อมูล กรุณากดเตรียมข้อมูล (prepare) ใหม่',
 };
 
 export class GisError extends Error {

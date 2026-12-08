@@ -70,8 +70,13 @@ def require(condition, code):
 def check_request(value):
     base_keys = {
         'upload_id', 'manifest', 'input_hash', 'input_revision', 'attempt_number',
-        'province', 'data_year', 'encoding'}
+        'province', 'data_year', 'encoding', 'outside_policy'}
     require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+    outside = value['outside_policy']
+    require(isinstance(outside, dict) and set(outside) == {'share_max', 'min_m2'}, 'LDD_REQUEST_INVALID')
+    share_max, min_m2 = outside['share_max'], outside['min_m2']
+    require(type(share_max) in (int, float) and math.isfinite(share_max) and 0 < share_max < 1
+            and type(min_m2) in (int, float) and math.isfinite(min_m2) and min_m2 >= 0, 'LDD_REQUEST_INVALID')
     if 'set_part' in value:
         part = value['set_part']
         require(part is None or (isinstance(part, str) and bool(SET_PART.fullmatch(part))), 'LDD_REQUEST_INVALID')
@@ -398,7 +403,7 @@ def assess(request, *, storage_root=STORAGE_ROOT, collect=False):
     report['errors'] = []
     report['boundary_sha256'] = BOUNDARY_LDD_SHA256   # the asset this validation reads (failure reports name the GADM one)
     errors, warnings = {}, {}
-    details = {'policy': policy.policy_summary(), 'outcome': 'rejected', 'field_profile': None,
+    details = {'policy': policy.policy_summary(request['outside_policy']), 'outcome': 'rejected', 'field_profile': None,
                'field_mapping': None, 'source_fields': None, 'declared_area_units': None,
                'boundary_source': 'gadm-approx',
                'repairs': [], 'unknown_samples': {}, 'boundary': {'minor': 0, 'review': 0, 'fatal': 0,
@@ -608,8 +613,12 @@ def assess(request, *, storage_root=STORAGE_ROOT, collect=False):
         require(stats['feature_count'] == count, 'FEATURE_COUNT_MISMATCH')
         total = stats['total_area_m2']
         outside = details['boundary']['outside_area_m2']
+        outside_policy = request['outside_policy']
         # Set members defer the dataset outside-area check to the DB set aggregation (migration 057).
-        if not isinstance(request.get('set_part'), str) and total > 0 and outside > total * policy.DATASET_OUTSIDE_SHARE_MAX and outside > policy.DATASET_OUTSIDE_MIN_M2:
+        if (not isinstance(request.get('set_part'), str)
+                and total > 0
+                and outside > total * float(outside_policy['share_max'])
+                and outside > float(outside_policy['min_m2'])):
             error('BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED')
         if policy.repair_limit_exceeded(warnings.get('GEOMETRY_REPAIRED', 0), stats['feature_count'], repaired_change, total):
             error('GEOMETRY_REPAIR_LIMIT_REVIEW_REQUIRED')

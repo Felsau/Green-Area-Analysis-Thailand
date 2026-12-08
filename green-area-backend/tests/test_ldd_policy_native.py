@@ -56,7 +56,7 @@ def request(raw, crs='EPSG:32647', province=PROVINCE, **extra):
         'sha256': hashlib.sha256(raw).hexdigest(), 'byte_size': len(raw), 'provenance': 'local-ldd-upload-v1',
         'crs': crs, 'data_kind': 'polygon', 'attributes': list(ldd.REQUIRED_FIELDS)},
         'input_hash': 'a' * 64, 'input_revision': 1, 'attempt_number': 1, 'province': province,
-        'data_year': 2025, 'encoding': 'auto', **extra}
+        'data_year': 2025, 'encoding': 'auto', 'outside_policy': {'share_max': 0.01, 'min_m2': 10000}, **extra}
 
 
 def run(tmp_path, raw, crs='EPSG:32647', collect=False, province=PROVINCE, **extra):
@@ -318,29 +318,48 @@ def test_small_part_beyond_tolerance_needs_review(tmp_path, bkk):
     assert details['outcome'] == 'review_required'
 
 
-def test_dataset_outside_share_needs_both_share_and_absolute_area(tmp_path, bkk, monkeypatch):
+def _policy_from_057():
+    import re
+    sql = (Path(__file__).resolve().parents[1] / 'migrations/057_gis_ldd_outside_set.sql').read_text(encoding='utf-8')
+    m = re.search(r"'share_max'\s*,\s*([0-9.]+)\s*,\s*'min_m2'\s*,\s*([0-9.]+)", sql)
+    assert m is not None
+    return {'share_max': float(m.group(1)), 'min_m2': float(m.group(2))}
+
+
+def test_dataset_outside_share_needs_both_share_and_absolute_area(tmp_path, bkk):
+    sql_policy = _policy_from_057()
     cases = edge_cases(bkk)
     raw = make_zip([parcel(cases['slightly'])])  # only parcel, partly outside: share high, area < 1 ha
-    report, details = run(tmp_path, raw)
+    report, details = run(tmp_path, raw, outside_policy=sql_policy)
     assert report['valid'] and details['outcome'] == 'accepted_with_warnings'
-    monkeypatch.setattr(policy, 'DATASET_OUTSIDE_MIN_M2', 0.0)
+    assert details['policy']['dataset_outside_share_max'] == sql_policy['share_max']
+    assert details['policy']['dataset_outside_min_m2'] == sql_policy['min_m2']
     again = tmp_path / 'again'; again.mkdir()
-    report, details = run(again, raw)
+    report, details = run(again, raw, outside_policy={'share_max': sql_policy['share_max'], 'min_m2': 0.0})
     assert not report['valid'] and report['error_code'] == 'BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED'
     assert details['outcome'] == 'review_required'
+    # The 'slightly' square lies wholly outside (share 1.0), so pair it with a large inside parcel
+    # (outside share ~0.06%) to show the share threshold itself decides when min_m2 is 0.
+    mixed = make_zip([parcel(inside_square(bkk, half=400)), parcel(cases['slightly'])])
+    looser = tmp_path / 'looser'; looser.mkdir()
+    report_looser, details_looser = run(looser, mixed, outside_policy={'share_max': sql_policy['share_max'], 'min_m2': 0.0})
+    assert report_looser['valid'] and details_looser['outcome'] == 'accepted_with_warnings'
+    stricter = tmp_path / 'stricter'; stricter.mkdir()
+    report_strict, details_strict = run(stricter, mixed, outside_policy={'share_max': 0.0001, 'min_m2': 0.0})
+    assert not report_strict['valid'] and report_strict['error_code'] == 'BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED'
 
 
-def test_set_member_defers_dataset_outside_share_check_while_reporting_areas(tmp_path, bkk, monkeypatch):
+def test_set_member_defers_dataset_outside_share_check_while_reporting_areas(tmp_path, bkk):
     cases = edge_cases(bkk)
     raw = make_zip([parcel(cases['slightly'])])
-    monkeypatch.setattr(policy, 'DATASET_OUTSIDE_MIN_M2', 0.0)
+    strict_policy = {'share_max': 0.01, 'min_m2': 0.0}
     single_dir = tmp_path / 'single'; single_dir.mkdir()
-    single_report, single_details = run(single_dir, raw)
+    single_report, single_details = run(single_dir, raw, outside_policy=strict_policy)
     assert not single_report['valid'] and single_report['error_code'] == 'BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED'
     assert single_details['outcome'] == 'review_required'
 
     part_dir = tmp_path / 'part'; part_dir.mkdir()
-    part_report, part_details = run(part_dir, raw, set_part='pakchong-01')
+    part_report, part_details = run(part_dir, raw, outside_policy=strict_policy, set_part='pakchong-01')
     assert part_report['valid'] and part_details['outcome'] == 'accepted_with_warnings'
     assert 'province_bounds' in part_report['checks'] and 'geometry' in part_report['checks']
     assert part_report['statistics']['total_area_m2'] > 0 and part_details['boundary']['outside_area_m2'] > 0

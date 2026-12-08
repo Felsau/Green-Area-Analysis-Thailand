@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -41,6 +42,25 @@ for candidate in source_roots(HERE):
         break
 
 from gis_worker import ldd_provider as ldd  # noqa: E402
+
+
+POLICY_SQL = 'migrations/057_gis_ldd_outside_set.sql'
+
+
+def outside_policy(roots):
+    """Read the dataset outside-area policy from migration 057, the single source of truth (C25-2).
+
+    The wrapper mounts the file at /app/migrations; in the repository it sits under green-area-backend.
+    No fallback constant: a missing or unparsable file stops the tool."""
+    for root in roots:
+        path = Path(root) / POLICY_SQL
+        if path.is_file():
+            sql = path.read_text(encoding='utf-8')
+            m = re.search(r"jsonb_build_object\('share_max',\s*([0-9.]+)\s*,\s*'min_m2',\s*([0-9.]+)\)", sql)
+            if m is None:
+                raise SystemExit('outside policy not found in ' + POLICY_SQL)
+            return {'share_max': float(m.group(1)), 'min_m2': float(m.group(2))}
+    raise SystemExit(POLICY_SQL + ' not found next to gis_worker')
 
 
 def schema_of(raw, encoding):
@@ -66,7 +86,8 @@ def inventory(path, province, year, crs, encoding):
         request = {'upload_id': str(uuid4()), 'manifest': {'schema_version': 1, 'provider': 'real', 'sha256': sha,
             'byte_size': len(raw), 'provenance': 'local-ldd-upload-v1', 'crs': crs, 'data_kind': 'polygon',
             'attributes': list(ldd.REQUIRED_FIELDS)}, 'input_hash': '0' * 64, 'input_revision': 1,
-            'attempt_number': 1, 'province': province, 'data_year': year, 'encoding': encoding}
+            'attempt_number': 1, 'province': province, 'data_year': year, 'encoding': encoding,
+            'outside_policy': outside_policy(source_roots(HERE))}
         report, details = ldd.assess(request, storage_root=folder)
         try:
             item['schema'] = schema_of(raw, report['encoding'] if report['encoding'] != 'auto' else 'utf-8')

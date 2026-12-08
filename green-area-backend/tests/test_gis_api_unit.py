@@ -211,7 +211,8 @@ def test_capabilities_report_both_sandbox_gates(api):
 
 @pytest.mark.parametrize('code,message,status', [
     ('42501','GIS_FORBIDDEN',403),('P0001','GIS_NOT_FOUND',404),('P0001','GIS_REVISION_CONFLICT',409),
-    ('P0001','GIS_IDEMPOTENCY_CONFLICT',409),('P0001','GIS_ACTIVATION_DISABLED',503),
+    ('P0001','GIS_IDEMPOTENCY_CONFLICT',409),('P0001','GIS_SET_CHANGED_DURING_PREPARE',409),
+    ('P0001','GIS_ACTIVATION_DISABLED',503),
     ('P0001','GIS_SYNTHETIC_ONLY',422),('23505','private row details',409),('23503','private row details',422),
     ('429','raw gateway response',429),('PGRST202','secret query token=not-real',503)])
 def test_rpc_errors_are_safe_and_status_mapped(code,message,status):

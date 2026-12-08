@@ -17,6 +17,7 @@ docker run --rm --network=none --read-only --cap-drop=ALL --security-opt=no-new-
     --memory=1g --pids-limit=64 --tmpfs=/tmp:rw,nosuid,size=256m,mode=1777 `
     --mount "type=bind,src=$repo\green-area-backend\gis_worker,dst=/app/gis_worker,readonly" `
     --mount "type=bind,src=$repo\dev\gis_local\ldd_inventory.py,dst=/app/ldd_inventory.py,readonly" `
+    --mount "type=bind,src=$repo\green-area-backend\migrations/_gis_ldd_outside_set.sql,dst=/app/migrations/057_gis_ldd_outside_set.sql,readonly" `
     --mount "type=bind,src=$($file.DirectoryName),dst=/data,readonly" `
     --entrypoint python3 $image -I -B /app/ldd_inventory.py --province $Province --year $Year --crs $Crs --encoding $Encoding ("/data/" + $file.Name) |
     Out-File -FilePath $out -Encoding utf8

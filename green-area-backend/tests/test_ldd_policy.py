@@ -262,48 +262,100 @@ PAKCHONG_TAMBONS = [
 ]
 
 
+def _read_057():
+    from pathlib import Path
+    return (Path(__file__).resolve().parents[1] / 'migrations/057_gis_ldd_outside_set.sql').read_text(encoding='utf-8')
+
+
+def _policy_from_057():
+    import re
+    sql = _read_057()
+    match = re.search(
+        r"CREATE FUNCTION gis\.ldd_outside_policy\(\).*?SELECT jsonb_build_object\('share_max'\s*,\s*([0-9.]+)\s*,\s*'min_m2'\s*,\s*([0-9.]+)\)",
+        sql,
+        re.DOTALL,
+    )
+    assert match is not None
+    return {'share_max': float(match.group(1)), 'min_m2': float(match.group(2))}
+
+
 def test_set_outside_full_partial_missing_audit_and_c21_pakchong():
-    assert policy.set_outside([]) == (None, False, [])
+    outside_policy = _policy_from_057()
+    assert policy.set_outside([], outside_policy) == (None, False, [])
     # Full set and partial set (case a): combined share <= 1% passes even if one part > 1%.
     share, flagged, reasons = policy.set_outside([
         {'total_area_m2': 1_000_000, 'outside_area_m2': 15_000},
         {'total_area_m2': 1_000_000, 'outside_area_m2': 0},
-    ])
+    ], outside_policy)
     assert share == pytest.approx(0.0075) and not flagged and reasons == []
     # Combined > 1% AND > 10,000 m2 is flagged; combined > 1% but <= 10,000 m2 stays unflagged.
     share, flagged, reasons = policy.set_outside([
         {'total_area_m2': 1_000_000, 'outside_area_m2': 8_000},
         {'total_area_m2': 1_000_000, 'outside_area_m2': 14_000},
-    ])
+    ], outside_policy)
     assert share == pytest.approx(0.011) and flagged and reasons == ['BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED']
-    share, flagged, reasons = policy.set_outside([{'total_area_m2': 50_000, 'outside_area_m2': 5_000}])
+    share, flagged, reasons = policy.set_outside([{'total_area_m2': 50_000, 'outside_area_m2': 5_000}], outside_policy)
     assert share == pytest.approx(0.1) and not flagged and reasons == []
     # C21 Pak Chong 12 tambons: 4 individual files exceed 1%, combined set is ~0.8709% (< 1%).
-    assert sum(policy.set_outside([{'total_area_m2': t, 'outside_area_m2': o}])[1] for t, o in PAKCHONG_TAMBONS) == 4
+    assert sum(policy.set_outside([{'total_area_m2': t, 'outside_area_m2': o}], outside_policy)[1] for t, o in PAKCHONG_TAMBONS) == 4
     share, flagged, reasons = policy.set_outside([
         {'total_area_m2': t, 'outside_area_m2': o} for t, o in PAKCHONG_TAMBONS
-    ])
+    ], outside_policy)
     assert share == pytest.approx(16803252 / 1929346264)
     assert share < 0.01 and not flagged and reasons == []
     # Missing audit on any counted part flags SET_AREA_UNKNOWN.
     _, flagged, reasons = policy.set_outside([
         {'total_area_m2': 1_000_000, 'outside_area_m2': 0},
         {'total_area_m2': 500_000, 'outside_area_m2': None},
-    ])
+    ], outside_policy)
     assert flagged and reasons == ['SET_AREA_UNKNOWN']
     _, flagged, reasons = policy.set_outside([
         {'total_area_m2': 1_000_000, 'outside_area_m2': 20_000},
         {'total_area_m2': 500_000, 'outside_area_m2': None},
-    ])
+    ], outside_policy)
     assert flagged and set(reasons) == {'BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED', 'SET_AREA_UNKNOWN'}
 
 
-def test_set_outside_constants_match_migration_057():
-    from pathlib import Path
+def test_outside_policy_single_source_of_truth_in_057():
     import re
-    sql = (Path(__file__).resolve().parents[1] / 'migrations/057_gis_ldd_outside_set.sql').read_text(encoding='utf-8')
-    threshold = re.search(r'outside_m2\s*>\s*total_m2\s*\*\s*([0-9.]+)\s+AND\s+outside_m2\s*>\s*([0-9.]+)', sql)
-    summary = re.search(r"'share_max'\s*,\s*([0-9.]+)\s*,\s*'min_m2'\s*,\s*([0-9.]+)", sql)
-    assert threshold is not None and summary is not None
-    assert float(threshold.group(1)) == float(summary.group(1)) == policy.DATASET_OUTSIDE_SHARE_MAX
-    assert float(threshold.group(2)) == float(summary.group(2)) == policy.DATASET_OUTSIDE_MIN_M2
+    sql = _read_057()
+    policy_fn = re.search(r'CREATE FUNCTION gis\.ldd_outside_policy\(\).*?\$f\$;', sql, re.DOTALL)
+    assert policy_fn is not None
+    assert re.search(r"'share_max'\s*,\s*0\.01\s*,\s*'min_m2'\s*,\s*10000\b", policy_fn.group(0))
+    rest = sql[:policy_fn.start()] + sql[policy_fn.end():]
+    assert not re.search(r'(?<![0-9.])0\.01(?![0-9])', rest)
+    assert not re.search(r'(?<![0-9])10000(?![0-9])', rest)
+    for fn_name in ('queue_protocol_kind', 'ldd_prepare_packet', 'ldd_set_outside'):
+        body = re.search(rf'CREATE FUNCTION gis\.{fn_name}\(.*?\$f\$;', sql, re.DOTALL)
+        assert body is not None and 'gis.ldd_outside_policy()' in body.group(0)
+
+
+def test_python_outside_policy_has_no_constants_and_uses_sql_values():
+    sql_policy = _policy_from_057()
+    assert not hasattr(policy, 'DATASET_OUTSIDE_SHARE_MAX')
+    assert not hasattr(policy, 'DATASET_OUTSIDE_MIN_M2')
+    summary = policy.policy_summary(sql_policy)
+    assert summary['dataset_outside_share_max'] == sql_policy['share_max']
+    assert summary['dataset_outside_min_m2'] == sql_policy['min_m2']
+    sample = [{'total_area_m2': 1_000_000, 'outside_area_m2': 20_000}]
+    assert policy.set_outside(sample, sql_policy)[1:] == (True, ['BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED'])
+    assert policy.set_outside(sample, {'share_max': 0.05, 'min_m2': sql_policy['min_m2']})[1:] == (False, [])
+    assert policy.set_outside(sample, {'share_max': sql_policy['share_max'], 'min_m2': 50_000})[1:] == (False, [])
+
+
+def test_migration_057_set_rules_and_prepare_change_detection():
+    import re
+    sql = _read_057()
+    worker_fn = re.search(r'CREATE FUNCTION gis\.ldd_prepare_worker\(.*?\$f\$;', sql, re.DOTALL)
+    assert worker_fn is not None
+    wbody = worker_fn.group(0)
+    assert 'GIS_SET_CHANGED_DURING_PREPARE' in wbody
+    assert re.search(r"error_code\s*=\s*'transient'", wbody)
+    set_fn = re.search(r'CREATE FUNCTION gis\.ldd_set_outside\(.*?\$f\$;', sql, re.DOTALL)
+    assert set_fn is not None
+    sbody = set_fn.group(0)
+    assert 'gis.ldd_uploads' in sbody and 'u.created_at' in sbody
+    assert 'withdrawn' in sbody
+    for token in ('SET_PART_FAILED', 'failed_files', 'part_status', 'withdrawn_parts'):
+        assert token in sbody
+    assert 'OUTSIDE_PROVINCE' not in sql
