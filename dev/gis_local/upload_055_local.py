@@ -1,6 +1,6 @@
 """Operator for migration 055 (LDD validation accepts the 41-province boundary asset) on the local T0.
 
-  probe    055 + rolled-back lifecycle on both local databases; the ledger stays at 52.
+  probe    055 + rolled-back lifecycle on both local databases; the ledger stays at 54.
   migrate  055 for real, only after a matching probe and an approval file you write.
   proof    read-only ledger and gate check.
 

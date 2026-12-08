@@ -1,6 +1,6 @@
 """Operator for migration 057 (LDD outside-area review threshold per upload set) on the local T0.
 
-  probe    057 + rolled-back lifecycle on both local databases; the ledger stays at 54.
+  probe    057 + rolled-back lifecycle on both local databases; the ledger stays at 56.
   migrate  057 for real, only after a matching probe and an approval file you write.
   proof    read-only ledger and gate check.
 

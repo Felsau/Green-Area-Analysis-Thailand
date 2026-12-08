@@ -1,7 +1,7 @@
 """Operator for migration 056 (LDD validation accepts the boundary asset with OCHA outlines for the 36
 provinces without a package layer) on the local T0.
 
-  probe    056 + rolled-back lifecycle on both local databases; the ledger stays at 53.
+  probe    056 + rolled-back lifecycle on both local databases; the ledger stays at 55.
   migrate  056 for real, only after a matching probe and an approval file you write.
   proof    read-only ledger and gate check.
 
