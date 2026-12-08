@@ -151,3 +151,12 @@ test('GIS_SET_CHANGED_DURING_PREPARE maps to Thai retry guidance', () => {
   expect(err.status).toBe(409);
   expect(err.message).toBe('มีส่วนของชุดจังหวัดถูกเพิ่ม แก้ หรือถอน ระหว่างที่กำลังเตรียมข้อมูล กรุณากดเตรียมข้อมูล (prepare) ใหม่');
 });
+
+test('LDD set status route is allowlisted and requests no-store JSON', async () => {
+  const payload = { parts: 1, set_parts: ['north'], flagged: false, reasons: [] };
+  const fetcher = vi.fn(async () => ({ ok: true, json: async () => payload }));
+  const result = await client({ fetcher })(`/datasets/${subject}/ldd-set-status`);
+  expect(result).toEqual(payload);
+  expect(fetcher.mock.calls[0][0]).toContain(`/gis/datasets/${subject}/ldd-set-status`);
+  expect(fetcher.mock.calls[0][1].cache).toBe('no-store');
+});

@@ -465,3 +465,131 @@ test('section tabs support keyboard navigation and never expose admin controls t
   expect(screen.getByRole('tab', { name: 'ประมวลผล NDVI/LST' })).toHaveAttribute('aria-selected','true');
   expect(screen.queryByRole('tab', { name: 'เจ้าหน้าที่ GIS' })).not.toBeInTheDocument();
 });
+
+test('single LDD upload sends query without set_part', async () => {
+  show({ ...officer, ldd_upload_enabled: true });
+  await openDataset();
+  fireEvent.click(screen.getByRole('button', { name: 'อัปโหลด LDD ZIP', exact: true }));
+  expect(screen.getByLabelText('อัปโหลดเดี่ยว (ทั้งจังหวัดในไฟล์เดียว)')).toBeChecked();
+  expect(screen.queryByLabelText('ชื่อส่วน (set_part)')).not.toBeInTheDocument();
+  const file = new File(['PK mock'], 'province.zip', { type: 'application/zip' });
+  fireEvent.change(await screen.findByLabelText('ไฟล์ LDD Shapefile ZIP'), { target: { files: [file] } });
+  fireEvent.change(await screen.findByLabelText('แหล่งที่มาของข้อมูล'), { target: { value: 'กรมพัฒนาที่ดิน' } });
+  const NativeFormData = globalThis.FormData;
+  const spy = vi.spyOn(globalThis, 'FormData').mockImplementation(function(form) {
+    const data = new NativeFormData(form); data.set('file', file); return data;
+  });
+  fireEvent.submit(screen.getByRole('dialog').querySelector('form'));
+  spy.mockRestore();
+  expect(writes()).toHaveLength(0);
+  await confirm();
+  expect(writes()[0][0]).toBe(`/datasets/${ds.id}/ldd-uploads`);
+  expect(writes()[0][1].query).toEqual({
+    expected_revision: 3, crs: 'EPSG:32647', encoding: 'auto', source_label: 'กรมพัฒนาที่ดิน',
+  });
+  expect('set_part' in writes()[0][1].query).toBe(false);
+});
+
+test('set LDD upload sends set_part and blocks submit with invalid name', async () => {
+  show({ ...officer, ldd_upload_enabled: true });
+  await openDataset();
+  fireEvent.click(screen.getByRole('button', { name: 'อัปโหลด LDD ZIP', exact: true }));
+  fireEvent.click(screen.getByLabelText('เป็นส่วนหนึ่งของชุดจังหวัด'));
+  const setPartInput = await screen.findByLabelText('ชื่อส่วน (set_part)');
+  expect(setPartInput).toBeRequired();
+  expect(setPartInput).toHaveAttribute('pattern', '[A-Za-z0-9._-]{1,64}');
+  const file = new File(['PK mock'], 'part.zip', { type: 'application/zip' });
+  fireEvent.change(await screen.findByLabelText('ไฟล์ LDD Shapefile ZIP'), { target: { files: [file] } });
+  fireEvent.change(await screen.findByLabelText('แหล่งที่มาของข้อมูล'), { target: { value: 'กรมพัฒนาที่ดิน' } });
+  fireEvent.change(setPartInput, { target: { value: 'invalid name!' } });
+  const NativeFormData = globalThis.FormData;
+  let spy = vi.spyOn(globalThis, 'FormData').mockImplementation(function(form) {
+    const data = new NativeFormData(form); data.set('file', file); return data;
+  });
+  fireEvent.submit(screen.getByRole('dialog').querySelector('form'));
+  spy.mockRestore();
+  expect(writes()).toHaveLength(0);
+  expect(screen.getByRole('alert')).toHaveTextContent('set_part');
+  expect(screen.getByRole('dialog')).toHaveTextContent('อัปโหลด LDD ZIP เป็นฉบับใหม่');
+
+  fireEvent.change(setPartInput, { target: { value: 'north_part-1.shp' } });
+  spy = vi.spyOn(globalThis, 'FormData').mockImplementation(function(form) {
+    const data = new NativeFormData(form); data.set('file', file); return data;
+  });
+  fireEvent.submit(screen.getByRole('dialog').querySelector('form'));
+  spy.mockRestore();
+  await confirm();
+  expect(writes()[0][0]).toBe(`/datasets/${ds.id}/ldd-uploads`);
+  expect(writes()[0][1].query).toEqual({
+    expected_revision: 3, crs: 'EPSG:32647', encoding: 'auto', source_label: 'กรมพัฒนาที่ดิน', set_part: 'north_part-1.shp',
+  });
+});
+
+test('LDD set status panel with a failed part shows failed status, error code, blocking note and not-ready summary', async () => {
+  const setStatus = {
+    parts: 2,
+    set_parts: ['north', 'south'],
+    total_area_m2: null,
+    outside_area_m2: null,
+    share: null,
+    share_max: 0.02,
+    min_m2: 1000,
+    flagged: true,
+    reasons: ['SET_PART_FAILED', 'SET_AREA_UNKNOWN'],
+    part_status: [
+      { set_part: 'north', status: 'counted', edition_id: ed.id, uploaded_at: '2026-05-01T00:00:00Z' },
+      { set_part: 'south', status: 'failed', edition_id: '50000000-0000-4000-8000-000000000005', uploaded_at: '2026-05-02T00:00:00Z' },
+    ],
+    failed_files: [
+      { set_part: 'south', edition_id: '50000000-0000-4000-8000-000000000005', uploaded_at: '2026-05-02T00:00:00Z', job_id: '60000000-0000-4000-8000-000000000006', job_error_code: 'invalid_data', report_error_code: 'CRS_MISMATCH', blocking: true },
+    ],
+    withdrawn_parts: ['west'],
+  };
+  gisRequest.mockImplementation((path, options) => path === `/datasets/${ds.id}/ldd-set-status` ? Promise.resolve(setStatus) : respond(path, options));
+  show();
+  await openDataset();
+  const panel = await screen.findByRole('region', { name: 'สถานะชุดข้อมูล LDD หลายไฟล์' });
+  expect(within(panel).getByText('ชุดยังไม่พร้อม')).toBeInTheDocument();
+  expect(within(panel).getByText('ล้มเหลว')).toBeInTheDocument();
+  expect(within(panel).getByText('CRS_MISMATCH')).toBeInTheDocument();
+  expect(within(panel).getByText(/บล็อกชุด/)).toHaveTextContent('บล็อกชุด จนกว่าจะถอนไฟล์นี้');
+  expect(within(panel).getByText(/ยังคำนวณไม่ได้/)).toBeInTheDocument();
+  expect(within(panel).getByText('มีส่วนที่ล้มเหลวและยังไม่ถูกถอน')).toBeInTheDocument();
+  expect(within(panel).getByText('ส่วนที่ถูกถอน: west')).toBeInTheDocument();
+});
+
+test('LDD set status panel for complete set shows ready summary and share percent', async () => {
+  const setStatus = {
+    parts: 2,
+    set_parts: ['north', 'south'],
+    total_area_m2: 5000000,
+    outside_area_m2: 12345.5,
+    share: 0.0024691,
+    share_max: 0.02,
+    min_m2: 1000,
+    flagged: false,
+    reasons: [],
+    part_status: [
+      { set_part: 'north', status: 'counted', edition_id: ed.id, uploaded_at: '2026-05-01T00:00:00Z' },
+      { set_part: 'south', status: 'counted', edition_id: '50000000-0000-4000-8000-000000000005', uploaded_at: '2026-05-02T00:00:00Z' },
+    ],
+    failed_files: [],
+    withdrawn_parts: [],
+  };
+  gisRequest.mockImplementation((path, options) => path === `/datasets/${ds.id}/ldd-set-status` ? Promise.resolve(setStatus) : respond(path, options));
+  show();
+  await openDataset();
+  const panel = await screen.findByRole('region', { name: 'สถานะชุดข้อมูล LDD หลายไฟล์' });
+  expect(within(panel).getByText('ชุดครบ ไม่มีธง')).toBeInTheDocument();
+  expect(within(panel).getByText(/0\.25%/)).toHaveTextContent('12,345.5 ตร.ม.');
+  expect(within(panel).getByText('เกณฑ์: เกิน 2% และเกิน 1000 ตร.ม.')).toBeInTheDocument();
+  expect(within(panel).getAllByText('นับแล้ว')).toHaveLength(2);
+});
+
+test('LDD set status error displays alert without breaking dataset detail', async () => {
+  gisRequest.mockImplementation((path, options) => path === `/datasets/${ds.id}/ldd-set-status` ? Promise.reject(new GisError(503)) : respond(path, options));
+  show();
+  await openDataset();
+  expect(await screen.findByRole('alert')).toHaveTextContent('ระบบ GIS ยังไม่พร้อม');
+  expect(screen.getByText('ฉบับข้อมูล (หน้านี้)')).toBeInTheDocument();
+});

@@ -3,6 +3,7 @@ import { gisConfigured, gisRequest } from '../utils/gisClient';
 import '../styles/gis.css';
 import LddPreparedPreview from './LddPreparedPreview';
 import LddPublicationActions from './LddPublicationActions';
+import LddSetStatus from './LddSetStatus';
 import GeoTiffPreparedPreview from './GeoTiffPreparedPreview';
 import GeoTiffPublicationActions from './GeoTiffPublicationActions';
 
@@ -12,6 +13,7 @@ const labels = { draft: 'ฉบับร่าง', validating: 'กำลัง
 const errorLabels = { invalid_data: 'ข้อมูลไม่ผ่านการตรวจ', transient: 'ปัญหาชั่วคราวของระบบ',
   attempts_exhausted: 'ครบจำนวนครั้งที่อนุญาต', lease_expired: 'Worker ขาดการติดต่อ', internal_error: 'ข้อผิดพลาดภายใน' };
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const setPartPattern = /^[A-Za-z0-9._-]{1,64}$/;
 
 function Status({ value }) { return <span className={`gis-status gis-status--${value}`}>{labels[value] || 'ไม่ทราบสถานะ'}</span>; }
 function ErrorNote({ error }) { return error ? <p role="alert" className="gis-error">{error.message || 'โหลดข้อมูลไม่สำเร็จ'}</p> : null; }
@@ -132,6 +134,33 @@ function ProcessingFields({ provinces }) {
   </>;
 }
 
+function LddUploadFields({ dataset }) {
+  const [uploadMode, setUploadMode] = useState('single');
+  return <>
+    <p>อัปโหลดเป็นฉบับใหม่ของ {dataset.province} ปี {dataset.data_year} (ค.ศ.) ไฟล์ต้นฉบับแก้ไขหรือเขียนทับไม่ได้ ไม่เปิดใช้อัตโนมัติ</p>
+    <fieldset style={{ border: 'none', padding: 0, margin: '12px 0' }}>
+      <legend>รูปแบบการอัปโหลด</legend>
+      <label style={{ display: 'flex', gap: 8, alignItems: 'center', margin: '6px 0' }}>
+        <input type="radio" name="upload_mode" value="single" checked={uploadMode === 'single'} onChange={() => setUploadMode('single')} />
+        อัปโหลดเดี่ยว (ทั้งจังหวัดในไฟล์เดียว)
+      </label>
+      <label style={{ display: 'flex', gap: 8, alignItems: 'center', margin: '6px 0' }}>
+        <input type="radio" name="upload_mode" value="set" checked={uploadMode === 'set'} onChange={() => setUploadMode('set')} />
+        เป็นส่วนหนึ่งของชุดจังหวัด
+      </label>
+    </fieldset>
+    {uploadMode === 'set' && <>
+      <Field label="ชื่อส่วน (set_part)" name="set_part" required maxLength={64} pattern="[A-Za-z0-9._-]{1,64}" placeholder="เช่น north, part-1, zone_01" />
+      <p className="gis-help">ระบุชื่อส่วนของชุดจังหวัดด้วยตัวอักษร A-Z, a-z, ตัวเลข 0-9 หรือ . _ - (1–64 ตัวอักษร) และไม่เว้นวรรค</p>
+    </>}
+    <Field label="ไฟล์ LDD Shapefile ZIP" name="file" type="file" accept=".zip,application/zip" required />
+    <Field label="แหล่งที่มาของข้อมูล" name="source_label" required maxLength={255} />
+    <Field label="CRS ที่คาดว่าใช้ในไฟล์"><select name="crs"><option value="EPSG:32647">UTM 47N / WGS84 (EPSG:32647)</option><option value="EPSG:32648">UTM 48N / WGS84 (EPSG:32648)</option><option value="EPSG:4326">WGS84 (EPSG:4326)</option></select></Field>
+    <Field label="Encoding ภาษาไทย"><select name="encoding"><option value="auto">อ่านจาก .cpg (ต้องมี)</option><option value="utf-8">UTF-8</option><option value="cp874">Windows-874</option><option value="tis-620">TIS-620</option></select></Field>
+    <p>ต้องมี .shp .shx .dbf .prj และ Attributes LUL1_CODE, LU_CODE, Shape_Area ปีข้อมูลอ้างอิงจาก Dataset ไม่ได้เดาจากชื่อไฟล์</p>
+  </>;
+}
+
 function FormDialog({ form, prepare, close, provinces }) {
   const [error, setError] = useState(null);
   const dataset = form.dataset;
@@ -160,8 +189,13 @@ function FormDialog({ form, prepare, close, provinces }) {
         } else if (form.type === 'upload') {
           const file = values.file;
           if (!(file instanceof File) || !/\.zip$/i.test(file.name) || file.size < 1 || file.size > 20 * 1024**2) throw new Error('กรุณาเลือก Shapefile ZIP ขนาดไม่เกิน 20 MiB');
-          prepare({ title: form.title, path: form.path, body: file,
-            query: { expected_revision: dataset.revision, crs: values.crs, encoding: values.encoding, source_label: values.source_label.trim() } });
+          const query = { expected_revision: dataset.revision, crs: values.crs, encoding: values.encoding, source_label: values.source_label.trim() };
+          if (values.upload_mode === 'set') {
+            const setPart = String(values.set_part || '').trim();
+            if (!setPartPattern.test(setPart)) throw new Error('กรุณาระบุชื่อส่วน (set_part) ด้วย A-Z, a-z, 0-9 หรือ . _ - ความยาว 1–64 ตัวอักษร');
+            query.set_part = setPart;
+          }
+          prepare({ title: form.title, path: form.path, body: file, query });
           return;
         } else if (form.type === 'title') body = { title: values.title.trim(), expected_revision: dataset.revision };
         else if (form.type === 'edition') body = { manifest: parseManifest(values.manifest, dataset),
@@ -196,14 +230,7 @@ function FormDialog({ form, prepare, close, provinces }) {
         <p>แบบคำนวณจากแบนด์: ต้องมีชื่อแบนด์ B4, B8 หรือ ST_B10 ในไฟล์และระบุ NoData ระบบคำนวณเฉพาะพิกเซลในขอบเขตจังหวัดของชุดข้อมูล ผลนี้ใช้ดูอย่างเดียว ยังไม่เปิดใช้เป็นข้อมูลของ Dashboard</p>
         <p>แบบสำเร็จรูป: รองรับแบนด์เดียว Float32/64, Scale 1, Offset 0 และ NoData ที่ระบุชัดเจน ต้องมี Tag GIS_PROFILE ตรงกับ Profile ที่เลือก พร้อมชื่อแบนด์ NDVI/LST และหน่วยในไฟล์</p>
       </>}
-      {form.type === 'upload' && <>
-        <p>อัปโหลดเป็นฉบับใหม่ของ {dataset.province} ปี {dataset.data_year} (ค.ศ.) ไฟล์ต้นฉบับแก้ไขหรือเขียนทับไม่ได้ ไม่เปิดใช้อัตโนมัติ</p>
-        <Field label="ไฟล์ LDD Shapefile ZIP" name="file" type="file" accept=".zip,application/zip" required />
-        <Field label="แหล่งที่มาของข้อมูล" name="source_label" required maxLength={255} />
-        <Field label="CRS ที่คาดว่าใช้ในไฟล์"><select name="crs"><option value="EPSG:32647">UTM 47N / WGS84 (EPSG:32647)</option><option value="EPSG:32648">UTM 48N / WGS84 (EPSG:32648)</option><option value="EPSG:4326">WGS84 (EPSG:4326)</option></select></Field>
-        <Field label="Encoding ภาษาไทย"><select name="encoding"><option value="auto">อ่านจาก .cpg (ต้องมี)</option><option value="utf-8">UTF-8</option><option value="cp874">Windows-874</option><option value="tis-620">TIS-620</option></select></Field>
-        <p>ต้องมี .shp .shx .dbf .prj และ Attributes LUL1_CODE, LU_CODE, Shape_Area ปีข้อมูลอ้างอิงจาก Dataset ไม่ได้เดาจากชื่อไฟล์</p>
-      </>}
+      {form.type === 'upload' && <LddUploadFields dataset={dataset} />}
       {form.type === 'edition' && <><p>ยังไม่มี API สำหรับเลือก Fixture อัตโนมัติ ให้วาง Manifest ที่ลงทะเบียนไว้เท่านั้น Backend จะตรวจสอบอีกครั้ง ไม่มีการอัปโหลดไฟล์จริง</p>
         <ManifestField value={form.edition ? JSON.stringify(form.edition.manifest, null, 2) : ''} /></>}
       {form.type === 'grant' && <Field label="UUID ผู้ใช้ Local" name="user_id" required maxLength={36} />}
@@ -418,6 +445,7 @@ function DatasetDetail({ id, version, access, form, prepare, pending, onLoad, on
       </details>
       {!canActivate && <p className="gis-help">การเปิดใช้ / ถอน / ย้อนกลับฉบับยังปิดอยู่ใน Local Sandbox ข้อมูลอัปโหลดจะไม่แทนที่ข้อมูลวิเคราะห์เดิม</p>}
       {access.me.admin && !canActivate && <p>การเปิดใช้ / ถอน / ย้อนกลับฉบับถูกปิดไว้ใน Sandbox Gate จึงยังไม่มีคำสั่งเหล่านี้ให้ใช้งาน</p>}
+      {dataset.kind === 'ldd_shapefile' && <LddSetStatus dataset={dataset} version={version} />}
       <h3>ฉบับข้อมูล (หน้านี้)</h3><p>จำนวนฉบับในหน้านี้: {page.loading || page.error ? '—' : page.data.length}</p><PageState page={page} empty="ยังไม่มีฉบับข้อมูล อัปโหลดไฟล์เพื่อเริ่มขั้นตอนตรวจสอบ" />
       {page.data.map((e, index) => <article key={e.id} data-edition-id={e.id} className="gis-edition"><div className="gis-section-heading"><h4>ฉบับข้อมูล {index + 1} ในหน้านี้</h4>{dataset.active_edition_id === e.id && <span className="gis-status gis-status--active">ใช้งานอยู่</span>}</div>
         <Status value={e.state} /><p>{e.manifest?.profile || labels[dataset.purpose]}{e.upload ? ' · ไฟล์อัปโหลด' : ' · ข้อมูลจำลอง'}</p>
@@ -690,7 +718,7 @@ function Workspace({ access, pendingCommand, setPendingCommand }) {
     {form && <FormDialog key={`${form.path}:${form.type}`} form={form} prepare={prepare} close={() => setForm(null)} provinces={provinces} />}
     {command && showConfirmation && <Modal title="ยืนยันคำสั่ง" onClose={() => { setShowConfirmation(false); if (!uncertain) setCommand(null); }} locked={busy}>
       <p>{command.title}</p><p>ดำเนินการกับข้อมูลใน Local Sandbox เท่านั้น Backend จะตรวจสิทธิ์ Revision และสถานะล่าสุดอีกครั้ง</p>
-      {command.body instanceof Blob && <p>ไฟล์: {command.body.name} · {command.body.size} bytes · {command.query?.crs} · {command.query?.profile ? `Profile ${command.query.profile}` : `Encoding ${command.query?.encoding}`} · Dataset Revision {command.query?.expected_revision}</p>}
+      {command.body instanceof Blob && <p>ไฟล์: {command.body.name} · {command.body.size} bytes · {command.query?.crs} · {command.query?.profile ? `Profile ${command.query.profile}` : `Encoding ${command.query?.encoding}`}{command.query?.set_part ? ` · ส่วน ${command.query.set_part}` : ''} · Dataset Revision {command.query?.expected_revision}</p>}
       {busy && command.body instanceof Blob && <div role="status"><progress aria-label="กำลังส่งไฟล์ GIS" /> กำลังส่งและจัดเก็บไฟล์ กรุณารอ Backend ยืนยัน</div>}
       <p>ชุดข้อมูล: {command.body.title || datasetInfo?.title || 'ตามขอบเขตที่ตรวจทาน'}</p>
       <details className="gis-technical"><summary>รายละเอียดคำสั่งและรหัสอ้างอิง</summary><p>เป้าหมาย: {command.path.split('/').filter(part => uuid.test(part)).join(' / ') || 'รายการใหม่'}</p>
