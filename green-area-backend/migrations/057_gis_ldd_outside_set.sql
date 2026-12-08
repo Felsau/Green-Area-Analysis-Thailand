@@ -63,7 +63,7 @@ BEGIN
 END $f$;
 
 CREATE FUNCTION gis.ldd_outside_policy() RETURNS jsonb
-LANGUAGE sql IMMUTABLE SET search_path=pg_catalog AS $f$
+LANGUAGE sql IMMUTABLE SECURITY DEFINER SET search_path=pg_catalog AS $f$
  SELECT jsonb_build_object('share_max',0.01,'min_m2',10000)
 $f$;
 

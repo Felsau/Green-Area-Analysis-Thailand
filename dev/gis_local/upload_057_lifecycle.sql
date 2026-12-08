@@ -277,7 +277,8 @@ BEGIN
  END LOOP;
  IF EXISTS(SELECT 1 FROM pg_proc pr JOIN pg_namespace n ON n.oid=pr.pronamespace JOIN pg_roles rl ON rl.oid=pr.proowner
    WHERE n.nspname='gis' AND (rl.rolname<>'gis_owner' OR pr.proconfig IS NULL OR (NOT pr.prosecdef
-    AND (pr.proname NOT IN ('gee_live_method','gee_live_canonical','gee_live_geometry','safety_policy','https_endpoint','ldd_outside_policy')
+    AND (pr.proname NOT IN ('gee_live_method','gee_live_canonical','gee_live_geometry','safety_policy','https_endpoint',
+     'u054_v2_cutover','u054_labels','u054_relabel')
      OR pr.provolatile<>'i' OR has_function_privilege('anon',pr.oid,'EXECUTE')
      OR has_function_privilege('authenticated',pr.oid,'EXECUTE')
      OR has_function_privilege('service_role',pr.oid,'EXECUTE')
