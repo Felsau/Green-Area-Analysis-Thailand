@@ -38,9 +38,13 @@
 /dev/gis_local/gee_live_runtime.Dockerfile -text
 /dev/gis_local/gee-runtime-*.json -text
 /docs/gis/a6-4d2-*.md -text
-# Migrations 047-056 are checksum-bound by the ledger like 027-046 above.
+# Migrations 047-052 are checksum-bound by the ledger like 027-046 above.
 /green-area-backend/migrations/04[7-9]_*.sql -text
 /green-area-backend/migrations/05[0-2]_*.sql -text
+# 053/054 (method legacy-v2) are not applied yet; keep their bytes fixed for the ledger checksum like 027-052.
+/green-area-backend/migrations/053_*.sql -text
+/green-area-backend/migrations/054_*.sql -text
+# 055-057 (LDD boundary asset v2/v3, outside-area set; 053-055 before C28) are checksum-bound the same way.
 /green-area-backend/migrations/055_*.sql -text
 /green-area-backend/migrations/056_*.sql -text
 /green-area-backend/migrations/057_*.sql -text

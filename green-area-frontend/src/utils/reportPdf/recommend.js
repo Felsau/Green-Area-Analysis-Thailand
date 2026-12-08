@@ -9,13 +9,13 @@ export const buildRecommendReport = async (data) => {
 
   const districtEN = data.selectedDistrictEN || selectedDistrict;
   const districtPretty = formatEnName(districtEN);
-  const docTitle = `AI Recommendation — ${selectedProvinceEN}${selectedDistrict ? ` / ${districtPretty}` : ''}`;
+  const docTitle = `Planting recommendation — ${selectedProvinceEN}${selectedDistrict ? ` / ${districtPretty}` : ''}`;
   const sections = [];
 
   sections.push({
     label: 'Cover',
     html: cover({
-      kicker: 'AI RECOMMENDATION',
+      kicker: 'PLANTING RECOMMENDATION',
       heading: 'แผนปลูกต้นไม้เชิงพื้นที่',
       subheading: `${selectedProvince}${selectedDistrict ? ' — ' + districtPretty : ''}`,
       accent: COLOR.green,
@@ -61,7 +61,7 @@ export const buildRecommendReport = async (data) => {
         .map((lu) => `<b>${esc(lu.name_th)}:</b> ${esc(lu.guidance)}`)
         .join('<br/>'));
     }
-    sections.push({ label: 'Top จุดปลูก', html: th });
+    sections.push({ label: 'Top Locations', html: th });
   }
 
   const sp = recommendData.recommended_species;

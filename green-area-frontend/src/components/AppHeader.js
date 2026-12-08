@@ -2,7 +2,7 @@ import UserMenu from './UserMenu';
 
 export default function AppHeader({
   loading, sidebarCollapsed, onToggleSidebar, theme, onToggleTheme, onShowAbout, onGoHome,
-  user, profile, onShowAccount, onSavedAreas, onSignOut, onOpenGis,publishedSource,
+  user, profile, onShowAccount, onShowAdmin, onSavedAreas, onSignOut, onOpenGis, publishedSource,
 }) {
   const isDark = theme === 'dark';
   return (
@@ -48,6 +48,7 @@ export default function AppHeader({
           isAdmin={profile?.role === 'admin'}
           onAccount={onShowAccount}
           onSavedAreas={onSavedAreas}
+          onAdmin={onShowAdmin}
           onSignOut={onSignOut}
           onOpenGis={onOpenGis}
         />

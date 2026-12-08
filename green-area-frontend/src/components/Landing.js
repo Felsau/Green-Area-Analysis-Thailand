@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { API_BASE, CURRENT_YEAR, PROVINCE_TH, TOTAL_DISTRICTS, DATA_YEAR_SPAN } from '../constants';
 import { fetchWithRetry } from '../utils/fetchRetry';
 import { WHO_REFERENCE_M2 } from '../utils/greenMetric';
+import { meanUrbanNdvi, splitIndexRows } from '../utils/rankingRows';
 
 // Public-facing intro page shown before the dashboard ("Atlas Index" direction):
 // an editorial, magazine-grade cover for the dataset. Pure presentation plus a
@@ -10,14 +11,14 @@ import { WHO_REFERENCE_M2 } from '../utils/greenMetric';
 
 const FEATURES = [
   ['สถิติเชิงพื้นที่', 'Spatial statistics',
-   'NDVI · LST · พื้นที่สีเขียวต่อหัวเทียบค่าอ้างอิง WHO ระดับจังหวัดถึงอำเภอ'],
+   'NDVI · LST · พื้นที่สีเขียวต่อหัวเทียบค่าอ้างอิง 10 m²/คน ระดับจังหวัดถึงอำเภอ'],
   ['แนวโน้ม + พยากรณ์', 'Trends & forecast',
    'ย้อนหลังหลายปี พร้อมพยากรณ์ 3 ปีด้วย OLS regression และช่วงเชื่อมั่น 95%'],
   ['เทียบภาพดาวเทียม', 'Satellite compare',
    'เลื่อนเทียบสองปีแบบ swipe หรือดูแผนที่ผลต่าง (Δ)'],
   ['ผลความเย็น', 'Cooling effect',
    'Regression ของ LST ต่อ NDVI ระดับอำเภอ — ยิ่งเขียวยิ่งเย็น'],
-  ['AI แนะนำจุดปลูก', 'AI recommendation',
+  ['แนะนำจุดปลูก', 'Planting recommendation',
    'Heatmap จัดลำดับพื้นที่ที่ควรปลูก พร้อมพันธุ์ไม้แนะนำรายภาค'],
   ['รายงาน + แชร์', 'Reports & sharing',
    'ส่งออก PDF/CSV พร้อมพิกัด และลิงก์แชร์ระดับอำเภอ'],
@@ -63,7 +64,7 @@ function IndexRow({ r, i, onEnter }) {
       href="#dashboard"
       role="row"
       onClick={(e) => { e.preventDefault(); onEnter(); }}
-      aria-label={`${r.th} — ${r.val} ตารางเมตรต่อคน${r.warn ? ' (ต่ำกว่าค่าอ้างอิง WHO)' : ''}`}
+      aria-label={`${r.th} — ${r.val} ตารางเมตรต่อคน${r.warn ? ' (ต่ำกว่าค่าอ้างอิง 10 ตร.ม./คน)' : ''}`}
     >
       <span className="c__row-rank" role="cell">{String(r.rank).padStart(2, '0')}</span>
       <span className="c__row-name" role="cell">
@@ -112,7 +113,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
   }, []);
 
   // backend ranks ascending (rank 1 = lowest m²/person). Build a "greenest few"
-  // head and a "lowest few" tail for the editorial index, with real WHO flags.
+  // head and a "lowest few" tail for the editorial index, with real reference-line flags.
   const { topRows, lowRows, total, whoFail } = useMemo(() => {
     const data = ranking?.data ?? [];
     if (!data.length) return { topRows: [], lowRows: [], total: 0, whoFail: 0 };
@@ -127,8 +128,9 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
       base: Math.max(0.18, Math.min(0.8, d.ndvi_mean_urban ?? 0.4)),
     });
     const n = data.length;
-    const top = data.slice(-4).reverse().map((d, i) => toRow(d, i + 1));
-    const low = data.slice(0, 4).map((d, i) => toRow(d, n - 3 + i));
+    const split = splitIndexRows(data, 4);
+    const top = split.top.map(({ d, rank }) => toRow(d, rank));
+    const low = split.low.map(({ d, rank }) => toRow(d, rank));
     return {
       topRows: top,
       lowRows: low,
@@ -242,9 +244,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
 
                 <div className="c__plate c__hero-plate">
                   <div className="c__plate-badge" aria-label="ค่า NDVI เฉลี่ยทั่วประเทศ">
-                    <b>{ranking?.data?.length
-                      ? (ranking.data.reduce((s, d) => s + (d.ndvi_mean ?? 0), 0) / ranking.data.length).toFixed(2)
-                      : '0.41'}</b>
+                    <b>{meanUrbanNdvi(ranking?.data ?? [])?.toFixed(2) ?? '0.41'}</b>
                     <span>μ NDVI</span>
                   </div>
                   <div className="c__plate-frame">
@@ -255,8 +255,8 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
                       loading="eager"
                     />
                     <div className="c__plate-tag">
-                      <b>{lowRows[3]?.th ?? 'กรุงเทพมหานคร'}</b>
-                      <span>{lowRows[3] ? `${lowRows[3].val} m²/คน · ต่ำสุดของประเทศ` : 'NDVI 0.27 · 4.1 m²/คน'}</span>
+                      <b>{lowRows.at(-1)?.th ?? 'กรุงเทพมหานคร'}</b>
+                      <span>{lowRows.length ? `${lowRows.at(-1).val} m²/คน · ต่ำสุดของประเทศ` : 'NDVI 0.27 · 4.1 m²/คน'}</span>
                     </div>
                   </div>
                 </div>
@@ -343,7 +343,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
                   <h2 className="c__h2" id="methodHeading">แหล่งข้อมูลและกระบวนการ</h2>
                 </div>
                 {whoFail > 0 && (
-                  <p className="c__sec-note">{whoFail} จังหวัดมีพืชพรรณในเขตเมืองต่ำกว่าค่าอ้างอิง WHO (9 ตร.ม./คน)</p>
+                  <p className="c__sec-note">{whoFail} จังหวัดมีพืชพรรณในเขตเมืองต่ำกว่าค่าอ้างอิง 10 ตร.ม./คน (เป้าหมาย Green Bangkok 2030)</p>
                 )}
               </div>
               <div className="c__method-grid c-reveal c-reveal--delay-1">

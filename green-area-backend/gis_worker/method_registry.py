@@ -18,6 +18,11 @@ Rules
   a forward SQL migration before the queue will accept manifests for it, because
   migrations 035/044 pin the legacy-v1 identity. See
   docs/gis/method-review-contract.md.
+* ``CURRENT`` is the only definition new work is built under. ``legacy-v1`` stays
+  approved so recorded identities keep resolving to the method they were made
+  with, but it is reject-only: a v1-pinned request is never computed against the
+  v2 sources (``PROCESSING_METHOD_UNREVIEWED``) and v1 requests are no longer
+  constructed (W7 decision, docs/gis/w7-legacy-v1-scope.md).
 """
 from __future__ import annotations
 
@@ -51,6 +56,14 @@ class MethodDefinition:
     scientific_expected: MappingProxyType
     review_reference: str
     status: str = field(default='approved')
+    # Which reviewed source shape legacy_spec() parses (the 78f0219 refactor moved
+    # values between files without changing what they mean).
+    source_layout: str = field(default='legacy-v1')
+    # python-ast-subset-sha256-v1 only: path -> the module-level names that are bound
+    # (functions, constants and the imports of used helpers). Empty for whole-file schemes.
+    pinned_names: tuple[tuple[str, tuple[str, ...]], ...] = field(default=())
+    # Who signed off the scientific expected values (method-review-contract.md step 3).
+    scientific_reviewer: str = field(default='')
 
     def source_paths(self):
         return tuple(path for path, _ in self.approved_sources)
@@ -105,7 +118,76 @@ LEGACY_V1 = MethodDefinition(
     review_reference='docs/gis/a6-1-handoff.md (A6.1 legacy-v1 method contract); docs/gis/method-review-contract.md',
 )
 
-APPROVED = MappingProxyType({LEGACY_V1.method_id: LEGACY_V1})
+# The Sentinel-2 scene-level cloud property both definitions filter on. The
+# filter itself lives only in gee_utils.py (v2) / the reviewed v1 text; this is
+# the one mirrored name the offline parser and the injected graph need, and
+# legacy_spec() verifies it against the hash-bound sources before any use.
+S2_SCENE_CLOUD_PROPERTY = 'CLOUDY_PIXEL_PERCENTAGE'
+
+# legacy-v2: main commit 78f0219 "fix(gee): correct four measurement errors" as
+# merged at a2d9dbb. Science differences from v1: Landsat QA_PIXEL mask bits
+# (3, 4) -> (1, 2, 3, 4); monthly NDVI uses the same scene filter as annual
+# (< 20 %, falling back to < 80 % when a month has no scene under 20 %) instead
+# of a fixed < 80 %. Scale/offset, bands, collections and reducers are unchanged.
+LEGACY_V2 = MethodDefinition(
+    method_id='legacy-v2',
+    method_versions=('ndvi-annual-legacy-v2', 'ndvi-monthly-legacy-v2',
+                     'lst-annual-legacy-v2', 'lst-monthly-legacy-v2'),
+    # Function-level pins (owner decision 5 Dec 2026): only the statements the
+    # NDVI/LST computation uses are bound, so comments, docstrings, formatting and
+    # unrelated Dashboard functions in these files can change without a new method.
+    source_hash_scheme=si.PYTHON_AST_SUBSET_SCHEME,
+    pinned_names=(
+        ('gee_utils.py', ('_CS_PLUS_ID', '_CS_BAND', '_CS_CLEAR_THRESHOLD', '_mask_s2_csplus',
+                          'clean_s2_collection', '_LANDSAT_CLOUD_BITS', '_LANDSAT_CLOUD_BITMASK',
+                          'S2_CLOUD_FILTER_PCT', 'S2_CLOUD_FILTER_FALLBACK_PCT', '_s2_scenes',
+                          's2_clean_collection', '_mask_landsat_clouds', 'scale_lst', 'get_lst_col',
+                          'reduce_lst')),
+        ('routers/ndvi/compute.py', ('s2_clean_collection', '_compute_ndvi_annual', '_compute_ndvi_monthly')),
+        ('routers/lst.py', ('scale_lst', '_compute_lst_monthly')),
+    ),
+    approved_sources=(
+        ('gee_utils.py', '9c5e60f6237883a40ced2e1c73fbbd805e5796da8cfad5163b625fd2e31a310a'),
+        ('routers/ndvi/compute.py', '795e01b4844ffb3ad72cdf5d62370575dfabf4deab3d01a8d46d97e829416247'),
+        ('routers/lst.py', '1220765e6be4d991216fe88a7f16e311a4745cb4d585d945d169c05c2ab2196b'),
+    ),
+    # The identity carried by manifests (legacy_pipeline_sha256) and by
+    # gis.gee_live_method() (legacy_sources) is the same function-level binding;
+    # migrations 053/054 pin these values for v2.
+    legacy_identity_scheme=si.PYTHON_AST_SUBSET_SCHEME,
+    legacy_identity=(
+        ('gee_utils.py', '9c5e60f6237883a40ced2e1c73fbbd805e5796da8cfad5163b625fd2e31a310a'),
+        ('routers/ndvi/compute.py', '795e01b4844ffb3ad72cdf5d62370575dfabf4deab3d01a8d46d97e829416247'),
+        ('routers/lst.py', '1220765e6be4d991216fe88a7f16e311a4745cb4d585d945d169c05c2ab2196b'),
+    ),
+    collections=LEGACY_V1.collections,
+    bands=LEGACY_V1.bands,
+    masks=_ro({'ndvi_clear_score_gte': 0.6, 'ndvi_annual_scene_cloud_lt': 20,
+               'ndvi_annual_fallback_cloud_lt': 80, 'ndvi_monthly_scene_cloud_lt': 20,
+               'ndvi_monthly_fallback_cloud_lt': 80,
+               'lst_scene_cloud_lt': 40, 'lst_qa_mask_bits': (1, 2, 3, 4),
+               'ndvi_annual_mask_negative': True}),
+    scale_offset=LEGACY_V1.scale_offset,
+    reducers=LEGACY_V1.reducers,
+    units=LEGACY_V1.units,
+    scientific_expected=_ro({
+        'ndvi_bands': ('B8', 'B4'), 'cs_threshold': 0.6, 'reflectance_divisor': 10000,
+        'annual_cloud': 20, 'annual_cloud_fallback': 80, 'monthly_cloud': 20,
+        'monthly_cloud_fallback': 80, 'lst_cloud': 40,
+        'lst_mask_bits': (1, 2, 3, 4),
+        'lst_operations': (('multiply', 0.00341802), ('add', 149.0), ('subtract', 273.15)),
+    }),
+    review_reference=('docs/gis/w7-legacy-v1-scope.md (W7 option 2, decided 8 Nov 2026); '
+                      'science = main commit 78f0219 (GEE algorithm audit fix, live on the production '
+                      'site since 14 Nov 2026) as merged at a2d9dbb; scientific sign-off recorded in '
+                      'docs/gis/method-review-contract.md'),
+    source_layout='legacy-v2',
+    scientific_reviewer='team leader (owner sign-off 2026-12-05)',
+)
+
+APPROVED = MappingProxyType({LEGACY_V1.method_id: LEGACY_V1, LEGACY_V2.method_id: LEGACY_V2})
+# The only definition new requests and manifests are built under.
+CURRENT = LEGACY_V2
 _BY_VERSION = MappingProxyType({v: d for d in APPROVED.values() for v in d.method_versions})
 
 
@@ -128,22 +210,36 @@ def legacy_identity_map(defn: MethodDefinition = LEGACY_V1) -> dict:
     return {LEGACY_FILE_NAMES[path]: sha for path, sha in defn.legacy_identity}
 
 
+def source_digest(defn: MethodDefinition, path: str, raw: bytes, scheme: str) -> str:
+    """Hash of one source under ``scheme`` as ``defn`` binds it (pinned names for the AST scheme)."""
+    if scheme == si.PYTHON_AST_SUBSET_SCHEME:
+        names = dict(defn.pinned_names).get(path)
+        if not names:
+            raise si.SourceIntegrityError('SOURCE_AST_INVALID')
+        return si.ast_subset_sha256(raw, names)
+    return si.digest(raw, scheme)
+
+
 def check_source_bytes(defn: MethodDefinition, sources: dict) -> None:
     """``sources``: repository-relative path -> raw bytes read from disk.
 
     Each file must match the definition's approved hash under its declared
     scheme; the v0 identity must be reproducible from the same text, which binds
     the old pinned values to the reviewed text instead of trusting them blindly.
+    Under python-ast-subset-sha256-v1 only the definition's pinned names count.
     """
     if set(sources) != set(defn.source_paths()):
         raise MethodError('PROCESSING_LEGACY_SOURCE_CHANGED')
     identity = dict(defn.legacy_identity)
     for path, expected in defn.approved_sources:
         raw = sources[path]
-        if not si.verify(raw, expected, defn.source_hash_scheme):
-            raise MethodError('PROCESSING_LEGACY_SOURCE_CHANGED')
-        if not si.verify(raw, identity[path], defn.legacy_identity_scheme):
-            raise MethodError('PROCESSING_LEGACY_SOURCE_CHANGED')
+        for value, scheme in ((expected, defn.source_hash_scheme), (identity[path], defn.legacy_identity_scheme)):
+            try:
+                ok = source_digest(defn, path, raw, scheme) == value
+            except si.SourceIntegrityError:
+                ok = False
+            if not ok:
+                raise MethodError('PROCESSING_LEGACY_SOURCE_CHANGED')
 
 
 def match_sources(sources: dict) -> MethodDefinition:
@@ -160,5 +256,5 @@ def match_sources(sources: dict) -> MethodDefinition:
     return matches[0]
 
 
-def read_repository_sources(backend_root: Path, defn: MethodDefinition = LEGACY_V1) -> dict:
+def read_repository_sources(backend_root: Path, defn: MethodDefinition = CURRENT) -> dict:
     return {path: si.read_regular_file(Path(backend_root) / path) for path in defn.source_paths()}

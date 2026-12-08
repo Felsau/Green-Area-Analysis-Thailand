@@ -37,7 +37,7 @@ export default function DrawResultCard({
           hint={result.green_area_km2 != null ? `${result.green_area_km2.toLocaleString()} km²` : null}
         />
         <KV
-          label="ป่าทึบ"
+          label="พืชพรรณหนาแน่น"
           value={result.dense_area_pct != null ? `${result.dense_area_pct}%` : '—'}
           hint={result.dense_area_km2 != null ? `${result.dense_area_km2.toLocaleString()} km²` : null}
         />
@@ -71,7 +71,7 @@ export default function DrawResultCard({
 
       <Note>
         ค่าจาก Sentinel-2 / Landsat ผ่าน Google Earth Engine · ประชากรประมาณจาก
-        WorldPop ภายในพื้นที่ที่วาด เทียบค่าอ้างอิง WHO 9 m²/คน
+        WorldPop ภายในพื้นที่ที่วาด เทียบค่าอ้างอิง 10 m²/คน (เป้าหมาย Green Bangkok 2030)
       </Note>
 
       {/* AI Recommend — หาจุดควรปลูกในพื้นที่ที่วาด */}
@@ -79,13 +79,13 @@ export default function DrawResultCard({
         <div className="draw-panel__btns">
           <button className="overlay-btn" data-active={recommendLoading}
             disabled={recommendLoading} onClick={onRecommend}>
-            {recommendLoading ? 'กำลังหาจุดควรปลูก…' : '🌱 หาจุดควรปลูก (AI)'}
+            {recommendLoading ? 'กำลังหาจุดควรปลูก…' : '🌱 แนะนำจุดปลูก'}
           </button>
         </div>
       ) : (
         <>
           <div className="draw-panel__title" style={{ marginTop: 2 }}>
-            <span>จุดควรปลูก (AI)</span>
+            <span>แนะนำจุดปลูก</span>
             <button className="btn--text" onClick={onToggleRecommendVisible}>
               {recommendVisible ? 'ซ่อนบนแผนที่' : 'แสดงบนแผนที่'}
             </button>

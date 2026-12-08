@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 // User avatar + dropdown in the topbar — account settings, saved areas, sign out.
-export default function UserMenu({ displayName, email, isAdmin, onAccount, onSavedAreas, onSignOut, onOpenGis }) {
+export default function UserMenu({ displayName, email, isAdmin, onAccount, onSavedAreas, onAdmin, onSignOut, onOpenGis }) {
   const [open, setOpen] = useState(false);
   const initial = (displayName || email || '?').trim().charAt(0).toUpperCase();
 
@@ -36,7 +36,7 @@ export default function UserMenu({ displayName, email, isAdmin, onAccount, onSav
               </button>
               {onOpenGis && <button role="menuitem" className="usermenu__item" onClick={pick(onOpenGis)}>จัดการข้อมูล GIS<span>→</span></button>}
               {isAdmin && (
-                <button role="menuitem" className="usermenu__item" onClick={() => setOpen(false)}>
+                <button role="menuitem" className="usermenu__item" onClick={pick(onAdmin)}>
                   จัดการระบบ<span>→</span>
                 </button>
               )}

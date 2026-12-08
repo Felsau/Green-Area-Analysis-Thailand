@@ -1,13 +1,13 @@
-// พืชพรรณต่อประชากร เทียบ "ค่าอ้างอิง" WHO 9 m²/คน
+// พืชพรรณต่อประชากร เทียบ "ค่าอ้างอิง" 10 m²/คน (เป้าหมาย Green Bangkok 2030)
 // ไม่ตัดสินผ่าน/ไม่ผ่าน เพราะตัวชี้วัดนี้นับพืชพรรณทุกชนิด (NDVI > 0.3) ไม่ใช่พื้นที่
-// สาธารณะที่เข้าถึงได้ตามนิยาม WHO — เหตุผลเต็มอยู่ใน utils/greenMetric.js
+// สีเขียวในเมืองที่เป้าหมายนั้นนับ — เหตุผลเต็มอยู่ใน utils/greenMetric.js
 import { Note } from '../../ui/Metric';
 import { WHO_REFERENCE_M2, WHO_CAVEAT_SHORT } from '../../../utils/greenMetric';
 
 export default function GreenDeficitNote({ ndviStats, urbanStats }) {
   if (!(ndviStats?.green_area_m2_per_person != null && ndviStats?.population > 0)) return null;
 
-  // เทียบด้วยค่าเขตเมืองเป็นหลัก — ประชากรที่เกณฑ์ WHO พูดถึงคือคนเมือง การเอา
+  // เทียบด้วยค่าเขตเมืองเป็นหลัก — ประชากรที่เป้าหมาย m²/คน พูดถึงคือคนเมือง การเอา
   // พืชพรรณนอกเขตเมืองมาหารด้วยประชากรทั้งจังหวัดทำให้ทุกจังหวัดดู "เกินเกณฑ์"
   // เสมอ ทั้งที่คนในเมืองอาจไม่มีที่สีเขียวใกล้บ้านเลย · ไม่มีค่าเขตเมืองค่อยถอย
   // ไปใช้ค่าทั้งจังหวัด และกำกับขอบเขตที่ใช้ไว้เสมอ
@@ -22,7 +22,7 @@ export default function GreenDeficitNote({ ndviStats, urbanStats }) {
   const sev = current < 3 ? 'crit' : current < WHO_REFERENCE_M2 ? 'warn' : 'default';
 
   return (
-    <Note tone={sev} label={`พืชพรรณต่อประชากร · ค่าอ้างอิง WHO ${WHO_REFERENCE_M2} m² ต่อคน`}>
+    <Note tone={sev} label={`พืชพรรณต่อประชากร · ค่าอ้างอิง ${WHO_REFERENCE_M2} m² ต่อคน (Green Bangkok 2030)`}>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
         <span>วัดได้ <span className="helper">({scope})</span></span>
         <span className="note__num">{current.toFixed(1)} / {WHO_REFERENCE_M2} m²</span>

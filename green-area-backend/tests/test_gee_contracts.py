@@ -101,15 +101,16 @@ def test_offline_reference_still_uses_original_validator():
 def test_methods_bind_current_legacy_source_bytes_without_runtime_file_reads():
     # Same pinned v0 identities as before; verified under the declared schemes so
     # a CRLF (Windows) and an LF (Linux) checkout of the same text both pass.
-    from gis_worker.method_registry import definition_for_version
-    from gis_worker.source_integrity import legacy_crlf_sha256, source_text_sha256
+    # legacy-v2 binds function-level AST hashes (python-ast-subset-sha256-v1) of the same files.
+    from gis_worker.method_registry import definition_for_version, source_digest
     root = Path(__file__).resolve().parents[1]
     method = method_for('ndvi', 0)
-    approved = dict(definition_for_version(method.version).approved_sources)
+    defn = definition_for_version(method.version)
+    approved = dict(defn.approved_sources)
     for name, expected in method.legacy_sources:
         raw = (root / name).read_bytes()
-        assert source_text_sha256(raw) == approved[name]
-        assert legacy_crlf_sha256(raw) == expected
+        assert source_digest(defn, name, raw, defn.source_hash_scheme) == approved[name]
+        assert source_digest(defn, name, raw, defn.legacy_identity_scheme) == expected
 
 
 def test_output_hash_cannot_be_replaced():

@@ -9,6 +9,7 @@ Updated 6 November 2026. Scope: findings 1 and 2 of the 3 November 2026 external
 | `source-text-lf-sha256-v1` | reviewed text: legacy NDVI/LST sources, `registry.json`, `poc_validation.py` | CRLF → LF only |
 | `raw-bytes-sha256` | artifacts: ZIP, Shapefile, GeoTIFF, processing fixtures, uploads, SQL migrations, ledger | none |
 | `raw-crlf-sha256-v0` | historical identities reviewed on the Windows CRLF checkout | derived only, never read from disk |
+| `python-ast-subset-sha256-v1` | method `legacy-v2` onwards: only the functions, constants and helper imports the NDVI/LST computation uses (`pinned_names` in the definition) | each named module-level statement serialised from its AST without positions, a function's leading docstring removed; comments, blank lines, formatting and unrelated functions do not count. A pinned name must be bound exactly once and never declared `global`. |
 
 Rules:
 
@@ -20,7 +21,7 @@ Rules:
 
 ## 2. Approved method definitions (`gis_worker/method_registry.py`)
 
-`APPROVED` contains only `legacy-v1`, which covers `ndvi-annual|ndvi-monthly|lst-annual|lst-monthly-legacy-v1`. Each definition records:
+`APPROVED` contains `legacy-v1` (`ndvi-annual|ndvi-monthly|lst-annual|lst-monthly-legacy-v1`) and, since the Plan A merge (5 December 2026), `legacy-v2` (the same four versions with `-v2`). `CURRENT` is `legacy-v2`: only it can be requested. `legacy-v1` stays approved so recorded identities resolve to the method they were made with, but it is reject-only (W7 option 2, `docs/gis/w7-legacy-v1-scope.md`). Each definition records:
 
 - the method versions it covers;
 - the hash scheme and the approved source hashes;
@@ -48,7 +49,14 @@ When the Dashboard formula changes:
 
 Until all three steps are done, the worker stops with `PROCESSING_LEGACY_SOURCE_CHANGED`. This is intentional.
 
-Status: `origin/main` at `048273f` (the merge base of this branch) does not change `gee_utils.py`, `routers/ndvi/compute.py` or `routers/lst.py`. If the reviewer's local main has formula changes that are not pushed yet, they need the steps above.
+### legacy-v2 (5 December 2026)
+
+- Science: main commit `78f0219` "fix(gee): correct four measurement errors" (the GEE algorithm audit fix, live on the production site since 14 November 2026), as merged at `a2d9dbb`. Differences from v1: Landsat `QA_PIXEL` mask bits (3, 4) → (1, 2, 3, 4); monthly NDVI uses the annual scene filter (< 20 %, falling back to < 80 % when a month has no scene under 20 %) instead of a fixed < 80 %. Scale/offset, bands, collections and reducers are unchanged.
+- Source binding: function-level (`python-ast-subset-sha256-v1`, owner decision 5 December 2026). `legacy-v1` keeps its whole-file pins unchanged.
+- Scientific review (step 3): **team leader (owner sign-off 2026-12-05)**, recorded as `LEGACY_V2.scientific_reviewer`.
+- Forward migrations: 053 (`gis.gee_live_method`, mock validator) and 054 (offline-synthetic and gee_dashboard manifest labels; recorded v1 manifests keep their labels). Neither is applied yet.
+
+Status (historical, 6 November 2026): `origin/main` at `048273f` (the merge base of this branch) does not change `gee_utils.py`, `routers/ndvi/compute.py` or `routers/lst.py`. If the reviewer's local main has formula changes that are not pushed yet, they need the steps above.
 
 ## 3. Proposed forward migration (not written, not applied, needs approval)
 

@@ -10,7 +10,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-from gis_worker.method_registry import LEGACY_V1, MethodError, definition_for_version
+from gis_worker.method_registry import CURRENT, MethodError, definition, definition_for_version
 
 Hash = Annotated[str, StringConstraints(strict=True, pattern=r'^[0-9a-f]{64}$')]
 Name = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1,
@@ -18,7 +18,9 @@ Name = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_
 Version = Annotated[str, StringConstraints(strict=True, pattern=r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$')]
 Count = Annotated[int, Field(strict=True, ge=0, le=10**12)]
 Product = Literal['ndvi', 'lst']
-METHODS = LEGACY_V1.method_versions
+# Versions new requests may name. legacy-v1 is reject-only (W7): its Method can
+# still be rebuilt with method_for(..., method_id='legacy-v1'), never requested.
+METHODS = CURRENT.method_versions
 
 
 def digest(value) -> str:
@@ -109,31 +111,47 @@ class Method(Contract):
     legacy_sources: tuple[tuple[str, str], ...]
 
 
-def method_for(product: Product, month: int) -> Method:
+def method_for(product: Product, month: int, method_id: str | None = None) -> Method:
+    """The reviewed Method for a product/period, built only from an approved definition.
+
+    ``method_id`` defaults to the definition new work uses (``CURRENT``). Every
+    contract below validates against that default, so a legacy-v1 request or
+    output is refused; passing ``'legacy-v1'`` explicitly rebuilds the exact
+    Method bound by migration 044 (for reproducing recorded identities only).
+    """
     if product not in ('ndvi', 'lst') or type(month) is not int or not 0 <= month <= 12:
         raise ValueError('GEE_METHOD_INVALID')
     annual = month == 0
     ndvi = product == 'ndvi'
-    version = f'{product}-{"annual" if annual else "monthly"}-legacy-v1'
     try:
-        definition_for_version(version)  # only reviewed definitions are ever built
+        defn = definition(CURRENT.method_id if method_id is None else method_id)
+        version = f'{product}-{"annual" if annual else "monthly"}-{defn.method_id}'
+        if definition_for_version(version) is not defn:  # only reviewed definitions are ever built
+            raise MethodError('PROCESSING_METHOD_UNREVIEWED')
     except MethodError:
         raise ValueError('GEE_METHOD_INVALID') from None
+    masks, scale = defn.masks, defn.scale_offset
+    if ndvi:
+        scene = masks['ndvi_annual_scene_cloud_lt'] if annual else masks['ndvi_monthly_scene_cloud_lt']
+        fallback = masks['ndvi_annual_fallback_cloud_lt'] if annual else masks.get('ndvi_monthly_fallback_cloud_lt')
+    else:
+        scene, fallback = masks['lst_scene_cloud_lt'], None
     return Method(version=version,
         product=product, frequency='annual' if annual else 'monthly',
-        collections=('COPERNICUS/S2_SR_HARMONIZED', 'GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED') if ndvi else
-                    ('LANDSAT/LC08/C02/T1_L2', 'LANDSAT/LC09/C02/T1_L2'),
-        bands=('B8', 'B4', 'cs') if ndvi else ('ST_B10', 'QA_PIXEL'),
-        units='unitless' if ndvi else 'celsius', scene_cloud_lt=20 if ndvi and annual else 80 if ndvi else 40,
-        fallback_cloud_lt=80 if ndvi and annual else None, clear_score_gte=0.6 if ndvi else None,
-        reflectance_divisor=10000 if ndvi else None, qa_mask_bits=() if ndvi else (3, 4),
-        st_multiplier=None if ndvi else 0.00341802, st_offset_kelvin=None if ndvi else 149.0,
-        celsius_subtract=None if ndvi else 273.15,
-        composite='median_bands_then_normalized_difference' if ndvi else 'scale_then_median',
-        mask_negative_ndvi=ndvi and annual, tile_scale=4 if ndvi and annual else None,
-        # v0 (raw-crlf-sha256-v0) identity of the reviewed legacy-v1 text; bound by
-        # migration 044. Unchanged values, now sourced from the approved definition.
-        legacy_sources=LEGACY_V1.legacy_identity)
+        collections=defn.collections[product], bands=defn.bands[product], units=defn.units[product],
+        scene_cloud_lt=scene, fallback_cloud_lt=fallback,
+        clear_score_gte=masks['ndvi_clear_score_gte'] if ndvi else None,
+        reflectance_divisor=scale['ndvi_reflectance_divisor'] if ndvi else None,
+        qa_mask_bits=() if ndvi else tuple(masks['lst_qa_mask_bits']),
+        st_multiplier=None if ndvi else scale['lst_st_multiplier'],
+        st_offset_kelvin=None if ndvi else scale['lst_st_offset_kelvin'],
+        celsius_subtract=None if ndvi else scale['lst_celsius_subtract'],
+        composite=defn.reducers[product],
+        mask_negative_ndvi=ndvi and annual and masks['ndvi_annual_mask_negative'],
+        tile_scale=4 if ndvi and annual else None,
+        # v0 (raw-crlf-sha256-v0) identity of the reviewed text: legacy-v1 is bound
+        # by migration 044, legacy-v2 by migration 053.
+        legacy_sources=defn.legacy_identity)
 
 
 class LiveRequest(Contract):

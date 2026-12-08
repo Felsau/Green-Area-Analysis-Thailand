@@ -3,6 +3,7 @@ from copy import deepcopy
 from datetime import date, datetime, timezone
 from uuid import uuid4
 
+from gis_worker.gee_contracts import method_for
 from gis_worker.gee_live_contracts import Request, geometry_digest
 
 GEOMETRY = {'type': 'Polygon', 'coordinates': [[[100, 13], [100.01, 13], [100.01, 13.01], [100, 13]]]}
@@ -57,7 +58,7 @@ def fixture(seed, *, product='ndvi', month=0, scenario='candidate', scope='sandb
             'geometry_sha256': geometry_hash},
         project={'project_id': 'synthetic-a64b-' + seed, 'project_number': '123456789012',
             'principal': 'worker@synthetic-a64b-' + seed + '.iam.gserviceaccount.com'},
-        method_version=product + ('-monthly-legacy-v1' if month else '-annual-legacy-v1'))
+        method_version=method_for(product, month).version)
     no_scene, masked, partial = scenario == 'no_data', scenario == 'all_masked', scenario == 'incomplete'
     zero = scenario == 'zero'
     value = 0.0 if zero else 0.25 if product == 'ndvi' else 30.0

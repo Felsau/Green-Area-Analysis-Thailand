@@ -1,8 +1,8 @@
-"""W5 Local operator: the A3 LDD prepare/verify/publish flow on the current ledger (027-052).
+"""W5 Local operator: the A3 LDD prepare/verify/publish flow on the current ledger (027-054).
 
 Same containers, trusted verifier, prepared store and publication provider as the A3 operator
 (ldd_publication_local.py), whose proof accepts only ledger 38-40 because it predates 041-052. This subclass
-accepts exactly the ledger 027..052 on both local databases, with every applied migration's SHA256 equal to the
+accepts exactly the ledger 027..054 on both local databases, with every applied migration's SHA256 equal to the
 repository file (the check gee_dashboard_local uses) and the broad activation gate closed. Nothing else changes:
 no migration, no guard code, no extra worker, no Cloud, no GEE. Output: <runtime root>/w5-ldd-publication/.
 
@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 spec = importlib.util.spec_from_file_location('w5_existing_a3', HERE / 'ldd_publication_local.py')
 a3 = importlib.util.module_from_spec(spec); sys.modules[spec.name] = a3; spec.loader.exec_module(a3)
-LEDGER_TOP = 52
+LEDGER_TOP = 54
 
 
 def ledger_problem(ledger, gate, migrations=REPO / 'green-area-backend/migrations', top=LEDGER_TOP):

@@ -6,11 +6,14 @@ from pathlib import Path
 import shutil
 import pytest
 
+from gis_worker import method_registry as methods
 from gis_worker import processing_provider as p
 from gis_worker.processing_worker import ProcessingWorker, ProcessingClient
 from gis_worker.worker import WorkerError
 
 BACKEND = Path(__file__).resolve().parents[1]
+# The reviewed legacy-v1 text (commit 7501cc8) frozen for tests: main's 78f0219 replaced it on disk.
+LEGACY_V1_SOURCES = Path(__file__).resolve().parent / 'legacy_v1_sources'
 ID = '11111111-1111-4111-8111-111111111111'
 
 @pytest.fixture
@@ -20,21 +23,94 @@ def legacy(tmp_path):
         shutil.copyfile(source,tmp_path/name)
     return tmp_path
 
-def request(metric='ndvi', scenario='standard', month=0, district=None, attempt=1):
+@pytest.fixture
+def legacy_v1(tmp_path):
+    root = tmp_path / 'legacy_v1'
+    root.mkdir()
+    for name in ('gee_utils.py', 'ndvi_compute.py', 'lst.py'):
+        shutil.copyfile(LEGACY_V1_SOURCES / f'{name}.txt', root / name)
+    return root
+
+def request(metric='ndvi', scenario='standard', month=0, district=None, attempt=1, defn=None):
     start = date(2025,month or 1,1)
     end = date(2026,1,1) if month in (0,12) else date(2025,month+1,1)
     manifest = {'schema_version':3, 'provider':'offline_synthetic', 'mode':'offline_synthetic',
         'provenance':'gis-processing-offline-v1', 'data_kind':'raster', 'province':'Bangkok Metropolis',
         'district':district, 'metric':metric, 'data_year':2025, 'month':month, 'scenario':scenario,
         'start_date':start.isoformat(), 'end_date':end.isoformat(), 'scale_m':500 if district is None else 100,
-        'processing_version':p.BUILD, **p.source_spec(metric,scenario)}
+        'processing_version':p.BUILD, **p.source_spec(metric,scenario,defn)}
     return {'processing_id':ID,'manifest':manifest,'input_hash':'a'*64,'input_revision':1,'attempt_number':attempt}
 
 def test_exact_legacy_specs_read_without_importing_or_executing(legacy):
-    result = p.legacy_spec(legacy)
+    # legacy-v2 (main 78f0219): QA bits 1-4, monthly NDVI uses the annual filter with its own fallback.
+    result, defn = p.legacy_spec(legacy, with_definition=True)
+    assert defn is methods.LEGACY_V2 is methods.CURRENT
+    assert result == {'ndvi_bands':['B8','B4'],'cs_threshold':0.6,'reflectance_divisor':10000,
+        'annual_cloud':20,'annual_cloud_fallback':80,'monthly_cloud':20,'monthly_cloud_fallback':80,'lst_cloud':40,
+        'lst_mask_bits':[1,2,3,4], 'lst_operations':[('multiply',0.00341802),('add',149.0),('subtract',273.15)]}
+
+def test_recorded_legacy_v1_spec_still_reads_from_its_reviewed_text(legacy_v1):
+    result, defn = p.legacy_spec(legacy_v1, with_definition=True)
+    assert defn is methods.LEGACY_V1
     assert result == {'ndvi_bands':['B8','B4'],'cs_threshold':0.6,'reflectance_divisor':10000,
         'annual_cloud':20,'annual_cloud_fallback':80,'monthly_cloud':80,'lst_cloud':40,
         'lst_mask_bits':[3,4], 'lst_operations':[('multiply',0.00341802),('add',149.0),('subtract',273.15)]}
+
+@pytest.mark.parametrize('metric', ['ndvi','lst'])
+def test_v1_pinned_request_is_reject_only_under_v2_sources(legacy, legacy_v1, metric):
+    old = request(metric, defn=methods.LEGACY_V1)
+    assert old['manifest']['legacy_pipeline_sha256'] == p.LEGACY_SHA
+    p.check_request(old)  # still a well-formed recorded manifest (reports can be written)
+    with pytest.raises(p.ProcessingError, match='PROCESSING_METHOD_UNREVIEWED'):
+        p.OfflineProcessingAdapter(legacy_root=legacy).compute(old)
+    report = p.report_failure(old, 'PROCESSING_METHOD_UNREVIEWED')
+    assert not report['valid'] and report['metadata'] == old['manifest']
+    # ... and a v2 request is never computed under the v1 text either.
+    with pytest.raises(p.ProcessingError, match='PROCESSING_METHOD_UNREVIEWED'):
+        p.OfflineProcessingAdapter(legacy_root=legacy_v1).compute(request(metric))
+    # The recorded v1 computation stays reproducible from its reviewed text.
+    assert p.OfflineProcessingAdapter(legacy_root=legacy_v1).compute(old)['valid'] is True
+
+def test_manifest_labels_name_the_method_that_computes_them():
+    assert p.source_spec('ndvi','standard',methods.LEGACY_V1)['cloud_mask'] == 's2-cloud-score-plus-0.6-scene20-fallback80-monthly80'
+    assert p.source_spec('lst','standard',methods.LEGACY_V1)['cloud_mask'] == 'landsat-qa-bits3-4-scene40'
+    assert p.source_spec('ndvi','standard')['cloud_mask'] == 's2-cloud-score-plus-0.6-scene20-fallback80-monthly20-fallback80'
+    assert p.source_spec('lst','standard')['cloud_mask'] == 'landsat-qa-bits1-2-3-4-scene40'
+    assert p.source_spec('lst','standard')['legacy_pipeline_sha256'] == methods.legacy_identity_map(methods.LEGACY_V2)
+    assert methods.legacy_identity_map(methods.LEGACY_V2) != p.LEGACY_SHA
+
+def _discriminating_fixture(tmp_path, monkeypatch, metric):
+    """Scenes where v1 and v2 differ: QA bit 1/2 set; a month with no scene under 20 %."""
+    if metric == 'lst':
+        scenes = [{'QA_PIXEL':[0,2,4,0],'ST_B10':[44000,44000,44000,44000],'cloud_pct':10,'day':1,'month':1},
+                  {'QA_PIXEL':[0,0,0,0],'ST_B10':[46000,46000,46000,46000],'cloud_pct':10,'day':15,'month':1}]
+    else:
+        scenes = [{'B4':[2000,2000,2000,2000],'B8':[8000,8000,8000,8000],'cloud_pct':10,'cs':[0.9]*4,'day':1,'month':1},
+                  {'B4':[2000,2000,2000,2000],'B8':[4000,4000,4000,4000],'cloud_pct':50,'cs':[0.9]*4,'day':15,'month':1},
+                  {'B4':[2000,2000,2000,2000],'B8':[6000,6000,6000,6000],'cloud_pct':50,'cs':[0.9]*4,'day':1,'month':2}]
+    raw = json.dumps({'metric':metric,'scenario':'standard','scenes':scenes,'schema_version':1,
+        'spatially_representative':False,'synthetic_year_template':True}).encode()
+    (tmp_path/f'processing_{metric}_standard.json').write_bytes(raw)
+    monkeypatch.setitem(p.CATALOG, (metric,'standard'), (hashlib.sha256(raw).hexdigest(), len(raw)))
+    return tmp_path
+
+def test_v2_numeric_semantics_differ_from_v1_where_the_science_changed(legacy, legacy_v1, tmp_path, monkeypatch):
+    fixtures = _discriminating_fixture(tmp_path, monkeypatch, 'lst')
+    _discriminating_fixture(tmp_path, monkeypatch, 'ndvi')
+    v2 = p.OfflineProcessingAdapter(fixture_root=fixtures, legacy_root=legacy)
+    v1 = p.OfflineProcessingAdapter(fixture_root=fixtures, legacy_root=legacy_v1)
+    # LST: pixels 1/2 carry QA bits 1/2 in the first scene; v1 keeps them, v2 masks them.
+    lst_v1 = v1.compute(request('lst', defn=methods.LEGACY_V1))['statistics']
+    lst_v2 = v2.compute(request('lst'))['statistics']
+    assert lst_v1['valid_pixels'] == lst_v2['valid_pixels'] == 4
+    assert lst_v1['mean'] < lst_v2['mean'] and lst_v1['max'] < lst_v2['max'] and lst_v1['min'] == lst_v2['min']
+    # Monthly NDVI, January: v1 takes every scene < 80 %; v2 only the scene < 20 %.
+    jan_v1 = v1.compute(request('ndvi', month=1, defn=methods.LEGACY_V1))['statistics']
+    jan_v2 = v2.compute(request('ndvi', month=1))['statistics']
+    assert jan_v2['mean'] == 0.6 and jan_v1['mean'] < jan_v2['mean']
+    # February has no scene < 20 %: v2 falls back to < 80 %, exactly what v1 used.
+    feb_v1 = v1.compute(request('ndvi', month=2, defn=methods.LEGACY_V1))['statistics']
+    assert v2.compute(request('ndvi', month=2))['statistics'] == feb_v1 and feb_v1['valid_pixels'] == 4
 
 @pytest.mark.parametrize('metric', ['ndvi','lst'])
 @pytest.mark.parametrize('month', range(13))

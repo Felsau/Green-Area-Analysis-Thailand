@@ -36,10 +36,10 @@ test('GeoTIFF upload requires confirmation and retains binary profile/revision',
   show({ ...officer, geotiff_upload_enabled: true }); await openDataset();
   fireEvent.click(screen.getByRole('button', { name: 'อัปโหลด GeoTIFF', exact: true }));
   const file = new File(['II* mock'], 'synthetic.tif', { type: 'image/tiff' });
-  fireEvent.change(screen.getByLabelText('ไฟล์ GeoTIFF'), { target: { files: [file] } });
-  expect(screen.getByLabelText('Scientific Profile')).toHaveValue('ndvi_bands');
-  fireEvent.change(screen.getByLabelText('แหล่งที่มาของข้อมูล'), { target: { value: '  Sentinel-2 ส่งออกจาก GEE  ' } });
-  fireEvent.change(screen.getByLabelText('วันที่ข้อมูลดาวเทียม'), { target: { value: '2025-03-01' } });
+  fireEvent.change(await screen.findByLabelText('ไฟล์ GeoTIFF'), { target: { files: [file] } });
+  expect(await screen.findByLabelText('Scientific Profile')).toHaveValue('ndvi_bands');
+  fireEvent.change(await screen.findByLabelText('แหล่งที่มาของข้อมูล'), { target: { value: '  Sentinel-2 ส่งออกจาก GEE  ' } });
+  fireEvent.change(await screen.findByLabelText('วันที่ข้อมูลดาวเทียม'), { target: { value: '2025-03-01' } });
   // jsdom does not include programmatically supplied files in FormData.
   const NativeFormData = globalThis.FormData;
   const spy = vi.spyOn(globalThis, 'FormData').mockImplementation(function(form) {
@@ -123,13 +123,13 @@ test('offline processing requires backend readiness and confirmation; district/m
   // has to wait for it. getByRole is synchronous and won the race on a fast
   // machine while losing it on a loaded CI runner.
   expect(await screen.findByRole('note')).toHaveTextContent('ไม่ใช่ภาพดาวเทียม');
-  fireEvent.change(screen.getByLabelText('ดัชนีประมวลผล'), { target: { value: 'lst' } });
-  fireEvent.change(screen.getByLabelText('จังหวัดประมวลผล'), { target: { value: ds.province } });
-  fireEvent.change(screen.getByLabelText('ระดับพื้นที่'), { target: { value: 'district' } });
+  fireEvent.change(await screen.findByLabelText('ดัชนีประมวลผล'), { target: { value: 'lst' } });
+  fireEvent.change(await screen.findByLabelText('จังหวัดประมวลผล'), { target: { value: ds.province } });
+  fireEvent.change(await screen.findByLabelText('ระดับพื้นที่'), { target: { value: 'district' } });
   await screen.findByRole('option', { name: 'บางรัก' });
-  fireEvent.change(screen.getByLabelText('อำเภอประมวลผล'), { target: { value: 'BangRak' } });
-  fireEvent.change(screen.getByLabelText('ปีประมวลผล (ค.ศ.)'), { target: { value: '2025' } });
-  fireEvent.change(screen.getByLabelText('ช่วงเวลาประมวลผล'), { target: { value: '2' } });
+  fireEvent.change(await screen.findByLabelText('อำเภอประมวลผล'), { target: { value: 'BangRak' } });
+  fireEvent.change(await screen.findByLabelText('ปีประมวลผล (ค.ศ.)'), { target: { value: '2025' } });
+  fireEvent.change(await screen.findByLabelText('ช่วงเวลาประมวลผล'), { target: { value: '2' } });
   fireEvent.click(screen.getByRole('button', { name: 'ตรวจทานคำสั่ง' }));
   expect(writes()).toHaveLength(0);
   await confirm();
@@ -146,8 +146,8 @@ test('GEE source appears only when the backend offers it and sends the gee_dashb
   fireEvent.change(await screen.findByLabelText('แหล่งข้อมูล'), { target: { value: 'gee_dashboard' } });
   expect(screen.getByRole('note')).toHaveTextContent('ภาพดาวเทียมจริงใน Google Earth Engine');
   expect(screen.queryByLabelText('ชุดข้อมูลจำลอง')).not.toBeInTheDocument();
-  fireEvent.change(screen.getByLabelText('จังหวัดประมวลผล'), { target: { value: ds.province } });
-  fireEvent.change(screen.getByLabelText('ปีประมวลผล (ค.ศ.)'), { target: { value: '2024' } });
+  fireEvent.change(await screen.findByLabelText('จังหวัดประมวลผล'), { target: { value: ds.province } });
+  fireEvent.change(await screen.findByLabelText('ปีประมวลผล (ค.ศ.)'), { target: { value: '2024' } });
   fireEvent.click(screen.getByRole('button', { name: 'ตรวจทานคำสั่ง' }));
   expect(writes()).toHaveLength(0);
   await confirm();
@@ -161,7 +161,7 @@ test('without backend GEE readiness there is no source selector and the body sta
   show({ ...officer, processing_enabled: true }); switchTab('ประมวลผล NDVI/LST');
   fireEvent.click(await screen.findByRole('button', { name: 'สร้างงานประมวลผล NDVI/LST' }));
   expect(screen.queryByLabelText('แหล่งข้อมูล')).not.toBeInTheDocument();
-  expect(screen.getByLabelText('ชุดข้อมูลจำลอง')).toBeInTheDocument();
+  expect(await screen.findByLabelText('ชุดข้อมูลจำลอง')).toBeInTheDocument();
 });
 
 test('GEE result shows the Dashboard time-series point and rejects a synthetic-flagged report', async () => {
@@ -240,11 +240,11 @@ test('LDD upload requires backend local-storage capability and opens bounded fil
   show({ ...officer, ldd_upload_enabled: true });
   await openDataset();
   fireEvent.click(screen.getByRole('button', { name: 'อัปโหลด LDD ZIP', exact: true }));
-  const input = screen.getByLabelText('ไฟล์ LDD Shapefile ZIP');
+  const input = await screen.findByLabelText('ไฟล์ LDD Shapefile ZIP');
   expect(input).toHaveAttribute('type', 'file');
   expect(input).toHaveAttribute('accept', '.zip,application/zip');
-  expect(screen.getByLabelText('CRS ที่คาดว่าใช้ในไฟล์')).toHaveValue('EPSG:32647');
-  expect(screen.getByLabelText('Encoding ภาษาไทย')).toHaveValue('auto');
+  expect(await screen.findByLabelText('CRS ที่คาดว่าใช้ในไฟล์')).toHaveValue('EPSG:32647');
+  expect(await screen.findByLabelText('Encoding ภาษาไทย')).toHaveValue('auto');
   expect(writes()).toHaveLength(0);
 });
 
@@ -282,7 +282,7 @@ test('empty/error states never invent counts', async () => {
 test('filters and opaque pagination are sent to API', async () => {
   gisRequest.mockImplementation((path, options) => path === '/datasets' ? Promise.resolve({ ...page([ds]), has_more: !options.query.cursor, next_cursor: 'opaque-cursor' }) : respond(path, options));
   show(); await screen.findByRole('button', { name: ds.title });
-  fireEvent.change(screen.getByLabelText('ปี (ค.ศ.)'), { target: { value: '2025' } }); fireEvent.click(screen.getByText('กรองข้อมูล'));
+  fireEvent.change(await screen.findByLabelText('ปี (ค.ศ.)'), { target: { value: '2025' } }); fireEvent.click(screen.getByText('กรองข้อมูล'));
   await waitFor(() => expect(gisRequest).toHaveBeenCalledWith('/datasets', expect.objectContaining({ query: expect.objectContaining({ data_year: '2025' }) })));
   fireEvent.click(await screen.findByRole('button', { name: 'หน้าถัดไป' }));
   await waitFor(() => expect(gisRequest).toHaveBeenCalledWith('/datasets', expect.objectContaining({ query: expect.objectContaining({ cursor: 'opaque-cursor' }) })));
@@ -357,7 +357,7 @@ test('admin actions require both gates; rejection never updates active pointer',
   gisRequest.mockImplementation((path, options) => path.endsWith('/editions') && !options.method ? Promise.resolve(page([{ ...ed, state: 'validated' }])) : options?.method ? Promise.reject(new GisError(409)) : respond(path, options));
   const view = show(admin); await openDataset(); expect(screen.getByText(/Sandbox Gate/)).toBeInTheDocument(); expect(screen.queryByRole('button', { name: 'เปิดใช้ฉบับ' })).not.toBeInTheDocument();
   view.rerender(<GisManagement access={access({ ...admin, activation_enabled: true })} userId="user" />);
-  fireEvent.click(screen.getByText('เปิดใช้ฉบับ')); fireEvent.change(screen.getByLabelText('เหตุผล'), { target: { value: 'ทดสอบ' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); await confirm();
+  fireEvent.click(screen.getByText('เปิดใช้ฉบับ')); fireEvent.change(await screen.findByLabelText('เหตุผล'), { target: { value: 'ทดสอบ' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); await confirm();
   await waitFor(() => expect(writes()).toHaveLength(1)); expect(writes()[0][1].body).toEqual({ edition_id: ed.id, expected_revision: ds.revision, expected_active_edition_id: null, reason: 'ทดสอบ' });
   expect(screen.queryByText(/Backend ยืนยันบันทึก/)).not.toBeInTheDocument();
 });
@@ -370,10 +370,10 @@ test('retry reads current edition and uses hash/revision, reports safe attempt f
 });
 test('officer grant/revoke are admin-only, reasoned and confirmed', async () => {
   gisRequest.mockImplementation((path, options) => path === '/officers' && !options?.method ? Promise.resolve(page([{ user_id: ed.id }])) : respond(path, options));
-  show(admin); switchTab('เจ้าหน้าที่ GIS'); fireEvent.click(await screen.findByText('เพิ่มเจ้าหน้าที่')); fireEvent.change(screen.getByLabelText('UUID ผู้ใช้ Local'), { target: { value: ed.id } });
-  fireEvent.change(screen.getByLabelText('เหตุผล'), { target: { value: 'ทดสอบสิทธิ์' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); expect(writes()).toHaveLength(0); await confirm();
+  show(admin); switchTab('เจ้าหน้าที่ GIS'); fireEvent.click(await screen.findByText('เพิ่มเจ้าหน้าที่')); fireEvent.change(await screen.findByLabelText('UUID ผู้ใช้ Local'), { target: { value: ed.id } });
+  fireEvent.change(await screen.findByLabelText('เหตุผล'), { target: { value: 'ทดสอบสิทธิ์' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); expect(writes()).toHaveLength(0); await confirm();
   await waitFor(() => expect(writes()).toHaveLength(1)); expect(writes()[0][1].body).toEqual({ user_id: ed.id, reason: 'ทดสอบสิทธิ์' });
-  fireEvent.click(await screen.findByText('ถอนสิทธิ์')); fireEvent.change(screen.getByLabelText('เหตุผล'), { target: { value: 'ถอนสิทธิ์ทดสอบ' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); await confirm();
+  fireEvent.click(await screen.findByText('ถอนสิทธิ์')); fireEvent.change(await screen.findByLabelText('เหตุผล'), { target: { value: 'ถอนสิทธิ์ทดสอบ' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); await confirm();
   await waitFor(() => expect(writes()).toHaveLength(2)); expect(writes()[1][0]).toBe(`/officers/${ed.id}/revocation`);
 });
 test('unmount cancels pending reads without polling', async () => {
@@ -383,7 +383,7 @@ test('unmount cancels pending reads without polling', async () => {
 test.each(['ขอย้อนกลับฉบับ', 'ถอนฉบับ'])('admin %s sends revision/pointer and defers rejection to backend', async action => {
   gisRequest.mockImplementation((path, options) => path.endsWith('/editions') && !options?.method ? Promise.resolve(page([{ ...ed, state: 'validated' }])) : options?.method ? Promise.reject(new GisError(409)) : respond(path, options));
   show({ ...admin, activation_enabled: true }); await openDataset(); fireEvent.click(screen.getByRole('button', { name: action }));
-  fireEvent.change(screen.getByLabelText('เหตุผล'), { target: { value: 'คำสั่งทดสอบ' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); await confirm();
+  fireEvent.change(await screen.findByLabelText('เหตุผล'), { target: { value: 'คำสั่งทดสอบ' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); await confirm();
   expect(writes()).toHaveLength(1); const [path, options] = writes()[0];
   expect(path.endsWith(action === 'ถอนฉบับ' ? '/withdrawal' : '/rollback')).toBe(true);
   expect(options.body).toMatchObject({ expected_active_edition_id: null, reason: 'คำสั่งทดสอบ' });
@@ -393,9 +393,9 @@ test.each(['ขอย้อนกลับฉบับ', 'ถอนฉบับ'
 
 test('edition JSON is validated before review and preserves V2 metadata exactly', async () => {
   show(); await openDataset(); fireEvent.click(screen.getByText('ตัวเลือกเพิ่มเติมและข้อมูลทางเทคนิค')); fireEvent.click(screen.getByRole('button', { name: 'สร้าง Edition' }));
-  fireEvent.change(screen.getByLabelText('Manifest JSON (Synthetic V1/V2)'), { target: { value: '{bad' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง'));
+  fireEvent.change(await screen.findByLabelText('Manifest JSON (Synthetic V1/V2)'), { target: { value: '{bad' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง'));
   expect(screen.getByRole('alert')).toHaveTextContent('JSON ไม่ถูกต้อง'); expect(writes()).toHaveLength(0);
-  fireEvent.change(screen.getByLabelText('Manifest JSON (Synthetic V1/V2)'), { target: { value: JSON.stringify(ed.manifest) } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); await confirm();
+  fireEvent.change(await screen.findByLabelText('Manifest JSON (Synthetic V1/V2)'), { target: { value: JSON.stringify(ed.manifest) } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); await confirm();
   expect(writes()).toHaveLength(1); expect(writes()[0][1].body).toEqual({ manifest: ed.manifest });
 });
 
@@ -449,7 +449,7 @@ test('creating a dataset opens the actual server-confirmed dataset', async () =>
   gisRequest.mockImplementation((path, options) => path === '/datasets' && options?.method
     ? Promise.resolve(ds) : respond(path, options));
   show(); fireEvent.click(await screen.findByRole('button', { name: 'สร้างชุดข้อมูล' }));
-  fireEvent.change(screen.getByLabelText('ชื่อชุดข้อมูล'), { target: { value: ds.title } });
+  fireEvent.change(await screen.findByLabelText('ชื่อชุดข้อมูล'), { target: { value: ds.title } });
   fireEvent.change(screen.getByRole('dialog').querySelector('select[name="province"]'), { target: { value: ds.province } });
   fireEvent.click(screen.getByRole('button', { name: 'ตรวจทานคำสั่ง' })); await confirm();
   expect(await screen.findByRole('region', { name: 'ชุดข้อมูลที่เลือก' })).toBeInTheDocument();

@@ -3,6 +3,11 @@
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom';
+import { configure } from '@testing-library/react';
+
+// findBy*/waitFor ใช้เวลารอเริ่มต้นแค่ 1 วินาที เครื่อง CI ช้ากว่าเครื่องพัฒนา หน้าที่ต้องรอ request ก่อน render
+// (เช่น GisManagement) จึงหมดเวลาแบบสุ่ม ยืดเป็น 4 วินาที ต่ำกว่า testTimeout ใน vite.config.js
+configure({ asyncUtilTimeout: 4000 });
 
 // Polyfill TextEncoder/TextDecoder ที่ jsdom ไม่มี — jspdf → fast-png → iobuffer ต้องใช้
 import { TextEncoder, TextDecoder } from 'util';

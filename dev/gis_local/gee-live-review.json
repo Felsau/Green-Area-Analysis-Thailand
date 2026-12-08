@@ -8,8 +8,15 @@
   },
   "source_files": {
     "green-area-backend/gis_worker/gee_live_contracts.py": "6d93e2a9ff90db7f7fd6e338d6c358e6441bc74d362bbe1b52329aa618eefccb",
-    "green-area-backend/gis_worker/gee_live_bridge.py": "5720c887e51893fffc03ccece6ef0da9e926d924ed70281611505cfd950aedce",
+    "green-area-backend/gis_worker/gee_live_bridge.py": "7190b5a9ea6814472e05198fa93c90962eb7ae33ba299ba1e093e8d744488b5b",
     "green-area-backend/gis_worker/gee_live_worker.py": "1d80e0e49e3cd36de4708beb28f68f8f914e6138a5ed9455c32e26da11187703",
     "dev/gis_local/gee_live_local.py": "9c9aed58901fb66a8241591bfa87ae715ba9bd0368e0fe58bdc9423f2b9cd4d7"
+  },
+  "rereview_2026_12": {
+    "date": "2026-12-05",
+    "reviewer": "team leader (owner sign-off 2026-12-05)",
+    "change": "Plan A merge of origin/main a2d9dbb (W7 option 2, method legacy-v2). gee_live_bridge.py 5720c887e51893fffc03ccece6ef0da9e926d924ed70281611505cfd950aedce -> 7190b5a9ea6814472e05198fa93c90962eb7ae33ba299ba1e093e8d744488b5b: _build_expression takes every scientific parameter from the request's reviewed Method instead of literals; legacy-v2 masks Landsat QA bits 1-4 with one bitwiseAnd(30) as gee_utils.py does after main 78f0219, and applies the < 20 % -> < 80 % scene fallback to monthly NDVI as well as annual; a legacy-v1 Method still yields the exact old graph (bitwiseAnd(16) then (8), monthly < 80 % only); the Sentinel-2 scene property name comes from method_registry.S2_SCENE_CLOUD_PROPERTY. Only the hash of gee_live_bridge.py was re-pinned.",
+    "checked": "Read the full diff of gee_live_bridge.py against the reviewed blob: no new import other than gis_worker.method_registry (pure; imports only source_integrity), no SDK initialisation, credential, filesystem, network or environment access; require_offline/build_graph/InjectedBridge/observation_output unchanged; the graph differs only in the parameters above. Method values come from method_registry.LEGACY_V2 and are compared document by document with gis.gee_live_method() in migration 053; tests compare the injected v1 and v2 graphs (test_injected_graph_follows_the_reviewed_method). The migration this record approves and every other source file it pins are byte-for-byte unchanged. The dev apply helper's reviewed() check was run offline against this record and accepts it.",
+    "executed": "Backend pytest only (green-area-backend: 2260 passed, 0 failed, 82 skipped) and the frontend vitest run; T1/T2, the rollback lifecycle, any database, Docker and Google Earth Engine were not run."
   }
 }

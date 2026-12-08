@@ -14,7 +14,7 @@ const TABS = [
   { id: 'trend',     label: 'แนวโน้ม' },
   { id: 'cooling',   label: 'ความเย็น' },
   { id: 'compare',   label: 'เปรียบเทียบ' },
-  { id: 'recommend', label: 'AI แนะนำ' },
+  { id: 'recommend', label: 'แนะนำจุดปลูก' },
 ];
 
 export default function Sidebar({ data, handlers }) {

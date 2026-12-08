@@ -1,6 +1,6 @@
 """Local W5 demo: upload -> validate -> prepare -> verify -> publish -> Dashboard for real LDD data.
 
-The A3 demo (a3_demo.py) on the current ledger (027-052): LDD validation and Prepare workers only (two approved
+The A3 demo (a3_demo.py) on the current ledger (027-054): LDD validation and Prepare workers only (two approved
 workers; the one-shot trusted verifiers fit within the existing four-worker guard). Reuses the existing demo
 auth/lifecycle; the broad activation gate stays closed. No migration, dotenv, GEE or Cloud.
 """

@@ -2,11 +2,15 @@
 
 No ee import, Initialize, ADC, endpoint, cache, filesystem or network discovery.
 The graph uses the legacy summary method, not legacy endpoint side effects.
+Every scientific parameter comes from the request's reviewed Method (approved
+definition), so legacy-v1 and legacy-v2 graphs differ only where the reviewed
+gee_utils differs: monthly NDVI scene fallback and the Landsat QA mask.
 """
 from datetime import date, datetime, timezone
 
 from gis_worker.gee_contracts import Statistics
 from gis_worker.gee_live_contracts import Content, Evidence, MAX_SCENES, Output, Request, digest, geometry_digest
+from gis_worker.method_registry import S2_SCENE_CLOUD_PROPERTY, definition_for_version
 
 
 class BridgeError(ValueError):
@@ -42,13 +46,15 @@ def _build_expression(sdk, request, geometry):
 
     if request.product == 'ndvi':
         def clean(threshold):
-            col = source(method.collections[0], 'CLOUDY_PIXEL_PERCENTAGE', threshold)
+            col = source(method.collections[0], S2_SCENE_CLOUD_PROPERTY, threshold)
             col = col.linkCollection(ee.ImageCollection(method.collections[1]), ['cs'])
-            return col.map(lambda image: image.updateMask(image.select('cs').gte(0.6))
-                           .divide(10000).copyProperties(image, ['system:id', 'system:time_start']))
+            return col.map(lambda image: image.updateMask(image.select('cs').gte(method.clear_score_gte))
+                           .divide(method.reflectance_divisor).copyProperties(image, ['system:id', 'system:time_start']))
         col = clean(method.scene_cloud_lt)
-        if not period.month:
-            col = ee.ImageCollection(ee.Algorithms.If(col.size().gt(0), col, clean(80)))
+        # Scene-count fallback, as gee_utils.s2_clean_collection decides it server side
+        # (legacy-v1: annual only; legacy-v2: annual and monthly).
+        if method.fallback_cloud_lt is not None:
+            col = ee.ImageCollection(ee.Algorithms.If(col.size().gt(0), col, clean(method.fallback_cloud_lt)))
         median = col.median()
         if not period.month:
             median = median.clip(geom)
@@ -59,14 +65,25 @@ def _build_expression(sdk, request, geometry):
             image = image.updateMask(image.gte(0))
         band = 'NDVI'
     else:
+        bits = method.qa_mask_bits
+        per_bit = definition_for_version(method.version).source_layout == 'legacy-v1'
+
         def scale(image):
             qa = image.select('QA_PIXEL')
-            mask = qa.bitwiseAnd(1 << 4).eq(0).And(qa.bitwiseAnd(1 << 3).eq(0))
+            if per_bit:
+                # legacy-v1 text: one bitwiseAnd(1 << n) per bit, highest bit first.
+                ordered = sorted(bits, reverse=True)
+                mask = qa.bitwiseAnd(1 << ordered[0]).eq(0)
+                for bit in ordered[1:]:
+                    mask = mask.And(qa.bitwiseAnd(1 << bit).eq(0))
+            else:
+                # legacy-v2 text: one bitwiseAnd over the summed bitmask.
+                mask = qa.bitwiseAnd(sum(1 << bit for bit in bits)).eq(0)
             masked = image.updateMask(mask)
-            return masked.addBands(masked.select('ST_B10').multiply(0.00341802)
-                .add(149.0).subtract(273.15).rename('LST'))
-        col = (source(method.collections[0], 'CLOUD_COVER', 40).map(scale).select('LST')
-               .merge(source(method.collections[1], 'CLOUD_COVER', 40).map(scale).select('LST')))
+            return masked.addBands(masked.select('ST_B10').multiply(method.st_multiplier)
+                .add(method.st_offset_kelvin).subtract(method.celsius_subtract).rename('LST'))
+        col = (source(method.collections[0], 'CLOUD_COVER', method.scene_cloud_lt).map(scale).select('LST')
+               .merge(source(method.collections[1], 'CLOUD_COVER', method.scene_cloud_lt).map(scale).select('LST')))
         image = col.median()
         if period.month:
             image = image.addBands(ee.Image.constant(0).rename('LST').selfMask(), overwrite=False)

@@ -21,7 +21,9 @@ CURRENT_YEAR = datetime.now().year
 SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN")
-WHO_STANDARD_M2 = 9
+# ค่าอ้างอิง m²/คน = เป้าหมาย Green Bangkok 2030 (10 m²/คน) · ค่า "WHO 9" ไม่พบในเอกสาร WHO จึงเลิกใช้
+# ชื่อตัวแปรและฟิลด์ API (*_who_reference_count) คงไว้ตามเดิมเพื่อไม่ให้สัญญา API เปลี่ยน
+WHO_STANDARD_M2 = 10
 
 # ปี WorldPop (GP/100m/pop) ที่ใช้คำนวณประชากร — coverage ใน GEE = 2000–2020
 # 2021 ไม่มีจริงสำหรับ THA → default 2020 (ปีล่าสุด) · override ผ่าน env ได้
@@ -33,7 +35,22 @@ WORLDPOP_YEAR = int(os.getenv("WORLDPOP_YEAR", "2020"))
 # _is_stale() จะถือว่า row ที่ cache_version < CURRENT_CACHE_VERSION = stale
 # v1 → v2: เปลี่ยน cloud masking จาก QA60 เป็น Cloud Score+ (gee_utils) → NDVI ทุกค่า
 #          ที่ cache ด้วย QA60 (โดยเฉพาะปี 2022–2024 ที่ QA60 ว่าง) ถือว่า stale
-CURRENT_CACHE_VERSION = 2
+# v2 → v3: สามเรื่องที่ทำให้ค่าที่ cache ไว้ไม่ตรงกับวิธีคำนวณปัจจุบัน
+#          (1) LST mask QA_PIXEL ครบ 4 bit (เพิ่ม Dilated Cloud + Cirrus) — เดิมขอบเมฆ
+#              กับเมฆบางรั่วเข้า median ทำให้ค่าต่ำกว่าจริง · วัด 4 จังหวัด ปี 2024
+#              ได้ +0.10 ถึง +0.43 °C โดยพื้นที่ที่มีข้อมูลไม่ลดลงเลย
+#          (2) เกณฑ์เมฆ Sentinel-2 รวมมาที่ gee_utils.s2_clean_collection ที่เดียว —
+#              เดิมกราฟรายเดือน/urban/tiles ใช้ < 80% ส่วนค่ารายปีใช้ < 20% ค่าที่
+#              cache ไว้จากเส้นทางเหล่านั้นจึงมาจาก composite คนละชุดกับค่ารายปี
+#          (3) urban subset อ่าน WorldCover แบบสัดส่วน (fractional) แทน mask ที่อ่าน
+#              ผ่าน pyramid MODE → ประชากรในเขตเมืองเปลี่ยน −2.8 ถึง −5.5%
+#              (กรุงเทพฯ ปี 2024: 30.64 → 32.25 m²/คน)
+CURRENT_CACHE_VERSION = 3
+
+# NDVI annual v4: dense_area_pct/km2 now count pixels with NDVI >= 0.6
+# instead of NDVI > 0.5. Keep monthly NDVI, LST and urban caches at v3:
+# their compute logic and values did not change.
+NDVI_ANNUAL_CACHE_VERSION = 4
 
 # Recommend cache version — แยกจาก CURRENT_CACHE_VERSION (NDVI/LST/urban) เพราะ
 # compute logic ของ /recommend เปลี่ยนคนละจังหวะ · bump เมื่อแก้ priority/plantable/
@@ -67,7 +84,14 @@ CURRENT_CACHE_VERSION = 2
 #          top_locations ที่ cache ด้วย v9 มีจุดที่ปลูกจริงไม่ได้ปนอยู่
 #          (2) พันธุ์ไม้แต่ละชนิดแนบ `verification` (BGCI/Kew WCVP/GBIF) → row v9
 #          ไม่มีฟิลด์นี้ การ์ดพันธุ์ไม้จะไม่มีแหล่งอ้างอิงแสดง
-RECOMMEND_CACHE_VERSION = 10
+# v10 → v11: สองเรื่องที่เปลี่ยนทั้งคะแนนและพื้นที่ที่แนะนำ
+#          (1) ndvi_deficit ใช้เกณฑ์เมฆเดียวกับค่า NDVI ที่หน้าเว็บแสดง (เดิม < 80%
+#              ขณะที่ค่าที่แสดงใช้ < 20%) → คะแนน priority ทุกพิกเซลขยับ
+#          (2) เกณฑ์ "ควรปลูกจริง" 0.5 → 0.35 (impact.PRIORITY_THRESHOLD) — 0.5 สูงกว่า
+#              เปอร์เซ็นไทล์ที่ 99 ของจังหวัดชนบททุกแห่งที่วัด (ขอนแก่นปลูกได้ 7,420 km²
+#              แต่ผ่านเกณฑ์ 9.3 km² = 0.13%) → พื้นที่/จำนวนต้น/CO₂/มูลค่า เปลี่ยนทั้งชุด
+#              (กรุงเทพฯ ปี 2024: 14.30 → 74.44 km²)
+RECOMMEND_CACHE_VERSION = 11
 MONTH_NAMES = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
                'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
 
@@ -173,21 +197,31 @@ def require_user(authorization: str | None = Header(default=None)) -> dict:
     return {"id": user.id, "email": user.email}
 
 
-def require_admin_or_user(x_admin_token: str | None = Header(default=None),
-                          authorization: str | None = Header(default=None)) -> None:
+def current_admin(x_admin_token: str | None = Header(default=None),
+                  authorization: str | None = Header(default=None)) -> dict | None:
     """อนุญาตถ้า (1) X-Admin-Token ตรง ADMIN_TOKEN (script/CI) หรือ (2) ผู้ใช้
     ล็อกอินที่มี profiles.role = 'admin' (ใช้งานผ่านหน้าเว็บด้วยบัญชีตัวเอง โดย
     ไม่ต้องพก ADMIN_TOKEN แยก) — ใช้กับ endpoint admin ที่ควรกดได้จากในแอปด้วย
+
+    คืน {"id", "email"} ของแอดมินที่ล็อกอิน · คืน None เมื่อผ่านด้วย X-Admin-Token
+    (สคริปต์/CI ไม่มีตัวตนผู้ใช้) — endpoint ที่ต้องรู้ว่า "ใครกด" เช่น กันแอดมิน
+    ลดสิทธิ์ตัวเองจนไม่มีใครเข้าจัดการระบบได้ ให้ Depends ตัวนี้แทน
     """
     if x_admin_token and ADMIN_TOKEN and secrets.compare_digest(x_admin_token, ADMIN_TOKEN):
-        return
+        return None
     if authorization:
         user = require_user(authorization)
         result = supa_call(lambda s: s.table("profiles").select("role")
                            .eq("id", user["id"]).limit(1).execute())
         if result.data and result.data[0].get("role") == "admin":
-            return
+            return user
     raise HTTPException(status_code=401, detail="Unauthorized")
+
+
+def require_admin(x_admin_token: str | None = Header(default=None),
+                  authorization: str | None = Header(default=None)) -> None:
+    """เหมือน current_admin แต่ไม่คืนตัวตน — ใช้เป็น dependency กั้น endpoint เฉย ๆ"""
+    current_admin(x_admin_token, authorization)
 
 
 @lru_cache(maxsize=1)
