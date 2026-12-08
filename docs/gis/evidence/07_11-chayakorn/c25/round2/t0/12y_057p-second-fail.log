@@ -1,0 +1,31 @@
+step 12y_057p  2026-12-08 21:36:23  branch=gis-unlock HEAD=a5ff478
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/upload_057_local.py probe --runtime-dir <rt>
+Traceback (most recent call last):
+  File "<green-area-c17>\dev\gis_local\upload_057_local.py", line 90, in <module>
+    value = local.run_057(probe=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<green-area-c17>\dev\gis_local\upload_057_local.py", line 59, in run_057
+    self.db.transport(db, body)
+  File "<green-area-c17>\dev\gis_local\t1_database.py", line 73, in transport
+    raise SafetyError("LOCAL_SQL_FAILED: " + result.stderr[-2500:])
+gis_t0_guard.SafetyError: LOCAL_SQL_FAILED: ERROR:  P0001: GIS_LDD_SCIENTIFIC_INVARIANT
+CONTEXT:  PL/pgSQL function u050_previous_validate_ldd_report(jsonb,editions,jobs) line 72 at RAISE
+SQL statement "SELECT gis.u050_previous_validate_ldd_report(CASE WHEN jsonb_typeof(p_report)='object' THEN p_report-'audit' ELSE p_report END,p_edition,p_job)"
+PL/pgSQL function u051_previous_validate_ldd_report(jsonb,editions,jobs) line 3 at PERFORM
+SQL statement "SELECT gis.u051_previous_validate_ldd_report(
+   jsonb_set(p_report,'{boundary_sha256}',to_jsonb('ac2b28255f22861ab644bf083fa40f28dd9da1294648d4b01cfc6f9cdc156a21'::text)),p_edition,p_job)"
+PL/pgSQL function u055_previous_validate_ldd_report(jsonb,editions,jobs) line 4 at PERFORM
+SQL statement "SELECT gis.u055_previous_validate_ldd_report(
+   jsonb_set(p_report,'{boundary_sha256}',to_jsonb('1b6cf62b8f43504078c51c9ca3e94f6fffe56c2ca1b3765674d5aa2d7c62e1ac'::text)),p_edition,p_job)"
+PL/pgSQL function u056_previous_validate_ldd_report(jsonb,editions,jobs) line 4 at PERFORM
+SQL statement "SELECT gis.u056_previous_validate_ldd_report(
+   jsonb_set(p_report,'{boundary_sha256}',to_jsonb('49473e7e59aeecfe4b3dff1c9b6ebc21ffe859fa76de47c46c45e1d55dae93a3'::text)),p_edition,p_job)"
+PL/pgSQL function validate_ldd_report(jsonb,editions,jobs) line 4 at PERFORM
+SQL statement "SELECT gis.validate_ldd_report(report_value,e,j)"
+PL/pgSQL function u057_previous_queue_protocol_kind(text,jsonb,text) line 139 at PERFORM
+PL/pgSQL function queue_protocol_kind(text,jsonb,text) line 4 at assignment
+SQL statement "SELECT gis.queue_protocol_kind('complete',jsonb_build_object('job_id',job->>'id','worker_id',w,'lease_token',job->>'lease_token','report',rep),'ldd')"
+PL/pgSQL function inline_code_block line 394 at PERFORM
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+
+exit=1

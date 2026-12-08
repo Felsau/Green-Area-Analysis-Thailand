@@ -1,0 +1,10 @@
+step 01a  2026-12-08 21:16:35  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/manage.py prepare --runtime-dir <rt>
+{
+  "prepared": true,
+  "GIS_ENABLED": false,
+  "local_values_generated": true,
+  "credentials_printed": false,
+  "repository_env_loaded": false
+}
+exit=0

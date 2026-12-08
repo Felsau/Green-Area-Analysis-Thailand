@@ -1,0 +1,20 @@
+........................................................................ [ 19%]
+........................................................................ [ 38%]
+........................................................................ [ 57%]
+............................F........................................... [ 77%]
+........................................................... [ 93%]
+..........................                       [100%]
+================================== FAILURES ===================================
+_ test_lifecycle_sql_leaves_the_transaction_to_the_runner_and_the_before_part_predates_054 _
+
+    def test_lifecycle_sql_leaves_the_transaction_to_the_runner_and_the_before_part_predates_054():
+        files = [m.STEPS[53]['lifecycle'], m.STEPS[54]['before'], m.STEPS[54]['lifecycle']]
+        for path in files:
+            raw = path.read_bytes()
+>           assert b'\r' not in raw
+E           assert b'\r' not in b"-- 053 rolled-back lifecycle (caller: BEGIN; settings; migration; ledger; this; ROLLBACK).\r\n-- Settings from the c...ns)<>53 THEN RAISE EXCEPTION 'T_LEDGER'; END IF;\r\n RAISE NOTICE 'LIFECYCLE_053_PASS';\r\nEND $t$;\r\nRESET ROLE;\r\n"
+
+dev\gis_local\tests\test_method_v2_local.py:122: AssertionError
+=========================== short test summary info ===========================
+FAILED dev/gis_local/tests/test_method_v2_local.py::test_lifecycle_sql_leaves_the_transaction_to_the_runner_and_the_before_part_predates_054
+1 failed, 372 passed, 37 subtests passed in 3.70s

@@ -1,0 +1,4 @@
+step 02a  2026-12-08 21:17:03  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/t1_database.py clone-empty --runtime-dir <rt>
+{"gis": false, "uid": true, "auth": true, "cluster": "green-area-gis-t0", "version": 170006, "database": "gis_t1_upgrade", "migrator": "postgres", "auth_users": 0, "create_role": true, "create_database": true, "legacy_functions": false, "application_tables": 0, "legacy_auth_trigger": false, "instance": "4e41296c6d0d4416a9ade7f56fd5256a", "container": "754fc08c31c4582141e9c1131c4417336e1113d92d1b6e35595442343f5ce87b", "stage": "empty"}
+exit=0

@@ -1,0 +1,4 @@
+step 08b  2026-12-08 21:19:10  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/ldd_prepare_local.py migrate --runtime-dir <rt> --review dev/gis_local/ldd-prepare-review.json
+{"sha256": "95709b43f9a51001987dc687f98db868ac6f702aac375696d2d51fc8aa2c421d", "databases": {"postgres": "apply", "gis_t1_upgrade": "apply"}, "forward_only": true}
+exit=0

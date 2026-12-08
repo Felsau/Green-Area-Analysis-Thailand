@@ -1,0 +1,4 @@
+step 06a  2026-12-08 21:17:57  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/t0-rebuild/run_032_033.py <green-area-c17> <rt> 32
+{"version": 32, "record": {"sha256": "ef58eb7d864c0433f4393b0f52dbb6db00a91e8d3dd397742594d1d909660b7f", "databases": ["postgres", "gis_t1_upgrade"], "reviewer": "/root/remediation_review", "forward_only": true}}
+exit=0

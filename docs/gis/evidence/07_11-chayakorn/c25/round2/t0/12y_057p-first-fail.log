@@ -1,0 +1,15 @@
+step 12y_057p  2026-12-08 21:33:56  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/upload_057_local.py probe --runtime-dir <rt>
+Traceback (most recent call last):
+  File "<green-area-c17>\dev\gis_local\upload_057_local.py", line 90, in <module>
+    value = local.run_057(probe=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<green-area-c17>\dev\gis_local\upload_057_local.py", line 59, in run_057
+    self.db.transport(db, body)
+  File "<green-area-c17>\dev\gis_local\t1_database.py", line 73, in transport
+    raise SafetyError("LOCAL_SQL_FAILED: " + result.stderr[-2500:])
+gis_t0_guard.SafetyError: LOCAL_SQL_FAILED: ERROR:  P0001: T_PRIVATE_FUNCTION_OWNER_OR_SEARCH_PATH
+CONTEXT:  PL/pgSQL function inline_code_block line 283 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+
+exit=1

@@ -1,0 +1,4 @@
+step 08a  2026-12-08 21:18:51  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/publication_local.py migrate --runtime-dir <rt> --review dev/gis_local/publication-review.json
+{"sha256": "bacd6937efb07d54fb37bef3d2be83a07c2ebff43ff97879d5220096532fcde6", "databases": {"postgres": "apply", "gis_t1_upgrade": "apply"}, "reviewer": "a1_security_review", "forward_only": true}
+exit=0

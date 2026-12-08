@@ -1,0 +1,51 @@
+step 01b  2026-12-08 21:16:38  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/manage.py start --runtime-dir <rt>
+{
+  "ready": true,
+  "GIS_ENABLED": false,
+  "app_mutations_enabled": false,
+  "services": {
+    "db": {
+      "id": "754fc08c31c4582141e9c1131c4417336e1113d92d1b6e35595442343f5ce87b",
+      "health": "healthy",
+      "image": "supabase/postgres@sha256:f371b5f3f2ac0a05703f33d6e6134515fb2498cab708fb948a0aeb7481467c00"
+    },
+    "auth": {
+      "id": "5c4b9eadc638e43d140d9cb1340793f4dc1bc2754f9b03e816ead22f21bf2191",
+      "health": "healthy",
+      "image": "supabase/gotrue@sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b"
+    },
+    "rest": {
+      "id": "0a57929cae9c59f25feaf3c2639a5c43286b16326b5a60dd132b0626ebbbef66",
+      "health": "healthy",
+      "image": "postgrest/postgrest@sha256:c7cd7e265a85b05248abf53f4473fcec7e327c282d0bd0cf60f1551996d09fcf"
+    },
+    "gateway": {
+      "id": "c11f1e220a1503680912778e1ecb6807366d36e57291c39a1a0f0c9be4cf2fcb",
+      "health": "healthy",
+      "image": "kong/kong@sha256:9a2ae6699a2ce0d60592eb176555d3594a22782c20cc6557a61ff3a7e8b559a3"
+    }
+  },
+  "postgres": {
+    "database": "postgres",
+    "version": "17.6",
+    "cluster": "green-area-gis-t0",
+    "auth_schema": true,
+    "gis_schema": false,
+    "legacy_tables": 0,
+    "auth_users": 0
+  },
+  "public_health": {
+    "/auth/v1/health": 200,
+    "/rest/v1/": 401
+  },
+  "internal_network": true,
+  "gateway_ingress_bridge": true,
+  "gateway_has_potential_egress": true,
+  "database_host_port_published": false,
+  "gateway_telemetry_disabled_verified": true,
+  "limits_verified_before_start": true,
+  "repository_migrations_run": false,
+  "manager_cloud_operations": false
+}
+exit=0

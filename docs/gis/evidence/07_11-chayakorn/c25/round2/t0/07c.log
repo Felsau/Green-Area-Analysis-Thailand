@@ -1,0 +1,4 @@
+step 07c  2026-12-08 21:18:40  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_ui/phase4_local.py migrate --runtime-dir <rt> --review dev/gis_local/t0-rebuild/review-036.json
+{"migration": 36, "local_only": true}
+exit=0

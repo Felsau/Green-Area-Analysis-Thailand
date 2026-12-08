@@ -1,0 +1,12 @@
+remove old T0 names 2026-12-08 21:15:32
+green-area-gis-t0-gateway
+green-area-gis-t0-rest
+green-area-gis-t0-auth
+green-area-gis-t0-db
+green-area-gis-t0-ingress
+green-area-gis-t0-internal
+green-area-gis-t0-data
+green-area-gis-t0-db-config
+-- after
+green-area-gis-t0-data-keep-20261208
+green-area-gis-t0-db-config-keep-20261208

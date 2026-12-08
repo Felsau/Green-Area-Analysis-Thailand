@@ -1,0 +1,9 @@
+step 13_postgres  2026-12-08 21:43:10  branch=gis-unlock HEAD=e798d76
+cmd: sh -c docker exec green-area-gis-t0-db psql -X -q -P pager=off -U postgres -d postgres -c "BEGIN READ ONLY; SET LOCAL ROLE service_role; SELECT r->>'database_name' AS db, r->>'cluster_name' AS cluster_name, r->>'mode' AS mode, r->>'activation_enabled' AS activation_enabled, jsonb_array_length(r->'migration_versions') AS n_migrations FROM public.gis_readiness() r; ROLLBACK;" && docker exec green-area-gis-t0-db psql -X -qAt -U postgres -d postgres -c "BEGIN READ ONLY; SELECT 'installed migrations (' || count(*) || '): ' || string_agg(version::text, ',' ORDER BY version) FROM gis.schema_migrations; ROLLBACK;"
+    db    |   cluster_name    |      mode       | activation_enabled | n_migrations 
+----------+-------------------+-----------------+--------------------+--------------
+ postgres | green-area-gis-t0 | local_synthetic | false              |           30
+(1 row)
+
+installed migrations (30): 27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56
+exit=0

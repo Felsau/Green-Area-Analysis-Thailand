@@ -1,0 +1,37 @@
+..FFF                                                                    [100%]
+================================== FAILURES ===================================
+_______ test_inventory_reads_the_outside_policy_from_057_not_a_constant _______
+
+    def test_inventory_reads_the_outside_policy_from_057_not_a_constant():
+        repo = Path(__file__).resolve().parents[3]
+>       sql = (repo / 'green-area-backend' / m.POLICY_SQL).read_text(encoding='utf-8')
+                                             ^^^^^^^^^^^^
+E       AttributeError: module 'test_ldd_inventory_module' has no attribute 'POLICY_SQL'
+
+dev\gis_local\tests\test_ldd_inventory.py:22: AttributeError
+______________ test_the_wrapper_mounts_057_where_the_tool_looks _______________
+
+    def test_the_wrapper_mounts_057_where_the_tool_looks():
+        wrapper = (path.parent / 'run_ldd_inventory.ps1').read_text(encoding='utf-8')
+>       assert 'dst=/app/' + m.POLICY_SQL + ',readonly' in wrapper
+                             ^^^^^^^^^^^^
+E       AttributeError: module 'test_ldd_inventory_module' has no attribute 'POLICY_SQL'
+
+dev\gis_local\tests\test_ldd_inventory.py:31: AttributeError
+______________________ test_a_missing_057_stops_the_tool ______________________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-29/test_a_missing_057_stops_the_t0')
+
+    def test_a_missing_057_stops_the_tool(tmp_path):
+        import pytest
+        with pytest.raises(SystemExit):
+>           m.outside_policy([tmp_path])
+            ^^^^^^^^^^^^^^^^
+E           AttributeError: module 'test_ldd_inventory_module' has no attribute 'outside_policy'
+
+dev\gis_local\tests\test_ldd_inventory.py:37: AttributeError
+=========================== short test summary info ===========================
+FAILED dev/gis_local/tests/test_ldd_inventory.py::test_inventory_reads_the_outside_policy_from_057_not_a_constant
+FAILED dev/gis_local/tests/test_ldd_inventory.py::test_the_wrapper_mounts_057_where_the_tool_looks
+FAILED dev/gis_local/tests/test_ldd_inventory.py::test_a_missing_057_stops_the_tool
+3 failed, 2 passed in 0.24s

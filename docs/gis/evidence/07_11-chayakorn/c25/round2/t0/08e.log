@@ -1,0 +1,4 @@
+step 08e  2026-12-08 21:20:08  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/geotiff_prepare_local.py migrate --runtime-dir <rt> --review dev/gis_local/geotiff-prepare-review.json
+{"sha256": "57dc2baee7cf205f76167aacfffd0c9f9db55c63588c2fde280e4482975bfd95", "databases": {"postgres": "apply", "gis_t1_upgrade": "apply"}}
+exit=0

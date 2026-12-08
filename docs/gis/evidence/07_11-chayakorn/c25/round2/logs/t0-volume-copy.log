@@ -1,0 +1,10 @@
+/from files=2329 dirs=28 links=0 bytes=86442302 md5=312788bff8d373f8fe499ef7a2893365 owners=d41d8cd98f00b204e9800998ecf8427e
+/to files=2329 dirs=28 links=0 bytes=86442302 md5=312788bff8d373f8fe499ef7a2893365 owners=d41d8cd98f00b204e9800998ecf8427e
+== data
+/from files=20 dirs=12 links=0 bytes=17816 md5=ad20bac43db245002ce80e8f87483208 owners=d41d8cd98f00b204e9800998ecf8427e
+/to files=20 dirs=12 links=0 bytes=17816 md5=ad20bac43db245002ce80e8f87483208 owners=d41d8cd98f00b204e9800998ecf8427e
+== db-config
+data /from owners_perms_md5=f1634ab0e56ff22e2daafad64dde7221
+data /to owners_perms_md5=f1634ab0e56ff22e2daafad64dde7221
+db-config /from owners_perms_md5=be7d67c2b4a9c61ef0d79d4a0eb8fc95
+db-config /to owners_perms_md5=be7d67c2b4a9c61ef0d79d4a0eb8fc95

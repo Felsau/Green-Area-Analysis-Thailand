@@ -1,0 +1,2846 @@
+................................................FFFFFFFFFFFFFFFFFFFF.... [ 22%]
+.FFFFF.........FF....................................................... [ 44%]
+.......................................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 66%]
+FFFFFFFFFFFFFFFsFFF..................................................... [ 88%]
+................FFFFFFF.....FFFF....                                     [100%]
+================================== FAILURES ===================================
+______ test_a_province_package_gives_the_same_result_as_its_layer_alone _______
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_a_province_package_gives_0')
+
+    def test_a_province_package_gives_the_same_result_as_its_layer_alone(tmp_path):
+        pytest.importorskip('fiona')
+        pytest.importorskip('rasterio')
+>       alone = ldd.validate(store(tmp_path, (FIXTURES / 'ldd_valid.zip').read_bytes()), storage_root=tmp_path)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:300: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+____________ test_a_layer_in_a_legacy_encoded_folder_name_is_read _____________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_a_layer_in_a_legacy_encod0')
+
+    def test_a_layer_in_a_legacy_encoded_folder_name_is_read(tmp_path):
+        """Real LDD ZIPs name folders in Thai without the UTF-8 flag; GDAL never sees those names."""
+        pytest.importorskip('fiona')
+        pytest.importorskip('rasterio')
+        placeholder = 'AAAAAA'
+        thai = '�ͺࢵ'.encode('cp874')
+        assert len(thai) == len(placeholder)
+        raw = archive(fixture_layer(prefix=placeholder + '/', layer='LU_TST_2566')
+                      + [(f'{placeholder}/BBBBBB_Pro.shp', b'not a shapefile')], compression=zipfile.ZIP_DEFLATED)
+        raw = raw.replace(placeholder.encode(), thai)
+        assert thai in raw
+>       result = ldd.validate(store(tmp_path, raw), storage_root=tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:323: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_report_audit_matches_the_rules_in_migration_050[ldd_valid.zip-accepted-3-0] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_report_audit_matches_the_0')
+fixture = 'ldd_valid.zip', outcome = 'accepted', accepted = 3, review = 0
+
+    @pytest.mark.parametrize('fixture,outcome,accepted,review', [
+        ('ldd_valid.zip', 'accepted', 3, 0), ('ldd_unknown.zip', 'review_required', None, None), ('ldd_missing_dbf.zip', 'rejected', 0, 0),
+    ])
+    def test_report_audit_matches_the_rules_in_migration_050(tmp_path, fixture, outcome, accepted, review):
+        pytest.importorskip('fiona')
+        pytest.importorskip('rasterio')
+>       result = ldd.validate(store(tmp_path, (FIXTURES / fixture).read_bytes()), storage_root=tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:333: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_report_audit_matches_the_rules_in_migration_050[ldd_unknown.zip-review_required-None-None] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_report_audit_matches_the_1')
+fixture = 'ldd_unknown.zip', outcome = 'review_required', accepted = None
+review = None
+
+    @pytest.mark.parametrize('fixture,outcome,accepted,review', [
+        ('ldd_valid.zip', 'accepted', 3, 0), ('ldd_unknown.zip', 'review_required', None, None), ('ldd_missing_dbf.zip', 'rejected', 0, 0),
+    ])
+    def test_report_audit_matches_the_rules_in_migration_050(tmp_path, fixture, outcome, accepted, review):
+        pytest.importorskip('fiona')
+        pytest.importorskip('rasterio')
+>       result = ldd.validate(store(tmp_path, (FIXTURES / fixture).read_bytes()), storage_root=tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:333: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_report_audit_matches_the_rules_in_migration_050[ldd_missing_dbf.zip-rejected-0-0] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_report_audit_matches_the_2')
+fixture = 'ldd_missing_dbf.zip', outcome = 'rejected', accepted = 0, review = 0
+
+    @pytest.mark.parametrize('fixture,outcome,accepted,review', [
+        ('ldd_valid.zip', 'accepted', 3, 0), ('ldd_unknown.zip', 'review_required', None, None), ('ldd_missing_dbf.zip', 'rejected', 0, 0),
+    ])
+    def test_report_audit_matches_the_rules_in_migration_050(tmp_path, fixture, outcome, accepted, review):
+        pytest.importorskip('fiona')
+        pytest.importorskip('rasterio')
+>       result = ldd.validate(store(tmp_path, (FIXTURES / fixture).read_bytes()), storage_root=tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:333: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_audit_is_dropped_rather_than_failing_when_the_report_would_be_too_large _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_audit_is_dropped_rather_t0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BA26F87510>
+
+    def test_audit_is_dropped_rather_than_failing_when_the_report_would_be_too_large(tmp_path, monkeypatch):
+        pytest.importorskip('fiona')
+        pytest.importorskip('rasterio')
+        monkeypatch.setattr(ldd, 'audit_summary', lambda details, total: {'padding': 'x' * 20000})
+>       result = ldd.validate(store(tmp_path, (FIXTURES / 'ldd_valid.zip').read_bytes()), storage_root=tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:360: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+____________________ test_resource_failures_carry_no_audit ____________________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_resource_failures_carry_n0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BA27041D10>
+
+    def test_resource_failures_carry_no_audit(tmp_path, monkeypatch):
+        req = request((FIXTURES / 'ldd_valid.zip').read_bytes())
+>       failure = ldd.report_failure(req, 'NATIVE_MEMORY_LIMIT')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:366: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:103: in report_failure
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+___________ test_native_hash_mismatch_and_missing_file_fail_safely ____________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_native_hash_mismatch_and_0')
+
+    def test_native_hash_mismatch_and_missing_file_fail_safely(tmp_path):
+        raw = (FIXTURES / 'ldd_valid.zip').read_bytes()
+        req = request(raw)
+>       result = ldd.validate(req, storage_root=tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+____ test_actual_zip_validation_expected_results[ldd_valid.zip-True-None] _____
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_actual_zip_validation_exp0')
+fixture = 'ldd_valid.zip', valid = True, code = None
+
+    @pytest.mark.parametrize('fixture,valid,code', [
+        ('ldd_valid.zip', True, None), ('ldd_cp874.zip', True, None),
+        ('ldd_composite_a.zip', True, None), ('ldd_unknown.zip', False, 'UNKNOWN_CODE_REVIEW_REQUIRED'),
+        ('ldd_missing_dbf.zip', False, 'MISSING_COMPONENT_DBF'),
+    ])
+    def test_actual_zip_validation_expected_results(tmp_path, fixture, valid, code):
+        pytest.importorskip('fiona')
+        pytest.importorskip('rasterio')
+        raw = (FIXTURES / fixture).read_bytes()
+        req = store(tmp_path, raw)
+>       result = ldd.validate(req, storage_root=tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:392: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+____ test_actual_zip_validation_expected_results[ldd_cp874.zip-True-None] _____
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_actual_zip_validation_exp1')
+fixture = 'ldd_cp874.zip', valid = True, code = None
+
+    @pytest.mark.parametrize('fixture,valid,code', [
+        ('ldd_valid.zip', True, None), ('ldd_cp874.zip', True, None),
+        ('ldd_composite_a.zip', True, None), ('ldd_unknown.zip', False, 'UNKNOWN_CODE_REVIEW_REQUIRED'),
+        ('ldd_missing_dbf.zip', False, 'MISSING_COMPONENT_DBF'),
+    ])
+    def test_actual_zip_validation_expected_results(tmp_path, fixture, valid, code):
+        pytest.importorskip('fiona')
+        pytest.importorskip('rasterio')
+        raw = (FIXTURES / fixture).read_bytes()
+        req = store(tmp_path, raw)
+>       result = ldd.validate(req, storage_root=tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:392: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_actual_zip_validation_expected_results[ldd_composite_a.zip-True-None] __
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_actual_zip_validation_exp2')
+fixture = 'ldd_composite_a.zip', valid = True, code = None
+
+    @pytest.mark.parametrize('fixture,valid,code', [
+        ('ldd_valid.zip', True, None), ('ldd_cp874.zip', True, None),
+        ('ldd_composite_a.zip', True, None), ('ldd_unknown.zip', False, 'UNKNOWN_CODE_REVIEW_REQUIRED'),
+        ('ldd_missing_dbf.zip', False, 'MISSING_COMPONENT_DBF'),
+    ])
+    def test_actual_zip_validation_expected_results(tmp_path, fixture, valid, code):
+        pytest.importorskip('fiona')
+        pytest.importorskip('rasterio')
+        raw = (FIXTURES / fixture).read_bytes()
+        req = store(tmp_path, raw)
+>       result = ldd.validate(req, storage_root=tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:392: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_actual_zip_validation_expected_results[ldd_unknown.zip-False-UNKNOWN_CODE_REVIEW_REQUIRED] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_actual_zip_validation_exp3')
+fixture = 'ldd_unknown.zip', valid = False
+code = 'UNKNOWN_CODE_REVIEW_REQUIRED'
+
+    @pytest.mark.parametrize('fixture,valid,code', [
+        ('ldd_valid.zip', True, None), ('ldd_cp874.zip', True, None),
+        ('ldd_composite_a.zip', True, None), ('ldd_unknown.zip', False, 'UNKNOWN_CODE_REVIEW_REQUIRED'),
+        ('ldd_missing_dbf.zip', False, 'MISSING_COMPONENT_DBF'),
+    ])
+    def test_actual_zip_validation_expected_results(tmp_path, fixture, valid, code):
+        pytest.importorskip('fiona')
+        pytest.importorskip('rasterio')
+        raw = (FIXTURES / fixture).read_bytes()
+        req = store(tmp_path, raw)
+>       result = ldd.validate(req, storage_root=tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:392: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_actual_zip_validation_expected_results[ldd_missing_dbf.zip-False-MISSING_COMPONENT_DBF] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_actual_zip_validation_exp4')
+fixture = 'ldd_missing_dbf.zip', valid = False, code = 'MISSING_COMPONENT_DBF'
+
+    @pytest.mark.parametrize('fixture,valid,code', [
+        ('ldd_valid.zip', True, None), ('ldd_cp874.zip', True, None),
+        ('ldd_composite_a.zip', True, None), ('ldd_unknown.zip', False, 'UNKNOWN_CODE_REVIEW_REQUIRED'),
+        ('ldd_missing_dbf.zip', False, 'MISSING_COMPONENT_DBF'),
+    ])
+    def test_actual_zip_validation_expected_results(tmp_path, fixture, valid, code):
+        pytest.importorskip('fiona')
+        pytest.importorskip('rasterio')
+        raw = (FIXTURES / fixture).read_bytes()
+        req = store(tmp_path, raw)
+>       result = ldd.validate(req, storage_root=tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:392: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_________________ test_actual_crs_province_encoding_mismatch __________________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_actual_crs_province_encod0')
+
+    def test_actual_crs_province_encoding_mismatch(tmp_path):
+        pytest.importorskip('fiona')
+        pytest.importorskip('rasterio')
+        raw = (FIXTURES / 'ldd_valid.zip').read_bytes()
+        req = store(tmp_path, raw)
+        wrong_crs = deepcopy(req)
+        wrong_crs['manifest']['crs'] = 'EPSG:32648'
+>       assert ldd.validate(wrong_crs, storage_root=tmp_path)['error_code'] == 'CRS_MISMATCH'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:418: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_a_cpg_naming_the_windows_thai_code_page_is_read_as_cp874_with_a_visible_warning _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_a_cpg_naming_the_windows_0')
+
+    def test_a_cpg_naming_the_windows_thai_code_page_is_read_as_cp874_with_a_visible_warning(tmp_path):
+        pytest.importorskip('fiona')
+        pytest.importorskip('rasterio')
+        req = store(tmp_path, with_member('ldd_cp874.zip', '.cpg', lambda _: b'ANSI 874'))
+>       result = ldd.validate(req, storage_root=tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:441: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+______________ test_other_cpg_names_are_still_refused[ANSI 1252] ______________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_other_cpg_names_are_still0')
+cpg = b'ANSI 1252'
+
+    @pytest.mark.parametrize('cpg', [b'ANSI 1252', b'ANSI874', b'Windows Thai'])
+    def test_other_cpg_names_are_still_refused(tmp_path, cpg):
+        req = store(tmp_path, with_member('ldd_cp874.zip', '.cpg', lambda _: cpg))
+>       assert ldd.validate(req, storage_root=tmp_path)['error_code'] == 'ENCODING_UNSUPPORTED'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:455: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_______________ test_other_cpg_names_are_still_refused[ANSI874] _______________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_other_cpg_names_are_still1')
+cpg = b'ANSI874'
+
+    @pytest.mark.parametrize('cpg', [b'ANSI 1252', b'ANSI874', b'Windows Thai'])
+    def test_other_cpg_names_are_still_refused(tmp_path, cpg):
+        req = store(tmp_path, with_member('ldd_cp874.zip', '.cpg', lambda _: cpg))
+>       assert ldd.validate(req, storage_root=tmp_path)['error_code'] == 'ENCODING_UNSUPPORTED'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:455: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+____________ test_other_cpg_names_are_still_refused[Windows Thai] _____________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_other_cpg_names_are_still2')
+cpg = b'Windows Thai'
+
+    @pytest.mark.parametrize('cpg', [b'ANSI 1252', b'ANSI874', b'Windows Thai'])
+    def test_other_cpg_names_are_still_refused(tmp_path, cpg):
+        req = store(tmp_path, with_member('ldd_cp874.zip', '.cpg', lambda _: cpg))
+>       assert ldd.validate(req, storage_root=tmp_path)['error_code'] == 'ENCODING_UNSUPPORTED'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:455: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_________ test_an_ansi_874_cpg_does_not_excuse_text_that_is_not_cp874 _________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_an_ansi_874_cpg_does_not_0')
+
+    def test_an_ansi_874_cpg_does_not_excuse_text_that_is_not_cp874(tmp_path):
+        def break_thai(dbf):
+            start = int.from_bytes(dbf[8:10], 'little')
+            at = next(i for i in range(start, len(dbf)) if dbf[i] > 0x7f)   # a Thai byte inside a text field
+            assert b'\\xfc'.decode('cp874', errors='replace') == '\ufffd'      # 0xFC is unassigned in cp874
+            return dbf[:at] + b'\xfc' + dbf[at + 1:]
+        raw = with_member('ldd_cp874.zip', '.cpg', lambda _: b'ANSI 874', dbf=break_thai)
+>       assert ldd.validate(store(tmp_path, raw), storage_root=tmp_path)['error_code'] == 'ENCODING_INVALID'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:465: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_a_prj_with_a_trailing_vertical_system_is_checked_on_its_horizontal_part _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_a_prj_with_a_trailing_ver0')
+
+    def test_a_prj_with_a_trailing_vertical_system_is_checked_on_its_horizontal_part(tmp_path):
+        pytest.importorskip('fiona')
+        pytest.importorskip('rasterio')
+        req = store(tmp_path, with_member('ldd_valid.zip', '.prj', lambda prj: prj.rstrip() + VERTCS))
+>       result = ldd.validate(req, storage_root=tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:472: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:380: in validate
+    report, details = assess(request, storage_root=storage_root)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_______________ test_ldd_native_request_no_paths_or_extra_keys ________________
+
+    def test_ldd_native_request_no_paths_or_extra_keys():
+        req = request()
+        job = {**req, 'id': ID, 'lease_token': ID}
+>       assert LddWorker(Client()).build_native_request(job) == req
+E       AssertionError: assert {'attempt_num...aaaaaaa', ...} == {'attempt_num...aaaaaaa', ...}
+E         
+E         Omitting 8 identical items, use -vv to show
+E         Right contains 1 more item:
+E         {'outside_policy': {'min_m2': 10000, 'share_max': 0.01}}
+E         Use -v to get more diff
+
+tests\test_ldd_native.py:526: AssertionError
+_____________ test_check_request_accepts_optional_set_part[None] ______________
+
+part = None
+
+    @pytest.mark.parametrize('part', [None, 'amp01', 'Pak_Chong-01.v2', 'x' * 64])
+    def test_check_request_accepts_optional_set_part(part):
+        req = request(set_part=part)
+>       assert ldd.check_request(req)['set_part'] == part
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:535: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_____________ test_check_request_accepts_optional_set_part[amp01] _____________
+
+part = 'amp01'
+
+    @pytest.mark.parametrize('part', [None, 'amp01', 'Pak_Chong-01.v2', 'x' * 64])
+    def test_check_request_accepts_optional_set_part(part):
+        req = request(set_part=part)
+>       assert ldd.check_request(req)['set_part'] == part
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:535: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+________ test_check_request_accepts_optional_set_part[Pak_Chong-01.v2] ________
+
+part = 'Pak_Chong-01.v2'
+
+    @pytest.mark.parametrize('part', [None, 'amp01', 'Pak_Chong-01.v2', 'x' * 64])
+    def test_check_request_accepts_optional_set_part(part):
+        req = request(set_part=part)
+>       assert ldd.check_request(req)['set_part'] == part
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:535: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_check_request_accepts_optional_set_part[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] _
+
+part = 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+
+    @pytest.mark.parametrize('part', [None, 'amp01', 'Pak_Chong-01.v2', 'x' * 64])
+    def test_check_request_accepts_optional_set_part(part):
+        req = request(set_part=part)
+>       assert ldd.check_request(req)['set_part'] == part
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_native.py:535: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+________________ test_ldd_worker_passes_non_null_set_part_only ________________
+
+    def test_ldd_worker_passes_non_null_set_part_only():
+        req = request()
+        worker = LddWorker(Client())
+        assert 'set_part' not in worker.build_native_request({**req, 'set_part': None, 'id': ID})
+        built = worker.build_native_request({**req, 'set_part': 'tambon-01', 'id': ID})
+        assert built['set_part'] == 'tambon-01'
+>       assert built['outside_policy'] == req['outside_policy']
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'outside_policy'
+
+tests\test_ldd_native.py:550: KeyError
+________ test_check_request_rejects_missing_or_invalid_outside_policy _________
+
+    def test_check_request_rejects_missing_or_invalid_outside_policy():
+        missing = request()
+        missing.pop('outside_policy')
+>       with pytest.raises(ldd.LddError, match='LDD_REQUEST_INVALID'):
+E       Failed: DID NOT RAISE <class 'gis_worker.ldd_provider.LddError'>
+
+tests\test_ldd_native.py:556: Failed
+________ test_set_outside_full_partial_missing_audit_and_c21_pakchong _________
+
+    def test_set_outside_full_partial_missing_audit_and_c21_pakchong():
+>       outside_policy = _policy_from_057()
+                         ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _policy_from_057():
+        import re
+        sql = _read_057()
+        match = re.search(
+            r"CREATE FUNCTION gis\.ldd_outside_policy\(\).*?SELECT jsonb_build_object\('share_max'\s*,\s*([0-9.]+)\s*,\s*'min_m2'\s*,\s*([0-9.]+)\)",
+            sql,
+            re.DOTALL,
+        )
+>       assert match is not None
+E       assert None is not None
+
+tests\test_ldd_policy.py:278: AssertionError
+______________ test_outside_policy_single_source_of_truth_in_057 ______________
+
+    def test_outside_policy_single_source_of_truth_in_057():
+        import re
+        sql = _read_057()
+        policy_fn = re.search(r'CREATE FUNCTION gis\.ldd_outside_policy\(\).*?\$f\$;', sql, re.DOTALL)
+>       assert policy_fn is not None
+E       assert None is not None
+
+tests\test_ldd_policy.py:323: AssertionError
+_______ test_python_outside_policy_has_no_constants_and_uses_sql_values _______
+
+    def test_python_outside_policy_has_no_constants_and_uses_sql_values():
+>       sql_policy = _policy_from_057()
+                     ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy.py:334: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _policy_from_057():
+        import re
+        sql = _read_057()
+        match = re.search(
+            r"CREATE FUNCTION gis\.ldd_outside_policy\(\).*?SELECT jsonb_build_object\('share_max'\s*,\s*([0-9.]+)\s*,\s*'min_m2'\s*,\s*([0-9.]+)\)",
+            sql,
+            re.DOTALL,
+        )
+>       assert match is not None
+E       assert None is not None
+
+tests\test_ldd_policy.py:278: AssertionError
+__________ test_migration_057_set_rules_and_prepare_change_detection __________
+
+    def test_migration_057_set_rules_and_prepare_change_detection():
+        import re
+        sql = _read_057()
+        worker_fn = re.search(r'CREATE FUNCTION gis\.ldd_prepare_worker\(.*?\$f\$;', sql, re.DOTALL)
+>       assert worker_fn is not None
+E       assert None is not None
+
+tests\test_ldd_policy.py:350: AssertionError
+___________ test_geometry_area_expected_results_and_policy_markers ____________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_geometry_area_expected_re0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_geometry_area_expected_results_and_policy_markers(tmp_path, bkk):
+        raw = make_zip([parcel(inside_square(bkk)), parcel(inside_square(bkk, 300), 'A', 'A101')])
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+__ test_explicit_mapping_accepts_other_letter_case_and_records_source_names ___
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_explicit_mapping_accepts_0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_explicit_mapping_accepts_other_letter_case_and_records_source_names(tmp_path, bkk):
+        schema = {'lul1_code': 'str:4', 'Lu_Code': 'str:20', 'SHAPE_AREA': 'float'}
+        geometry = mapping(inside_square(bkk))
+        raw = make_zip([(geometry, {'lul1_code': 'U', 'Lu_Code': 'U101', 'SHAPE_AREA': 10000.0})], schema=schema)
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_________ test_missing_mapping_field_is_rejected_not_guessed[schema0] _________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_missing_mapping_field_is_0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+schema = {'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20'}
+
+    @pytest.mark.parametrize('schema', [
+        {'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20'},
+        {'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'AREA_RAI': 'float'},
+    ])
+    def test_missing_mapping_field_is_rejected_not_guessed(tmp_path, bkk, schema):
+        props = {k: ('U' if k == 'LUL1_CODE' else 'U101' if k == 'LU_CODE' else 6.25) for k in schema}
+>       report, details = run(tmp_path, make_zip([(mapping(inside_square(bkk)), props)], schema=schema))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_________ test_missing_mapping_field_is_rejected_not_guessed[schema1] _________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_missing_mapping_field_is_1')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+schema = {'AREA_RAI': 'float', 'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20'}
+
+    @pytest.mark.parametrize('schema', [
+        {'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20'},
+        {'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'AREA_RAI': 'float'},
+    ])
+    def test_missing_mapping_field_is_rejected_not_guessed(tmp_path, bkk, schema):
+        props = {k: ('U' if k == 'LUL1_CODE' else 'U101' if k == 'LU_CODE' else 6.25) for k in schema}
+>       report, details = run(tmp_path, make_zip([(mapping(inside_square(bkk)), props)], schema=schema))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_2567_and_2568_layouts_each_resolve_to_one_profile[schema0-ldd-lu-text-v1-fields0] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_2567_and_2568_layouts_eac0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+schema = {'AREA_SQM': 'int', 'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'LU_ID_L1': 'float', ...}
+profile = 'ldd-lu-text-v1'
+fields = {'declared_area': 'Shape_Area', 'lu_code': 'LU_CODE', 'main_code': 'LUL1_CODE'}
+
+    @pytest.mark.parametrize('schema,profile,fields', [
+        (L2567, 'ldd-lu-text-v1', {'main_code': 'LUL1_CODE', 'lu_code': 'LU_CODE', 'declared_area': 'Shape_Area'}),
+        (L2568, 'ldd-lu-area-sqm-v1', {'main_code': 'LUL1_CODE', 'lu_code': 'LU_CODE', 'declared_area': 'AREA_SQM'}),
+        (L2568_NO_LUL1, 'ldd-lu-id-l1-area-sqm-v1', {'main_code': 'LU_ID_L1', 'lu_code': 'LU_CODE', 'declared_area': 'AREA_SQM'}),
+    ])
+    def test_2567_and_2568_layouts_each_resolve_to_one_profile(tmp_path, bkk, schema, profile, fields):
+        values = {'LUL1_CODE': 'A', 'LU_CODE': 'A101', 'LU_ID_L1': 2.0, 'Shape_Area': 10000.0, 'AREA_SQM': 10000, 'AREA_RAI': 6}
+        raw = make_zip([(mapping(inside_square(bkk)), {k: values[k] for k in schema})], schema=schema)
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_2567_and_2568_layouts_each_resolve_to_one_profile[schema1-ldd-lu-area-sqm-v1-fields1] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_2567_and_2568_layouts_eac1')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+schema = {'AREA_RAI': 'int', 'AREA_SQM': 'int', 'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', ...}
+profile = 'ldd-lu-area-sqm-v1'
+fields = {'declared_area': 'AREA_SQM', 'lu_code': 'LU_CODE', 'main_code': 'LUL1_CODE'}
+
+    @pytest.mark.parametrize('schema,profile,fields', [
+        (L2567, 'ldd-lu-text-v1', {'main_code': 'LUL1_CODE', 'lu_code': 'LU_CODE', 'declared_area': 'Shape_Area'}),
+        (L2568, 'ldd-lu-area-sqm-v1', {'main_code': 'LUL1_CODE', 'lu_code': 'LU_CODE', 'declared_area': 'AREA_SQM'}),
+        (L2568_NO_LUL1, 'ldd-lu-id-l1-area-sqm-v1', {'main_code': 'LU_ID_L1', 'lu_code': 'LU_CODE', 'declared_area': 'AREA_SQM'}),
+    ])
+    def test_2567_and_2568_layouts_each_resolve_to_one_profile(tmp_path, bkk, schema, profile, fields):
+        values = {'LUL1_CODE': 'A', 'LU_CODE': 'A101', 'LU_ID_L1': 2.0, 'Shape_Area': 10000.0, 'AREA_SQM': 10000, 'AREA_RAI': 6}
+        raw = make_zip([(mapping(inside_square(bkk)), {k: values[k] for k in schema})], schema=schema)
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_2567_and_2568_layouts_each_resolve_to_one_profile[schema2-ldd-lu-id-l1-area-sqm-v1-fields2] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_2567_and_2568_layouts_eac2')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+schema = {'AREA_RAI': 'int', 'AREA_SQM': 'int', 'LU_CODE': 'str:14', 'LU_ID_L1': 'float'}
+profile = 'ldd-lu-id-l1-area-sqm-v1'
+fields = {'declared_area': 'AREA_SQM', 'lu_code': 'LU_CODE', 'main_code': 'LU_ID_L1'}
+
+    @pytest.mark.parametrize('schema,profile,fields', [
+        (L2567, 'ldd-lu-text-v1', {'main_code': 'LUL1_CODE', 'lu_code': 'LU_CODE', 'declared_area': 'Shape_Area'}),
+        (L2568, 'ldd-lu-area-sqm-v1', {'main_code': 'LUL1_CODE', 'lu_code': 'LU_CODE', 'declared_area': 'AREA_SQM'}),
+        (L2568_NO_LUL1, 'ldd-lu-id-l1-area-sqm-v1', {'main_code': 'LU_ID_L1', 'lu_code': 'LU_CODE', 'declared_area': 'AREA_SQM'}),
+    ])
+    def test_2567_and_2568_layouts_each_resolve_to_one_profile(tmp_path, bkk, schema, profile, fields):
+        values = {'LUL1_CODE': 'A', 'LU_CODE': 'A101', 'LU_ID_L1': 2.0, 'Shape_Area': 10000.0, 'AREA_SQM': 10000, 'AREA_RAI': 6}
+        raw = make_zip([(mapping(inside_square(bkk)), {k: values[k] for k in schema})], schema=schema)
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_a_level_1_id_that_disagrees_with_the_code_is_reviewed_not_trusted[1.0-LU_CODE_MAIN_CONFLICT] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_a_level_1_id_that_disagre0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+level_1 = 1.0, reason = 'LU_CODE_MAIN_CONFLICT'
+
+    @pytest.mark.parametrize('level_1,reason', [(1.0, 'LU_CODE_MAIN_CONFLICT'), (521.0, 'MAIN_CODE_UNRECOGNISED'),
+                                                (0.0, 'MAIN_CODE_UNRECOGNISED')])
+    def test_a_level_1_id_that_disagrees_with_the_code_is_reviewed_not_trusted(tmp_path, bkk, level_1, reason):
+        props = {'LU_CODE': 'A101', 'LU_ID_L1': level_1, 'AREA_SQM': 10000, 'AREA_RAI': 6}
+>       report, details = run(tmp_path, make_zip([(mapping(inside_square(bkk)), props)], schema=L2568_NO_LUL1))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_a_level_1_id_that_disagrees_with_the_code_is_reviewed_not_trusted[521.0-MAIN_CODE_UNRECOGNISED] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_a_level_1_id_that_disagre1')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+level_1 = 521.0, reason = 'MAIN_CODE_UNRECOGNISED'
+
+    @pytest.mark.parametrize('level_1,reason', [(1.0, 'LU_CODE_MAIN_CONFLICT'), (521.0, 'MAIN_CODE_UNRECOGNISED'),
+                                                (0.0, 'MAIN_CODE_UNRECOGNISED')])
+    def test_a_level_1_id_that_disagrees_with_the_code_is_reviewed_not_trusted(tmp_path, bkk, level_1, reason):
+        props = {'LU_CODE': 'A101', 'LU_ID_L1': level_1, 'AREA_SQM': 10000, 'AREA_RAI': 6}
+>       report, details = run(tmp_path, make_zip([(mapping(inside_square(bkk)), props)], schema=L2568_NO_LUL1))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_a_level_1_id_that_disagrees_with_the_code_is_reviewed_not_trusted[0.0-MAIN_CODE_UNRECOGNISED] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_a_level_1_id_that_disagre2')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+level_1 = 0.0, reason = 'MAIN_CODE_UNRECOGNISED'
+
+    @pytest.mark.parametrize('level_1,reason', [(1.0, 'LU_CODE_MAIN_CONFLICT'), (521.0, 'MAIN_CODE_UNRECOGNISED'),
+                                                (0.0, 'MAIN_CODE_UNRECOGNISED')])
+    def test_a_level_1_id_that_disagrees_with_the_code_is_reviewed_not_trusted(tmp_path, bkk, level_1, reason):
+        props = {'LU_CODE': 'A101', 'LU_ID_L1': level_1, 'AREA_SQM': 10000, 'AREA_RAI': 6}
+>       report, details = run(tmp_path, make_zip([(mapping(inside_square(bkk)), props)], schema=L2568_NO_LUL1))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_________ test_area_sqm_is_compared_with_the_geometry_like_shape_area _________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_area_sqm_is_compared_with0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_area_sqm_is_compared_with_the_geometry_like_shape_area(tmp_path, bkk):
+        props = {'LU_CODE': 'A101', 'LU_ID_L1': 2.0, 'AREA_SQM': 11000, 'AREA_RAI': 7}
+>       report, details = run(tmp_path, make_zip([(mapping(inside_square(bkk)), props)], schema=L2568_NO_LUL1))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:200: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_declared_area_is_compared_against_geometry_area[10000.0-True-None-None] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_declared_area_is_compared0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+declared = 10000.0, valid = True, warning = None, error = None
+
+    @pytest.mark.parametrize('declared,valid,warning,error', [
+        (10000.0, True, None, None),
+        (10050.0, True, 'AREA_DECLARED_MINOR_DIFF', None),
+        (11000.0, False, None, 'AREA_DECLARED_MISMATCH_REVIEW_REQUIRED'),
+    ])
+    def test_declared_area_is_compared_against_geometry_area(tmp_path, bkk, declared, valid, warning, error):
+>       report, details = run(tmp_path, make_zip([parcel(inside_square(bkk), area=declared)]))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:210: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_declared_area_is_compared_against_geometry_area[10050.0-True-AREA_DECLARED_MINOR_DIFF-None] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_declared_area_is_compared1')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+declared = 10050.0, valid = True, warning = 'AREA_DECLARED_MINOR_DIFF'
+error = None
+
+    @pytest.mark.parametrize('declared,valid,warning,error', [
+        (10000.0, True, None, None),
+        (10050.0, True, 'AREA_DECLARED_MINOR_DIFF', None),
+        (11000.0, False, None, 'AREA_DECLARED_MISMATCH_REVIEW_REQUIRED'),
+    ])
+    def test_declared_area_is_compared_against_geometry_area(tmp_path, bkk, declared, valid, warning, error):
+>       report, details = run(tmp_path, make_zip([parcel(inside_square(bkk), area=declared)]))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:210: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_declared_area_is_compared_against_geometry_area[11000.0-False-None-AREA_DECLARED_MISMATCH_REVIEW_REQUIRED] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_declared_area_is_compared2')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+declared = 11000.0, valid = False, warning = None
+error = 'AREA_DECLARED_MISMATCH_REVIEW_REQUIRED'
+
+    @pytest.mark.parametrize('declared,valid,warning,error', [
+        (10000.0, True, None, None),
+        (10050.0, True, 'AREA_DECLARED_MINOR_DIFF', None),
+        (11000.0, False, None, 'AREA_DECLARED_MISMATCH_REVIEW_REQUIRED'),
+    ])
+    def test_declared_area_is_compared_against_geometry_area(tmp_path, bkk, declared, valid, warning, error):
+>       report, details = run(tmp_path, make_zip([parcel(inside_square(bkk), area=declared)]))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:210: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+____ test_wgs84_source_area_in_metres_declared_m2_matches_without_warning _____
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_wgs84_source_area_in_metr0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_wgs84_source_area_in_metres_declared_m2_matches_without_warning(tmp_path, bkk):
+>       report, details = run(tmp_path, wgs84_zip(bkk, 10000.0), crs='EPSG:4326')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_______ test_wgs84_declared_area_in_other_units_is_flagged_not_ignored ________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_wgs84_declared_area_in_ot0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_wgs84_declared_area_in_other_units_is_flagged_not_ignored(tmp_path, bkk):
+>       report, details = run(tmp_path, wgs84_zip(bkk, 0.0000008), crs='EPSG:4326')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:233: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+______ test_text_integer_float_numeric_codes[schema0-1-U101-U-True-None] ______
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_text_integer_float_numeri0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+schema = {'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}
+main = 1, code = 'U101', expected_main = 'U', valid = True, reason = None
+
+    @pytest.mark.parametrize('schema,main,code,expected_main,valid,reason', [
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 1, 'U101', 'U', True, None),
+        ({'LUL1_CODE': 'float', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 2.0, 'A101', 'A', True, None),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, '2', 'A101', 'A', True, None),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 'A', 'A300/A400', 'A', True, None),
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'int', 'Shape_Area': 'float'}, 2, 2101, None, False, 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'),
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 2, '2101', None, False, 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 'U', 'U101/U999', None, False, 'LU_CODE_NOT_IN_LEGEND'),
+    ])
+    def test_text_integer_float_numeric_codes(tmp_path, bkk, schema, main, code, expected_main, valid, reason):
+        geometry = mapping(inside_square(bkk))
+        raw = make_zip([(geometry, {'LUL1_CODE': main, 'LU_CODE': code, 'Shape_Area': 10000.0})], schema=schema)
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:252: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_____ test_text_integer_float_numeric_codes[schema1-2.0-A101-A-True-None] _____
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_text_integer_float_numeri1')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+schema = {'LUL1_CODE': 'float', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}
+main = 2.0, code = 'A101', expected_main = 'A', valid = True, reason = None
+
+    @pytest.mark.parametrize('schema,main,code,expected_main,valid,reason', [
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 1, 'U101', 'U', True, None),
+        ({'LUL1_CODE': 'float', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 2.0, 'A101', 'A', True, None),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, '2', 'A101', 'A', True, None),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 'A', 'A300/A400', 'A', True, None),
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'int', 'Shape_Area': 'float'}, 2, 2101, None, False, 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'),
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 2, '2101', None, False, 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 'U', 'U101/U999', None, False, 'LU_CODE_NOT_IN_LEGEND'),
+    ])
+    def test_text_integer_float_numeric_codes(tmp_path, bkk, schema, main, code, expected_main, valid, reason):
+        geometry = mapping(inside_square(bkk))
+        raw = make_zip([(geometry, {'LUL1_CODE': main, 'LU_CODE': code, 'Shape_Area': 10000.0})], schema=schema)
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:252: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+______ test_text_integer_float_numeric_codes[schema2-2-A101-A-True-None] ______
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_text_integer_float_numeri2')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+schema = {'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}
+main = '2', code = 'A101', expected_main = 'A', valid = True, reason = None
+
+    @pytest.mark.parametrize('schema,main,code,expected_main,valid,reason', [
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 1, 'U101', 'U', True, None),
+        ({'LUL1_CODE': 'float', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 2.0, 'A101', 'A', True, None),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, '2', 'A101', 'A', True, None),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 'A', 'A300/A400', 'A', True, None),
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'int', 'Shape_Area': 'float'}, 2, 2101, None, False, 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'),
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 2, '2101', None, False, 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 'U', 'U101/U999', None, False, 'LU_CODE_NOT_IN_LEGEND'),
+    ])
+    def test_text_integer_float_numeric_codes(tmp_path, bkk, schema, main, code, expected_main, valid, reason):
+        geometry = mapping(inside_square(bkk))
+        raw = make_zip([(geometry, {'LUL1_CODE': main, 'LU_CODE': code, 'Shape_Area': 10000.0})], schema=schema)
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:252: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+___ test_text_integer_float_numeric_codes[schema3-A-A300/A400-A-True-None] ____
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_text_integer_float_numeri3')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+schema = {'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}
+main = 'A', code = 'A300/A400', expected_main = 'A', valid = True, reason = None
+
+    @pytest.mark.parametrize('schema,main,code,expected_main,valid,reason', [
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 1, 'U101', 'U', True, None),
+        ({'LUL1_CODE': 'float', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 2.0, 'A101', 'A', True, None),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, '2', 'A101', 'A', True, None),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 'A', 'A300/A400', 'A', True, None),
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'int', 'Shape_Area': 'float'}, 2, 2101, None, False, 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'),
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 2, '2101', None, False, 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 'U', 'U101/U999', None, False, 'LU_CODE_NOT_IN_LEGEND'),
+    ])
+    def test_text_integer_float_numeric_codes(tmp_path, bkk, schema, main, code, expected_main, valid, reason):
+        geometry = mapping(inside_square(bkk))
+        raw = make_zip([(geometry, {'LUL1_CODE': main, 'LU_CODE': code, 'Shape_Area': 10000.0})], schema=schema)
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:252: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_text_integer_float_numeric_codes[schema4-2-2101-None-False-NUMERIC_CODE_NO_APPROVED_CROSSWALK] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_text_integer_float_numeri4')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+schema = {'LUL1_CODE': 'int', 'LU_CODE': 'int', 'Shape_Area': 'float'}, main = 2
+code = 2101, expected_main = None, valid = False
+reason = 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'
+
+    @pytest.mark.parametrize('schema,main,code,expected_main,valid,reason', [
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 1, 'U101', 'U', True, None),
+        ({'LUL1_CODE': 'float', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 2.0, 'A101', 'A', True, None),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, '2', 'A101', 'A', True, None),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 'A', 'A300/A400', 'A', True, None),
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'int', 'Shape_Area': 'float'}, 2, 2101, None, False, 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'),
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 2, '2101', None, False, 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 'U', 'U101/U999', None, False, 'LU_CODE_NOT_IN_LEGEND'),
+    ])
+    def test_text_integer_float_numeric_codes(tmp_path, bkk, schema, main, code, expected_main, valid, reason):
+        geometry = mapping(inside_square(bkk))
+        raw = make_zip([(geometry, {'LUL1_CODE': main, 'LU_CODE': code, 'Shape_Area': 10000.0})], schema=schema)
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:252: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_text_integer_float_numeric_codes[schema5-2-2101-None-False-NUMERIC_CODE_NO_APPROVED_CROSSWALK] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_text_integer_float_numeri5')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+schema = {'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}
+main = 2, code = '2101', expected_main = None, valid = False
+reason = 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'
+
+    @pytest.mark.parametrize('schema,main,code,expected_main,valid,reason', [
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 1, 'U101', 'U', True, None),
+        ({'LUL1_CODE': 'float', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 2.0, 'A101', 'A', True, None),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, '2', 'A101', 'A', True, None),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 'A', 'A300/A400', 'A', True, None),
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'int', 'Shape_Area': 'float'}, 2, 2101, None, False, 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'),
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 2, '2101', None, False, 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 'U', 'U101/U999', None, False, 'LU_CODE_NOT_IN_LEGEND'),
+    ])
+    def test_text_integer_float_numeric_codes(tmp_path, bkk, schema, main, code, expected_main, valid, reason):
+        geometry = mapping(inside_square(bkk))
+        raw = make_zip([(geometry, {'LUL1_CODE': main, 'LU_CODE': code, 'Shape_Area': 10000.0})], schema=schema)
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:252: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_text_integer_float_numeric_codes[schema6-U-U101/U999-None-False-LU_CODE_NOT_IN_LEGEND] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_text_integer_float_numeri6')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+schema = {'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}
+main = 'U', code = 'U101/U999', expected_main = None, valid = False
+reason = 'LU_CODE_NOT_IN_LEGEND'
+
+    @pytest.mark.parametrize('schema,main,code,expected_main,valid,reason', [
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 1, 'U101', 'U', True, None),
+        ({'LUL1_CODE': 'float', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 2.0, 'A101', 'A', True, None),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, '2', 'A101', 'A', True, None),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 'A', 'A300/A400', 'A', True, None),
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'int', 'Shape_Area': 'float'}, 2, 2101, None, False, 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'),
+        ({'LUL1_CODE': 'int', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 2, '2101', None, False, 'NUMERIC_CODE_NO_APPROVED_CROSSWALK'),
+        ({'LUL1_CODE': 'str:4', 'LU_CODE': 'str:20', 'Shape_Area': 'float'}, 'U', 'U101/U999', None, False, 'LU_CODE_NOT_IN_LEGEND'),
+    ])
+    def test_text_integer_float_numeric_codes(tmp_path, bkk, schema, main, code, expected_main, valid, reason):
+        geometry = mapping(inside_square(bkk))
+        raw = make_zip([(geometry, {'LUL1_CODE': main, 'LU_CODE': code, 'Shape_Area': 10000.0})], schema=schema)
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:252: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+___ test_codes_of_the_official_table_outside_the_first_legend_are_accepted ____
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_codes_of_the_official_tab0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_codes_of_the_official_table_outside_the_first_legend_are_accepted(tmp_path, bkk):
+        first = ldd._asset('ldd_codes.json', ldd.LEGEND_SHA256)['codes']
+        assert 'A205' not in first and 'A302' not in first
+        raw = make_zip([parcel(inside_square(bkk), 'A', 'A205'), parcel(inside_square(bkk, 300), 'A', 'A205/A302')])
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:270: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+__ test_a_plus_between_codes_of_one_class_is_accepted_with_a_visible_warning __
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_a_plus_between_codes_of_o0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_a_plus_between_codes_of_one_class_is_accepted_with_a_visible_warning(tmp_path, bkk):
+        raw = make_zip([parcel(inside_square(bkk), 'A', 'A101+A202'), parcel(inside_square(bkk, 300), 'A', 'A101/A202')])
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:280: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_____________ test_a_plus_joining_classes_is_reviewed_not_guessed _____________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_a_plus_joining_classes_is0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_a_plus_joining_classes_is_reviewed_not_guessed(tmp_path, bkk):
+        raw = make_zip([parcel(inside_square(bkk), 'A', 'M201+A101'), parcel(inside_square(bkk, 300))])
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:290: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_________ test_slightly_outside_is_a_warning_far_outside_is_rejected __________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_slightly_outside_is_a_war0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_slightly_outside_is_a_warning_far_outside_is_rejected(tmp_path, bkk):
+        cases = edge_cases(bkk)
+        big = inside_square(bkk, half=400)  # keeps the dataset outside-area share small
+>       report, details = run(tmp_path, make_zip([parcel(big), parcel(cases['slightly'])]))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:302: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+________________ test_small_part_beyond_tolerance_needs_review ________________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_small_part_beyond_toleran0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_small_part_beyond_tolerance_needs_review(tmp_path, bkk):
+        cases = edge_cases(bkk)
+        big = inside_square(bkk, half=400)
+>       report, details = run(tmp_path, make_zip([parcel(big), parcel(cases['reviewed'])]))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:316: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+________ test_dataset_outside_share_needs_both_share_and_absolute_area ________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_dataset_outside_share_nee0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_dataset_outside_share_needs_both_share_and_absolute_area(tmp_path, bkk):
+        sql_policy = _policy_from_057()
+        cases = edge_cases(bkk)
+        raw = make_zip([parcel(cases['slightly'])])  # only parcel, partly outside: share high, area < 1 ha
+>       report, details = run(tmp_path, raw, outside_policy=sql_policy)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:333: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+__ test_set_member_defers_dataset_outside_share_check_while_reporting_areas ___
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_set_member_defers_dataset0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_set_member_defers_dataset_outside_share_check_while_reporting_areas(tmp_path, bkk):
+        cases = edge_cases(bkk)
+        raw = make_zip([parcel(cases['slightly'])])
+        strict_policy = {'share_max': 0.01, 'min_m2': 0.0}
+        single_dir = tmp_path / 'single'; single_dir.mkdir()
+>       single_report, single_details = run(single_dir, raw, outside_policy=strict_policy)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:357: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+__ test_parcel_accepted_by_the_old_0002_degree_buffer_is_not_newly_rejected ___
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_parcel_accepted_by_the_ol0')
+ocha = {'exact': <POLYGON ((791064.225 733201.442, 791140.477 732852.123, 791212.789 732727.6...>, 'inside': <POINT (802419.1...9, 763321.04 687872.79...>, 'review': <POLYGON ((762766.624 684367.801, 762630.594 684544.962, 762574.772 684625.5...>}
+
+    def test_parcel_accepted_by_the_old_0002_degree_buffer_is_not_newly_rejected(tmp_path, ocha):
+        # Since migration 056 no province gives both validators the same outline: v2 reads the OCHA (or the
+        # producer's) outline, the frozen pre-v2 validator the GADM one. The edge case is cut against the OCHA
+        # outline; in this province that square lies outside the GADM outline but within GADM plus 0.002 degree,
+        # so the legacy validator accepts it only through the buffer.
+        cases = edge_cases(ocha)
+        big = inside_square(ocha, half=400)
+        raw = make_zip([parcel(big), parcel(cases['legacy_edge'])])
+>       report, details = run(tmp_path, raw, province=OCHA_PROVINCE)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:376: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+____ test_the_producers_outline_decides_for_a_province_a_package_supplied _____
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_the_producers_outline_dec0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_the_producers_outline_decides_for_a_province_a_package_supplied(tmp_path, bkk):
+        gadm_bkk = outline_of(PROVINCE, ('province_boundaries.json', ldd.BOUNDARY_SHA256))
+        only_official = square_in(bkk['exact'].difference(gadm_bkk['minor']))   # inside the producer's outline, > 225 m outside GADM
+        raw = make_zip([parcel(only_official)])
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:397: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_______ test_the_producers_outline_is_stricter_where_gadm_was_generous ________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_the_producers_outline_is_0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_the_producers_outline_is_stricter_where_gadm_was_generous(tmp_path, bkk):
+        gadm_bkk = outline_of(PROVINCE, ('province_boundaries.json', ldd.BOUNDARY_SHA256))
+        only_gadm = square_in(gadm_bkk['exact'].difference(bkk['minor']))        # inside GADM, > 225 m outside the producer's outline
+        raw = make_zip([parcel(only_gadm)])
+>       report, details = run(tmp_path, raw)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:413: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_________ test_a_province_without_a_package_outline_is_labelled_ocha __________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_a_province_without_a_pack0')
+ocha = {'exact': <POLYGON ((791064.225 733201.442, 791140.477 732852.123, 791212.789 732727.6...>, 'inside': <POINT (802419.1...9, 763321.04 687872.79...>, 'review': <POLYGON ((762766.624 684367.801, 762630.594 684544.962, 762574.772 684625.5...>}
+
+    def test_a_province_without_a_package_outline_is_labelled_ocha(tmp_path, ocha):
+>       report, details = run(tmp_path, make_zip([parcel(inside_square(ocha))]), province=OCHA_PROVINCE)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:419: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+___________ test_an_asset_feature_with_an_unknown_source_is_refused ___________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_an_asset_feature_with_an_0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BA2B980990>
+
+    def test_an_asset_feature_with_an_unknown_source_is_refused(tmp_path, bkk, monkeypatch):
+        real = ldd._asset
+    
+        def tampered(name, expected):
+            data = real(name, expected)
+            if name == ldd.BOUNDARY_LDD_ASSET:
+                for feature in data['features']:
+                    if feature['properties']['name'] == PROVINCE:
+                        feature['properties']['source'] = 'somewhere-else'
+            return data
+    
+        monkeypatch.setattr(ldd, '_asset', tampered)
+>       report, _ = run(tmp_path, make_zip([parcel(inside_square(bkk))]))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:438: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+________ test_repairable_geometry_is_repaired_logged_and_original_kept ________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_repairable_geometry_is_re0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_repairable_geometry_is_repaired_logged_and_original_kept(tmp_path, bkk):
+        assert not shape(spike(bkk)).is_valid
+        raw = make_zip([parcel(spike(bkk), area=10000.0), parcel(inside_square(bkk, 400))])
+>       report, details = run(tmp_path, raw, collect=True)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:461: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+____________ test_unrepairable_or_area_changing_repair_is_rejected ____________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_unrepairable_or_area_chan0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_unrepairable_or_area_changing_repair_is_rejected(tmp_path, bkk):
+>       report, details = run(tmp_path, make_zip([parcel(bowtie(bkk), area=10000.0)]))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:472: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_____________ test_repair_that_changes_geometry_type_is_rejected ______________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_repair_that_changes_geome0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BA279834D0>
+
+    def test_repair_that_changes_geometry_type_is_rejected(tmp_path, bkk, monkeypatch):
+        from shapely.geometry import LineString
+        monkeypatch.setattr(ldd, '_repair', lambda g: LineString([(0, 0), (1, 1)]))
+>       report, _ = run(tmp_path, make_zip([parcel(spike(bkk), area=10000.0)]))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:480: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+________________ test_null_geometry_is_fatal_and_never_dropped ________________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_null_geometry_is_fatal_an0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_null_geometry_is_fatal_and_never_dropped(tmp_path, bkk):
+>       report, _ = run(tmp_path, make_zip([(None, {'LUL1_CODE': 'U', 'LU_CODE': 'U101', 'Shape_Area': 1.0}),
+                                           parcel(inside_square(bkk))]))
+
+tests\test_ldd_policy_native.py:485: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_____________________ test_too_many_repairs_needs_review ______________________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_too_many_repairs_needs_re0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_too_many_repairs_needs_review(tmp_path, bkk):
+        p = bkk['inside']
+        features = []
+        for i in range(policy.REPAIR_COUNT_MIN_ALLOWED + 1):
+            g = spike({'inside': type(p)(p.x + 200 * (i % 6), p.y + 200 * (i // 6))})
+            assert bkk['exact'].covers(shape(g).buffer(0))
+            features.append(parcel(g, area=10000.0))
+>       report, details = run(tmp_path, make_zip(features))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:498: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+________ test_v1_preparation_refuses_datasets_that_need_the_new_policy ________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_v1_preparation_refuses_da0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_v1_preparation_refuses_datasets_that_need_the_new_policy(tmp_path, bkk):
+        raw = make_zip([parcel(spike(bkk), area=10000.0), parcel(inside_square(bkk, 400))])
+        source, staging = stage(tmp_path, raw)
+        with pytest.raises(ldd.LddError, match='PREPARE_METHOD_V2_REQUIRED'):
+>           prep.prepare(prepare_request(raw, prep.METHOD), source_root=source, staging_root=staging)
+
+tests\test_ldd_policy_native.py:521: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:218: in prepare
+    check_request(request)
+gis_worker\ldd_prepare_provider.py:48: in check_request
+    ldd.check_request(value['validation'])
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_v1_preparation_refuses_da0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_v1_preparation_refuses_datasets_that_need_the_new_policy(tmp_path, bkk):
+        raw = make_zip([parcel(spike(bkk), area=10000.0), parcel(inside_square(bkk, 400))])
+        source, staging = stage(tmp_path, raw)
+>       with pytest.raises(ldd.LddError, match='PREPARE_METHOD_V2_REQUIRED'):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'PREPARE_METHOD_V2_REQUIRED'
+E         Actual message: 'LDD_REQUEST_INVALID'
+
+tests\test_ldd_policy_native.py:520: AssertionError
+__ test_v2_preparation_uses_the_same_derived_geometry_and_area_as_validation __
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_v2_preparation_uses_the_s0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_v2_preparation_uses_the_same_derived_geometry_and_area_as_validation(tmp_path, bkk):
+        raw = make_zip([parcel(spike(bkk), area=10000.0), parcel(inside_square(bkk, 400), 'A', 'A101', area=10050.0)])
+        source, staging = stage(tmp_path, raw)
+        packet = prepare_request(raw, prep.METHOD_V2)
+>       report, _ = ldd.assess(packet['validation'], storage_root=source)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:528: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_v2_display_coordinates_are_rounded_and_areas_still_come_from_validation _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_v2_display_coordinates_ar0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+
+    def test_v2_display_coordinates_are_rounded_and_areas_still_come_from_validation(tmp_path, bkk):
+        raw = make_zip([parcel(inside_square(bkk)), parcel(inside_square(bkk, 400), 'A', 'A101')])
+        source, staging = stage(tmp_path, raw)
+        packet = prepare_request(raw, prep.METHOD_V2)
+>       outputs = prep.build(packet, source_root=source)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:562: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:77: in build
+    check_request(request)
+gis_worker\ldd_prepare_provider.py:48: in check_request
+    ldd.check_request(value['validation'])
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+________ test_a_parcel_that_rounding_would_break_keeps_full_precision _________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_a_parcel_that_rounding_wo0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BA2AFE6390>
+
+    def test_a_parcel_that_rounding_would_break_keeps_full_precision(tmp_path, bkk, monkeypatch):
+        # 0 decimals collapse a 100 m square to a point: both parcels must keep their full coordinates.
+        monkeypatch.setattr(prep, 'DISPLAY_DECIMALS', 0)
+        raw = make_zip([parcel(inside_square(bkk)), parcel(inside_square(bkk, 400), 'A', 'A101')])
+        source, staging = stage(tmp_path, raw)
+        packet = prepare_request(raw, prep.METHOD_V2)
+>       candidate = prep.prepare(packet, source_root=source, staging_root=staging)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:579: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:218: in prepare
+    check_request(request)
+gis_worker\ldd_prepare_provider.py:48: in check_request
+    ldd.check_request(value['validation'])
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_____ test_v1_rebuild_keeps_the_frozen_legacy_rules_for_existing_editions _____
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_v1_rebuild_keeps_the_froz0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+ocha = {'exact': <POLYGON ((791064.225 733201.442, 791140.477 732852.123, 791212.789 732727.6...>, 'inside': <POINT (802419.1...9, 763321.04 687872.79...>, 'review': <POLYGON ((762766.624 684367.801, 762630.594 684544.962, 762574.772 684625.5...>}
+
+    def test_v1_rebuild_keeps_the_frozen_legacy_rules_for_existing_editions(tmp_path, bkk, ocha):
+        # EPSG:4326 with Shape_Area in m2 and a parcel 214 m outside were v1-preparable before. The legacy
+        # rules read the GADM outline; since migration 056 no province keeps it in v2, so the edge case is cut
+        # against the OCHA outline of a province where that square lies outside GADM but within GADM plus 0.002 degree.
+        cases = edge_cases(ocha)
+        for name, raw, crs, province in (
+                ('wgs', wgs84_zip(bkk, 10000.0), 'EPSG:4326', PROVINCE),
+                ('edge', make_zip([parcel(inside_square(ocha, half=400)), parcel(cases['legacy_edge'])]), 'EPSG:32647', OCHA_PROVINCE)):
+            folder = tmp_path / name; folder.mkdir()
+            source, staging = stage(folder, raw)
+            packet = prepare_request(raw, prep.METHOD)
+            packet['validation']['manifest']['crs'] = crs
+            packet['validation']['province'] = province
+>           candidate = prep.prepare(packet, source_root=source, staging_root=staging)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:635: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:218: in prepare
+    check_request(request)
+gis_worker\ldd_prepare_provider.py:48: in check_request
+    ldd.check_request(value['validation'])
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_______________ test_repair_never_falls_back_to_another_method ________________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_repair_never_falls_back_t0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BA2BB44F10>
+
+    def test_repair_never_falls_back_to_another_method(tmp_path, bkk, monkeypatch):
+        import shapely
+        def old_make_valid(geometry, **kwargs):
+            if kwargs:
+                raise TypeError('method= unsupported')
+            return geometry
+        monkeypatch.setattr(shapely, 'make_valid', old_make_valid)
+>       report, _ = run(tmp_path, make_zip([parcel(spike(bkk), area=10000.0)]))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:647: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+____________ test_internal_errors_are_not_reported_as_file_defects ____________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_internal_errors_are_not_r0')
+bkk = {'exact': <POLYGON ((673735.008 1541959.18, 673595.109 1543167.572, 673588.194 1543227...>, 'inside': <POINT (664756.7...6, 643616.296 1521884....>, 'review': <POLYGON ((642760.951 1525833.294, 642750.557 1525846.789, 642740.431 152585...>}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BA2BD17250>
+
+    def test_internal_errors_are_not_reported_as_file_defects(tmp_path, bkk, monkeypatch):
+        def broken(*_args, **_kwargs):
+            raise RuntimeError('bug')
+        monkeypatch.setattr(policy, 'classify', broken)
+>       report, details = run(tmp_path, make_zip([parcel(inside_square(bkk))]))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_policy_native.py:655: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_ldd_policy_native.py:65: in run
+    return ldd.assess(req, storage_root=tmp_path, collect=collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gis_worker\ldd_provider.py:396: in assess
+    check_request(request)
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_____________ test_actual_geometry_and_summary_known_source_area ______________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_actual_geometry_and_summa0')
+
+    def test_actual_geometry_and_summary_known_source_area(tmp_path):
+        packet,source,stage=setup(tmp_path)
+        before=hashlib.sha256(next(source.iterdir()).read_bytes()).hexdigest()
+>       candidate=prep.prepare(packet,source_root=source,staging_root=stage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_prepare_native.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:218: in prepare
+    check_request(request)
+gis_worker\ldd_prepare_provider.py:48: in check_request
+    ldd.check_request(value['validation'])
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_artifact_lineage_is_checked_against_bytes[dataset_id-22222222-2222-4222-8222-222222222222] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_artifact_lineage_is_check0')
+field = 'dataset_id', value = '22222222-2222-4222-8222-222222222222'
+
+    @pytest.mark.parametrize('field,value',[('dataset_id','22222222-2222-4222-8222-222222222222'),
+     ('edition_id','22222222-2222-4222-8222-222222222222'),('validation_result_id','22222222-2222-4222-8222-222222222222')])
+    def test_artifact_lineage_is_checked_against_bytes(tmp_path,field,value):
+>       packet,source,stage=setup(tmp_path);prep.prepare(packet,source_root=source,staging_root=stage)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_prepare_native.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:218: in prepare
+    check_request(request)
+gis_worker\ldd_prepare_provider.py:48: in check_request
+    ldd.check_request(value['validation'])
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_artifact_lineage_is_checked_against_bytes[edition_id-22222222-2222-4222-8222-222222222222] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_artifact_lineage_is_check1')
+field = 'edition_id', value = '22222222-2222-4222-8222-222222222222'
+
+    @pytest.mark.parametrize('field,value',[('dataset_id','22222222-2222-4222-8222-222222222222'),
+     ('edition_id','22222222-2222-4222-8222-222222222222'),('validation_result_id','22222222-2222-4222-8222-222222222222')])
+    def test_artifact_lineage_is_checked_against_bytes(tmp_path,field,value):
+>       packet,source,stage=setup(tmp_path);prep.prepare(packet,source_root=source,staging_root=stage)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_prepare_native.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:218: in prepare
+    check_request(request)
+gis_worker\ldd_prepare_provider.py:48: in check_request
+    ldd.check_request(value['validation'])
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_artifact_lineage_is_checked_against_bytes[validation_result_id-22222222-2222-4222-8222-222222222222] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_artifact_lineage_is_check2')
+field = 'validation_result_id', value = '22222222-2222-4222-8222-222222222222'
+
+    @pytest.mark.parametrize('field,value',[('dataset_id','22222222-2222-4222-8222-222222222222'),
+     ('edition_id','22222222-2222-4222-8222-222222222222'),('validation_result_id','22222222-2222-4222-8222-222222222222')])
+    def test_artifact_lineage_is_checked_against_bytes(tmp_path,field,value):
+>       packet,source,stage=setup(tmp_path);prep.prepare(packet,source_root=source,staging_root=stage)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_prepare_native.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:218: in prepare
+    check_request(request)
+gis_worker\ldd_prepare_provider.py:48: in check_request
+    ldd.check_request(value['validation'])
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_______ test_year_revision_hash_mismatch_cannot_verify[data_year-2025] ________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_year_revision_hash_mismat0')
+field = 'data_year', value = 2025
+
+    @pytest.mark.parametrize('field,value',[('data_year',2025),('input_revision',2),('input_hash','b'*64)])
+    def test_year_revision_hash_mismatch_cannot_verify(tmp_path,field,value):
+>       packet,source,stage=setup(tmp_path);prep.prepare(packet,source_root=source,staging_root=stage)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_prepare_native.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:218: in prepare
+    check_request(request)
+gis_worker\ldd_prepare_provider.py:48: in check_request
+    ldd.check_request(value['validation'])
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+______ test_year_revision_hash_mismatch_cannot_verify[input_revision-2] _______
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_year_revision_hash_mismat1')
+field = 'input_revision', value = 2
+
+    @pytest.mark.parametrize('field,value',[('data_year',2025),('input_revision',2),('input_hash','b'*64)])
+    def test_year_revision_hash_mismatch_cannot_verify(tmp_path,field,value):
+>       packet,source,stage=setup(tmp_path);prep.prepare(packet,source_root=source,staging_root=stage)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_prepare_native.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:218: in prepare
+    check_request(request)
+gis_worker\ldd_prepare_provider.py:48: in check_request
+    ldd.check_request(value['validation'])
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_ test_year_revision_hash_mismatch_cannot_verify[input_hash-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb] _
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_year_revision_hash_mismat2')
+field = 'input_hash'
+value = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+
+    @pytest.mark.parametrize('field,value',[('data_year',2025),('input_revision',2),('input_hash','b'*64)])
+    def test_year_revision_hash_mismatch_cannot_verify(tmp_path,field,value):
+>       packet,source,stage=setup(tmp_path);prep.prepare(packet,source_root=source,staging_root=stage)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_prepare_native.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:218: in prepare
+    check_request(request)
+gis_worker\ldd_prepare_provider.py:48: in check_request
+    ldd.check_request(value['validation'])
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_________ test_missing_or_corrupt_output_cannot_verify[ldd_geometry] __________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_missing_or_corrupt_output0')
+kind = 'ldd_geometry'
+
+    @pytest.mark.parametrize('kind',['ldd_geometry','ldd_summary'])
+    def test_missing_or_corrupt_output_cannot_verify(tmp_path,kind):
+>       packet,source,stage=setup(tmp_path);prep.prepare(packet,source_root=source,staging_root=stage)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_prepare_native.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:218: in prepare
+    check_request(request)
+gis_worker\ldd_prepare_provider.py:48: in check_request
+    ldd.check_request(value['validation'])
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+__________ test_missing_or_corrupt_output_cannot_verify[ldd_summary] __________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_missing_or_corrupt_output1')
+kind = 'ldd_summary'
+
+    @pytest.mark.parametrize('kind',['ldd_geometry','ldd_summary'])
+    def test_missing_or_corrupt_output_cannot_verify(tmp_path,kind):
+>       packet,source,stage=setup(tmp_path);prep.prepare(packet,source_root=source,staging_root=stage)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_prepare_native.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:218: in prepare
+    check_request(request)
+gis_worker\ldd_prepare_provider.py:48: in check_request
+    ldd.check_request(value['validation'])
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+__________ test_encoding_and_composite_codes_not_lost[ldd_cp874.zip] __________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_encoding_and_composite_co0')
+filename = 'ldd_cp874.zip'
+
+    @pytest.mark.parametrize('filename',['ldd_cp874.zip','ldd_composite_a.zip'])
+    def test_encoding_and_composite_codes_not_lost(tmp_path,filename):
+        packet,source,stage=setup(tmp_path,(ROOT/filename).read_bytes())
+>       candidate=prep.prepare(packet,source_root=source,staging_root=stage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_prepare_native.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:218: in prepare
+    check_request(request)
+gis_worker\ldd_prepare_provider.py:48: in check_request
+    ldd.check_request(value['validation'])
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+_______ test_encoding_and_composite_codes_not_lost[ldd_composite_a.zip] _______
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-28/test_encoding_and_composite_co1')
+filename = 'ldd_composite_a.zip'
+
+    @pytest.mark.parametrize('filename',['ldd_cp874.zip','ldd_composite_a.zip'])
+    def test_encoding_and_composite_codes_not_lost(tmp_path,filename):
+        packet,source,stage=setup(tmp_path,(ROOT/filename).read_bytes())
+>       candidate=prep.prepare(packet,source_root=source,staging_root=stage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ldd_prepare_native.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gis_worker\ldd_prepare_provider.py:218: in prepare
+    check_request(request)
+gis_worker\ldd_prepare_provider.py:48: in check_request
+    ldd.check_request(value['validation'])
+gis_worker\ldd_provider.py:74: in check_request
+    require(isinstance(value, dict) and set(value) in (base_keys, base_keys | {'set_part'}), 'LDD_REQUEST_INVALID')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, code = 'LDD_REQUEST_INVALID'
+
+    def require(condition, code):
+        if not condition:
+>           raise LddError(code)
+E           gis_worker.ldd_provider.LddError: LDD_REQUEST_INVALID
+
+gis_worker\ldd_provider.py:67: LddError
+=========================== short test summary info ===========================
+FAILED tests/test_ldd_native.py::test_a_province_package_gives_the_same_result_as_its_layer_alone
+FAILED tests/test_ldd_native.py::test_a_layer_in_a_legacy_encoded_folder_name_is_read
+FAILED tests/test_ldd_native.py::test_report_audit_matches_the_rules_in_migration_050[ldd_valid.zip-accepted-3-0]
+FAILED tests/test_ldd_native.py::test_report_audit_matches_the_rules_in_migration_050[ldd_unknown.zip-review_required-None-None]
+FAILED tests/test_ldd_native.py::test_report_audit_matches_the_rules_in_migration_050[ldd_missing_dbf.zip-rejected-0-0]
+FAILED tests/test_ldd_native.py::test_audit_is_dropped_rather_than_failing_when_the_report_would_be_too_large
+FAILED tests/test_ldd_native.py::test_resource_failures_carry_no_audit - gis_...
+FAILED tests/test_ldd_native.py::test_native_hash_mismatch_and_missing_file_fail_safely
+FAILED tests/test_ldd_native.py::test_actual_zip_validation_expected_results[ldd_valid.zip-True-None]
+FAILED tests/test_ldd_native.py::test_actual_zip_validation_expected_results[ldd_cp874.zip-True-None]
+FAILED tests/test_ldd_native.py::test_actual_zip_validation_expected_results[ldd_composite_a.zip-True-None]
+FAILED tests/test_ldd_native.py::test_actual_zip_validation_expected_results[ldd_unknown.zip-False-UNKNOWN_CODE_REVIEW_REQUIRED]
+FAILED tests/test_ldd_native.py::test_actual_zip_validation_expected_results[ldd_missing_dbf.zip-False-MISSING_COMPONENT_DBF]
+FAILED tests/test_ldd_native.py::test_actual_crs_province_encoding_mismatch
+FAILED tests/test_ldd_native.py::test_a_cpg_naming_the_windows_thai_code_page_is_read_as_cp874_with_a_visible_warning
+FAILED tests/test_ldd_native.py::test_other_cpg_names_are_still_refused[ANSI 1252]
+FAILED tests/test_ldd_native.py::test_other_cpg_names_are_still_refused[ANSI874]
+FAILED tests/test_ldd_native.py::test_other_cpg_names_are_still_refused[Windows Thai]
+FAILED tests/test_ldd_native.py::test_an_ansi_874_cpg_does_not_excuse_text_that_is_not_cp874
+FAILED tests/test_ldd_native.py::test_a_prj_with_a_trailing_vertical_system_is_checked_on_its_horizontal_part
+FAILED tests/test_ldd_native.py::test_ldd_native_request_no_paths_or_extra_keys
+FAILED tests/test_ldd_native.py::test_check_request_accepts_optional_set_part[None]
+FAILED tests/test_ldd_native.py::test_check_request_accepts_optional_set_part[amp01]
+FAILED tests/test_ldd_native.py::test_check_request_accepts_optional_set_part[Pak_Chong-01.v2]
+FAILED tests/test_ldd_native.py::test_check_request_accepts_optional_set_part[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]
+FAILED tests/test_ldd_native.py::test_ldd_worker_passes_non_null_set_part_only
+FAILED tests/test_ldd_native.py::test_check_request_rejects_missing_or_invalid_outside_policy
+FAILED tests/test_ldd_policy.py::test_set_outside_full_partial_missing_audit_and_c21_pakchong
+FAILED tests/test_ldd_policy.py::test_outside_policy_single_source_of_truth_in_057
+FAILED tests/test_ldd_policy.py::test_python_outside_policy_has_no_constants_and_uses_sql_values
+FAILED tests/test_ldd_policy.py::test_migration_057_set_rules_and_prepare_change_detection
+FAILED tests/test_ldd_policy_native.py::test_geometry_area_expected_results_and_policy_markers
+FAILED tests/test_ldd_policy_native.py::test_explicit_mapping_accepts_other_letter_case_and_records_source_names
+FAILED tests/test_ldd_policy_native.py::test_missing_mapping_field_is_rejected_not_guessed[schema0]
+FAILED tests/test_ldd_policy_native.py::test_missing_mapping_field_is_rejected_not_guessed[schema1]
+FAILED tests/test_ldd_policy_native.py::test_2567_and_2568_layouts_each_resolve_to_one_profile[schema0-ldd-lu-text-v1-fields0]
+FAILED tests/test_ldd_policy_native.py::test_2567_and_2568_layouts_each_resolve_to_one_profile[schema1-ldd-lu-area-sqm-v1-fields1]
+FAILED tests/test_ldd_policy_native.py::test_2567_and_2568_layouts_each_resolve_to_one_profile[schema2-ldd-lu-id-l1-area-sqm-v1-fields2]
+FAILED tests/test_ldd_policy_native.py::test_a_level_1_id_that_disagrees_with_the_code_is_reviewed_not_trusted[1.0-LU_CODE_MAIN_CONFLICT]
+FAILED tests/test_ldd_policy_native.py::test_a_level_1_id_that_disagrees_with_the_code_is_reviewed_not_trusted[521.0-MAIN_CODE_UNRECOGNISED]
+FAILED tests/test_ldd_policy_native.py::test_a_level_1_id_that_disagrees_with_the_code_is_reviewed_not_trusted[0.0-MAIN_CODE_UNRECOGNISED]
+FAILED tests/test_ldd_policy_native.py::test_area_sqm_is_compared_with_the_geometry_like_shape_area
+FAILED tests/test_ldd_policy_native.py::test_declared_area_is_compared_against_geometry_area[10000.0-True-None-None]
+FAILED tests/test_ldd_policy_native.py::test_declared_area_is_compared_against_geometry_area[10050.0-True-AREA_DECLARED_MINOR_DIFF-None]
+FAILED tests/test_ldd_policy_native.py::test_declared_area_is_compared_against_geometry_area[11000.0-False-None-AREA_DECLARED_MISMATCH_REVIEW_REQUIRED]
+FAILED tests/test_ldd_policy_native.py::test_wgs84_source_area_in_metres_declared_m2_matches_without_warning
+FAILED tests/test_ldd_policy_native.py::test_wgs84_declared_area_in_other_units_is_flagged_not_ignored
+FAILED tests/test_ldd_policy_native.py::test_text_integer_float_numeric_codes[schema0-1-U101-U-True-None]
+FAILED tests/test_ldd_policy_native.py::test_text_integer_float_numeric_codes[schema1-2.0-A101-A-True-None]
+FAILED tests/test_ldd_policy_native.py::test_text_integer_float_numeric_codes[schema2-2-A101-A-True-None]
+FAILED tests/test_ldd_policy_native.py::test_text_integer_float_numeric_codes[schema3-A-A300/A400-A-True-None]
+FAILED tests/test_ldd_policy_native.py::test_text_integer_float_numeric_codes[schema4-2-2101-None-False-NUMERIC_CODE_NO_APPROVED_CROSSWALK]
+FAILED tests/test_ldd_policy_native.py::test_text_integer_float_numeric_codes[schema5-2-2101-None-False-NUMERIC_CODE_NO_APPROVED_CROSSWALK]
+FAILED tests/test_ldd_policy_native.py::test_text_integer_float_numeric_codes[schema6-U-U101/U999-None-False-LU_CODE_NOT_IN_LEGEND]
+FAILED tests/test_ldd_policy_native.py::test_codes_of_the_official_table_outside_the_first_legend_are_accepted
+FAILED tests/test_ldd_policy_native.py::test_a_plus_between_codes_of_one_class_is_accepted_with_a_visible_warning
+FAILED tests/test_ldd_policy_native.py::test_a_plus_joining_classes_is_reviewed_not_guessed
+FAILED tests/test_ldd_policy_native.py::test_slightly_outside_is_a_warning_far_outside_is_rejected
+FAILED tests/test_ldd_policy_native.py::test_small_part_beyond_tolerance_needs_review
+FAILED tests/test_ldd_policy_native.py::test_dataset_outside_share_needs_both_share_and_absolute_area
+FAILED tests/test_ldd_policy_native.py::test_set_member_defers_dataset_outside_share_check_while_reporting_areas
+FAILED tests/test_ldd_policy_native.py::test_parcel_accepted_by_the_old_0002_degree_buffer_is_not_newly_rejected
+FAILED tests/test_ldd_policy_native.py::test_the_producers_outline_decides_for_a_province_a_package_supplied
+FAILED tests/test_ldd_policy_native.py::test_the_producers_outline_is_stricter_where_gadm_was_generous
+FAILED tests/test_ldd_policy_native.py::test_a_province_without_a_package_outline_is_labelled_ocha
+FAILED tests/test_ldd_policy_native.py::test_an_asset_feature_with_an_unknown_source_is_refused
+FAILED tests/test_ldd_policy_native.py::test_repairable_geometry_is_repaired_logged_and_original_kept
+FAILED tests/test_ldd_policy_native.py::test_unrepairable_or_area_changing_repair_is_rejected
+FAILED tests/test_ldd_policy_native.py::test_repair_that_changes_geometry_type_is_rejected
+FAILED tests/test_ldd_policy_native.py::test_null_geometry_is_fatal_and_never_dropped
+FAILED tests/test_ldd_policy_native.py::test_too_many_repairs_needs_review - ...
+FAILED tests/test_ldd_policy_native.py::test_v1_preparation_refuses_datasets_that_need_the_new_policy
+FAILED tests/test_ldd_policy_native.py::test_v2_preparation_uses_the_same_derived_geometry_and_area_as_validation
+FAILED tests/test_ldd_policy_native.py::test_v2_display_coordinates_are_rounded_and_areas_still_come_from_validation
+FAILED tests/test_ldd_policy_native.py::test_a_parcel_that_rounding_would_break_keeps_full_precision
+FAILED tests/test_ldd_policy_native.py::test_v1_rebuild_keeps_the_frozen_legacy_rules_for_existing_editions
+FAILED tests/test_ldd_policy_native.py::test_repair_never_falls_back_to_another_method
+FAILED tests/test_ldd_policy_native.py::test_internal_errors_are_not_reported_as_file_defects
+FAILED tests/test_ldd_prepare_native.py::test_actual_geometry_and_summary_known_source_area
+FAILED tests/test_ldd_prepare_native.py::test_artifact_lineage_is_checked_against_bytes[dataset_id-22222222-2222-4222-8222-222222222222]
+FAILED tests/test_ldd_prepare_native.py::test_artifact_lineage_is_checked_against_bytes[edition_id-22222222-2222-4222-8222-222222222222]
+FAILED tests/test_ldd_prepare_native.py::test_artifact_lineage_is_checked_against_bytes[validation_result_id-22222222-2222-4222-8222-222222222222]
+FAILED tests/test_ldd_prepare_native.py::test_year_revision_hash_mismatch_cannot_verify[data_year-2025]
+FAILED tests/test_ldd_prepare_native.py::test_year_revision_hash_mismatch_cannot_verify[input_revision-2]
+FAILED tests/test_ldd_prepare_native.py::test_year_revision_hash_mismatch_cannot_verify[input_hash-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb]
+FAILED tests/test_ldd_prepare_native.py::test_missing_or_corrupt_output_cannot_verify[ldd_geometry]
+FAILED tests/test_ldd_prepare_native.py::test_missing_or_corrupt_output_cannot_verify[ldd_summary]
+FAILED tests/test_ldd_prepare_native.py::test_encoding_and_composite_codes_not_lost[ldd_cp874.zip]
+FAILED tests/test_ldd_prepare_native.py::test_encoding_and_composite_codes_not_lost[ldd_composite_a.zip]
+89 failed, 234 passed, 1 skipped in 14.77s

@@ -1,0 +1,4 @@
+step 12x_053p  2026-12-08 21:31:12  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/method_v2_local.py probe --version 53 --runtime-dir <rt>
+{"version": 53, "sha256": "f1f7d66571e96517443d42abf217d3c209663f5c691676b8de2a48f2b86ea9fb", "lifecycle_sha256": "3ac0ebf5ca9e52f8522f7c5af6d01954120e4a1b20cb5252cf112098d2c4345d", "runtime_instance": "4e41296c6d0d4416a9ade7f56fd5256a", "databases": {"postgres": "rolled_back_lifecycle", "gis_t1_upgrade": "rolled_back_lifecycle"}}
+exit=0

@@ -1,0 +1,4 @@
+step 12y_057m  2026-12-08 21:43:47  branch=gis-unlock HEAD=e798d76
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/upload_057_local.py migrate --runtime-dir <rt> --approval dev/gis_local/t0-rebuild/upload-057-approval.json
+{"sha256": "c0e34d2480b238ae3fee18287a69f7b28e63238b3a51d794d875b4594979474e", "lifecycle_sha256": "1fdc55f9224e21fcd14d7f1ee3b2d5c0da17e54e36509bf1bbb4c92f37901989", "runtime_instance": "4e41296c6d0d4416a9ade7f56fd5256a", "databases": {"postgres": "applied", "gis_t1_upgrade": "applied"}}
+exit=0

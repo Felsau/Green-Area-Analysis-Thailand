@@ -1,0 +1,4 @@
+step 11c  2026-12-08 21:25:23  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/legacy_v1_probe.py gee_safety_local.py probe --runtime-dir <rt> --review dev/gis_local/gee-safety-review.json
+{"sha256": "a7ae1f4cfd99f4bd0d728b3ca290fb4a2734d05f585c3a192c9611a0b317b395", "databases": {"postgres": "rolled_back_full_lifecycle", "gis_t1_upgrade": "rolled_back_full_lifecycle"}, "forward_only": true, "probe": true, "runtime_instance": "4e41296c6d0d4416a9ade7f56fd5256a"}
+exit=0

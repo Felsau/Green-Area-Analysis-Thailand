@@ -1,0 +1,4 @@
+step 11e  2026-12-08 21:26:00  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/legacy_v1_probe.py gee_transport_local.py probe --runtime-dir <rt> --review dev/gis_local/gee-transport-review.json
+{"sha256": "1efa5e50247afbaf4fbf7d51a1ba3e4ee98921f8aa600de8d337c17b3bfbb4b0", "runtime_instance": "4e41296c6d0d4416a9ade7f56fd5256a", "databases": {"postgres": "rolled_back_lifecycle", "gis_t1_upgrade": "rolled_back_lifecycle"}}
+exit=0

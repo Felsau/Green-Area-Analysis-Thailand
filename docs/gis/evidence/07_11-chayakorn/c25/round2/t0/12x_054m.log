@@ -1,0 +1,4 @@
+step 12x_054m  2026-12-08 21:32:13  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/method_v2_local.py migrate --version 54 --runtime-dir <rt> --approval dev/gis_local/t0-rebuild/manifest-054-approval.json
+{"version": 54, "sha256": "c7d0c34b12446ede383b863172f7ac6b459cd45483e676a209ae8d9c739be52b", "lifecycle_sha256": "9dcc032f76b97cdec763a4a8e55bf6543895f4ef005a917609eef179d5ecf126", "runtime_instance": "4e41296c6d0d4416a9ade7f56fd5256a", "databases": {"postgres": "applied", "gis_t1_upgrade": "applied"}}
+exit=0

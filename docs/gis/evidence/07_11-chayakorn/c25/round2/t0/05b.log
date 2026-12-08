@@ -1,0 +1,4 @@
+step 05b  2026-12-08 21:17:52  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/t3_local.py migrate --runtime-dir <rt> --review dev/gis_local/t3-review.json
+{"version": 31, "sha256": "7ff49cf8cd2658c8c1ba0c5d015faf26306e310f30a129dd962994bb6d243b86", "databases": ["postgres", "gis_t1_upgrade"], "local_only": true}
+exit=0

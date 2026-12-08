@@ -1,0 +1,37 @@
+﻿
+ RUN  v2.1.9 <gis-w6-work>/wt-c28/green-area-frontend
+
+ ❯ src/utils/gisClient.test.js (39 tests | 1 failed) 104ms
+   × GIS_SET_CHANGED_DURING_PREPARE maps to Thai retry guidance 13ms
+     → expected 'ข้อมูลหรือสถานะเปลี่ยนแล้ว กรุณาโหลดข…' to be 'มีส่วนของชุดจังหวัดถูกเพิ่ม แก้ หรือถ…' // Object.is equality
+
+node.exe : ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+At C:\Program Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ FAIL  src/utils/gisClient.test.js > GIS_SET_CHANGED_DURING_PREPARE maps to Thai retry guidance
+AssertionError: expected 'ข้อมูลหรือสถานะเปลี่ยนแล้ว กรุณาโหลดข…' to be 'มีส่วนของชุดจังหวัดถูกเพิ่ม แก้ หรือถ…' // 
+Object.is equality
+
+Expected: "มีส่วนของชุดจังหวัดถูกเพิ่ม แก้ หรือถอน ระหว่างที่กำลังเตรียมข้อมูล กรุณากดเตรียมข้อมูล (prepare) ใหม่"
+Received: "ข้อมูลหรือสถานะเปลี่ยนแล้ว กรุณาโหลดข้อมูลล่าสุดก่อนทำรายการใหม่"
+
+ ❯ src/utils/gisClient.test.js:152:23
+    150|   const err = new GisError(409, 'GIS_SET_CHANGED_DURING_PREPARE');
+    151|   expect(err.status).toBe(409);
+    152|   expect(err.message).toBe('มีส่วนของชุดจังหวัดถูกเพิ่ม แก้ หรือถอน ระ…
+       |                       ^
+    153| });
+    154| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 38 passed (39)
+   Start at  21:08:30
+   Duration  2.72s (transform 105ms, setup 563ms, collect 198ms, tests 104ms, environment 1.33s, prepare 132ms)
+

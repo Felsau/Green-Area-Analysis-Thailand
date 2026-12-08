@@ -1,0 +1,4 @@
+step 12_049p  2026-12-08 21:28:17  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/upload_049_local.py probe --runtime-dir <rt>
+{"sha256": "f3cb090958ce86be8d0f05628b4a58f5aa5cf236d900d89ed409eb2dbebc31bb", "lifecycle_sha256": "c4eef33b21b9925e749cfa7e8185c1a474767ca8710ba212ebef95cca57e0746", "runtime_instance": "4e41296c6d0d4416a9ade7f56fd5256a", "databases": {"postgres": "rolled_back_lifecycle", "gis_t1_upgrade": "rolled_back_lifecycle"}}
+exit=0

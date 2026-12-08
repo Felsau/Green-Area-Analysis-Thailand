@@ -1,0 +1,9 @@
+old T0 state 2026-12-08 21:14:55
+/green-area-gis-t0-db | supabase/postgres@sha256:f371b5f3f2ac0a05703f33d6e6134515fb2498cab708fb948a0aeb7481467c00 | running | mounts=volume:green-area-gis-t0-db-config->/etc/postgresql-custom bind:->/docker-entrypoint-initdb.d/init-scripts/98-webhooks.sql bind:->/docker-entrypoint-initdb.d/init-scripts/99-jwt.sql bind:->/docker-entrypoint-initdb.d/init-scripts/99-roles.sql volume:green-area-gis-t0-data->/var/lib/postgresql/data 
+/green-area-gis-t0-gateway | kong/kong@sha256:9a2ae6699a2ce0d60592eb176555d3594a22782c20cc6557a61ff3a7e8b559a3 | running | mounts=bind:->/home/kong/kong.yml 
+/green-area-gis-t0-auth | supabase/gotrue@sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b | running | mounts=
+/green-area-gis-t0-rest | postgrest/postgrest@sha256:c7cd7e265a85b05248abf53f4473fcec7e327c282d0bd0cf60f1551996d09fcf | running | mounts=
+green-area-gis-t0-data | created=2026-11-25T03:17:07Z | labels={"com.docker.compose.config-hash":"de68b08fab88b57f9f21a7bdd3f840b9be213143351706e39b77a791942b362f","com.docker.compose.project":"green-area-gis-t0","com.docker.compose.version":"5.5.1","com.docker.compose.volume":"data","gis.t0.instance":"22c69b32a1ec4da2bfdae7f513d422c4","gis.t0.scope":"gis-foundation-t0"}
+green-area-gis-t0-db-config | created=2026-11-25T03:17:07Z | labels={"com.docker.compose.config-hash":"62cb1c1ee371b2abb08d3631de56f008d1c2c08d4622683c1389b57cadf59103","com.docker.compose.project":"green-area-gis-t0","com.docker.compose.version":"5.5.1","com.docker.compose.volume":"db-config","gis.t0.instance":"22c69b32a1ec4da2bfdae7f513d422c4","gis.t0.scope":"gis-foundation-t0"}
+network green-area-gis-t0-ingress c176a4526e97
+network green-area-gis-t0-internal 74cb7ae99d7c

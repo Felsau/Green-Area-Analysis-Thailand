@@ -1,0 +1,4 @@
+step 11h  2026-12-08 21:27:16  branch=gis-unlock HEAD=9579cf7
+cmd: <gis-w5-work>/venv-c22/Scripts/python.exe -I -B dev/gis_local/gee_genuine_local.py migrate --runtime-dir <rt> --review dev/gis_local/gee-genuine-review.json
+{"sha256": "4d8af35d59bc90f81de4bd835a74ec6e957e7803ab6c6cdee268d67a63ff15f8", "runtime_instance": "4e41296c6d0d4416a9ade7f56fd5256a", "databases": {"postgres": "applied", "gis_t1_upgrade": "applied"}}
+exit=0
