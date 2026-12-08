@@ -377,37 +377,42 @@ BEGIN
    OR NOT EXISTS(SELECT 1 FROM jsonb_array_elements(st->'failed_files') ff WHERE (ff->>'edition_id')::uuid=ed_c2 AND (ff->>'blocking')::boolean IS false) THEN
    RAISE EXCEPTION 'T_CASE_C %',st; END IF;
 
-  -- (d) Two good files in one part: later gis.ldd_uploads.created_at wins over later result/edition time.
+  -- (d) Two good files in one part: the later upload (ldd_uploads.created_at, clock_timestamp) wins even when the
+  -- earlier upload is validated last. No timestamps are edited: d1 is uploaded first, validated last.
   ds_d:=(gis.command(a,gen_random_uuid(),'create_dataset',jsonb_build_object('province',p,'data_year',2020,'month',0,'kind','ldd_shapefile','purpose','landuse','title','t057-c25-d'),false)->'body'->>'id')::uuid;
   ed_d1:=(gis.ldd_command(a,gen_random_uuid(),'upload',jsonb_build_object('dataset_id',ds_d,'expected_revision',1,'upload_id',gen_random_uuid(),'sha256',s_d1,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t057','set_part','part-ord'),false)->'body'->>'edition_id')::uuid;
   ed_d2:=(gis.ldd_command(a,gen_random_uuid(),'upload',jsonb_build_object('dataset_id',ds_d,'expected_revision',1,'upload_id',gen_random_uuid(),'sha256',s_d2,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t057','set_part','part-ord'),false)->'body'->>'edition_id')::uuid;
-  PERFORM gis.ldd_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_d1,'expected_revision',1),false);
+  PERFORM gis.ldd_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_d2,'expected_revision',1),false);
   job:=gis.queue_protocol_kind('claim',jsonb_build_object('worker_id',w),'ldd')->'job';
-  rep:=jsonb_build_object('schema_version',1,'provider_build','ldd-local-v1','upload_id',job->>'upload_id','artifact_sha256',s_d1,'observed_sha256',s_d1,'byte_size',10,
+  rep:=jsonb_build_object('schema_version',1,'provider_build','ldd-local-v1','upload_id',job->>'upload_id','artifact_sha256',s_d2,'observed_sha256',s_d2,'byte_size',10,
     'input_hash',job->>'input_hash','input_revision',job->'input_revision','province',p,'data_year',2020,'crs','EPSG:32647','encoding','utf-8','valid',true,
     'checks','["source_hash_match","archive_safety","components","crs","geometry","attributes","encoding","ldd_codes","province_bounds","dataset_association"]'::jsonb,
     'errors','[]'::jsonb,'warnings','[{"code":"BOUNDARY_APPROXIMATE","count":1},{"code":"DATA_YEAR_METADATA_DECLARED","count":1}]'::jsonb,'error_code',NULL::text,'boundary_sha256',ocha,
     'statistics','{"feature_count":3,"total_area_m2":1000000,"unknown_area_m2":0,"unknown_code_count":0,"composite_feature_count":0,"geometry_error_count":0,"area_by_main_m2":{"U":1000000,"A":0,"F":0,"W":0,"M":0}}'::jsonb,
     'audit','{"policy_version":"ldd-policy-v2","outcome":"accepted","field_profile":"ldd-lu-text-v1","field_mapping":{"main_code":"LUL1_CODE","lu_code":"LU_CODE","declared_area":"Shape_Area"},"declared_area_units":"m2","feature_outcomes":{"accepted":3,"accepted_with_warnings":0,"review_required":0,"rejected":0},"boundary":{"minor":0,"review":0,"fatal":0,"outside_area_m2":2000},"unknown_samples":[],"repairs":[],"repairs_total":0}'::jsonb);
   PERFORM gis.queue_protocol_kind('complete',jsonb_build_object('job_id',job->>'id','worker_id',w,'lease_token',job->>'lease_token','report',rep),'ldd');
-  PERFORM gis.ldd_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_d2,'expected_revision',1),false);
+  PERFORM gis.ldd_command(a,gen_random_uuid(),'enqueue',jsonb_build_object('edition_id',ed_d1,'expected_revision',1),false);
   job:=gis.queue_protocol_kind('claim',jsonb_build_object('worker_id',w),'ldd')->'job';
-  rep:=jsonb_set(jsonb_set(jsonb_set(jsonb_set(rep,'{upload_id}',to_jsonb(job->>'upload_id')),'{artifact_sha256}',to_jsonb(s_d2)),'{observed_sha256}',to_jsonb(s_d2)),'{input_hash}',to_jsonb(job->>'input_hash'));
-  rep:=jsonb_set(jsonb_set(rep,'{statistics,total_area_m2}','2000000'),'{audit,boundary,outside_area_m2}','4000');
+  rep:=jsonb_set(jsonb_set(jsonb_set(jsonb_set(rep,'{upload_id}',to_jsonb(job->>'upload_id')),'{artifact_sha256}',to_jsonb(s_d1)),'{observed_sha256}',to_jsonb(s_d1)),'{input_hash}',to_jsonb(job->>'input_hash'));
+  rep:=jsonb_set(jsonb_set(jsonb_set(rep,'{statistics,total_area_m2}','2000000'),'{statistics,area_by_main_m2,U}','2000000'),'{audit,boundary,outside_area_m2}','4000');
   PERFORM gis.queue_protocol_kind('complete',jsonb_build_object('job_id',job->>'id','worker_id',w,'lease_token',job->>'lease_token','report',rep),'ldd');
-  ALTER TABLE gis.ldd_uploads DISABLE TRIGGER immutable_upload;
-  UPDATE gis.ldd_uploads SET created_at=clock_timestamp()+interval '1 hour' WHERE edition_id=ed_d1;
-  UPDATE gis.ldd_uploads SET created_at=clock_timestamp()-interval '1 hour' WHERE edition_id=ed_d2;
-  ALTER TABLE gis.ldd_uploads ENABLE TRIGGER immutable_upload;
   st:=gis.ldd_set_outside(ds_d);
   IF (st->>'total_area_m2')::numeric<>1000000 OR (st->>'outside_area_m2')::numeric<>2000
-   OR NOT EXISTS(SELECT 1 FROM jsonb_array_elements(st->'part_status') ps WHERE ps->>'set_part'='part-ord' AND (ps->>'edition_id')::uuid=ed_d1) THEN
+   OR NOT EXISTS(SELECT 1 FROM jsonb_array_elements(st->'part_status') ps WHERE ps->>'set_part'='part-ord' AND (ps->>'edition_id')::uuid=ed_d2) THEN
    RAISE EXCEPTION 'T_CASE_D_UPLOAD_TIME %',st; END IF;
  END;
 END $t$;
 RESET ROLE;
 
--- (e) Prepare set change detection via public.gis_ldd_prepare_worker (authenticator + gis_native_worker).
+-- (e) Prepare set change detection via public.gis_ldd_prepare_worker.
+-- The probe runs as the non-superuser migrator, which cannot become session_user authenticator, so
+-- gis.native_subject() (032) cannot pass here. Inside this rolled-back probe only, it is replaced by a
+-- stub that returns the synthetic worker id. Case (e) therefore tests the 057 set-change logic, not the
+-- native identity gate; that gate is unchanged by 057 and is covered by the 038 checks over REST.
+SET LOCAL ROLE gis_owner;
+CREATE OR REPLACE FUNCTION gis.native_subject() RETURNS uuid
+LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog,gis AS $stub$ SELECT current_setting('t.worker')::uuid $stub$;
+RESET ROLE;
 SET LOCAL ROLE gis_owner;
 DO $e_setup$ DECLARE a uuid:=current_setting('t.actor')::uuid; w uuid:=current_setting('t.worker')::uuid; p text:=current_setting('t.province');
  ocha text:='f08e0a55b5e689a781b0917abd13d3613df1cb5a30a759a3fad6ae3bedc047ea';
@@ -431,9 +436,7 @@ BEGIN
 END $e_setup$;
 RESET ROLE;
 
-SET LOCAL SESSION AUTHORIZATION authenticator;
-SET LOCAL ROLE gis_native_worker;
-SELECT set_config('request.jwt.claims',jsonb_build_object('role','gis_native_worker','iss','http://127.0.0.1:55421/auth/v1','sub',current_setting('t.worker'))::text,true);
+SET LOCAL ROLE gis_owner;
 DO $e_claim1$ DECLARE res jsonb; BEGIN
  res:=public.gis_ldd_prepare_worker('claim','{}'::jsonb);
  IF (res->'job'->>'id') IS DISTINCT FROM current_setting('t.e_pj1') THEN RAISE EXCEPTION 'T_CASE_E_CLAIM1 %',res; END IF;
@@ -442,7 +445,6 @@ DO $e_claim1$ DECLARE res jsonb; BEGIN
  PERFORM set_config('t.e_tok1',res->'job'->>'lease_token',true);
 END $e_claim1$;
 
-RESET SESSION AUTHORIZATION;
 RESET ROLE;
 SET LOCAL ROLE gis_owner;
 DO $e_mutate$ DECLARE a uuid:=current_setting('t.actor')::uuid; ds_e uuid:=current_setting('t.e_ds')::uuid;
@@ -455,15 +457,13 @@ BEGIN
 END $e_mutate$;
 RESET ROLE;
 
-SET LOCAL SESSION AUTHORIZATION authenticator;
-SET LOCAL ROLE gis_native_worker;
+SET LOCAL ROLE gis_owner;
 DO $e_hb1$ DECLARE hb jsonb; BEGIN
  hb:=public.gis_ldd_prepare_worker('heartbeat',jsonb_build_object('job_id',current_setting('t.e_pj1'),'lease_token',current_setting('t.e_tok1'),'progress',50));
  IF hb->>'state' IS DISTINCT FROM 'failed' OR hb->>'error_code' IS DISTINCT FROM 'GIS_SET_CHANGED_DURING_PREPARE' THEN
   RAISE EXCEPTION 'T_CASE_E_HB_RESPONSE %',hb; END IF;
 END $e_hb1$;
 
-RESET SESSION AUTHORIZATION;
 RESET ROLE;
 SET LOCAL ROLE gis_owner;
 DO $e_verify1$ DECLARE pj1 uuid:=current_setting('t.e_pj1')::uuid; j gis.jobs%ROWTYPE; a gis.attempts%ROWTYPE; BEGIN
@@ -499,29 +499,27 @@ BEGIN
 END $e_setup2$;
 RESET ROLE;
 
-SET LOCAL SESSION AUTHORIZATION authenticator;
-SET LOCAL ROLE gis_native_worker;
+SET LOCAL ROLE gis_owner;
 DO $e_claim2$ DECLARE res jsonb; BEGIN
  res:=public.gis_ldd_prepare_worker('claim','{}'::jsonb);
  IF (res->'job'->>'id') IS DISTINCT FROM current_setting('t.e_pj2') THEN RAISE EXCEPTION 'T_CASE_E_CLAIM2 %',res; END IF;
  PERFORM set_config('t.e_tok2',res->'job'->>'lease_token',true);
 END $e_claim2$;
 
-RESET SESSION AUTHORIZATION;
 RESET ROLE;
 SET LOCAL ROLE gis_owner;
-UPDATE gis.editions SET input_hash=repeat('f',64) WHERE id=current_setting('t.e_ed2')::uuid;
+-- A validated edition's input is immutable (guard_row); the only change to the prepared file itself is
+-- withdrawing it. That also changes the set fingerprint, and GIS_INPUT_CHANGED must still win.
+UPDATE gis.editions SET state='withdrawn' WHERE id=current_setting('t.e_ed2')::uuid;
 RESET ROLE;
 
-SET LOCAL SESSION AUTHORIZATION authenticator;
-SET LOCAL ROLE gis_native_worker;
+SET LOCAL ROLE gis_owner;
 DO $e_hb2$ DECLARE ok boolean:=false; BEGIN
  BEGIN
   PERFORM public.gis_ldd_prepare_worker('heartbeat',jsonb_build_object('job_id',current_setting('t.e_pj2'),'lease_token',current_setting('t.e_tok2'),'progress',50));
  EXCEPTION WHEN raise_exception THEN ok:=SQLERRM='GIS_INPUT_CHANGED'; END;
  IF NOT ok THEN RAISE EXCEPTION 'T_CASE_E_EXPECTED_INPUT_CHANGED'; END IF;
 END $e_hb2$;
-RESET SESSION AUTHORIZATION;
 RESET ROLE;
 ROLLBACK TO SAVEPOINT sp_e2;
 RELEASE SAVEPOINT sp_e2;
