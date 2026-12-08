@@ -1,4 +1,4 @@
--- 055 LDD outside-area review threshold computed across a set of uploads for the same dataset.
+-- 057 LDD outside-area review threshold computed across a set of uploads for the same dataset.
 -- Uploads of one province/year may arrive split by district/tambon with an optional set_part tag.
 -- Each part is validated individually without the per-file BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED check,
 -- while still recording statistics.total_area_m2 and audit.boundary.outside_area_m2.
@@ -7,11 +7,11 @@
 -- The attested operator supplies BEGIN/runtime proof and the INSERT-only ledger entry.
 DO $guard$ BEGIN
  IF current_database() NOT IN ('postgres','gis_t1_upgrade') OR NOT gis.target_ok()
- OR NOT EXISTS(SELECT 1 FROM gis.schema_migrations WHERE version=54 AND sha256='288a38b77419fd363149cbfdbadca42acc9ba9912ef428d772aa017e15723862')
- OR EXISTS(SELECT 1 FROM gis.schema_migrations WHERE version>=55)
+ OR NOT EXISTS(SELECT 1 FROM gis.schema_migrations WHERE version=56 AND sha256='51b05b3c6d4d941d36d501accec8658d0e408c7b3bcf1b40928777d4ef5e592e')
+ OR EXISTS(SELECT 1 FROM gis.schema_migrations WHERE version>=57)
  OR NOT EXISTS(SELECT 1 FROM gis.environment WHERE singleton AND NOT activation_enabled
  AND runtime_instance=current_setting('gis.runtime_instance',true) AND baseline_fingerprint=current_setting('gis.baseline_fingerprint',true))
- THEN RAISE EXCEPTION 'GIS_LOCAL_BASELINE_054_REQUIRED';END IF;
+ THEN RAISE EXCEPTION 'GIS_LOCAL_BASELINE_056_REQUIRED';END IF;
 END $guard$;
 GRANT CREATE ON SCHEMA public TO gis_owner;
 SET LOCAL ROLE gis_owner;
@@ -58,12 +58,12 @@ BEGIN
   ||jsonb_build_object('set_part',(SELECT set_part FROM gis.upload_declarations WHERE edition_id=edition)));
 END $f$;
 
-ALTER FUNCTION gis.queue_protocol_kind(text,jsonb,text) RENAME TO u055_previous_queue_protocol_kind;
+ALTER FUNCTION gis.queue_protocol_kind(text,jsonb,text) RENAME TO u057_previous_queue_protocol_kind;
 CREATE FUNCTION gis.queue_protocol_kind(p_action text,p_payload jsonb,p_protocol text) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,gis AS $f$
 DECLARE result jsonb;
 BEGIN
- result:=gis.u055_previous_queue_protocol_kind(p_action,p_payload,p_protocol);
+ result:=gis.u057_previous_queue_protocol_kind(p_action,p_payload,p_protocol);
  IF p_protocol='ldd' AND p_action='claim' AND jsonb_typeof(result->'job')='object' THEN
   result:=jsonb_set(result,'{job}',(result->'job')||jsonb_build_object('set_part',
    (SELECT set_part FROM gis.upload_declarations WHERE edition_id=(result->'job'->>'edition_id')::uuid)));
@@ -73,12 +73,12 @@ END $f$;
 
 -- Preparation re-runs the native assessment from this packet, so a set part carries set_part there too;
 -- a single-file packet is unchanged.
-ALTER FUNCTION gis.ldd_prepare_packet(uuid) RENAME TO u055_previous_ldd_prepare_packet;
+ALTER FUNCTION gis.ldd_prepare_packet(uuid) RENAME TO u057_previous_ldd_prepare_packet;
 CREATE FUNCTION gis.ldd_prepare_packet(p_job uuid) RETURNS jsonb
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,gis AS $f$
 DECLARE packet jsonb; part_value text;
 BEGIN
- packet:=gis.u055_previous_ldd_prepare_packet(p_job);
+ packet:=gis.u057_previous_ldd_prepare_packet(p_job);
  SELECT d.set_part INTO part_value FROM gis.upload_declarations d WHERE d.edition_id=(packet->>'edition_id')::uuid;
  IF part_value IS NOT NULL THEN
   packet:=jsonb_set(packet,'{validation}',(packet->'validation')||jsonb_build_object('set_part',part_value));
@@ -162,7 +162,7 @@ BEGIN
  RETURN gis.ldd_set_outside(d.id);
 END $f$;
 
-ALTER FUNCTION gis.publication_validation(uuid) RENAME TO u055_previous_publication_validation;
+ALTER FUNCTION gis.publication_validation(uuid) RENAME TO u057_previous_publication_validation;
 CREATE FUNCTION gis.publication_validation(p_edition uuid) RETURNS jsonb
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,gis AS $f$
 DECLARE ds uuid;
@@ -174,14 +174,14 @@ BEGIN
  IF FOUND AND (gis.ldd_set_outside(ds)->>'flagged')::boolean IS TRUE THEN
   RETURN NULL;
  END IF;
- RETURN gis.u055_previous_publication_validation(p_edition);
+ RETURN gis.u057_previous_publication_validation(p_edition);
 END $f$;
 
 DO $acl$ DECLARE f record;BEGIN
  FOR f IN SELECT p.oid::regprocedure AS sig FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
  WHERE (n.nspname='gis' AND p.proname IN ('upload_declare_ldd','ldd_command','queue_protocol_kind',
-   'u055_previous_queue_protocol_kind','ldd_set_outside','publication_validation','u055_previous_publication_validation',
-   'ldd_prepare_packet','u055_previous_ldd_prepare_packet'))
+   'u057_previous_queue_protocol_kind','ldd_set_outside','publication_validation','u057_previous_publication_validation',
+   'ldd_prepare_packet','u057_previous_ldd_prepare_packet'))
   OR (n.nspname='public' AND p.proname='gis_ldd_set_status') LOOP
  EXECUTE format('REVOKE ALL ON FUNCTION %s FROM PUBLIC,anon,authenticated,service_role,gis_worker,gis_native_worker,gis_gee_mock_worker,gis_gee_live_worker,gis_gee_safety_worker,gis_gee_transport_recorder,gis_gee_https_worker,gis_gee_https_recorder',f.sig);
  END LOOP;

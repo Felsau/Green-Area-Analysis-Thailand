@@ -117,7 +117,7 @@ def test_boundary_asset_takes_package_outlines_where_supplied_and_ocha_elsewhere
 
 BOUNDARY_LDD24_SHA256 = '1b6cf62b8f43504078c51c9ca3e94f6fffe56c2ca1b3765674d5aa2d7c62e1ac'   # the 24-province asset 051 admits
 BOUNDARY_GADM_SHA256 = 'ac2b28255f22861ab644bf083fa40f28dd9da1294648d4b01cfc6f9cdc156a21'    # the GADM asset 034 admits
-BOUNDARY_LDD41_SHA256 = '49473e7e59aeecfe4b3dff1c9b6ebc21ffe859fa76de47c46c45e1d55dae93a3'   # the 41-province asset 053 admits
+BOUNDARY_LDD41_SHA256 = '49473e7e59aeecfe4b3dff1c9b6ebc21ffe859fa76de47c46c45e1d55dae93a3'   # the 41-province asset 055 admits
 
 
 def test_migration_051_names_exactly_the_two_boundary_assets_it_admitted():
@@ -129,19 +129,20 @@ def test_migration_051_names_exactly_the_two_boundary_assets_it_admitted():
     assert BOUNDARY_GADM_SHA256 in (migrations / '034_ldd_upload.sql').read_text(encoding='utf-8')
 
 
-def test_migration_053_names_exactly_the_two_boundary_assets_it_admitted():
-    """053 is applied and frozen: it names the 41-province asset and the 24-province asset, whatever the code pins now."""
+def test_migration_055_names_exactly_the_two_boundary_assets_it_admitted():
+    """055 (053 before C28) names the 41-province asset, the 24-province asset and the migration it follows."""
     migrations = Path(__file__).resolve().parents[1] / 'migrations'
-    sql = (migrations / '053_gis_ldd_boundary_asset_v2.sql').read_text(encoding='utf-8')
-    previous = hashlib.sha256((migrations / '052_gis_ldd_prepare_publication_v2.sql').read_bytes()).hexdigest()
+    sql = (migrations / '055_gis_ldd_boundary_asset_v2.sql').read_text(encoding='utf-8')
+    # C28: it now follows the leader's 054 (gis-unlock), which arrives with the merge of origin/gis-unlock.
+    previous = hashlib.sha256(next(migrations.glob('054_*.sql')).read_bytes()).hexdigest()
     assert set(re.findall(r'[0-9a-f]{64}', sql)) == {BOUNDARY_LDD41_SHA256, BOUNDARY_LDD24_SHA256, previous}
 
 
-def test_migration_054_names_exactly_the_boundary_asset_the_code_pins():
+def test_migration_056_names_exactly_the_boundary_asset_the_code_pins():
     """A rebuilt asset or a changed constant must not drift away from the SQL that admits its hash."""
     migrations = Path(__file__).resolve().parents[1] / 'migrations'
-    sql = (migrations / '054_gis_ldd_boundary_asset_v3.sql').read_text(encoding='utf-8')
-    previous = hashlib.sha256((migrations / '053_gis_ldd_boundary_asset_v2.sql').read_bytes()).hexdigest()
+    sql = (migrations / '056_gis_ldd_boundary_asset_v3.sql').read_text(encoding='utf-8')
+    previous = hashlib.sha256((migrations / '055_gis_ldd_boundary_asset_v2.sql').read_bytes()).hexdigest()
     assert set(re.findall(r'[0-9a-f]{64}', sql)) == {ldd.BOUNDARY_LDD_SHA256, BOUNDARY_LDD41_SHA256, previous}
     assert ldd.BOUNDARY_SHA256 == BOUNDARY_GADM_SHA256
     assert hashlib.sha256((Path(ldd.__file__).parent / ldd.BOUNDARY_LDD_ASSET).read_bytes()).hexdigest() == ldd.BOUNDARY_LDD_SHA256

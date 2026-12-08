@@ -1,6 +1,6 @@
--- 054 rolled-back lifecycle (caller: BEGIN; migration; ledger; this; ROLLBACK).
+-- 056 rolled-back lifecycle (caller: BEGIN; migration; ledger; this; ROLLBACK).
 -- Settings t.actor (officer), t.worker (another profile), t.province come from the caller.
--- A report may name the asset with OCHA outlines (054), the 41-province asset (053), the 24-province asset (051)
+-- A report may name the asset with OCHA outlines (056), the 41-province asset (055), the 24-province asset (051)
 -- or the GADM asset (034).
 SET LOCAL ROLE gis_owner;
 DO $t$ DECLARE a uuid:=current_setting('t.actor')::uuid; w uuid:=current_setting('t.worker')::uuid; p text:=current_setting('t.province');
@@ -11,8 +11,8 @@ DO $t$ DECLARE a uuid:=current_setting('t.actor')::uuid; w uuid:=current_setting
  ocha text:='f08e0a55b5e689a781b0917abd13d3613df1cb5a30a759a3fad6ae3bedc047ea';
  ed gis.editions; jb gis.jobs; role_name text;
 BEGIN
- ds:=gis.command(a,'dddddddd-0540-4000-8000-000000000001','create_dataset',jsonb_build_object('province',p,'data_year',2011,'month',0,'kind','ldd_shapefile','purpose','landuse','title','t054-ldd'),false)->'body';
- up:=gis.ldd_command(a,'dddddddd-0540-4000-8000-000000000002','upload',jsonb_build_object('dataset_id',ds->>'id','expected_revision',ds->'revision','upload_id','dddddddd-0540-4000-8000-0000000000a1','sha256',sha,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t054'),false);
+ ds:=gis.command(a,'dddddddd-0540-4000-8000-000000000001','create_dataset',jsonb_build_object('province',p,'data_year',2011,'month',0,'kind','ldd_shapefile','purpose','landuse','title','t056-ldd'),false)->'body';
+ up:=gis.ldd_command(a,'dddddddd-0540-4000-8000-000000000002','upload',jsonb_build_object('dataset_id',ds->>'id','expected_revision',ds->'revision','upload_id','dddddddd-0540-4000-8000-0000000000a1','sha256',sha,'byte_size',10,'crs','EPSG:32647','encoding','utf-8','source_label','t056'),false);
  PERFORM gis.ldd_command(a,'dddddddd-0540-4000-8000-000000000003','enqueue',jsonb_build_object('edition_id',up->'body'->>'edition_id','expected_revision',1),false);
  job:=gis.queue_protocol_kind('claim',jsonb_build_object('worker_id',w),'ldd')->'job';
  IF job->>'upload_id'<>up->'body'->>'upload_id' THEN RAISE EXCEPTION 'T_CLAIM %',job; END IF;
@@ -63,11 +63,11 @@ BEGIN
  r:=gis.queue_protocol_kind('complete',jsonb_build_object('job_id',job->>'id','worker_id',w,'lease_token',job->>'lease_token','report',ok),'ldd');
  IF r->>'state' IS DISTINCT FROM 'succeeded' THEN RAISE EXCEPTION 'T_COMPLETE_STATE %',r; END IF;
  IF (SELECT validation_report->>'boundary_sha256' FROM gis.attempts WHERE job_id=(job->>'id')::uuid)<>ocha THEN RAISE EXCEPTION 'T_STORED_HASH_CHANGED'; END IF;
- -- The functions stay closed to every API and worker role, the 053 and 051 ones underneath included.
+ -- The functions stay closed to every API and worker role, the 055 and 051 ones underneath included.
  FOR role_name IN SELECT unnest(ARRAY['anon','authenticated','service_role','gis_worker','gis_native_worker']) LOOP
    IF has_function_privilege(role_name,'gis.validate_ldd_report(jsonb,gis.editions,gis.jobs)','EXECUTE')
-     OR has_function_privilege(role_name,'gis.u054_previous_validate_ldd_report(jsonb,gis.editions,gis.jobs)','EXECUTE')
-     OR has_function_privilege(role_name,'gis.u053_previous_validate_ldd_report(jsonb,gis.editions,gis.jobs)','EXECUTE')
+     OR has_function_privilege(role_name,'gis.u056_previous_validate_ldd_report(jsonb,gis.editions,gis.jobs)','EXECUTE')
+     OR has_function_privilege(role_name,'gis.u055_previous_validate_ldd_report(jsonb,gis.editions,gis.jobs)','EXECUTE')
      OR has_function_privilege(role_name,'gis.u051_previous_validate_ldd_report(jsonb,gis.editions,gis.jobs)','EXECUTE') THEN
      RAISE EXCEPTION 'T_VALIDATOR_REACHABLE_BY %',role_name; END IF;
  END LOOP;

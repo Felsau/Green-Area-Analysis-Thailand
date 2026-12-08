@@ -1,6 +1,6 @@
-"""Operator for migration 055 (LDD outside-area review threshold per upload set) on the local T0.
+"""Operator for migration 055 (LDD validation accepts the 41-province boundary asset) on the local T0.
 
-  probe    055 + rolled-back lifecycle on both local databases; the ledger stays at 54.
+  probe    055 + rolled-back lifecycle on both local databases; the ledger stays at 52.
   migrate  055 for real, only after a matching probe and an approval file you write.
   proof    read-only ledger and gate check.
 
@@ -18,7 +18,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('upload_055_dashboard', HERE / 'gee_dashboard_local.py')
 d = importlib.util.module_from_spec(spec); sys.modules[spec.name] = d; spec.loader.exec_module(d)
-MIGRATION = d.REPO / 'green-area-backend/migrations/055_gis_ldd_outside_set.sql'
+MIGRATION = d.REPO / 'green-area-backend/migrations/055_gis_ldd_boundary_asset_v2.sql'
 LIFECYCLE = HERE / 'upload_055_lifecycle.sql'
 APPROVAL = 'local_apply_055_after_rollback_probe'
 
@@ -27,7 +27,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-class OutsideSetLocal(d.DashboardLocal):
+class BoundaryV2Local(d.DashboardLocal):
     def __init__(self, root):
         super().__init__(root)
         self.output = self.db.runtime.root / 'upload-055'
@@ -83,7 +83,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     for name in ('httpx', 'httpcore', 'postgrest', 'supabase_auth', 'gotrue'):
         logging.getLogger(name).setLevel(logging.CRITICAL)
-    local = OutsideSetLocal(args.runtime_dir)
+    local = BoundaryV2Local(args.runtime_dir)
     if args.action == 'proof':
         value = local.proof(allow=(54, 55))
     elif args.action == 'probe':

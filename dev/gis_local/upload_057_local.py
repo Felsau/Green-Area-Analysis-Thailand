@@ -1,11 +1,11 @@
-"""Operator for migration 053 (LDD validation accepts the 41-province boundary asset) on the local T0.
+"""Operator for migration 057 (LDD outside-area review threshold per upload set) on the local T0.
 
-  probe    053 + rolled-back lifecycle on both local databases; the ledger stays at 52.
-  migrate  053 for real, only after a matching probe and an approval file you write.
+  probe    057 + rolled-back lifecycle on both local databases; the ledger stays at 54.
+  migrate  057 for real, only after a matching probe and an approval file you write.
   proof    read-only ledger and gate check.
 
 Uses the attested local operator from gee_dashboard_local for runtime proof and SQL
-transport. Nothing here reaches Google or Cloud. Output: <runtime root>/upload-053/.
+transport. Nothing here reaches Google or Cloud. Output: <runtime root>/upload-057/.
 """
 import argparse
 import hashlib
@@ -16,28 +16,28 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location('upload_053_dashboard', HERE / 'gee_dashboard_local.py')
+spec = importlib.util.spec_from_file_location('upload_057_dashboard', HERE / 'gee_dashboard_local.py')
 d = importlib.util.module_from_spec(spec); sys.modules[spec.name] = d; spec.loader.exec_module(d)
-MIGRATION = d.REPO / 'green-area-backend/migrations/053_gis_ldd_boundary_asset_v2.sql'
-LIFECYCLE = HERE / 'upload_053_lifecycle.sql'
-APPROVAL = 'local_apply_053_after_rollback_probe'
+MIGRATION = d.REPO / 'green-area-backend/migrations/057_gis_ldd_outside_set.sql'
+LIFECYCLE = HERE / 'upload_057_lifecycle.sql'
+APPROVAL = 'local_apply_057_after_rollback_probe'
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-class BoundaryV2Local(d.DashboardLocal):
+class OutsideSetLocal(d.DashboardLocal):
     def __init__(self, root):
         super().__init__(root)
-        self.output = self.db.runtime.root / 'upload-053'
+        self.output = self.db.runtime.root / 'upload-057'
         self.output.mkdir(exist_ok=True)
 
-    def run_053(self, *, probe):
-        self.proof(allow=(52,) if probe else (52, 53))
+    def run_057(self, *, probe):
+        self.proof(allow=(56,) if probe else (56, 57))
         sha = digest(MIGRATION)
         q = d._t1().literal
-        prior = {db: self.sql('SELECT to_jsonb(sha256) FROM gis.schema_migrations WHERE version=53', db, read_only=True)
+        prior = {db: self.sql('SELECT to_jsonb(sha256) FROM gis.schema_migrations WHERE version=57', db, read_only=True)
             for db in d.DATABASES}
         if any(old is not None and old != sha for old in prior.values()):
             raise RuntimeError('APPLIED_CHECKSUM_DRIFT_FORWARD_MIGRATION_REQUIRED')
@@ -51,7 +51,7 @@ class BoundaryV2Local(d.DashboardLocal):
             body += "SELECT set_config('gis.runtime_instance'," + q(self.db.instance) + ",true);"
             body += "SELECT set_config('gis.baseline_fingerprint'," + q(d._t1().legacy_fingerprint()) + ",true);"
             body += MIGRATION.read_text(encoding='utf-8')
-            body += "\nSET LOCAL ROLE gis_owner;INSERT INTO gis.schema_migrations(version,sha256) VALUES(53," + q(sha) + ");RESET ROLE;"
+            body += "\nSET LOCAL ROLE gis_owner;INSERT INTO gis.schema_migrations(version,sha256) VALUES(57," + q(sha) + ");RESET ROLE;"
             if probe:
                 body += self._prelude(db) + LIFECYCLE.read_text(encoding='utf-8') + "\nSET CONSTRAINTS ALL IMMEDIATE;ROLLBACK;"
             else:
@@ -59,20 +59,20 @@ class BoundaryV2Local(d.DashboardLocal):
             self.db.transport(db, body)
             results[db] = 'rolled_back_lifecycle' if probe else 'applied'
         record = {'sha256': sha, 'lifecycle_sha256': digest(LIFECYCLE), 'runtime_instance': self.db.instance, 'databases': results}
-        (self.output / ('probe.json' if probe else 'migration-053.json')).write_text(json.dumps(record, indent=2), encoding='utf-8')
+        (self.output / ('probe.json' if probe else 'migration-057.json')).write_text(json.dumps(record, indent=2), encoding='utf-8')
         return record
 
-    def migrate_053(self, approval):
+    def migrate_057(self, approval):
         sha = digest(MIGRATION)
         value = json.loads(Path(approval).read_text(encoding='utf-8'))
         if value != {'approval': APPROVAL, 'migration_sha256': sha}:
-            raise RuntimeError('MIGRATION_053_APPROVAL_REQUIRED')
+            raise RuntimeError('MIGRATION_057_APPROVAL_REQUIRED')
         probe = json.loads((self.output / 'probe.json').read_text(encoding='utf-8'))
         if (probe.get('sha256') != sha or probe.get('lifecycle_sha256') != digest(LIFECYCLE)
                 or probe.get('runtime_instance') != self.db.instance
                 or probe.get('databases') != {db: 'rolled_back_lifecycle' for db in d.DATABASES}):
-            raise RuntimeError('MIGRATION_053_PROBE_REQUIRED')
-        return self.run_053(probe=False)
+            raise RuntimeError('MIGRATION_057_PROBE_REQUIRED')
+        return self.run_057(probe=False)
 
 
 if __name__ == '__main__':
@@ -83,11 +83,11 @@ if __name__ == '__main__':
     args = parser.parse_args()
     for name in ('httpx', 'httpcore', 'postgrest', 'supabase_auth', 'gotrue'):
         logging.getLogger(name).setLevel(logging.CRITICAL)
-    local = BoundaryV2Local(args.runtime_dir)
+    local = OutsideSetLocal(args.runtime_dir)
     if args.action == 'proof':
-        value = local.proof(allow=(52, 53))
+        value = local.proof(allow=(56, 57))
     elif args.action == 'probe':
-        value = local.run_053(probe=True)
+        value = local.run_057(probe=True)
     else:
-        value = local.migrate_053(args.approval)
+        value = local.migrate_057(args.approval)
     print(json.dumps(value))

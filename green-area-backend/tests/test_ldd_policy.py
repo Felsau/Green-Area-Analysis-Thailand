@@ -298,10 +298,10 @@ def test_set_outside_full_partial_missing_audit_and_c21_pakchong():
     assert flagged and set(reasons) == {'BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED', 'SET_AREA_UNKNOWN'}
 
 
-def test_set_outside_constants_match_migration_055():
+def test_set_outside_constants_match_migration_057():
     from pathlib import Path
     import re
-    sql = (Path(__file__).resolve().parents[1] / 'migrations/055_gis_ldd_outside_set.sql').read_text(encoding='utf-8')
+    sql = (Path(__file__).resolve().parents[1] / 'migrations/057_gis_ldd_outside_set.sql').read_text(encoding='utf-8')
     threshold = re.search(r'outside_m2\s*>\s*total_m2\s*\*\s*([0-9.]+)\s+AND\s+outside_m2\s*>\s*([0-9.]+)', sql)
     summary = re.search(r"'share_max'\s*,\s*([0-9.]+)\s*,\s*'min_m2'\s*,\s*([0-9.]+)", sql)
     assert threshold is not None and summary is not None

@@ -1,4 +1,4 @@
-# สร้าง sandbox T0 ใหม่ตั้งแต่ศูนย์จนถึง migration 055
+# สร้าง sandbox T0 ใหม่ตั้งแต่ศูนย์จนถึง migration 057
 
 ลำดับคำสั่งนี้คัดจากการสร้าง T0 จริงเมื่อ 10–11 พ.ย. 2569 (งาน W4) บนเครื่อง Windows
 ผลที่ควรเห็นทุกขั้นคัดจาก log ของรอบนั้น ค่า `runtime_instance`, id ของ container และ id ของรายงานจะต่างกันทุกเครื่อง
@@ -13,8 +13,8 @@
 | `t3-identity-independent-review.json` | 5 |
 | `migration-032-independent-review.json`, `migration-033-independent-review.json`, `run_032_033.py` | 6 |
 | `review-034.json`, `review-035.json` | 7 |
-| `gee-dashboard-048-approval.json`, `upload-049-approval.json` … `upload-055-approval.json` | 12 |
-| `../upload_053_local.py`, `../upload_053_lifecycle.sql`, `../upload_054_local.py`, `../upload_054_lifecycle.sql`, `../upload_055_local.py`, `../upload_055_lifecycle.sql` (อยู่ใน `dev/gis_local`) | 12 |
+| `gee-dashboard-048-approval.json`, `upload-049-approval.json` … `upload-057-approval.json` | 12 |
+| `../upload_055_local.py`, `../upload_055_lifecycle.sql`, `../upload_056_local.py`, `../upload_056_lifecycle.sql`, `../upload_057_local.py`, `../upload_057_lifecycle.sql` (อยู่ใน `dev/gis_local`) | 12 |
 
 ## คำเตือน
 - **runtime dir มีค่าลับของเครื่อง** (`manage.py prepare` สร้างเอง) ต้องอยู่นอก repo ห้าม commit ห้ามแนบ และห้ามถ่ายภาพเนื้อหา
@@ -192,7 +192,7 @@ probe ของ 044 ต้องมีแถวใน `gis.officers` ทุก�
 - สาเหตุคือข้อมูลทดสอบใน `gee_genuine_checks.py` แข่งกับนาฬิการะดับ µs ไม่ใช่ schema เสีย probe ทำงานใน transaction ที่ rollback จึงไม่มีอะไรค้าง
 - ให้**รัน probe ซ้ำ 1 ครั้ง** (รอบ W4 ผ่านในรอบที่ 2) แล้วจึง migrate ถ้ายังล้มให้หยุดและรายงาน
 
-## 12. 048–055 (probe แล้ว migrate ด้วยไฟล์อนุมัติ)
+## 12. 048–052 และ 055–057 (probe แล้ว migrate ด้วยไฟล์อนุมัติ · 053–054 ของหัวหน้าอยู่ในขั้น 12b)
 ```powershell
 & $py -I -B dev\gis_local\gee_dashboard_local.py probe --runtime-dir $rt
 & $py -I -B dev\gis_local\gee_dashboard_local.py migrate --runtime-dir $rt --approval dev\gis_local\t0-rebuild\gee-dashboard-048-approval.json
@@ -204,16 +204,18 @@ probe ของ 044 ต้องมีแถวใน `gis.officers` ทุก�
 & $py -I -B dev\gis_local\upload_051_local.py migrate --runtime-dir $rt --approval dev\gis_local\t0-rebuild\upload-051-approval.json
 & $py -I -B dev\gis_local\upload_052_local.py probe --runtime-dir $rt
 & $py -I -B dev\gis_local\upload_052_local.py migrate --runtime-dir $rt --approval dev\gis_local\t0-rebuild\upload-052-approval.json
-& $py -I -B dev\gis_local\upload_053_local.py probe --runtime-dir $rt
-& $py -I -B dev\gis_local\upload_053_local.py migrate --runtime-dir $rt --approval dev\gis_local\t0-rebuild\upload-053-approval.json
-& $py -I -B dev\gis_local\upload_054_local.py probe --runtime-dir $rt
-& $py -I -B dev\gis_local\upload_054_local.py migrate --runtime-dir $rt --approval dev\gis_local\t0-rebuild\upload-054-approval.json
+# 053-054 (method/manifest legacy-v2 ของหัวหน้า) ลงตามขั้น 12b ใน README-sections-11-12b-13.md ก่อน แล้วจึง 055
 & $py -I -B dev\gis_local\upload_055_local.py probe --runtime-dir $rt
 & $py -I -B dev\gis_local\upload_055_local.py migrate --runtime-dir $rt --approval dev\gis_local\t0-rebuild\upload-055-approval.json
+& $py -I -B dev\gis_local\upload_056_local.py probe --runtime-dir $rt
+& $py -I -B dev\gis_local\upload_056_local.py migrate --runtime-dir $rt --approval dev\gis_local\t0-rebuild\upload-056-approval.json
+& $py -I -B dev\gis_local\upload_057_local.py probe --runtime-dir $rt
+& $py -I -B dev\gis_local\upload_057_local.py migrate --runtime-dir $rt --approval dev\gis_local\t0-rebuild\upload-057-approval.json
 ```
 - probe ต้องมีผู้ใช้สังเคราะห์ (officer, profile ที่ไม่ใช่ officer, admin) และจังหวัดในทั้งสองฐาน ผู้ใช้สังเคราะห์มาจากขั้น 10 ส่วนจังหวัดมาจาก seed ของ migration 006 ตอน baseline ในขั้น 2
 - ไฟล์อนุมัติมีแค่ `{"approval": "local_apply_0xx_after_rollback_probe", "migration_sha256": "<sha ของไฟล์ migration>"}` ตัวรันเทียบแบบตรงตัว
-- `upload-055-approval.json`: อนุมัติตามเอกสารตรวจงานของหัวหน้าลงวันที่ 2 ธ.ค. 2569 (C25) · ใช้กับ T0 ในเครื่องเท่านั้น · ข้อความนี้อยู่ใน README เพราะตัวรันรับไฟล์อนุมัติที่มีแค่ 2 คีย์ตรงตัว
+- `upload-057-approval.json`: อนุมัติตามเอกสารตรวจงานของหัวหน้าลงวันที่ 2 ธ.ค. 2569 (C25) · ใช้กับ T0 ในเครื่องเท่านั้น · ข้อความนี้อยู่ใน README เพราะตัวรันรับไฟล์อนุมัติที่มีแค่ 2 คีย์ตรงตัว
+- C28 (ใบงานหัวหน้าลงวันที่ 6 ธ.ค. 2569): migration ของเรา 053/054/055 เปลี่ยนเลขเป็น 055/056/057 ต่อจาก 053/054 ของหัวหน้า · sha เปลี่ยนเพราะ guard ต้องอ้าง migration ก่อนหน้าตัวใหม่และชื่อฟังก์ชัน `uNNN_previous_*` เปลี่ยนตามเลข · T0 ที่ลงเลขเดิมไว้ต้องสร้างใหม่
 
 ผลที่ควรเห็น (probe `rolled_back_lifecycle` ทั้งสองฐาน · migrate `applied` ทั้งสองฐาน):
 
@@ -224,9 +226,9 @@ probe ของ 044 ต้องมีแถวใน `gis.officers` ทุก�
 | 050 | `87a09b59ddeae481a0f927ebde641fa915260837bc82729fd8effcb026bac893` |
 | 051 | `875cd02e5f5bb40f1fd7828c84335b856f097f65e3e496fde087f60c7c32cccc` |
 | 052 | `329ce1a52a47db9735a8fca99488e00f0881c0403a4878268f07c77f6f229875` |
-| 053 | `7db4320ec7b651a0c823d483469771e9af176829b5c5fbb87a713f707a0fe9a3` |
-| 054 | `288a38b77419fd363149cbfdbadca42acc9ba9912ef428d772aa017e15723862` |
-| 055 | `23d08f4aad9c6a1b0407146d6998b3f2f909581e5ba60e26301bc981908aaa33` |
+| 055 | `dfd4d64fb0a0e409a43fa48713891b64726d8212c592fa9846ff33af717417a5` |
+| 056 | `51b05b3c6d4d941d36d501accec8658d0e408c7b3bcf1b40928777d4ef5e592e` |
+| 057 | `e1154efb41d87ae851c21e5123ec05be280eafabf3938182b8bddd85a333c79a` |
 
 ## 13. ตรวจ readiness แบบ READ ONLY ทั้งสองฐาน
 ```powershell
@@ -238,8 +240,8 @@ foreach ($db in 'postgres', 'gis_t1_upgrade') {
 }
 ```
 ผลที่ควรเห็น (ทั้งสองฐาน):
-- `cluster_name = green-area-gis-t0` · `mode = local_synthetic` · `activation_enabled = false` · `n_migrations = 29`
-- `installed migrations (29): 27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55`
+- `cluster_name = green-area-gis-t0` · `mode = local_synthetic` · `activation_enabled = false` · `n_migrations = 31`
+- `installed migrations (31): 27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57`
 
 ## ข้อจำกัดที่ทราบ
 - **แก้แล้ว (11 พ.ย. 2569): migration 000–026 ต้องเป็น LF** เดิมค่า sha ของ migration 000–026 ทั้ง 27 ค่าที่ปักไว้เป็นค่าของไฟล์แบบ CRLF ทำให้เครื่องที่ checkout เป็น LF หยุดที่ 035 (`check_frozen` ใน `dev/gis_ui/phase3_local.py` เทียบกับ `phase2-evidence-index.json`) และจะหยุดซ้ำที่ 041 และ 042 (`geotiff_prepare_local.py` และ `geotiff_publication_local.py` เทียบกับ `before.json`) ตอนนี้ `.gitattributes` ตั้ง `-text` ให้ 000–026 แล้ว และค่า 27 ค่าในไฟล์ทั้งสี่ (`phase2-evidence-index.json`, `phase3-evidence-index.json`, `a4-geotiff-prepare-before.json`, `a4-2-geotiff-publication-before.json`) เปลี่ยนเป็นค่า LF แล้ว clone ที่ยังมีไฟล์ CRLF ค้างอยู่ให้ทำตามขั้น 0

@@ -30,7 +30,7 @@ BOUNDARY_SHA256 = 'ac2b28255f22861ab644bf083fa40f28dd9da1294648d4b01cfc6f9cdc156
 # Policy v2 validation: the province layer shipped in the LDD package of each province that supplied
 # one (source ldd-package, 41 provinces), the OCHA cod-ab-tha ADM1 outline simplified 25 m elsewhere
 # (source ocha-cod-ab, 36 provinces, with adm1_pcode). Built by dev/gis_local/build_ldd_boundaries.py
-# --ocha-zip. Migration 054 lets the database accept this hash (053 accepted the 41-province asset whose
+# --ocha-zip. Migration 056 lets the database accept this hash (055 accepted the 41-province asset whose
 # other 36 outlines were GADM, 051 the earlier 24-province one). gadm-approx stays a known source so a
 # report or asset naming it is still read the same way.
 BOUNDARY_LDD_ASSET = 'province_boundaries_ldd.json'
@@ -608,7 +608,7 @@ def assess(request, *, storage_root=STORAGE_ROOT, collect=False):
         require(stats['feature_count'] == count, 'FEATURE_COUNT_MISMATCH')
         total = stats['total_area_m2']
         outside = details['boundary']['outside_area_m2']
-        # Set members defer the dataset outside-area check to the DB set aggregation (migration 055).
+        # Set members defer the dataset outside-area check to the DB set aggregation (migration 057).
         if not isinstance(request.get('set_part'), str) and total > 0 and outside > total * policy.DATASET_OUTSIDE_SHARE_MAX and outside > policy.DATASET_OUTSIDE_MIN_M2:
             error('BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED')
         if policy.repair_limit_exceeded(warnings.get('GEOMETRY_REPAIRED', 0), stats['feature_count'], repaired_change, total):

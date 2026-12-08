@@ -71,7 +71,7 @@ MIN_IOU, MAX_OTHER_IOU = 0.80, 0.20
 VERSION = 'ldd-boundaries-v1'
 OCHA_LAYER = 'tha_admin1.shp'
 OCHA_PCODE_FIELD = 'adm1_pcode'
-# Kept exactly as the C12 file wrote it, so the rebuilt asset has the SHA256 that migration 054 pins.
+# Kept exactly as the C12 file wrote it, so the rebuilt asset has the SHA256 that migration 056 pins.
 OCHA_GENERATOR = 'c12_ocha_simplify.py (C7 asset with the 36 gadm-approx outlines replaced)'
 UTM_ZONES = ('EPSG:32647', 'EPSG:32648')
 

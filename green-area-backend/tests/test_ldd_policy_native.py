@@ -347,7 +347,7 @@ def test_set_member_defers_dataset_outside_share_check_while_reporting_areas(tmp
 
 
 def test_parcel_accepted_by_the_old_0002_degree_buffer_is_not_newly_rejected(tmp_path, ocha):
-    # Since migration 054 no province gives both validators the same outline: v2 reads the OCHA (or the
+    # Since migration 056 no province gives both validators the same outline: v2 reads the OCHA (or the
     # producer's) outline, the frozen pre-v2 validator the GADM one. The edge case is cut against the OCHA
     # outline; in this province that square lies outside the GADM outline but within GADM plus 0.002 degree,
     # so the legacy validator accepts it only through the buffer.
@@ -602,7 +602,7 @@ def test_v1_artifacts_of_existing_fixtures_are_byte_identical():
 
 def test_v1_rebuild_keeps_the_frozen_legacy_rules_for_existing_editions(tmp_path, bkk, ocha):
     # EPSG:4326 with Shape_Area in m2 and a parcel 214 m outside were v1-preparable before. The legacy
-    # rules read the GADM outline; since migration 054 no province keeps it in v2, so the edge case is cut
+    # rules read the GADM outline; since migration 056 no province keeps it in v2, so the edge case is cut
     # against the OCHA outline of a province where that square lies outside GADM but within GADM plus 0.002 degree.
     cases = edge_cases(ocha)
     for name, raw, crs, province in (
