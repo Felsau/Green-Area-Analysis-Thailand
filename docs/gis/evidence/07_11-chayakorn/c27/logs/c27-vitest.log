@@ -1,0 +1,111 @@
+ RUN  v2.1.9 <green-area-c17>/green-area-frontend
+ ✓ src/utils/gisClient.test.js > GeoTIFF prepare route geotiff-prepared uses closed local client
+ ✓ src/utils/gisClient.test.js > GeoTIFF prepare route geotiff-prepare-jobs uses closed local client
+ ✓ src/utils/gisClient.test.js > GeoTIFF prepare route geotiff-prepare-retry uses closed local client
+ ✓ src/utils/gisClient.test.js > GeoTIFF prepare route geotiff-prepare-verification uses closed local client
+ ✓ src/utils/gisClient.test.js > GeoTIFF sends raw TIFF with exact local route, profile and idempotency
+ ✓ src/utils/gisClient.test.js > LDD upload sends raw binary with revision and stable idempotency header
+ ✓ src/utils/gisClient.test.js > binary input cannot be sent to ordinary GIS commands
+ ✓ src/utils/gisClient.test.js > processing uses the same authenticated client and a closed HTTP path list
+ ✓ src/utils/gisClient.test.js > GIS is disabled by default and exact local configuration is required
+ ✓ src/utils/gisClient.test.js > rejects unknown host/API/Auth/flag (0)
+ ✓ src/utils/gisClient.test.js > rejects unknown host/API/Auth/flag (1)
+ ✓ src/utils/gisClient.test.js > rejects unknown host/API/Auth/flag (2)
+ ✓ src/utils/gisClient.test.js > rejects unknown host/API/Auth/flag (3)
+ ✓ src/utils/gisClient.test.js > rejects unknown host/API/Auth/flag (4)
+ ✓ src/utils/gisClient.test.js > rejects non-allowlisted paths before session/network /../account
+ ✓ src/utils/gisClient.test.js > rejects non-allowlisted paths before session/network https://example.invalid/gis/me
+ ✓ src/utils/gisClient.test.js > rejects non-allowlisted paths before session/network //example.invalid
+ ✓ src/utils/gisClient.test.js > rejects non-allowlisted paths before session/network /jobs?next=https://example.invalid
+ ✓ src/utils/gisClient.test.js > never sends an incompatible session (0)
+ ✓ src/utils/gisClient.test.js > never sends an incompatible session (1)
+ ✓ src/utils/gisClient.test.js > never sends an incompatible session (2)
+ ✓ src/utils/gisClient.test.js > never sends an incompatible session (3)
+ ✓ src/utils/gisClient.test.js > never sends an incompatible session (4)
+ ✓ src/utils/gisClient.test.js > request uses existing session, query encoding, abort and no redirects/cookies
+ ✓ src/utils/gisClient.test.js > mutation requires UUID and sends unchanged body and idempotency key
+ ✓ src/utils/gisClient.test.js > sanitizes backend error 401 without exposing raw response
+ ✓ src/utils/gisClient.test.js > sanitizes backend error 403 without exposing raw response
+ ✓ src/utils/gisClient.test.js > sanitizes backend error 409 without exposing raw response
+ ✓ src/utils/gisClient.test.js > sanitizes backend error 422 without exposing raw response
+ ✓ src/utils/gisClient.test.js > sanitizes backend error 429 without exposing raw response
+ ✓ src/utils/gisClient.test.js > sanitizes backend error 503 without exposing raw response
+ ✓ src/utils/gisClient.test.js > does not automatically retry ambiguous mutations
+ ✓ src/utils/gisClient.test.js > unmount aborts an in-flight request
+ ✓ src/utils/gisClient.test.js > a hosted target is the one the request is sent to
+ ✓ src/utils/gisClient.test.js > never sends a sandbox session against the hosted project
+ ✓ src/utils/gisClient.test.js > never sends a hosted session against the sandbox
+ ✓ src/utils/gisClient.test.js > never sends a session from a project nobody declared
+ ✓ src/utils/gisClient.test.js > the route allowlist still applies to a hosted target
+ ✓ src/utils/gisClient.test.js > GIS_SET_CHANGED_DURING_PREPARE maps to Thai retry guidance
+ ✓ src/utils/gisClient.test.js > LDD set status route is allowlisted and requests no-store JSON
+ ✓ src/components/GisManagement.test.js > GeoTIFF upload requires confirmation and retains binary profile/revision 334ms
+stderr | src/components/GisManagement.test.js > GeoTIFF band report shows the computed area and partial coverage
+ ✓ src/components/GisManagement.test.js > GeoTIFF band report shows the computed area and partial coverage
+stderr | src/components/GisManagement.test.js > LDD report separates accepted, warnings, review and rejected (0)
+ ✓ src/components/GisManagement.test.js > LDD report separates accepted, warnings, review and rejected (0)
+stderr | src/components/GisManagement.test.js > LDD report separates accepted, warnings, review and rejected (1)
+ ✓ src/components/GisManagement.test.js > LDD report separates accepted, warnings, review and rejected (1)
+stderr | src/components/GisManagement.test.js > LDD report separates accepted, warnings, review and rejected (2)
+ ✓ src/components/GisManagement.test.js > LDD report separates accepted, warnings, review and rejected (2)
+stderr | src/components/GisManagement.test.js > LDD report separates accepted, warnings, review and rejected (3)
+ ✓ src/components/GisManagement.test.js > LDD report separates accepted, warnings, review and rejected (3)
+stderr | src/components/GisManagement.test.js > a plus-separated composite code is shown as a warning, not hidden and not a failure
+ ✓ src/components/GisManagement.test.js > a plus-separated composite code is shown as a warning, not hidden and not a failure
+stderr | src/components/GisManagement.test.js > an ANSI 874 .cpg and a .prj with a vertical system are explained as warnings
+ ✓ src/components/GisManagement.test.js > an ANSI 874 .cpg and a .prj with a vertical system are explained as warnings
+stderr | src/components/GisManagement.test.js > GeoTIFF report separates file validation from analysis and activation
+ ✓ src/components/GisManagement.test.js > GeoTIFF report separates file validation from analysis and activation
+ ✓ src/components/GisManagement.test.js > offline processing requires backend readiness and confirmation; district/month body is explicit
+ ✓ src/components/GisManagement.test.js > GEE source appears only when the backend offers it and sends the gee_dashboard body
+ ✓ src/components/GisManagement.test.js > without backend GEE readiness there is no source selector and the body stays offline
+ ✓ src/components/GisManagement.test.js > GEE result shows the Dashboard time-series point and rejects a synthetic-flagged report
+ ✓ src/components/GisManagement.test.js > a GEE result read from the cache does not claim it saved a new point
+ ✓ src/components/GisManagement.test.js > a gee_dashboard report claiming synthetic data is refused
+ ✓ src/components/GisManagement.test.js > offline candidate cannot be presented as live GEE or automatically published
+ ✓ src/components/GisManagement.test.js > processing controls stay hidden before processing migration readiness
+ ✓ src/components/GisManagement.test.js > LDD upload requires backend local-storage capability and opens bounded file form
+ ✓ src/components/GisManagement.test.js > LDD upload hidden when backend has no approved local storage
+ ✓ src/components/GisManagement.test.js > disabled/denied state never mounts catalog or invokes GIS requests
+ ✓ src/components/GisManagement.test.js > loading and access-error offer safe recovery
+ ✓ src/components/GisManagement.test.js > menu is controlled by backend-derived callback, not legacy admin profile
+ ✓ src/components/GisManagement.test.js > shows real API page counts and officer actions; hides admin/gated actions
+ ✓ src/components/GisManagement.test.js > empty/error states never invent counts
+ ✓ src/components/GisManagement.test.js > filters and opaque pagination are sent to API
+ ✓ src/components/GisManagement.test.js > create dataset requires review and confirmation and uses actual contract
+ ✓ src/components/GisManagement.test.js > enqueue is confirmed with immutable revision; no optimistic succeeded
+stderr | src/components/GisManagement.test.js > LDD report shows audit details and that a Review Required edition cannot be used yet
+ ✓ src/components/GisManagement.test.js > LDD report shows audit details and that a Review Required edition cannot be used yet
+stderr | src/components/GisManagement.test.js > LDD report without audit keeps rendering for results stored earlier
+ ✓ src/components/GisManagement.test.js > LDD report without audit keeps rendering for results stored earlier
+ ✓ src/components/GisManagement.test.js > sending an edition whose earlier job failed says no new job was created
+ ✓ src/components/GisManagement.test.js > ambiguous server failure retains same command and key; double click blocked
+ ✓ src/components/GisManagement.test.js > rejected mutation 403 stays failed and reports actual error
+ ✓ src/components/GisManagement.test.js > rejected mutation 409 stays failed and reports actual error
+ ✓ src/components/GisManagement.test.js > rejected mutation 422 stays failed and reports actual error
+ ✓ src/components/GisManagement.test.js > rejected mutation 429 stays failed and reports actual error
+ ✓ src/components/GisManagement.test.js > V1 metadata is preserved but not dispatched to V2 worker
+ ✓ src/components/GisManagement.test.js > admin actions require both gates; rejection never updates active pointer
+stderr | src/components/GisManagement.test.js > retry reads current edition and uses hash/revision, reports safe attempt fields
+ ✓ src/components/GisManagement.test.js > retry reads current edition and uses hash/revision, reports safe attempt fields
+ ✓ src/components/GisManagement.test.js > officer grant/revoke are admin-only, reasoned and confirmed
+ ✓ src/components/GisManagement.test.js > unmount cancels pending reads without polling
+ ✓ src/components/GisManagement.test.js > admin ขอย้อนกลับฉบับ sends revision/pointer and defers rejection to backend
+ ✓ src/components/GisManagement.test.js > admin ถอนฉบับ sends revision/pointer and defers rejection to backend
+ ✓ src/components/GisManagement.test.js > edition JSON is validated before review and preserves V2 metadata exactly
+ ✓ src/components/GisManagement.test.js > transient access recheck cannot discard an uncertain command or permit a new key
+ ✓ src/components/GisManagement.test.js > dataset-centered workflow hides identifiers from headings and keeps validation distinct from active
+ ✓ src/components/GisManagement.test.js > edition action scopes jobs to its selected dataset and edition
+ ✓ src/components/GisManagement.test.js > edition history opens inside its own edition card
+stderr | src/components/GisManagement.test.js > section tabs support keyboard navigation and never expose admin controls to officers
+ ✓ src/components/GisManagement.test.js > creating a dataset opens the actual server-confirmed dataset
+ ✓ src/components/GisManagement.test.js > section tabs support keyboard navigation and never expose admin controls to officers
+ ✓ src/components/GisManagement.test.js > single LDD upload sends query without set_part
+ ✓ src/components/GisManagement.test.js > set LDD upload sends set_part and blocks submit with invalid name
+ ✓ src/components/GisManagement.test.js > LDD set status panel with a failed part shows failed status, error code, blocking note and not-ready summary
+ ✓ src/components/GisManagement.test.js > LDD set status panel for complete set shows ready summary and share percent
+ ✓ src/components/GisManagement.test.js > LDD set status error displays alert without breaking dataset detail
+ Test Files  2 passed (2)
+      Tests  94 passed (94)
+   Start at  22:54:12
+   Duration  8.09s (transform 348ms, setup 1.05s, collect 679ms, tests 5.43s, environment 2.43s, prepare 334ms)

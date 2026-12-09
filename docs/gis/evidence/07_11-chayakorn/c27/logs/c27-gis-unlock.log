@@ -1,0 +1,21 @@
+== before 2026-12-08T23:07:05+07:00
+local gis-unlock: 44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f
+44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f	refs/heads/gis-unlock
+0
+== moved
+local gis-unlock: 869abe30039b786f85bb02ca47861af83cc8c1cd
+HEAD branch: gis-unlock
+== restored 2026-12-08T23:24:06+07:00 (paused overnight; demo did not start, no account created)
+rev-parse gis-unlock: 44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f
+HEAD branch: 07_11-chayakorn-c25 869abe3
+44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f	refs/heads/gis-unlock
+== round 2 before 2026-12-09T15:38:22+07:00
+local gis-unlock: 44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f
+44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f	refs/heads/gis-unlock
+== round 2 moved
+local gis-unlock: 869abe30039b786f85bb02ca47861af83cc8c1cd
+HEAD branch: gis-unlock
+== round 2 restored 2026-12-09T16:14:51+07:00 (demo stopped by user Ctrl+C; cleanup: ledger/profiles/legacy unchanged on postgres and gis_t1_upgrade, source_unchanged, cleanup_errors [])
+rev-parse gis-unlock: 44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f
+HEAD branch: 07_11-chayakorn-c25 869abe3
+44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f	refs/heads/gis-unlock
