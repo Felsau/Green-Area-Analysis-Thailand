@@ -497,7 +497,11 @@ test('set LDD upload sends set_part and blocks submit with invalid name', async 
   fireEvent.click(screen.getByLabelText('เป็นส่วนหนึ่งของชุดจังหวัด'));
   const setPartInput = await screen.findByLabelText('ชื่อส่วน (set_part)');
   expect(setPartInput).toBeRequired();
-  expect(setPartInput).toHaveAttribute('pattern', '[A-Za-z0-9._-]{1,64}');
+  expect(setPartInput).toHaveAttribute('pattern', String.raw`[A-Za-z0-9._\-]{1,64}`);
+  // Browsers compile the pattern attribute with the v flag; it must stay a valid regex there.
+  const htmlPattern = new RegExp(`^(?:${setPartInput.getAttribute('pattern')})$`, 'v');
+  expect(htmlPattern.test('part-1')).toBe(true);
+  expect(htmlPattern.test('bad name')).toBe(false);
   const file = new File(['PK mock'], 'part.zip', { type: 'application/zip' });
   fireEvent.change(await screen.findByLabelText('ไฟล์ LDD Shapefile ZIP'), { target: { files: [file] } });
   fireEvent.change(await screen.findByLabelText('แหล่งที่มาของข้อมูล'), { target: { value: 'กรมพัฒนาที่ดิน' } });

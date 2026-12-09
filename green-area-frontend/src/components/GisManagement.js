@@ -150,7 +150,7 @@ function LddUploadFields({ dataset }) {
       </label>
     </fieldset>
     {uploadMode === 'set' && <>
-      <Field label="ชื่อส่วน (set_part)" name="set_part" required maxLength={64} pattern="[A-Za-z0-9._-]{1,64}" placeholder="เช่น north, part-1, zone_01" />
+      <Field label="ชื่อส่วน (set_part)" name="set_part" required maxLength={64} pattern="[A-Za-z0-9._\-]{1,64}" placeholder="เช่น north, part-1, zone_01" />
       <p className="gis-help">ระบุชื่อส่วนของชุดจังหวัดด้วยตัวอักษร A-Z, a-z, ตัวเลข 0-9 หรือ . _ - (1–64 ตัวอักษร) และไม่เว้นวรรค</p>
     </>}
     <Field label="ไฟล์ LDD Shapefile ZIP" name="file" type="file" accept=".zip,application/zip" required />
