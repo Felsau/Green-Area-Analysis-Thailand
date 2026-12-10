@@ -28,7 +28,7 @@ export const SUFFICIENCY_LEGS = [
     id: 'access', key: 'access_pct', target: 100, rule: '300',
     label: 'ประชากรทุกคนอยู่ในระยะ 300 ม. จากต้นไม้',
     short: 'เข้าถึงใน 300 ม.',
-    source: 'Konijnendijk (2023); WHO Europe (2016) · ESA WorldCover 2021 + WorldPop',
+    source: 'Konijnendijk (2023); WHO Europe (2016) · ใช้ระยะถึงต้นไม้แทนระยะถึงสวน · ESA WorldCover 2021 + WorldPop',
   },
 ];
 

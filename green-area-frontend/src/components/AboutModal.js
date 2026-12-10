@@ -58,6 +58,7 @@ export default function AboutModal({ open, onClose, onCookieSettings, onOpenPoli
           <ul className="modal__list">
             <li>พื้นที่สีเขียว: NDVI &gt; 0.3 (รวมพืชเกษตร) · พืชพรรณหนาแน่น: NDVI ≥ 0.6</li>
             <li>ค่าอ้างอิง 10 m²/คน (เป้าหมายโครงการ Green Bangkok 2030 ของ กทม.) — ใช้เทียบขนาดเท่านั้น ไม่ใช่เกณฑ์ตัดสิน เพราะเป้าหมายนี้นับพื้นที่สีเขียวในเมือง เช่น สวนสาธารณะ ส่วนระบบนี้วัดพืชพรรณทุกชนิด · ค่า 9 m²/คน ที่มักอ้างว่าเป็นของ WHO ไม่พบในเอกสารต้นทางของ WHO · Urban subset จำกัดขอบเขตเหลือเฉพาะในเขตเมือง</li>
+            <li>เกณฑ์ 300 ม.: ต้นฉบับ (Konijnendijk 2023; WHO Europe 2016) วัดระยะถึงพื้นที่สีเขียวสาธารณะ แต่ระบบวัดระยะเส้นตรงถึงพิกเซลต้นไม้ของ ESA WorldCover 2021 เป็นตัวแทน เพราะไม่มีข้อมูลสวนสาธารณะทั่วประเทศ — จึงไม่ใช่นิยามเดียวกับต้นฉบับ</li>
             <li>แนะนำจุดปลูก: Priority = 0.70·(0.35·NDVI deficit + 0.25·LST heat + 0.25·population need + 0.15·green-space access need) + 0.15·peri-urban cooling + 0.15·planting feasibility (น้ำหนัก 4 ตัวในวงเล็บเป็นค่าเริ่มต้น ปรับได้ และถูกปรับให้รวมเป็น 1)</li>
             <li>Cooling: regression ของ LST ต่อ NDVI ระดับอำเภอ (slope &lt; 0 = ยิ่งเขียวยิ่งเย็น)</li>
           </ul>
