@@ -1,0 +1,5 @@
+province,a_population_total,a_population_within,a_pct_within,a_system_pct,a_diff_points,a_seconds,b_population_total,b_population_within,b_pct_within,b_tree_cells,b_cell_m,b_kernel_cells,b_seconds
+Bangkok Metropolis,9347809,7709386,82.5,82.5,0.0,1.1,10858518,10843218,99.9,137450,90.1x92.8,45,3.3
+Nakhon Ratchasima,2126729,1667664,78.4,,,2.2,2470925,2391027,96.8,1323126,89.6x92.8,45,43.7
+Chiang Mai,1729941,1681304,97.2,,,4.3,2011195,2009198,99.9,2570142,87.8x92.8,45,68.1
+Ranong,326240,307645,94.3,,,1.7,379442,369402,97.4,340660,91.4x92.8,45,20.2
