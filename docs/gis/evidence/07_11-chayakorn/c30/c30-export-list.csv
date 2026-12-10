@@ -1,0 +1,24 @@
+﻿province,level,order_in_sorted_list,name_en,name_th
+Nonthaburi,province,,Nonthaburi,
+Nonthaburi,amphoe,0,BangBuaThong,บางบัวทอง
+Nonthaburi,amphoe,1,BangKruai,บางกรวย
+Nonthaburi,amphoe,2,BangYai,บางใหญ่
+Nonthaburi,amphoe,3,MuangNonthaburi,เมืองนนทบุรี
+Nonthaburi,amphoe,4,PakKret,ปากเกร็ด
+Nonthaburi,amphoe,5,SaiNoi,ไทรน้อย
+Bangkok Metropolis,province,,Bangkok Metropolis,
+Bangkok Metropolis,khet,36,RatBurana,เขตราษฎร์บูรณะ
+Bangkok Metropolis,khet,5,BangNa,เขตบางนา
+Bangkok Metropolis,khet,31,PhayaThai,เขตพญาไท
+Bangkok Metropolis,khet,16,DonMuang,เขตดอนเมือง
+Bangkok Metropolis,khet,2,BangKhae,เขตบางแค
+Bangkok Metropolis,khet,0,BangBon,เขตบางบอน
+Bangkok Metropolis,khet,9,Bangkhuntien,เขตบางขุนเทียน
+Bangkok Metropolis,khet,42,SuanLuang,เขตสวนหลวง
+Bangkok Metropolis,khet,37,Ratchathewi,เขตราชเทวี
+Bangkok Metropolis,khet,30,PhasiCharoen,เขตภาษีเจริญ
+Bangkok Metropolis,khet,23,LakSi,เขตหลักสี่
+Bangkok Metropolis,khet,20,KhlongSamWa,เขตคลองสามวา
+Bangkok Metropolis,khet,1,BangKapi,เขตบางกะปิ
+Bangkok Metropolis,khet,17,Dusit,เขตดุสิต
+Bangkok Metropolis,khet,47,WangThonglang,เขตวังทองหลาง
