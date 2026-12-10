@@ -256,7 +256,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
                     />
                     <div className="c__plate-tag">
                       <b>{lowRows.at(-1)?.th ?? 'กรุงเทพมหานคร'}</b>
-                      <span>{lowRows.length ? `${lowRows.at(-1).val} m²/คน · ต่ำสุดของประเทศ` : 'NDVI 0.27 · 4.1 m²/คน'}</span>
+                      <span>{lowRows.length ? `${lowRows.at(-1).val} m²/คน · ต่ำสุดของประเทศ` : 'กำลังโหลดข้อมูล'}</span>
                     </div>
                   </div>
                 </div>
