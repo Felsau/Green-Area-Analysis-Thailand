@@ -18,6 +18,39 @@
 
 ที่ล้ม 3 ข้อ (backend 2 + dev/gis_local 1) เป็นข้อเดิมจาก checkout แบบ CRLF บน Windows ล้มเหมือนกันบน gis-unlock 44b7f82 ล้วน (ดู `c28/c28-renumber.md`) ไม่เกี่ยวกับงานนี้
 
+## คำสั่งที่ใช้รันและข้อที่ข้าม
+- **ที่มาของคำสั่ง:** ใช้เฉพาะคำสั่งที่บันทึกไว้ใน `logs/` และ `scripts/run_t1_t2.sh`
+- **ชุดที่ log บันทึกแค่ HEAD และเวลา:** เขียนว่า "ไม่ได้บันทึกคำสั่ง" (ไม่เดาคำสั่ง)
+- **env ที่บันทึกได้:** HEAD `e798d76` อยู่ที่หัว log ทุกชุด ยกเว้น frontend ที่ไม่ได้บันทึก HEAD · เครื่อง Windows 11 และ checkout แบบ `core.autocrlf=true` ตาม `../../c28/c28-renumber.md`
+
+| ชุด | ผล | คำสั่ง (cwd และ env) | log |
+|---|---|---|---|
+| backend | 2 failed / 2293 passed / 81 skipped | ไม่ได้บันทึกคำสั่ง · log บันทึกแค่ HEAD และเวลาเริ่ม 2026-12-08 21:54:03 | `logs/c25r2-backend.log` |
+| dev/gis_local | 1 failed / 372 passed (37 subtests passed) | ไม่ได้บันทึกคำสั่ง · log บันทึกแค่ HEAD และเวลาเริ่ม 21:56:06 | `logs/c25r2-devlocal.log` |
+| native | 307 passed | ไม่ได้บันทึกคำสั่ง · log บันทึกแค่ HEAD, เวลาเริ่ม 21:56:11 และ image `sha256:bea0eada3c9bcc4c7860ea4d0b5b740e34e31881980b374b2b3e58d221c4da24` | `logs/c25r2-native.log` |
+| T1 (postgres) | 85 Pass / 0 Fail | `& $py -I -B dev\gis_local\tests\t1_cases.py --runtime-dir $rt --database postgres` · cwd `<green-area-c17>` · `$py` = `<gis-w5-work>/venv-c22/Scripts/python.exe` · `$rt` = runtime dir ของ T0 (`<home>/<runtime-dir>`) · สคริปต์ไม่ได้ตั้ง env เพิ่ม | `logs/c25r2-t1-postgres.log` |
+| T1 (gis_t1_upgrade) | 85 Pass / 0 Fail | `& $py -I -B dev\gis_local\tests\t1_cases.py --runtime-dir $rt --database gis_t1_upgrade` · cwd, `$py`, `$rt` เหมือนแถวบน | `logs/c25r2-t1-gis_t1_upgrade.log` |
+| T2 | 129 Pass / 0 Fail | `& $py -I -B dev\gis_local\t2_integration.py --runtime-dir $rt` · cwd, `$py`, `$rt` เหมือนแถวบน | `logs/c25r2-t2.log` |
+| frontend | 56 ไฟล์ · 475 passed | ไม่ได้บันทึกคำสั่ง · log บันทึกแค่ vitest v2.1.9 และ root `<green-area-c17>/green-area-frontend` | `logs/c25r2-frontend.log` |
+
+บรรทัด `PS>` ที่หัว log ของ T1 และ T2 คือคำสั่งที่ `scripts/run_t1_t2.sh` เขียนลง log และสคริปต์รันคำสั่งเดียวกันด้วย `$PY -I -B ...`
+
+**ข้อที่ข้าม: backend 81 ข้อ** (ตามบรรทัด `SKIPPED` ใน `logs/c25r2-backend.log`)
+- **ต้องใช้ Linux: 80 ข้อ**
+  - `tests/test_gee_credential_boundary.py` 68 ข้อ ใช้ Linux kernel boundary, SCM_CREDENTIALS socket IPC, `/proc` และ UID
+  - `tests/test_gee_execution_safety.py` 12 ข้อ: "real isolated child requires Linux"
+- **ต้องใช้ pinned runtime: 1 ข้อ**
+  - `tests/test_ldd_policy_native.py:600` ต้องตั้ง `GIS_NATIVE_RUNTIME=pinned` และรันใน worker runtime ที่ pin ไว้
+- **ชุดอื่นไม่มีข้อที่ข้าม** ตามบรรทัดสรุปใน log (dev/gis_local, native, T1, T2, frontend)
+
+**ที่ล้ม 3 ข้อ** (ข้อเดิมจาก checkout แบบ CRLF บน Windows · ล้มเหมือนกันบน gis-unlock `44b7f82` ล้วน · รายละเอียดใน `../../c28/c28-renumber.md`)
+- backend: `tests/test_source_integrity.py::test_v2_binding_ignores_comments_docstrings_and_unrelated_code[gee_utils.py-<lambda>2]` และ `[routers/lst.py-<lambda>1]`
+  - เทสต์แก้ไฟล์โดยหา `b'import ee\n'` หรือแปลง LF เป็น CRLF
+  - แต่ checkout บน Windows (`core.autocrlf=true`) เป็น CRLF อยู่แล้ว ไฟล์จึงไม่เปลี่ยน และ precondition `'test precondition: the file really changed'` ล้ม
+- dev/gis_local: `dev/gis_local/tests/test_method_v2_local.py::test_lifecycle_sql_leaves_the_transaction_to_the_runner_and_the_before_part_predates_054`
+  - `assert b'\r' not in raw` ของ `method_053_lifecycle.sql` ล้ม
+  - ไฟล์นี้ถูก checkout เป็น CRLF เพราะไม่มี `-text`
+
 ## สิ่งที่แก้
 1. **กฎส่วนของชุดจังหวัด (`gis.ldd_set_outside` ใน 057)**
    - ส่วนที่ถอนแล้ว (ทั้ง draft และ validated) ไม่นับและไม่ค้าง · รายงานใส่ใน `withdrawn_parts`
