@@ -1,0 +1,13 @@
+﻿province,ldd_year,canopy_pct,pct_main,pct_fao,rubber_pct_points,main_below_30,fao_below_30,A302_pure_m2,A303_pure_m2,A311_any_m2
+Bangkok Metropolis,2566,22.2,21.3,21.3,0.0,True,True,0.0,524717.06,0.0
+Surat Thani,2564,87.5,34.9,65.2,30.3,False,False,3972496164.51,2483275408.28,0.0
+Nakhon Si Thammarat,2564,81.4,29.3,62.5,33.2,True,False,3292184279.04,1122286070.59,104710.69
+Songkhla,2563,74.5,22.5,70.8,48.2,True,False,3674097348.14,133214774.06,0.0
+Krabi,2563,83.3,16.9,40.1,23.2,True,False,1121046652.1,2064797692.26,0.0
+Satun,2564,74.9,34.5,65.0,30.4,False,False,817774741.44,223282699.41,0.0
+Chanthaburi,2568,78.9,37.4,50.3,12.8,False,False,801512314.36,37733765.97,0.0
+Si Sa Ket,2565,30.9,21.5,29.4,7.9,True,True,695341173.57,24691548.53,0.0
+Ubon Ratchathani,2565,36.7,28.2,35.5,7.3,True,False,1126976732.71,51480807.0,0.0
+Udon Thani,2565,35.4,24.0,33.6,9.6,True,False,1065333531.95,48905568.58,0.0
+Sakon Nakhon,2565,40.6,30.5,39.1,8.6,False,False,823692472.14,40855970.36,0.0
+Nakhon Phanom,2565,41.6,27.4,40.0,12.6,True,False,689303979.0,18933431.85,0.0

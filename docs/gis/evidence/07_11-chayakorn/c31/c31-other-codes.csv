@@ -1,0 +1,365 @@
+﻿province,code,name_en,lul2,name_th_file,tree_m2,name_c23,pct_of_other,pct_of_tree
+Si Sa Ket,A101,Active paddy field,A1,à¸à¸²à¸à¹à¸²à¸§,265082119.88,นาข้าว,38.15,9.7
+Si Sa Ket,A204,Cassava,A2,à¸¡à¸±à¸à¸ªà¸³à¸à¸°à¸«à¸¥à¸±à¸,127685768.51,มันสำปะหลัง,18.37,4.67
+Si Sa Ket,M102,Shrubland,M1,à¸à¸¸à¹à¸à¸«à¸à¹à¸²à¸ªà¸¥à¸±à¸à¹à¸¡à¹à¸à¸¸à¹à¸¡/à¹à¸¡à¹à¸¥à¸°à¹à¸¡à¸²à¸°,107275788.32,ทุ่งหญ้าสลับไม้พุ่ม/ไม้ละเมาะ,15.44,3.93
+Si Sa Ket,W101,"River, Canal",W1,à¹à¸¡à¹à¸à¹à¸³ à¸¥à¸³à¸«à¹à¸§à¸¢ à¸¥à¸³à¸à¸¥à¸­à¸,36420565.92,แม่น้ำ ลำห้วย ลำคลอง,5.24,1.33
+Si Sa Ket,M201,Marsh and Swamp,M2,à¸à¸·à¹à¸à¸à¸µà¹à¸¥à¸¸à¹à¸¡,22910128.97,พื้นที่ลุ่ม,3.3,0.84
+Si Sa Ket,M403,Rock out crop,M4,à¸à¸µà¹à¸«à¸´à¸à¹à¸à¸¥à¹,18087498.11,ที่หินโผล่,2.6,0.66
+Si Sa Ket,A502,Truck crop,A5,à¸à¸·à¸à¸à¸±à¸,16795400.55,พืชผัก,2.42,0.61
+Si Sa Ket,W201,Reservoir,W2,à¸­à¹à¸²à¸à¹à¸à¹à¸à¸à¹à¸³,11674844.7,อ่างเก็บน้ำ,1.68,0.43
+Si Sa Ket,W102,"Lake, Lagoon",W1,à¸«à¸à¸­à¸ à¸à¸¶à¸ à¸à¸°à¹à¸¥à¸ªà¸²à¸,11390979.79,หนอง บึง ทะเลสาบ,1.64,0.42
+Si Sa Ket,M201+A101,Marsh and Swamp+Active paddy field,M2+A1,à¸à¸·à¹à¸à¸à¸µà¹à¸¥à¸¸à¹à¸¡+à¸à¸²à¸à¹à¸²à¸§,9874956.05,,1.42,0.36
+Si Sa Ket,W202,Farm pond,W2,à¸à¹à¸­à¸à¹à¸³à¹à¸à¹à¸£à¹à¸à¸²,8975678.49,บ่อน้ำในไร่นา,1.29,0.33
+Si Sa Ket,A200,Abandoned field crop,A2,à¹à¸£à¹à¸£à¹à¸²à¸,8369158.11,ไร่ร้าง,1.2,0.31
+Si Sa Ket,A101+A204,Active paddy field+Cassava,A1+A2,à¸à¸²à¸à¹à¸²à¸§+à¸¡à¸±à¸à¸ªà¸³à¸à¸°à¸«à¸¥à¸±à¸,6621979.14,,0.95,0.24
+Si Sa Ket,M101,Grass,M1,à¸à¸¸à¹à¸à¸«à¸à¹à¸²à¸à¸£à¸£à¸¡à¸à¸²à¸à¸´,5917445.37,ทุ่งหญ้าธรรมชาติ,0.85,0.22
+Si Sa Ket,A203,Sugarcane,A2,à¸­à¹à¸­à¸¢,4658018.55,อ้อย,0.67,0.17
+Si Sa Ket,A202,Corn,A2,à¸à¹à¸²à¸§à¹à¸à¸,4313349.3,ข้าวโพด,0.62,0.16
+Si Sa Ket,W203,Irrigation canal,W2,à¸à¸¥à¸­à¸à¸à¸¥à¸à¸£à¸°à¸à¸²à¸,4085781.29,คลองชลประทาน,0.59,0.15
+Si Sa Ket,A100,Abandoned paddy field,A1,à¸à¸²à¸£à¹à¸²à¸,3870859.25,นาร้าง,0.56,0.14
+Si Sa Ket,A229,Chili,A2,à¸à¸£à¸´à¸,3217967.89,พริก,0.46,0.12
+Si Sa Ket,A101+A502,Active paddy field+Truck crop,A1+A5,à¸à¸²à¸à¹à¸²à¸§+à¸à¸·à¸à¸à¸±à¸,3097093.14,,0.45,0.11
+Si Sa Ket,A201,Mixed field crop,A2,à¸à¸·à¸à¹à¸£à¹à¸à¸ªà¸¡,2397610.95,พืชไร่ผสม,0.35,0.09
+Si Sa Ket,A101+A202,Active paddy field+Corn,A1+A2,à¸à¸²à¸à¹à¸²à¸§+à¸à¹à¸²à¸§à¹à¸à¸,1955161.36,,0.28,0.07
+Si Sa Ket,A701,Pasture,A7,à¸à¸¸à¹à¸à¸«à¸à¹à¸²à¹à¸¥à¸µà¹à¸¢à¸à¸ªà¸±à¸à¸§à¹,1448745.73,ทุ่งหญ้าเลี้ยงสัตว์,0.21,0.05
+Si Sa Ket,M300,"Abandoned mine, Pit",M3,à¹à¸«à¸¡à¸·à¸­à¸à¹à¸à¹à¸² à¸à¹à¸­à¸à¸¸à¸à¹à¸à¹à¸²,1098231.54,เหมืองเก่า บ่อขุดเก่า,0.16,0.04
+Si Sa Ket,A229/A502,Chilli/Truck crop,A2/A5,à¸à¸£à¸´à¸/à¸à¸·à¸à¸à¸±à¸,1020827.01,,0.15,0.04
+Si Sa Ket,A902,Fish farm,A9,à¸ªà¸à¸²à¸à¸à¸µà¹à¹à¸à¸²à¸°à¹à¸¥à¸µà¹à¸¢à¸à¸à¸¥à¸²,959534.21,สถานที่เพาะเลี้ยงปลา,0.14,0.04
+Si Sa Ket,M405,Landfill,M4,à¸à¸·à¹à¸à¸à¸µà¹à¸à¸¡,644812.81,พื้นที่ถม,0.09,0.02
+Si Sa Ket,A703,Poultry  farm house,A7,à¹à¸£à¸à¹à¸£à¸·à¸­à¸à¹à¸¥à¸µà¹à¸¢à¸à¸ªà¸±à¸à¸§à¹à¸à¸µà¸,561373.59,โรงเรือนเลี้ยงสัตว์ปีก,0.08,0.02
+Si Sa Ket,A001,Integrated farm/Diversified farm,A0,à¹à¸à¸©à¸à¸£à¸à¸ªà¸¡à¸à¸ªà¸²à¸/à¹à¸£à¹à¸à¸²à¸ªà¸§à¸à¸à¸ªà¸¡,532206.51,เกษตรผสมผสาน/ไร่นาสวนผสม,0.08,0.02
+Si Sa Ket,A704,Swine farm house,A7,à¹à¸£à¸à¹à¸£à¸·à¸­à¸à¹à¸¥à¸µà¹à¸¢à¸à¸ªà¸¸à¸à¸£,445523.22,โรงเรือนเลี้ยงสุกร,0.06,0.02
+Si Sa Ket,A219,Sweet potato,A2/A3,à¸¡à¸±à¸à¹à¸à¸¨,426223.71,มันเทศ,0.06,0.02
+Si Sa Ket,M301,Mine,M3,à¹à¸«à¸¡à¸·à¸­à¸à¹à¸£à¹,375082.22,เหมืองแร่,0.05,0.01
+Si Sa Ket,A204/A219,Cassava/Sweet potato,A2,à¸¡à¸±à¸à¸ªà¸³à¸à¸°à¸«à¸¥à¸±à¸/à¸¡à¸±à¸à¹à¸à¸¨,280275.26,,0.04,0.01
+Si Sa Ket,A500,Abandoned horticulture,A5,à¸à¸·à¸à¸ªà¸§à¸à¸£à¹à¸²à¸/à¹à¸ªà¸·à¹à¸­à¸¡à¹à¸à¸£à¸¡,262859.52,พืชสวนร้าง/เสื่อมโทรม,0.04,0.01
+Si Sa Ket,A202/A204,Corn/Cassava,A2,à¸à¹à¸²à¸§à¹à¸à¸/à¸¡à¸±à¸à¸ªà¸³à¸à¸°à¸«à¸¥à¸±à¸,233101.62,,0.03,0.01
+Si Sa Ket,A201/A502,Mixed field crop/Truck crop,A2/A5,à¸à¸·à¸à¹à¸£à¹à¸à¸ªà¸¡/à¸à¸·à¸à¸à¸±à¸,202776.51,,0.03,0.01
+Si Sa Ket,A702,Cattle farm house,A7,à¹à¸£à¸à¹à¸£à¸·à¸­à¸à¹à¸¥à¸µà¹à¸¢à¸à¹à¸ à¸à¸£à¸°à¸à¸·à¸­ à¹à¸¥à¸°à¸¡à¹à¸²,194970.04,โรงเรือนเลี้ยงโค กระบือ และม้า,0.03,0.01
+Si Sa Ket,A204/A502,Cassava/Track crop,A2/A5,à¸¡à¸±à¸à¸ªà¸³à¸à¸£à¸°à¸«à¸¥à¸±à¸/à¸à¸·à¸à¸à¸±à¸,174763.39,,0.03,0.01
+Si Sa Ket,A210,Peanut,A2,à¸à¸±à¹à¸§à¸¥à¸´à¸ªà¸,164833.71,ถั่วลิสง,0.02,0.01
+Si Sa Ket,A900,Abandoned aquaculture land,A9,à¸ªà¸à¸²à¸à¸à¸µà¹à¹à¸à¸²à¸°à¹à¸¥à¸µà¹à¸¢à¸à¸ªà¸±à¸à¸§à¹à¸à¹à¸³à¸£à¹à¸²à¸,117889.54,สถานที่เพาะเลี้ยงสัตว์น้ำร้าง,0.02,0.0
+Si Sa Ket,M303,Sand pit,M3,à¸à¹à¸­à¸à¸£à¸²à¸¢,105836.59,บ่อทราย,0.02,0.0
+Si Sa Ket,A101+A201,Active paddy field+Mixed field crop,A1+A2,à¸à¸²à¸à¹à¸²à¸§+à¸à¸·à¸à¹à¸£à¹à¸à¸ªà¸¡,98547.25,,0.01,0.0
+Si Sa Ket,A203/A204,Sugarcane/Cassava,A2,à¸­à¹à¸­à¸¢/à¸¡à¸±à¸à¸ªà¸³à¸à¸°à¸«à¸¥à¸±à¸,84403.37,,0.01,0.0
+Si Sa Ket,A700,Abandoned farm house,A7,à¹à¸£à¸à¹à¸£à¸·à¸­à¸à¸£à¹à¸²à¸,81507.34,โรงเรือนร้าง,0.01,0.0
+Si Sa Ket,A211,"Kenaf, Jute",A2,à¸à¸­à¹à¸à¹à¸§ à¸à¸­à¸à¸£à¸°à¹à¸à¸²,78584.97,ปอแก้ว ปอกระเจา,0.01,0.0
+Si Sa Ket,A101+A208,Active paddy field+Mungbean,A1+A2,à¸à¸²à¸à¹à¸²à¸§+à¸à¸±à¹à¸§à¹à¸à¸µà¸¢à¸§,77463.94,,0.01,0.0
+Si Sa Ket,M304,Soil pit,M3,à¸à¹à¸­à¸à¸´à¸,65222.75,บ่อดิน,0.01,0.0
+Si Sa Ket,A101+A210,Active paddy field+Peanut,A1+A2,à¸à¸²à¸à¹à¸²à¸§+à¸à¸±à¹à¸§à¸¥à¸´à¸ªà¸,58973.63,,0.01,0.0
+Si Sa Ket,M201+A204,Marsh and Swamp+Cassava,M2+A2,à¸à¸·à¹à¸à¸à¸µà¹à¸¥à¸¸à¹à¸¡+à¸¡à¸±à¸à¸ªà¸³à¸à¸°à¸«à¸¥à¸±à¸,51485.99,,0.01,0.0
+Si Sa Ket,A503,Floricultural/Ornamental plant,A5,à¹à¸¡à¹à¸à¸­à¸ à¹à¸¡à¹à¸à¸£à¸°à¸à¸±à¸,45243.2,ไม้ดอก ไม้ประดับ,0.01,0.0
+Si Sa Ket,M701,Garbage dump,M7,à¸à¸µà¹à¸à¸´à¹à¸à¸à¸¢à¸°,42861.74,ที่ทิ้งขยะ,0.01,0.0
+Si Sa Ket,M401,Material dump,M4,à¸à¸·à¹à¸à¸à¸µà¹à¸à¸­à¸à¸§à¸±à¸ªà¸à¸¸,42791.74,พื้นที่กองวัสดุ,0.01,0.0
+Si Sa Ket,A515,Mushroom,A5,à¹à¸«à¹à¸,38544.89,เห็ด,0.01,0.0
+Si Sa Ket,A208/A220,Mungbean/Watermelon,A2,à¸à¸±à¹à¸§à¹à¸à¸µà¸¢à¸§/à¹à¸à¸à¹à¸¡,30111.04,,0.0,0.0
+Si Sa Ket,A101+A219,Active paddy field+Sweet potato,A1+A2,à¸à¸²à¸à¹à¸²à¸§+à¸¡à¸±à¸à¹à¸à¸¨,23097.2,,0.0,0.0
+Si Sa Ket,A509,Herbs,A5,à¸à¸·à¸à¸ªà¸¡à¸¸à¸à¹à¸à¸£,22997.8,พืชสมุนไพร,0.0,0.0
+Si Sa Ket,A210/A229,Peanut/Chili,A2,à¸à¸±à¹à¸§à¸¥à¸´à¸ªà¸/à¸à¸£à¸´à¸,20638.88,,0.0,0.0
+Si Sa Ket,A220,Watermelon,A2,à¹à¸à¸à¹à¸¡,19441.66,แตงโม,0.0,0.0
+Si Sa Ket,A501,Mixed horticulture,A5,à¸à¸·à¸à¸ªà¸§à¸à¸à¸ªà¸¡,17834.61,พืชสวนผสม,0.0,0.0
+Si Sa Ket,A235,Roselle,A2,à¸à¸£à¸°à¹à¸à¸µà¹à¸¢à¸à¹à¸à¸,15527.61,กระเจี๊ยบแดง,0.0,0.0
+Si Sa Ket,A510,Grass plantation,A5,à¸à¸²à¸«à¸à¹à¸²,12173.87,นาหญ้า,0.0,0.0
+Si Sa Ket,A504,Vine,A5,à¸­à¸à¸¸à¹à¸,11558.8,องุ่น,0.0,0.0
+Si Sa Ket,A208,Mungbean,A2,à¸à¸±à¹à¸§à¹à¸à¸µà¸¢à¸§,9752.71,ถั่วเขียว,0.0,0.0
+Si Sa Ket,A204/A509,Para rubber/Herbs,A3/A5,à¸¢à¸²à¸à¸à¸²à¸£à¸²/à¸à¸·à¸à¸ªà¸¡à¸¸à¸à¹à¸à¸£,7781.81,,0.0,0.0
+Si Sa Ket,A101+A235,Active paddy field+Mixed field crop/Roselle,A1+A2,à¸à¸²à¸à¹à¸²à¸§+à¸à¸£à¸°à¹à¸à¸µà¹à¸¢à¸à¹à¸à¸,7604.67,,0.0,0.0
+Si Sa Ket,A101+A229,Active paddy field+Chili,A1+A2,à¸à¸²à¸à¹à¸²à¸§+à¸à¸£à¸´à¸,5371.63,,0.0,0.0
+Si Sa Ket,A101+A218,Active paddy field+Jam potato,A1+A2,à¸à¸²à¸à¹à¸²à¸§+à¸¡à¸±à¸à¹à¸à¸§,3803.79,,0.0,0.0
+Si Sa Ket,A209,Soybean,A2,à¸à¸±à¹à¸§à¹à¸«à¸¥à¸·à¸­à¸,3633.8,ถั่วเหลือง,0.0,0.0
+Si Sa Ket,A218,Jam potato,A2,à¸¡à¸±à¸à¹à¸à¸§,3143.23,มันแกว,0.0,0.0
+Si Sa Ket,A101+A206,Active paddy field+Tobacco,A1+A2,à¸à¸²à¸à¹à¸²à¸§+à¸¢à¸²à¸ªà¸¹à¸,2644.32,,0.0,0.0
+Si Sa Ket,A101+A220,Active paddy field+Watermelon,A1+A2,à¸à¸²à¸à¹à¸²à¸§+à¹à¸à¸à¹à¸¡,2149.84,,0.0,0.0
+Si Sa Ket,A901,Mixed aquacultural land,A9,à¸ªà¸à¸²à¸à¸à¸µà¹à¹à¸à¸²à¸°à¹à¸¥à¸µà¹à¸¢à¸à¸ªà¸±à¸à¸§à¹à¸à¹à¸³à¸à¸ªà¸¡,1738.4,สถานที่เพาะเลี้ยงสัตว์น้ำผสม,0.0,0.0
+Si Sa Ket,A205,Pineapple,A2,à¸ªà¸±à¸à¸à¸°à¸£à¸,1490.01,สับปะรด,0.0,0.0
+Si Sa Ket,M201+A201,Marsh and Swamp+Mixed field crop,M2+A2,à¸à¸·à¹à¸à¸à¸µà¹à¸¥à¸¸à¹à¸¡+à¸à¸·à¸à¹à¸£à¹à¸à¸ªà¸¡,742.81,,0.0,0.0
+Si Sa Ket,A101+A509,Active paddy field+Mixed field crop/Herbs,A1+A5,à¸à¸²à¸à¹à¸²à¸§+à¸à¸·à¸à¸ªà¸¡à¸¸à¸à¹à¸à¸£,578.42,,0.0,0.0
+Si Sa Ket,A212,"Black bean, Red kidney bean",A2,à¸à¸±à¹à¸§à¸à¸³ à¸à¸±à¹à¸§à¹à¸à¸,495.77,ถั่วดำ ถั่วแดง,0.0,0.0
+Si Sa Ket,A101+A209,Active paddy field+Soybean,A1+A2,à¸à¸²à¸à¹à¸²à¸§+à¸à¸±à¹à¸§à¹à¸«à¸¥à¸·à¸­à¸,0.0,,0.0,0.0
+Si Sa Ket,A101+A212,"Active paddy field+Black bean, Red kidney bean",A1+A2,à¸à¸²à¸à¹à¸²à¸§+à¸à¸±à¹à¸§à¸à¸³ à¸à¸±à¹à¸§à¹à¸à¸,0.0,,0.0,0.0
+Si Sa Ket,A228,Sunflower,A2,à¸à¸²à¸à¸à¸°à¸§à¸±à¸,0.0,ทานตะวัน,0.0,0.0
+Si Sa Ket,A101+A503,Active paddy field+Floricultural/Ornamental plant,A1+A5,à¸à¸²à¸à¹à¸²à¸§+à¹à¸¡à¹à¸à¸­à¸ à¹à¸¡à¹à¸à¸£à¸°à¸à¸±à¸,0.0,,0.0,0.0
+Si Sa Ket,A214,Castor bean,A2,à¸¥à¸°à¸«à¸¸à¹à¸,0.0,ละหุ่ง,0.0,0.0
+Ubon Ratchathani,A101,Active paddy field,A1,นาข้าว,477624746.68,นาข้าว,32.0,8.43
+Ubon Ratchathani,M102,Shrubland,M1,ทุ่งหญ้าสลับไม้พุ่ม/ไม้ละเมาะ,345352890.6,ทุ่งหญ้าสลับไม้พุ่ม/ไม้ละเมาะ,23.14,6.09
+Ubon Ratchathani,A204,Cassava,A2,มันสำปะหลัง,275646472.29,มันสำปะหลัง,18.47,4.86
+Ubon Ratchathani,M403,Rock out crop,M4,ที่หินโผล่,132102434.19,ที่หินโผล่,8.85,2.33
+Ubon Ratchathani,W101,"River, Canal",W1,แม่น้ำ ลำห้วย ลำคลอง,56522409.07,แม่น้ำ ลำห้วย ลำคลอง,3.79,1.0
+Ubon Ratchathani,M201,Marsh and Swamp,M2,พื้นที่ลุ่ม,46064648.09,พื้นที่ลุ่ม,3.09,0.81
+Ubon Ratchathani,M101,Grass,M1,ทุ่งหญ้าธรรมชาติ,21699680.0,ทุ่งหญ้าธรรมชาติ,1.45,0.38
+Ubon Ratchathani,A100,Abandoned paddy field,A1,นาร้าง,20705682.44,นาร้าง,1.39,0.37
+Ubon Ratchathani,M201+A101,Marsh and Swamp+Active paddy field,M2+A1,พื้นที่ลุ่ม+นาข้าว,15245104.34,,1.02,0.27
+Ubon Ratchathani,W201,Reservoir,W2,อ่างเก็บน้ำ,14191892.34,อ่างเก็บน้ำ,0.95,0.25
+Ubon Ratchathani,W102,"Lake, Lagoon",W1,หนอง บึง ทะเลสาบ,13968329.43,หนอง บึง ทะเลสาบ,0.94,0.25
+Ubon Ratchathani,W202,Farm pond,W2,บ่อน้ำในไร่นา,11676244.39,บ่อน้ำในไร่นา,0.78,0.21
+Ubon Ratchathani,A229,Chili,A2,พริก,11144289.17,พริก,0.75,0.2
+Ubon Ratchathani,A902,Fish farm,A9,สถานที่เพาะเลี้ยงปลา,9176985.61,สถานที่เพาะเลี้ยงปลา,0.61,0.16
+Ubon Ratchathani,A502,Truck crop,A5,พืชผัก,7598647.42,พืชผัก,0.51,0.13
+Ubon Ratchathani,A200,Abandoned field crop,A2,ไร่ร้าง,6141889.65,ไร่ร้าง,0.41,0.11
+Ubon Ratchathani,A001,Integrated farm/Diversified farm,A0,เกษตรผสมผสาน/ไร่นาสวนผสม,5124147.4,เกษตรผสมผสาน/ไร่นาสวนผสม,0.34,0.09
+Ubon Ratchathani,A703,Poultry  farm house,A7,โรงเรือนเลี้ยงสัตว์ปีก,3451292.83,โรงเรือนเลี้ยงสัตว์ปีก,0.23,0.06
+Ubon Ratchathani,A701,Pasture,A7,ทุ่งหญ้าเลี้ยงสัตว์,2842558.99,ทุ่งหญ้าเลี้ยงสัตว์,0.19,0.05
+Ubon Ratchathani,A203,Sugarcane,A2,อ้อย,2569129.25,อ้อย,0.17,0.05
+Ubon Ratchathani,W203,Irrigation canal,W2,คลองชลประทาน,2339304.77,คลองชลประทาน,0.16,0.04
+Ubon Ratchathani,M300,"Abandoned mine, Pit",M3,เหมืองเก่า บ่อขุดเก่า,1346188.61,เหมืองเก่า บ่อขุดเก่า,0.09,0.02
+Ubon Ratchathani,M405,Landfill,M4,พื้นที่ถม,1293857.66,พื้นที่ถม,0.09,0.02
+Ubon Ratchathani,M301,Mine,M3,เหมืองแร่,1265815.77,เหมืองแร่,0.08,0.02
+Ubon Ratchathani,M304,Soil pit,M3,บ่อดิน,1176599.64,บ่อดิน,0.08,0.02
+Ubon Ratchathani,A503,Floricultural/Ornamental plant,A5,ไม้ดอก ไม้ประดับ,1012673.69,ไม้ดอก ไม้ประดับ,0.07,0.02
+Ubon Ratchathani,A702,Cattle farm house,A7,โรงเรือนเลี้ยงโค กระบือ และม้า,744875.42,โรงเรือนเลี้ยงโค กระบือ และม้า,0.05,0.01
+Ubon Ratchathani,A704,Swine farm house,A7,โรงเรือนเลี้ยงสุกร,625481.35,โรงเรือนเลี้ยงสุกร,0.04,0.01
+Ubon Ratchathani,M701,Garbage dump,M7,ที่ทิ้งขยะ,597266.96,ที่ทิ้งขยะ,0.04,0.01
+Ubon Ratchathani,A101+A502,Active paddy field+Truck crop,A1+A5,นาข้าว+พืชผัก,590581.31,,0.04,0.01
+Ubon Ratchathani,A202,Corn,A2,ข้าวโพด,579572.89,ข้าวโพด,0.04,0.01
+Ubon Ratchathani,M303,Sand pit,M3,บ่อทราย,512135.1,บ่อทราย,0.03,0.01
+Ubon Ratchathani,A900,Abandoned aquaculture land,A9,สถานที่เพาะเลี้ยงสัตว์น้ำร้าง,319499.39,สถานที่เพาะเลี้ยงสัตว์น้ำร้าง,0.02,0.01
+Ubon Ratchathani,M302,Laterite pit,M3,บ่อลูกรัง,311031.02,บ่อลูกรัง,0.02,0.01
+Ubon Ratchathani,A700,Abandoned farm house,A7,โรงเรือนร้าง,256654.62,โรงเรือนร้าง,0.02,0.0
+Ubon Ratchathani,A703/A902,Poultry  farm house/Fish farm,A7/A9,โรงเรือนเลี้ยงสัตว์ปีก/สถานที่เพาะเลี้ยงปลา,235746.28,โรงเรือนเลี้ยงสัตว์ปีก/สถานที่เพาะเลี้ยงปลา,0.02,0.0
+Ubon Ratchathani,A101+A229,Active paddy field+Chili,A1+A2,นาข้าว+พริก,188233.64,,0.01,0.0
+Ubon Ratchathani,A211,"Kenaf, Jute",A2,ปอแก้ว ปอกระเจา,65934.31,ปอแก้ว ปอกระเจา,0.0,0.0
+Ubon Ratchathani,A224,Tomato,A2,มะเขือเทศ,47158.96,มะเขือเทศ,0.0,0.0
+Ubon Ratchathani,A703/A704,Poultry farm house/Swine farm house,A7,โรงเรือนเลี้ยงสัตว์ปีก/โรงเรือนเลี้ยงสุกร,44099.61,,0.0,0.0
+Ubon Ratchathani,A220,Watermelon,A2,แตงโม,25751.63,แตงโม,0.0,0.0
+Ubon Ratchathani,A101+A202,Active paddy field+Corn,A1+A2,นาข้าว+ข้าวโพด,25066.68,,0.0,0.0
+Ubon Ratchathani,A511,Rattan,A5,หวาย,24995.4,หวาย,0.0,0.0
+Ubon Ratchathani,A500,Abandoned horticulture,A5,พืชสวนร้าง/เสื่อมโทรม,23276.62,พืชสวนร้าง/เสื่อมโทรม,0.0,0.0
+Ubon Ratchathani,M601,Beach,M6,หาดทราย,21599.04,หาดทราย,0.0,0.0
+Ubon Ratchathani,A514,Asparagus,A5,หน่อไม้ฝรั่ง,19140.36,หน่อไม้ฝรั่ง,0.0,0.0
+Ubon Ratchathani,A903,Shrimp farm,A9,สถานที่เพาะเลี้ยงกุ้ง,17838.4,สถานที่เพาะเลี้ยงกุ้ง,0.0,0.0
+Ubon Ratchathani,A803,Lotus,A8,บัว,12470.13,บัว,0.0,0.0
+Ubon Ratchathani,M201+A502,Marsh and Swamp+Truck crop,M2+A5,พื้นที่ลุ่ม+พืชผัก,11626.19,,0.0,0.0
+Ubon Ratchathani,A702/A704,Cattle farm/Swine farm house,A7,โรงเรือนเลี้ยงโค กระบือ และม้า/โรงเรือนเลี้ยงสุกร,8855.05,,0.0,0.0
+Ubon Ratchathani,A802,Reed,A8,กก,8748.61,กก,0.0,0.0
+Ubon Ratchathani,A510,Grass plantation,A5,นาหญ้า,6698.16,นาหญ้า,0.0,0.0
+Ubon Ratchathani,A501,Mixed horticulture,A5,พืชสวนผสม,6364.81,พืชสวนผสม,0.0,0.0
+Ubon Ratchathani,A216,Upland rice,A2,ข้าวไร่,5849.09,ข้าวไร่,0.0,0.0
+Ubon Ratchathani,A515,Mushroom,A5,เห็ด,4619.98,เห็ด,0.0,0.0
+Ubon Ratchathani,A505,Pepper,A5,พริกไทย,3312.58,พริกไทย,0.0,0.0
+Ubon Ratchathani,A229/A502,Chilli/Truck crop,A2/A5,พริก/พืชผัก,3214.9,,0.0,0.0
+Ubon Ratchathani,A236,Taro,A2,เผือก,2966.1,เผือก,0.0,0.0
+Ubon Ratchathani,A201,Mixed field crop,A2,พืชไร่ผสม,1739.62,พืชไร่ผสม,0.0,0.0
+Ubon Ratchathani,M403,Durian,A4,ทุเรียน,1656.89,ที่หินโผล่,0.0,0.0
+Ubon Ratchathani,A509,Herbs,A5,พืชสมุนไพร,1573.41,พืชสมุนไพร,0.0,0.0
+Ubon Ratchathani,A205,Pineapple,A2,สับปะรด,1567.09,สับปะรด,0.0,0.0
+Ubon Ratchathani,A219,Sweet potato,A2/A3,มันเทศ,993.64,มันเทศ,0.0,0.0
+Ubon Ratchathani,A101+A208,Active paddy field+Mungbean,A1+A2,นาข้าว+ถั่วเขียว,907.09,,0.0,0.0
+Ubon Ratchathani,A227,Paper mulberry,A2,ปอสา,577.33,ปอสา,0.0,0.0
+Ubon Ratchathani,A512,Cantaloupe,A5,แคนตาลูป,0.0,แคนตาลูป,0.0,0.0
+Ubon Ratchathani,A209,Soybean,A2,ถั่วเหลือง,0.0,ถั่วเหลือง,0.0,0.0
+Ubon Ratchathani,A235,Roselle,A2,กระเจี๊ยบแดง,0.0,กระเจี๊ยบแดง,0.0,0.0
+Udon Thani,A101,Active paddy field,A1,นาข้าว,228246626.24,นาข้าว,20.53,5.84
+Udon Thani,A203,Sugarcane,A2,อ้อย,214860522.86,อ้อย,19.32,5.49
+Udon Thani,A204,Cassava,A2,มันสำปะหลัง,172043115.14,มันสำปะหลัง,15.47,4.4
+Udon Thani,M102,Shrubland,M1,ทุ่งหญ้าสลับไม้พุ่ม/ไม้ละเมาะ,171387415.33,ทุ่งหญ้าสลับไม้พุ่ม/ไม้ละเมาะ,15.41,4.38
+Udon Thani,W101,"River, Canal",W1,แม่น้ำ ลำห้วย ลำคลอง,55748994.65,แม่น้ำ ลำห้วย ลำคลอง,5.01,1.43
+Udon Thani,M201,Marsh and Swamp,M2,พื้นที่ลุ่ม,52626315.6,พื้นที่ลุ่ม,4.73,1.35
+Udon Thani,W202,Farm pond,W2,บ่อน้ำในไร่นา,36687194.68,บ่อน้ำในไร่นา,3.3,0.94
+Udon Thani,W201,Reservoir,W2,อ่างเก็บน้ำ,32134447.5,อ่างเก็บน้ำ,2.89,0.82
+Udon Thani,W102,"Lake, Lagoon",W1,หนอง บึง ทะเลสาบ,27320241.77,หนอง บึง ทะเลสาบ,2.46,0.7
+Udon Thani,M201+A101,Marsh and Swamp+Active paddy field,M2+A1,พื้นที่ลุ่ม+นาข้าว,19582804.01,,1.76,0.5
+Udon Thani,A100,Abandoned paddy field,A1,นาร้าง,19572342.11,นาร้าง,1.76,0.5
+Udon Thani,M101,Grass,M1,ทุ่งหญ้าธรรมชาติ,18103786.77,ทุ่งหญ้าธรรมชาติ,1.63,0.46
+Udon Thani,A902,Fish farm,A9,สถานที่เพาะเลี้ยงปลา,15099300.96,สถานที่เพาะเลี้ยงปลา,1.36,0.39
+Udon Thani,A702,Cattle farm house,A7,โรงเรือนเลี้ยงโค กระบือ และม้า,8548892.42,โรงเรือนเลี้ยงโค กระบือ และม้า,0.77,0.22
+Udon Thani,A200,Abandoned field crop,A2,ไร่ร้าง,7005916.28,ไร่ร้าง,0.63,0.18
+Udon Thani,A502,Truck crop,A5,พืชผัก,5677554.91,พืชผัก,0.51,0.15
+Udon Thani,M300,"Abandoned mine, Pit",M3,เหมืองเก่า บ่อขุดเก่า,5204332.26,เหมืองเก่า บ่อขุดเก่า,0.47,0.13
+Udon Thani,M405,Landfill,M4,พื้นที่ถม,3832951.36,พื้นที่ถม,0.34,0.1
+Udon Thani,A701,Pasture,A7,ทุ่งหญ้าเลี้ยงสัตว์,2476722.0,ทุ่งหญ้าเลี้ยงสัตว์,0.22,0.06
+Udon Thani,A703,Poultry  farm house,A7,โรงเรือนเลี้ยงสัตว์ปีก,1767647.57,โรงเรือนเลี้ยงสัตว์ปีก,0.16,0.05
+Udon Thani,W203,Irrigation canal,W2,คลองชลประทาน,1757387.04,คลองชลประทาน,0.16,0.04
+Udon Thani,A202,Corn,A2,ข้าวโพด,1753260.5,ข้าวโพด,0.16,0.04
+Udon Thani,A001,Integrated farm/Diversified farm,A0,เกษตรผสมผสาน/ไร่นาสวนผสม,1744409.25,เกษตรผสมผสาน/ไร่นาสวนผสม,0.16,0.04
+Udon Thani,A703/A704,Poultry farm house/Swine farm house,A7,โรงเรือนเลี้ยงสัตว์ปีก/โรงเรือนเลี้ยงสุกร,1357386.58,,0.12,0.03
+Udon Thani,M403,Rock out crop,M4,ที่หินโผล่,1274075.76,ที่หินโผล่,0.11,0.03
+Udon Thani,M304,Soil pit,M3,บ่อดิน,1166134.92,บ่อดิน,0.1,0.03
+Udon Thani,A101+A204,Active paddy field+Cassava,A1+A2,นาข้าว+มันสำปะหลัง,770306.28,,0.07,0.02
+Udon Thani,M701,Garbage dump,M7,ที่ทิ้งขยะ,630831.5,ที่ทิ้งขยะ,0.06,0.02
+Udon Thani,M501,Salt flat,M5,นาเกลือ,538053.47,นาเกลือ,0.05,0.01
+Udon Thani,A900,Abandoned aquaculture land,A9,สถานที่เพาะเลี้ยงสัตว์น้ำร้าง,506398.69,สถานที่เพาะเลี้ยงสัตว์น้ำร้าง,0.05,0.01
+Udon Thani,A704,Swine farm house,A7,โรงเรือนเลี้ยงสุกร,500734.74,โรงเรือนเลี้ยงสุกร,0.05,0.01
+Udon Thani,A700,Abandoned farm house,A7,โรงเรือนร้าง,333668.41,โรงเรือนร้าง,0.03,0.01
+Udon Thani,A803,Lotus,A8,บัว,221627.44,บัว,0.02,0.01
+Udon Thani,A205,Pineapple,A2,สับปะรด,212112.99,สับปะรด,0.02,0.01
+Udon Thani,M302,Laterite pit,M3,บ่อลูกรัง,172263.09,บ่อลูกรัง,0.02,0.0
+Udon Thani,A503,Floricultural/Ornamental plant,A5,ไม้ดอก ไม้ประดับ,155933.32,ไม้ดอก ไม้ประดับ,0.01,0.0
+Udon Thani,A511,Rattan,A5,หวาย,101972.15,หวาย,0.01,0.0
+Udon Thani,A220,Watermelon,A2,แตงโม,99259.53,แตงโม,0.01,0.0
+Udon Thani,A502/A503,Truck crop/Floricultural/Ornamental plant,A4/A7,พืชผัก/ไม้ดอก ไม้ประดับ,98108.01,,0.01,0.0
+Udon Thani,A703/A902,Poultry  farm house/Fish farm,A7/A9,โรงเรือนเลี้ยงสัตว์ปีก/สถานที่เพาะเลี้ยงปลา,96448.51,โรงเรือนเลี้ยงสัตว์ปีก/สถานที่เพาะเลี้ยงปลา,0.01,0.0
+Udon Thani,M401,Material dump,M4,พื้นที่กองวัสดุ,70624.49,พื้นที่กองวัสดุ,0.01,0.0
+Udon Thani,A216,Upland rice,A2,ข้าวไร่,48013.7,ข้าวไร่,0.0,0.0
+Udon Thani,M305,Oil field,M3,พื้นที่ขุดเจาะน้ำมัน,39827.87,พื้นที่ขุดเจาะน้ำมัน,0.0,0.0
+Udon Thani,A512,Cantaloupe,A5,แคนตาลูป,39457.9,แคนตาลูป,0.0,0.0
+Udon Thani,A702/A902,Cattle farm house/Fish farm,A7/A9,โรงเรือนเลี้ยงโค  กระบือ และม้า/สถานที่เพาะเลี้ยงปลา,35342.55,,0.0,0.0
+Udon Thani,A101+A502,Active paddy field+Truck crop,A1+A5,นาข้าว+พืชผัก,30308.6,,0.0,0.0
+Udon Thani,M303,Sand pit,M3,บ่อทราย,28402.35,บ่อทราย,0.0,0.0
+Udon Thani,A224,Tomato,A2,มะเขือเทศ,25682.56,มะเขือเทศ,0.0,0.0
+Udon Thani,A501,Mixed horticulture,A5,พืชสวนผสม,20216.82,พืชสวนผสม,0.0,0.0
+Udon Thani,M201+A502,Marsh and Swamp+Truck crop,M2+A5,พื้นที่ลุ่ม+พืชผัก,20080.98,,0.0,0.0
+Udon Thani,A500,Abandoned horticulture,A5,พืชสวนร้าง/เสื่อมโทรม,19287.91,พืชสวนร้าง/เสื่อมโทรม,0.0,0.0
+Udon Thani,A101+A202,Active paddy field+Corn,A1+A2,นาข้าว+ข้าวโพด,13878.04,,0.0,0.0
+Udon Thani,A221,Millet,A2,ลูกเดือย,9601.67,ลูกเดือย,0.0,0.0
+Udon Thani,A207,Cotton,A2,ฝ้าย,8563.38,ฝ้าย,0.0,0.0
+Udon Thani,A101+A220,Active paddy field+Watermelon,A1+A2,นาข้าว+แตงโม,8252.06,,0.0,0.0
+Udon Thani,A201,Mixed field crop,A2,พืชไร่ผสม,7104.91,พืชไร่ผสม,0.0,0.0
+Udon Thani,A210,Peanut,A2,ถั่วลิสง,6869.53,ถั่วลิสง,0.0,0.0
+Udon Thani,A209,Soybean,A2,ถั่วเหลือง,6786.29,ถั่วเหลือง,0.0,0.0
+Udon Thani,A101+A210,Active paddy field+Peanut,A1+A2,นาข้าว+ถั่วลิสง,6698.42,,0.0,0.0
+Udon Thani,A515,Mushroom,A5,เห็ด,5234.34,เห็ด,0.0,0.0
+Udon Thani,A901,Mixed aquacultural land,A9,สถานที่เพาะเลี้ยงสัตว์น้ำผสม,4660.09,สถานที่เพาะเลี้ยงสัตว์น้ำผสม,0.0,0.0
+Udon Thani,A504,Vine,A5,องุ่น,1144.37,องุ่น,0.0,0.0
+Udon Thani,A229,Chili,A2,พริก,981.52,พริก,0.0,0.0
+Udon Thani,A224/A229,Tomato/Chili,A2,มะเขือเทศ/พริก,981.46,,0.0,0.0
+Udon Thani,A101+A206,Active paddy field+Tobacco,A1+A2,นาข้าว+ยาสูบ,0.0,,0.0,0.0
+Udon Thani,A234,"Marihuana, Hemp",A2,กัญชา กัญชง,0.0,กัญชา กัญชง,0.0,0.0
+Udon Thani,M500,Abandoned salt flat,M5,นาเกลือร้าง,0.0,นาเกลือร้าง,0.0,0.0
+Sakon Nakhon,A101,Active paddy field,A1,นาข้าว,267346144.57,นาข้าว,31.27,6.91
+Sakon Nakhon,A204,Cassava,A2,มันสำปะหลัง,160717238.11,มันสำปะหลัง,18.8,4.15
+Sakon Nakhon,M102,Shrubland,M1,ทุ่งหญ้าสลับไม้พุ่ม/ไม้ละเมาะ,124016792.96,ทุ่งหญ้าสลับไม้พุ่ม/ไม้ละเมาะ,14.5,3.2
+Sakon Nakhon,M201,Marsh and Swamp,M2,พื้นที่ลุ่ม,71286160.61,พื้นที่ลุ่ม,8.34,1.84
+Sakon Nakhon,W101,"River, Canal",W1,แม่น้ำ ลำห้วย ลำคลอง,52189605.11,แม่น้ำ ลำห้วย ลำคลอง,6.1,1.35
+Sakon Nakhon,A203,Sugarcane,A2,อ้อย,38235484.67,อ้อย,4.47,0.99
+Sakon Nakhon,W102,"Lake, Lagoon",W1,หนอง บึง ทะเลสาบ,25776922.2,หนอง บึง ทะเลสาบ,3.01,0.67
+Sakon Nakhon,W202,Farm pond,W2,บ่อน้ำในไร่นา,20920775.38,บ่อน้ำในไร่นา,2.45,0.54
+Sakon Nakhon,M101,Grass,M1,ทุ่งหญ้าธรรมชาติ,19315492.71,ทุ่งหญ้าธรรมชาติ,2.26,0.5
+Sakon Nakhon,W201,Reservoir,W2,อ่างเก็บน้ำ,16931537.61,อ่างเก็บน้ำ,1.98,0.44
+Sakon Nakhon,M403,Rock out crop,M4,ที่หินโผล่,9335793.5,ที่หินโผล่,1.09,0.24
+Sakon Nakhon,M201+A101,Marsh and Swamp+Active paddy field,M2+A1,พื้นที่ลุ่ม+นาข้าว,8170972.27,,0.96,0.21
+Sakon Nakhon,A902,Fish farm,A9,สถานที่เพาะเลี้ยงปลา,7020500.27,สถานที่เพาะเลี้ยงปลา,0.82,0.18
+Sakon Nakhon,A100,Abandoned paddy field,A1,นาร้าง,6257074.24,นาร้าง,0.73,0.16
+Sakon Nakhon,A702,Cattle farm house,A7,โรงเรือนเลี้ยงโค กระบือ และม้า,5128194.35,โรงเรือนเลี้ยงโค กระบือ และม้า,0.6,0.13
+Sakon Nakhon,A502,Truck crop,A5,พืชผัก,3862864.79,พืชผัก,0.45,0.1
+Sakon Nakhon,A701,Pasture,A7,ทุ่งหญ้าเลี้ยงสัตว์,3671117.86,ทุ่งหญ้าเลี้ยงสัตว์,0.43,0.09
+Sakon Nakhon,M103,Giant thorny bamboo,M1,ไผ่ป่า ไผ่หนาม,1757706.97,ไผ่ป่า ไผ่หนาม,0.21,0.05
+Sakon Nakhon,A511,Rattan,A5,หวาย,1716469.18,หวาย,0.2,0.04
+Sakon Nakhon,A200,Abandoned field crop,A2,ไร่ร้าง,1589125.03,ไร่ร้าง,0.19,0.04
+Sakon Nakhon,A001,Integrated farm/Diversified farm,A0,เกษตรผสมผสาน/ไร่นาสวนผสม,1564714.04,เกษตรผสมผสาน/ไร่นาสวนผสม,0.18,0.04
+Sakon Nakhon,W203,Irrigation canal,W2,คลองชลประทาน,1102772.52,คลองชลประทาน,0.13,0.03
+Sakon Nakhon,A101+A224,Active paddy field+Tomato,A1+A2,นาข้าว+มะเขือเทศ,949781.6,,0.11,0.02
+Sakon Nakhon,M300,"Abandoned mine, Pit",M3,เหมืองเก่า บ่อขุดเก่า,807955.58,เหมืองเก่า บ่อขุดเก่า,0.09,0.02
+Sakon Nakhon,M405,Landfill,M4,พื้นที่ถม,716829.25,พื้นที่ถม,0.08,0.02
+Sakon Nakhon,A900,Abandoned aquaculture land,A9,สถานที่เพาะเลี้ยงสัตว์น้ำร้าง,524585.51,สถานที่เพาะเลี้ยงสัตว์น้ำร้าง,0.06,0.01
+Sakon Nakhon,A204/A511,Cassava/Rattan,A2/A5,มันสำปะหลัง/หวาย,485865.54,,0.06,0.01
+Sakon Nakhon,A220,Watermelon,A2,แตงโม,476529.06,แตงโม,0.06,0.01
+Sakon Nakhon,M304,Soil pit,M3,บ่อดิน,444063.03,บ่อดิน,0.05,0.01
+Sakon Nakhon,M701,Garbage dump,M7,ที่ทิ้งขยะ,355427.55,ที่ทิ้งขยะ,0.04,0.01
+Sakon Nakhon,A703,Poultry  farm house,A7,โรงเรือนเลี้ยงสัตว์ปีก,315731.4,โรงเรือนเลี้ยงสัตว์ปีก,0.04,0.01
+Sakon Nakhon,A500,Abandoned horticulture,A5,พืชสวนร้าง/เสื่อมโทรม,300982.4,พืชสวนร้าง/เสื่อมโทรม,0.04,0.01
+Sakon Nakhon,A229,Chili,A2,พริก,281110.26,พริก,0.03,0.01
+Sakon Nakhon,A704,Swine farm house,A7,โรงเรือนเลี้ยงสุกร,221264.15,โรงเรือนเลี้ยงสุกร,0.03,0.01
+Sakon Nakhon,M501,Salt flat,M5,นาเกลือ,130902.94,นาเกลือ,0.02,0.0
+Sakon Nakhon,M201+A203,Marsh and Swamp+Sugarcane,M2+A2,พื้นที่ลุ่ม+อ้อย,114629.73,,0.01,0.0
+Sakon Nakhon,A503,Floricultural/Ornamental plant,A5,ไม้ดอก ไม้ประดับ,111839.9,ไม้ดอก ไม้ประดับ,0.01,0.0
+Sakon Nakhon,A101+A229,Active paddy field+Chili,A1+A2,นาข้าว+พริก,99919.65,,0.01,0.0
+Sakon Nakhon,A224,Tomato,A2,มะเขือเทศ,83178.81,มะเขือเทศ,0.01,0.0
+Sakon Nakhon,M301,Mine,M3,เหมืองแร่,79909.08,เหมืองแร่,0.01,0.0
+Sakon Nakhon,A901,Mixed aquacultural land,A9,สถานที่เพาะเลี้ยงสัตว์น้ำผสม,74606.89,สถานที่เพาะเลี้ยงสัตว์น้ำผสม,0.01,0.0
+Sakon Nakhon,A504,Vine,A5,องุ่น,65326.47,องุ่น,0.01,0.0
+Sakon Nakhon,M302,Laterite pit,M3,บ่อลูกรัง,59947.32,บ่อลูกรัง,0.01,0.0
+Sakon Nakhon,A201,Mixed field crop,A2,พืชไร่ผสม,59166.73,พืชไร่ผสม,0.01,0.0
+Sakon Nakhon,A202,Corn,A2,ข้าวโพด,48953.25,ข้าวโพด,0.01,0.0
+Sakon Nakhon,M601,Beach,M6,หาดทราย,48048.25,หาดทราย,0.01,0.0
+Sakon Nakhon,A217,Potato,A2,มันฝรั่ง,41839.65,มันฝรั่ง,0.0,0.0
+Sakon Nakhon,M201+A204,Marsh and Swamp+Cassava,M2+A2,พื้นที่ลุ่ม+มันสำปะหลัง,35775.64,,0.0,0.0
+Sakon Nakhon,A101+A502,Active paddy field+Truck crop,A1+A5,นาข้าว+พืชผัก,28246.42,,0.0,0.0
+Sakon Nakhon,M401,Material dump,M4,พื้นที่กองวัสดุ,27664.43,พื้นที่กองวัสดุ,0.0,0.0
+Sakon Nakhon,A205,Pineapple,A2,สับปะรด,24504.47,สับปะรด,0.0,0.0
+Sakon Nakhon,A510,Grass plantation,A5,นาหญ้า,21639.21,นาหญ้า,0.0,0.0
+Sakon Nakhon,A101+A206,Active paddy field+Tobacco,A1+A2,นาข้าว+ยาสูบ,19870.57,,0.0,0.0
+Sakon Nakhon,M201+A502,Marsh and Swamp+Truck crop,M2+A5,พื้นที่ลุ่ม+พืชผัก,18127.15,,0.0,0.0
+Sakon Nakhon,M303,Sand pit,M3,บ่อทราย,14321.3,บ่อทราย,0.0,0.0
+Sakon Nakhon,A216,Upland rice,A2,ข้าวไร่,14061.63,ข้าวไร่,0.0,0.0
+Sakon Nakhon,A700,Abandoned farm house,A7,โรงเรือนร้าง,13082.05,โรงเรือนร้าง,0.0,0.0
+Sakon Nakhon,A512,Cantaloupe,A5,แคนตาลูป,9573.39,แคนตาลูป,0.0,0.0
+Sakon Nakhon,A514,Asparagus,A5,หน่อไม้ฝรั่ง,8175.01,หน่อไม้ฝรั่ง,0.0,0.0
+Sakon Nakhon,A509,Herbs,A5,พืชสมุนไพร,5958.83,พืชสมุนไพร,0.0,0.0
+Sakon Nakhon,A207,Cotton,A2,ฝ้าย,4996.16,ฝ้าย,0.0,0.0
+Sakon Nakhon,A210,Peanut,A2,ถั่วลิสง,3593.13,ถั่วลิสง,0.0,0.0
+Sakon Nakhon,A515,Mushroom,A5,เห็ด,3509.0,เห็ด,0.0,0.0
+Sakon Nakhon,A226,Agave,A2,ป่านศรนารายณ์,2119.82,ป่านศรนารายณ์,0.0,0.0
+Sakon Nakhon,A903,Shrimp farm,A9,สถานที่เพาะเลี้ยงกุ้ง,2045.6,สถานที่เพาะเลี้ยงกุ้ง,0.0,0.0
+Sakon Nakhon,A101+A202,Active paddy field+Corn,A1+A2,นาข้าว+ข้าวโพด,1795.31,,0.0,0.0
+Sakon Nakhon,A101+A210,Active paddy field+Peanut,A1+A2,นาข้าว+ถั่วลิสง,1305.63,,0.0,0.0
+Sakon Nakhon,A803,Lotus,A8,บัว,651.57,บัว,0.0,0.0
+Sakon Nakhon,A101+A227,Active paddy field+Paper mulberry,A1+A2,นาข้าว+ปอสา,571.82,,0.0,0.0
+Sakon Nakhon,A507,Passion fruit,A5,เสาวรส,81.88,เสาวรส,0.0,0.0
+Sakon Nakhon,A101+A220,Active paddy field+Watermelon,A1+A2,นาข้าว+แตงโม,0.0,,0.0,0.0
+Sakon Nakhon,A101+A204,Active paddy field+Cassava,A1+A2,นาข้าว+มันสำปะหลัง,0.0,,0.0,0.0
+Nakhon Phanom,A101,Active paddy field,A1,นาข้าว,204737684.29,นาข้าว,36.57,9.02
+Nakhon Phanom,M201,Marsh and Swamp,M2,พื้นที่ลุ่ม,90143530.46,พื้นที่ลุ่ม,16.1,3.97
+Nakhon Phanom,M102,Shrubland,M1,ทุ่งหญ้าสลับไม้พุ่ม/ไม้ละเมาะ,65341159.39,ทุ่งหญ้าสลับไม้พุ่ม/ไม้ละเมาะ,11.67,2.88
+Nakhon Phanom,W101,"River, Canal",W1,แม่น้ำ ลำห้วย ลำคลอง,47584069.14,แม่น้ำ ลำห้วย ลำคลอง,8.5,2.1
+Nakhon Phanom,A204,Cassava,A2,มันสำปะหลัง,47559672.36,มันสำปะหลัง,8.5,2.1
+Nakhon Phanom,W202,Farm pond,W2,บ่อน้ำในไร่นา,20798202.8,บ่อน้ำในไร่นา,3.72,0.92
+Nakhon Phanom,W201,Reservoir,W2,อ่างเก็บน้ำ,15760692.17,อ่างเก็บน้ำ,2.82,0.69
+Nakhon Phanom,W102,"Lake, Lagoon",W1,หนอง บึง ทะเลสาบ,13990636.31,หนอง บึง ทะเลสาบ,2.5,0.62
+Nakhon Phanom,M201+A101,Marsh and Swamp+Active paddy field,M2+A1,พื้นที่ลุ่ม+นาข้าว,6381961.13,,1.14,0.28
+Nakhon Phanom,A205,Pineapple,A2,สับปะรด,6027760.82,สับปะรด,1.08,0.27
+Nakhon Phanom,M101,Grass,M1,ทุ่งหญ้าธรรมชาติ,5623296.63,ทุ่งหญ้าธรรมชาติ,1.0,0.25
+Nakhon Phanom,M403,Rock out crop,M4,ที่หินโผล่,5309906.08,ที่หินโผล่,0.95,0.23
+Nakhon Phanom,A203,Sugarcane,A2,อ้อย,3987558.11,อ้อย,0.71,0.18
+Nakhon Phanom,A100,Abandoned paddy field,A1,นาร้าง,3864122.3,นาร้าง,0.69,0.17
+Nakhon Phanom,A202/A206/A502,Corn/Tobacco/Truck crop,A2/A5,ข้าวโพด/ยาสูบ/พืชผัก,3267070.34,,0.58,0.14
+Nakhon Phanom,A902,Fish farm,A9,สถานที่เพาะเลี้ยงปลา,2410272.97,สถานที่เพาะเลี้ยงปลา,0.43,0.11
+Nakhon Phanom,A701,Pasture,A7,ทุ่งหญ้าเลี้ยงสัตว์,2224613.16,ทุ่งหญ้าเลี้ยงสัตว์,0.4,0.1
+Nakhon Phanom,A200,Abandoned field crop,A2,ไร่ร้าง,1912417.1,ไร่ร้าง,0.34,0.08
+Nakhon Phanom,A101+A206,Active paddy field+Tobacco,A1+A2,นาข้าว+ยาสูบ,1865210.17,,0.33,0.08
+Nakhon Phanom,W203,Irrigation canal,W2,คลองชลประทาน,1338542.47,คลองชลประทาน,0.24,0.06
+Nakhon Phanom,M405,Landfill,M4,พื้นที่ถม,1146296.92,พื้นที่ถม,0.2,0.05
+Nakhon Phanom,M304,Soil pit,M3,บ่อดิน,988858.02,บ่อดิน,0.18,0.04
+Nakhon Phanom,A502,Truck crop,A5,พืชผัก,733574.04,พืชผัก,0.13,0.03
+Nakhon Phanom,A704,Swine farm house,A7,โรงเรือนเลี้ยงสุกร,612240.2,โรงเรือนเลี้ยงสุกร,0.11,0.03
+Nakhon Phanom,M303,Sand pit,M3,บ่อทราย,553128.83,บ่อทราย,0.1,0.02
+Nakhon Phanom,M300,"Abandoned mine, Pit",M3,เหมืองเก่า บ่อขุดเก่า,549574.9,เหมืองเก่า บ่อขุดเก่า,0.1,0.02
+Nakhon Phanom,M302,Laterite pit,M3,บ่อลูกรัง,446708.88,บ่อลูกรัง,0.08,0.02
+Nakhon Phanom,A001,Integrated farm/Diversified farm,A0,เกษตรผสมผสาน/ไร่นาสวนผสม,429990.79,เกษตรผสมผสาน/ไร่นาสวนผสม,0.08,0.02
+Nakhon Phanom,A206,Tobacco,A2,ยาสูบ,425102.01,ยาสูบ,0.08,0.02
+Nakhon Phanom,A703,Poultry  farm house,A7,โรงเรือนเลี้ยงสัตว์ปีก,418184.85,โรงเรือนเลี้ยงสัตว์ปีก,0.07,0.02
+Nakhon Phanom,A101+A502,Active paddy field+Truck crop,A1+A5,นาข้าว+พืชผัก,369380.03,,0.07,0.02
+Nakhon Phanom,M701,Garbage dump,M7,ที่ทิ้งขยะ,301492.81,ที่ทิ้งขยะ,0.05,0.01
+Nakhon Phanom,A702,Cattle farm house,A7,โรงเรือนเลี้ยงโค กระบือ และม้า,294140.04,โรงเรือนเลี้ยงโค กระบือ และม้า,0.05,0.01
+Nakhon Phanom,M301,Mine,M3,เหมืองแร่,259980.03,เหมืองแร่,0.05,0.01
+Nakhon Phanom,A101+A229,Active paddy field+Chili,A1+A2,นาข้าว+พริก,225518.84,,0.04,0.01
+Nakhon Phanom,A229,Chili,A2,พริก,224067.08,พริก,0.04,0.01
+Nakhon Phanom,A101+A202,Active paddy field+Corn,A1+A2,นาข้าว+ข้าวโพด,200534.23,,0.04,0.01
+Nakhon Phanom,A900,Abandoned aquaculture land,A9,สถานที่เพาะเลี้ยงสัตว์น้ำร้าง,180046.86,สถานที่เพาะเลี้ยงสัตว์น้ำร้าง,0.03,0.01
+Nakhon Phanom,A206/A502,Tobacco/Truck crop,A2/A5,ยาสูบ/พืชผัก,138336.04,,0.02,0.01
+Nakhon Phanom,A202,Corn,A2,ข้าวโพด,124261.5,ข้าวโพด,0.02,0.01
+Nakhon Phanom,A700,Abandoned farm house,A7,โรงเรือนร้าง,120623.51,โรงเรือนร้าง,0.02,0.01
+Nakhon Phanom,A511,Rattan,A5,หวาย,117881.14,หวาย,0.02,0.01
+Nakhon Phanom,A220,Watermelon,A2,แตงโม,102480.3,แตงโม,0.02,0.0
+Nakhon Phanom,A500,Abandoned horticulture,A5,พืชสวนร้าง/เสื่อมโทรม,88143.42,พืชสวนร้าง/เสื่อมโทรม,0.02,0.0
+Nakhon Phanom,M103,Giant thorny bamboo,M1,ไผ่ป่า ไผ่หนาม,81981.42,ไผ่ป่า ไผ่หนาม,0.01,0.0
+Nakhon Phanom,A201,Mixed field crop,A2,พืชไร่ผสม,66976.47,พืชไร่ผสม,0.01,0.0
+Nakhon Phanom,M601,Beach,M6,หาดทราย,65513.31,หาดทราย,0.01,0.0
+Nakhon Phanom,A101+A218,Active paddy field+Jam potato,A1+A2,นาข้าว+มันแกว,60022.19,,0.01,0.0
+Nakhon Phanom,M401,Material dump,M4,พื้นที่กองวัสดุ,50190.95,พื้นที่กองวัสดุ,0.01,0.0
+Nakhon Phanom,A101+A202/A502,Active paddy field+Corn/Truck crop,A1+A2,นาข้าว+ข้าวโพด/พืชผัก,46533.8,,0.01,0.0
+Nakhon Phanom,A101+A224,Active paddy field+Tomato,A1+A2,นาข้าว+มะเขือเทศ,45379.16,,0.01,0.0
+Nakhon Phanom,A901,Mixed aquacultural land,A9,สถานที่เพาะเลี้ยงสัตว์น้ำผสม,27696.48,สถานที่เพาะเลี้ยงสัตว์น้ำผสม,0.0,0.0
+Nakhon Phanom,A224,Tomato,A2,มะเขือเทศ,24991.68,มะเขือเทศ,0.0,0.0
+Nakhon Phanom,M201+A204,Marsh and Swamp+Cassava,M2+A2,พื้นที่ลุ่ม+มันสำปะหลัง,23162.33,,0.0,0.0
+Nakhon Phanom,A503,Floricultural/Ornamental plant,A5,ไม้ดอก ไม้ประดับ,22639.15,ไม้ดอก ไม้ประดับ,0.0,0.0
+Nakhon Phanom,M201+A203,Marsh and Swamp+Sugarcane,M2+A2,พื้นที่ลุ่ม+อ้อย,19368.39,,0.0,0.0
+Nakhon Phanom,A904,Crab/ Shellfish farm,A9,สถานที่เพาะเลี้ยงปู หอย,18769.11,สถานที่เพาะเลี้ยงปู หอย,0.0,0.0
+Nakhon Phanom,A101+A206/A229,Active paddy field+Tobacco/Chili,A1+A2,นาข้าว+ยาสูบ/พริก,18239.92,,0.0,0.0
+Nakhon Phanom,A101+A503,Active paddy field+Floricultural/Ornamental plant,A1+A5,นาข้าว+ไม้ดอก ไม้ประดับ,16862.27,,0.0,0.0
+Nakhon Phanom,A509,Herbs,A5,พืชสมุนไพร,14301.78,พืชสมุนไพร,0.0,0.0
+Nakhon Phanom,A202/A502,Corn/Truck crop,A2/A5,ข้าวโพด/พืชผัก,10304.15,,0.0,0.0
+Nakhon Phanom,M201+A502,Marsh and Swamp+Truck crop,M2+A5,พื้นที่ลุ่ม+พืชผัก,6867.23,,0.0,0.0
+Nakhon Phanom,A229/A502,Chilli/Truck crop,A2/A5,พริก/พืชผัก,5897.58,,0.0,0.0
+Nakhon Phanom,A803,Lotus,A8,บัว,4734.11,บัว,0.0,0.0
+Nakhon Phanom,A101+A501,Active paddy field+Mixed horticulture,A1+A5,นาข้าว+พืชสวนผสม,4656.58,,0.0,0.0
+Nakhon Phanom,M201+A220,Marsh and Swamp+Watermelon,M2+A2,พื้นที่ลุ่ม+แตงโม,3833.88,,0.0,0.0
+Nakhon Phanom,A234,"Marihuana, Hemp",A2,กัญชา กัญชง,3681.17,กัญชา กัญชง,0.0,0.0
+Nakhon Phanom,A101+A220,Active paddy field+Watermelon,A1+A2,นาข้าว+แตงโม,2285.32,,0.0,0.0
+Nakhon Phanom,A205/A502,Pineapple/Truck crop,A2/A5,สับปะรด/พืชผัก,1140.43,,0.0,0.0
+Nakhon Phanom,A101+A210,Active paddy field+Peanut,A1+A2,นาข้าว+ถั่วลิสง,654.63,,0.0,0.0
+Nakhon Phanom,A512,Cantaloupe,A5,แคนตาลูป,653.51,แคนตาลูป,0.0,0.0
+Nakhon Phanom,A101+A223,Active paddy field+Cabbage,A1+A2,นาข้าว+กะหล่ำปลี,325.63,,0.0,0.0
+Nakhon Phanom,A501,Mixed horticulture,A5,พืชสวนผสม,81.55,พืชสวนผสม,0.0,0.0
+Nakhon Phanom,A101+A229/A502,Active paddy field+Chili+Truck crop,A1+A2/A5,นาข้าว+พริก+พืชผัก,0.0,,0.0,0.0
+Nakhon Phanom,A236,Taro,A2,เผือก,0.0,เผือก,0.0,0.0
+Nakhon Phanom,M402,Landslide,M4,พื้นที่ดินถล่ม,0.0,พื้นที่ดินถล่ม,0.0,0.0
