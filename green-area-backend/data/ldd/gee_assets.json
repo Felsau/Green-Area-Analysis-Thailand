@@ -1,4 +1,105 @@
 {
   "_comment": "LDD land-use shapefiles uploaded to Google Earth Engine as FeatureCollection assets, one per province. Key = English province name exactly as in thailand.json / get_province_geom. year_be = survey edition (Buddhist era). code_field/name_field default to LU_CODE/LU_DES_TH. Bangkok falls back to env LDD_LANDUSE_ASSET (2566) when it has no entry here. Adding a province makes its cached recommendations recompute automatically (rows without LDD labels count as stale); replacing an existing province's asset needs its recommend cache cleared from the admin page.",
-  "provinces": {}
+  "provinces": {
+    "Ang Thong": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_ATG_2568",
+      "year_be": 2568
+    },
+    "Chachoengsao": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_CCO_2567",
+      "year_be": 2567
+    },
+    "Chai Nat": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_CNT_2567",
+      "year_be": 2567
+    },
+    "Chanthaburi": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_CTI_2568",
+      "year_be": 2568
+    },
+    "Chon Buri": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_CBI_2567",
+      "year_be": 2567
+    },
+    "Kanchanaburi": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_KRI_2568",
+      "year_be": 2568
+    },
+    "Lop Buri": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_LRI_2566",
+      "year_be": 2566
+    },
+    "Nakhon Nayok": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_NYK_2568",
+      "year_be": 2568
+    },
+    "Nakhon Pathom": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_NPT_2567",
+      "year_be": 2567
+    },
+    "Nonthaburi": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_NBI_2567",
+      "year_be": 2567
+    },
+    "Pathum Thani": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_PTE_2568",
+      "year_be": 2568
+    },
+    "Phetchaburi": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_PBI_2568",
+      "year_be": 2568
+    },
+    "Phra Nakhon Si Ayutthaya": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_AYU_2568",
+      "year_be": 2568
+    },
+    "Prachin Buri": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_PRI_2568",
+      "year_be": 2568
+    },
+    "Prachuap Khiri Khan": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_PKN_2568",
+      "year_be": 2568
+    },
+    "Ratchaburi": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_RBR_2568",
+      "year_be": 2568
+    },
+    "Rayong": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_RYG_2567",
+      "year_be": 2567
+    },
+    "Sa Kaeo": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_SKW_2568",
+      "year_be": 2568
+    },
+    "Samut Prakan": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_SPK_2567",
+      "year_be": 2567
+    },
+    "Samut Sakhon": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_SKN_2567",
+      "year_be": 2567
+    },
+    "Samut Songkhram": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_SKM_2568",
+      "year_be": 2568
+    },
+    "Saraburi": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_SRI_2568",
+      "year_be": 2568
+    },
+    "Sing Buri": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_SBR_2566",
+      "year_be": 2566
+    },
+    "Suphan Buri": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_SPB_2568",
+      "year_be": 2568
+    },
+    "Trat": {
+      "asset": "projects/innate-beacon-483307-v1/assets/ldd/LU_TRT_2568",
+      "year_be": 2568
+    }
+  }
 }

@@ -99,28 +99,6 @@ def test_save_registry_uses_lf_and_unicode(tmp_path):
     assert b"\r" not in raw and "ภาษาไทย".encode() in raw
 
 
-def test_parse_task_id():
-    assert u.parse_task_id("Started upload task with ID: ABCDEFGHIJKLMNOPQRSTUVWX") == \
-        "ABCDEFGHIJKLMNOPQRSTUVWX"
-    assert u.parse_task_id("Asset ingestion started with task ID: 3J4K5L6M7N8P9Q0R1S2T3U4V") \
-        == "3J4K5L6M7N8P9Q0R1S2T3U4V"
-    assert u.parse_task_id("nothing here") is None
-
-
-def test_wait_for_tasks_calls_on_done_and_handles_timeout():
-    rows = {"T1": u.Row(province_en="A"), "T2": u.Row(province_en="B")}
-    seq = iter([{"T1": ("RUNNING", ""), "T2": ("COMPLETED", "")},
-                {"T1": ("FAILED", "bad geometry")}])
-    done = []
-    u.wait_for_tasks(rows, lambda r, s, m: done.append((r.province_en, s, m)),
-                     get_states=lambda ids: next(seq), sleep=lambda s: None)
-    assert done == [("B", "COMPLETED", ""), ("A", "FAILED", "bad geometry")]
-    stuck = {"T9": u.Row()}
-    u.wait_for_tasks(stuck, lambda *a: None, timeout_seconds=-1,
-                     get_states=lambda ids: {"T9": ("RUNNING", "")}, sleep=lambda s: None)
-    assert stuck["T9"].status.startswith("TIMEOUT")
-
-
 def _write_source(path: Path, encoding: str, with_id=True):
     import fiona
     from fiona.crs import CRS
@@ -203,3 +181,162 @@ def test_discover_nested_zip_and_end_to_end_dry_run(tmp_path, capsys):
     report = (work / "ldd_upload_report.csv").read_text(encoding="utf-8-sig")
     assert "Tak" in report and "projects/p/assets/ldd/LU_TAK_2568" in report
     assert "dry-run ok" in report
+
+
+# ---------------------------------------------------------------- chunked upload
+
+def test_round_coords_nested():
+    assert u.round_coords([[(100.12345678, 13.98765432), (1, 2)]]) ==         [[[100.123457, 13.987654], [1.0, 2.0]]]
+
+
+def _poly(n_points):
+    return {"type": "Polygon", "coordinates": [[[100.0 + i * 1e-6, 13.0] for i in range(n_points)]]}
+
+
+def test_plan_chunks_respects_size_and_order():
+    feats = [(_poly(50), {"i": i}) for i in range(10)] + [(None, {"i": 10})]
+    one = u.feature_bytes(feats[0][0])
+    chunks = list(u.plan_chunks(feats, max_bytes=one * 3))
+    assert [len(c) for c in chunks] == [3, 3, 3, 2]
+    assert [p["i"] for c in chunks for _, p in c] == list(range(11))
+    with pytest.raises(ValueError, match="chunk size"):
+        list(u.plan_chunks(feats, max_bytes=one - 1))
+
+
+def test_iter_wgs84_features_reprojects_utm_and_drops_none(tmp_path):
+    import fiona
+    from fiona.crs import CRS
+    shp = tmp_path / "s.shp"
+    with fiona.open(shp, "w", driver="ESRI Shapefile", crs=CRS.from_epsg(32647),
+                    schema={"geometry": "Polygon",
+                            "properties": {"LU_CODE": "str:8", "LU_ID_L1": "int"}}) as dst:
+        x, y = 668000.0, 1520000.0   # near Bangkok
+        dst.write({"geometry": {"type": "Polygon", "coordinates": [[
+            (x, y), (x + 100, y), (x + 100, y + 100), (x, y)]]},
+            "properties": {"LU_CODE": "U101", "LU_ID_L1": None}})
+    (geom, props), = list(u.iter_wgs84_features(shp))
+    assert props == {"LU_CODE": "U101"}
+    lon, lat = geom["coordinates"][0][0]
+    assert 100.4 < lon < 100.7 and 13.6 < lat < 13.9
+    assert all(len(str(v).split(".")[1]) <= 6 for v in (lon, lat))
+
+
+class _FakeGee:
+    def __init__(self, existing=(), counts=None):
+        self.assets = set(existing)
+        self.counts = counts or {}
+        self.tasks = {}          # id -> [state, msg, asset]
+        self.calls = []
+
+    def exists(self, a):
+        return a in self.assets
+
+    def ensure_folder(self, a):
+        self.assets.add(a)
+
+    def delete(self, a):
+        self.calls.append(("delete", a))
+        self.assets.discard(a)
+
+    def rename(self, s, d):
+        self.calls.append(("rename", s, d))
+        self.assets.discard(s)
+        self.assets.add(d)
+
+    def count(self, a):
+        return self.counts.get(a, 0)
+
+    def active_tasks(self):
+        return {}
+
+    def task_states(self, ids):
+        out = {}
+        for t in ids:
+            st = self.tasks[t]
+            if st[0] == "RUNNING":       # every poll finishes running tasks
+                st[0] = "COMPLETED"
+                self.assets.add(st[2])
+            out[t] = (st[0], st[1])
+        return out
+
+    def _start(self, asset, kind):
+        tid = f"T{len(self.tasks)}"
+        self.tasks[tid] = ["RUNNING", "", asset]
+        self.calls.append((kind, asset))
+        return tid
+
+    def export_features(self, batch, asset, desc):
+        return self._start(asset, "export")
+
+    def export_merge(self, parts, asset, desc):
+        return self._start(asset, "merge")
+
+
+def _job(n_parts, final="root/LU_X_2568", features=5):
+    job = u.ProvinceJob(row=u.Row(province_en="Nonthaburi", year_be=2568), slug="LU_X_2568",
+                        final_id=final, features=features)
+    job.parts = [f"root/parts/LU_X_2568_p{i:03d}" for i in range(1, n_parts + 1)]
+    return job
+
+
+def test_drive_jobs_merges_parts_registers_and_cleans_up(tmp_path):
+    gee = _FakeGee(counts={"root/LU_X_2568": 5})
+    job = _job(3)
+    for part in job.parts:
+        job.part_tasks[gee.export_features([], part, "d")] = part
+    reg = tmp_path / "gee_assets.json"
+    u.drive_jobs(gee, [job], reg, False, sleep=lambda s: None)
+    assert job.row.status == "COMPLETED, registered"
+    assert ("merge", "root/LU_X_2568") in gee.calls
+    assert all(("delete", p) in gee.calls for p in job.parts)
+    data = json.loads(reg.read_text(encoding="utf-8"))
+    assert data["provinces"]["Nonthaburi"] == {"asset": "root/LU_X_2568", "year_be": 2568}
+
+
+def test_drive_jobs_renames_a_single_part(tmp_path):
+    gee = _FakeGee(existing={"root/parts/LU_X_2568_p001"}, counts={"root/LU_X_2568": 5})
+    job = _job(1)
+    u.drive_jobs(gee, [job], tmp_path / "r.json", False, sleep=lambda s: None)
+    assert ("rename", "root/parts/LU_X_2568_p001", "root/LU_X_2568") in gee.calls
+    assert job.row.status == "COMPLETED, registered"
+
+
+def test_drive_jobs_keeps_parts_when_the_count_is_wrong(tmp_path):
+    gee = _FakeGee(existing={"root/LU_X_2568", "root/parts/LU_X_2568_p001"},
+                   counts={"root/LU_X_2568": 4})
+    job = _job(1)
+    u.drive_jobs(gee, [job], tmp_path / "r.json", False, sleep=lambda s: None)
+    assert job.row.status.startswith("error: root/LU_X_2568 has 4 features")
+    assert not any(c[0] == "delete" for c in gee.calls)
+    assert not (tmp_path / "r.json").exists()
+
+
+def test_drive_jobs_reports_a_failed_part_and_times_out(tmp_path):
+    gee = _FakeGee()
+    job = _job(2)
+    t1 = gee.export_features([], job.parts[0], "d")
+    gee.tasks[t1][0] = "FAILED"
+    gee.tasks[t1][1] = "bad geometry"
+    job.part_tasks = {t1: job.parts[0]}
+    u.drive_jobs(gee, [job], tmp_path / "r.json", False, sleep=lambda s: None)
+    assert job.row.status.startswith("FAILED: part root/parts/LU_X_2568_p001 bad geometry")
+
+    stuck = _job(1)
+    stuck.part_tasks = {"TX": stuck.parts[0]}
+    gee.tasks["TX"] = ["READY", "", stuck.parts[0]]
+    u.drive_jobs(gee, [stuck], tmp_path / "r.json", False, timeout_seconds=-1,
+                 sleep=lambda s: None)
+    assert stuck.row.status.startswith("TIMEOUT")
+
+
+def test_start_parts_resumes(tmp_path, monkeypatch):
+    feats = [(_poly(10), {"i": i}) for i in range(4)]
+    monkeypatch.setattr(u, "iter_wgs84_features", lambda shp: iter(feats))
+    one = u.feature_bytes(feats[0][0])
+    gee = _FakeGee(existing={"root/parts/LU_X_2568_p001"})
+    job = u.ProvinceJob(row=u.Row(), slug="LU_X_2568", final_id="root/LU_X_2568", features=4)
+    u.start_parts(gee, job, tmp_path / "x.shp", "root", one * 2,
+                  active={"ldd_LU_X_2568_p002": "RUN2"})
+    assert job.parts == ["root/parts/LU_X_2568_p001", "root/parts/LU_X_2568_p002"]
+    assert job.part_tasks == {"RUN2": "root/parts/LU_X_2568_p002"}
+    assert not any(c[0] == "export" for c in gee.calls)

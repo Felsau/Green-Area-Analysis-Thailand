@@ -14,11 +14,17 @@ province ZIP, or a ZIP inside a ZIP):
 3. writes a slim UTF-8 shapefile with LU_CODE, LU_DES_TH (+ LU_ID_L1 when
    numeric) and zips it;
 4. validates it, prints a summary and writes ldd_upload_report.csv;
-5. with --upload: ``earthengine upload table``; with --wait: polls the task and
-   records the asset in gee_assets.json (the file ldd.py reads).
+5. with --upload: reprojects the slim shapefile to WGS84 and sends it to
+   Earth Engine in chunks, one Export.table.toAsset task per chunk (the
+   project has no billing, so ``earthengine upload table``, which reads only
+   gs:// files, cannot be used); with --wait: polls the tasks, merges the
+   parts into one asset per province, checks the feature count, records the
+   asset in gee_assets.json (the file ldd.py reads) and deletes the parts.
+   Re-running the same command resumes where it stopped.
 
 Without --upload nothing is sent to Earth Engine. Pure helpers need only the
-standard library; fiona is imported lazily, ee only for --wait.
+standard library; fiona, shapely and pyproj are imported lazily, ee only for
+--upload.
 """
 from __future__ import annotations
 
@@ -29,7 +35,6 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 import time
@@ -298,16 +303,6 @@ def load_registry(path: Path) -> dict:
 def save_registry(path: Path, data: dict) -> None:
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(registry_text(data))
-
-
-def parse_task_id(output: str) -> str | None:
-    """Task id from `earthengine upload` output (format differs by CLI
-    version: 'Started upload task with ID: XXXX' / '... task ID: XXXX')."""
-    m = re.search(r"\bID:?\s*([A-Z0-9]{16,})\b", output or "")
-    if m:
-        return m.group(1)
-    m = re.search(r"\b([A-Z0-9]{20,})\b", output or "")
-    return m.group(1) if m else None
 
 
 # --------------------------------------------------------------------------
@@ -602,81 +597,282 @@ def slim_shapefile(src_shp: Path, out_dir: Path, out_stem: str) -> SlimResult:
 
 # --------------------------------------------------------------------------
 # Earth Engine (only used with --upload / --wait)
+#
+# `earthengine upload table` reads only gs:// sources, and a Cloud Storage
+# bucket needs billing, which the project does not have. So the features are
+# sent through the API instead: the slim shapefile is reprojected to WGS84,
+# cut into chunks small enough for one request, and each chunk becomes an
+# Export.table.toAsset task writing a part asset. When every part of a
+# province has finished, the parts are merged server-side into the final asset
+# (a single part is just renamed), the feature count is checked against the
+# shapefile, the asset is registered and the parts are deleted.
+#
+# Every step looks at what already exists in Earth Engine first (final asset,
+# part assets, tasks still queued or running), so re-running the same command
+# resumes instead of starting over.
 # --------------------------------------------------------------------------
 
-def ee_cli() -> str:
-    exe = Path(sys.executable).parent / ("earthengine.exe" if os.name == "nt" else "earthengine")
-    if exe.exists():
-        return str(exe)
-    found = shutil.which("earthengine")
-    if not found:
-        raise RuntimeError("earthengine CLI not found next to the Python executable or on PATH")
-    return found
+COORD_DECIMALS = 6          # ~0.1 m; LDD parcels are mapped far coarser than that
+DEFAULT_CHUNK_MB = 4.0      # one Export request; Earth Engine refuses requests over 10 MiB
+FEATURE_OVERHEAD_BYTES = 200
+ACTIVE_STATES = ("READY", "RUNNING", "PENDING", "SUBMITTED")
+FINAL_STATES = ("COMPLETED", "FAILED", "CANCELLED")
 
 
-def run_ee(args: list[str]) -> subprocess.CompletedProcess:
-    return subprocess.run([ee_cli(), *args], capture_output=True, text=True,
-                          encoding="utf-8", errors="replace")
+def round_coords(value, nd: int = COORD_DECIMALS):
+    """Round every number in a nested GeoJSON coordinate list."""
+    if isinstance(value, (list, tuple)):
+        return [round_coords(v, nd) for v in value]
+    return round(float(value), nd)
 
 
-def _short(cp: subprocess.CompletedProcess) -> str:
-    return " ".join(((cp.stdout or "") + " " + (cp.stderr or "")).split())[:400]
+def feature_bytes(geometry: dict | None) -> int:
+    """Rough request size of one feature: its coordinates as compact JSON."""
+    coords = geometry["coordinates"] if geometry else 0
+    return len(json.dumps(coords, separators=(",", ":"))) + FEATURE_OVERHEAD_BYTES
 
 
-def ensure_folder(asset_root: str) -> None:
-    cp = run_ee(["create", "folder", asset_root])
-    if cp.returncode != 0 and "exist" not in _short(cp).lower():
-        raise RuntimeError(f"create folder {asset_root} failed: {_short(cp)}")
+def plan_chunks(features, max_bytes: int) -> Iterator[list]:
+    """Group (geometry, properties) pairs into chunks of at most max_bytes,
+    keeping the file order so the same input always gives the same chunks
+    (a re-run must map to the same part assets)."""
+    batch, size = [], 0
+    for geometry, props in features:
+        n = feature_bytes(geometry)
+        if n > max_bytes:
+            raise ValueError(f"one feature needs {n / 1e6:.1f} MB, more than the "
+                             f"{max_bytes / 1e6:.1f} MB chunk size; raise --chunk-mb")
+        if batch and size + n > max_bytes:
+            yield batch
+            batch, size = [], 0
+        batch.append((geometry, props))
+        size += n
+    if batch:
+        yield batch
 
 
-def upload_table(asset_id: str, zip_path: Path, overwrite: bool = False) -> str:
-    """Start the ingestion task and return its id."""
-    if overwrite:
-        rm = run_ee(["rm", asset_id])  # fails harmlessly when it does not exist
-        if rm.returncode == 0:
-            print(f"   removed existing asset {asset_id}")
-    cp = run_ee(["upload", "table", f"--asset_id={asset_id}", str(zip_path)])
-    out = (cp.stdout or "") + "\n" + (cp.stderr or "")
-    if cp.returncode != 0:
-        raise RuntimeError(f"upload failed: {_short(cp)}")
-    task_id = parse_task_id(out)
-    if not task_id:
-        raise RuntimeError(f"upload started but no task id found in output: {_short(cp)}")
-    return task_id
+def iter_wgs84_features(shp: Path) -> Iterator[tuple[dict | None, dict]]:
+    """(GeoJSON geometry in EPSG:4326 rounded to COORD_DECIMALS, properties)
+    for every feature of a slim shapefile, in file order. None properties are
+    dropped; a missing geometry stays None."""
+    import fiona
+    import numpy as np
+    import shapely
+    from pyproj import CRS, Transformer
+    from shapely.geometry import mapping, shape
+
+    with fiona.open(shp) as src:
+        crs = CRS.from_wkt(src.crs_wkt) if src.crs_wkt else CRS.from_epsg(4326)
+        tf = None if crs.equals(CRS.from_epsg(4326)) else \
+            Transformer.from_crs(crs, CRS.from_epsg(4326), always_xy=True)
+
+        def to_wgs84(xy):
+            x, y = tf.transform(xy[:, 0], xy[:, 1])
+            return np.column_stack([x, y])
+
+        for feat in src:
+            props = {k: v for k, v in dict(feat["properties"]).items() if v is not None}
+            g = feat["geometry"]
+            if g is None:
+                yield None, props
+                continue
+            geom = shape(g)
+            if tf is not None:
+                geom = shapely.transform(geom, to_wgs84)
+            gj = mapping(geom)
+            yield {"type": gj["type"], "coordinates": round_coords(gj["coordinates"])}, props
 
 
-def init_ee(project: str | None) -> None:
-    import ee
-    ee.Initialize(project=project) if project else ee.Initialize()
+def part_asset_id(asset_root: str, slug: str, index: int) -> str:
+    return f"{asset_root.rstrip('/')}/parts/{slug}_p{index:03d}"
 
 
-def get_task_states(task_ids: list[str]) -> dict[str, tuple[str, str]]:
-    import ee
-    out = {}
-    for tid, st in zip(task_ids, ee.data.getTaskStatus(task_ids)):
-        out[tid] = (st.get("state", "UNKNOWN"), st.get("error_message", "") or "")
-    return out
+def task_description(slug: str, index: int | None = None) -> str:
+    """Export task name; Earth Engine allows letters, digits and .,:;_- only."""
+    return f"ldd_{slug}_p{index:03d}" if index is not None else f"ldd_{slug}_merge"
 
 
-def wait_for_tasks(pending: dict[str, "Row"], on_done: Callable[["Row", str, str], None],
-                   poll_seconds: float = 30, timeout_seconds: float = 4 * 3600,
-                   get_states: Callable[[list[str]], dict] = get_task_states,
-                   sleep: Callable[[float], None] = time.sleep) -> None:
-    """Poll until every task is COMPLETED/FAILED/CANCELLED or the timeout passes."""
+class EarthEngine:
+    """The handful of Earth Engine calls this script makes, in one place so
+    tests can replace them with a fake."""
+
+    def __init__(self, project: str | None):
+        import ee
+        ee.Initialize(project=project) if project else ee.Initialize()
+        self.ee = ee
+
+    def exists(self, asset_id: str) -> bool:
+        try:
+            return self.ee.data.getInfo(asset_id) is not None
+        except self.ee.EEException:
+            return False
+
+    def ensure_folder(self, path: str) -> None:
+        if not self.exists(path):
+            self.ee.data.createAsset({"type": "FOLDER"}, path)
+
+    def delete(self, asset_id: str) -> None:
+        if self.exists(asset_id):
+            self.ee.data.deleteAsset(asset_id)
+
+    def rename(self, src: str, dst: str) -> None:
+        self.ee.data.renameAsset(src, dst)
+
+    def count(self, asset_id: str) -> int:
+        return int(self.ee.FeatureCollection(asset_id).size().getInfo())
+
+    def active_tasks(self) -> dict[str, str]:
+        """description -> task id for export tasks still queued or running."""
+        out = {}
+        for t in self.ee.data.getTaskList():
+            if t.get("state") in ACTIVE_STATES and t.get("description"):
+                out.setdefault(t["description"], t["id"])
+        return out
+
+    def task_states(self, task_ids: list[str]) -> dict[str, tuple[str, str]]:
+        out = {}
+        for i in range(0, len(task_ids), 50):
+            ids = task_ids[i:i + 50]
+            for tid, st in zip(ids, self.ee.data.getTaskStatus(ids)):
+                out[tid] = (st.get("state", "UNKNOWN"), st.get("error_message", "") or "")
+        return out
+
+    def export_features(self, batch: list, asset_id: str, description: str) -> str:
+        ee = self.ee
+        feats = [ee.Feature(ee.Geometry(g, None, False) if g else None, p) for g, p in batch]
+        return self._start(ee.FeatureCollection(feats), asset_id, description)
+
+    def export_merge(self, part_ids: list[str], asset_id: str, description: str) -> str:
+        ee = self.ee
+        fc = ee.FeatureCollection([ee.FeatureCollection(p) for p in part_ids]).flatten()
+        return self._start(fc, asset_id, description)
+
+    def _start(self, fc, asset_id: str, description: str) -> str:
+        task = self.ee.batch.Export.table.toAsset(collection=fc, description=description,
+                                                  assetId=asset_id)
+        task.start()
+        return task.id
+
+
+@dataclass
+class ProvinceJob:
+    """One province on its way into Earth Engine."""
+    row: "Row"
+    slug: str
+    final_id: str
+    features: int
+    parts: list[str] = field(default_factory=list)
+    part_tasks: dict[str, str] = field(default_factory=dict)  # task id -> part asset id
+    merge_task: str = ""
+    done: bool = False
+
+
+def start_parts(gee, job: ProvinceJob, shp: Path, asset_root: str, max_bytes: int,
+                active: dict[str, str], fresh: bool = False) -> None:
+    """Start one export per chunk, skipping parts that already exist and
+    re-using tasks for parts that are still queued or running. fresh=True
+    (--overwrite) deletes an existing part and uploads it again."""
+    gee.ensure_folder(f"{asset_root.rstrip('/')}/parts")
+    reused = skipped = 0
+    for i, batch in enumerate(plan_chunks(iter_wgs84_features(shp), max_bytes), start=1):
+        part = part_asset_id(asset_root, job.slug, i)
+        job.parts.append(part)
+        desc = task_description(job.slug, i)
+        if desc in active:
+            job.part_tasks[active[desc]] = part
+            reused += 1
+        elif gee.exists(part) and not fresh:
+            skipped += 1
+        else:
+            if fresh:
+                gee.delete(part)
+            job.part_tasks[gee.export_features(batch, part, desc)] = part
+    print(f"   {len(job.parts)} part(s): {len(job.parts) - reused - skipped} started, "
+          f"{reused} already running, {skipped} already uploaded")
+
+
+def finish_province(gee, job: ProvinceJob, registry_path: Path, overwrite: bool,
+                    active: dict[str, str]) -> None:
+    """All parts exist: build the final asset (rename one part, or start a
+    merge export), or, once the final asset exists, check and register it."""
+    if job.merge_task:
+        return
+    if not gee.exists(job.final_id):
+        if len(job.parts) == 1:
+            gee.rename(job.parts[0], job.final_id)
+        else:
+            desc = task_description(job.slug)
+            job.merge_task = active.get(desc) or gee.export_merge(job.parts, job.final_id, desc)
+            job.row.status = f"merging {len(job.parts)} parts (task {job.merge_task})"
+            return
+    register_province(gee, job, registry_path, overwrite)
+
+
+def register_province(gee, job: ProvinceJob, registry_path: Path, overwrite: bool) -> None:
+    job.done = True
+    n = gee.count(job.final_id)
+    if n != job.features:
+        job.row.status = (f"error: {job.final_id} has {n} features, shapefile has "
+                          f"{job.features}; parts kept for checking")
+        return
+    try:
+        data = merge_registry(load_registry(registry_path), job.row.province_en,
+                              job.final_id, int(job.row.year_be), overwrite)
+        save_registry(registry_path, data)
+        job.row.status = "COMPLETED, registered"
+    except RegistryConflict as exc:
+        job.row.status = f"COMPLETED, not registered: {exc}"
+    for part in job.parts:
+        try:
+            gee.delete(part)
+        except Exception as exc:   # cleanup only
+            print(f"   could not delete {part}: {exc}")
+
+
+def drive_jobs(gee, jobs: list[ProvinceJob], registry_path: Path, overwrite: bool,
+               poll_seconds: float = 30, timeout_seconds: float = 12 * 3600,
+               sleep: Callable[[float], None] = time.sleep) -> None:
+    """Poll until every province is registered, failed, or the timeout passes."""
     deadline = time.monotonic() + timeout_seconds
-    pending = dict(pending)
-    while pending:
-        states = get_states(list(pending))
-        for tid, (state, msg) in states.items():
-            if state in ("COMPLETED", "FAILED", "CANCELLED"):
-                on_done(pending.pop(tid), state, msg)
-        if not pending:
+    active = gee.active_tasks()
+    while True:
+        open_jobs = [j for j in jobs if not j.done]
+        ids = [t for j in open_jobs for t in [*j.part_tasks, j.merge_task] if t]
+        states = gee.task_states(ids) if ids else {}
+        for job in open_jobs:
+            failed = [(t, states[t]) for t in job.part_tasks
+                      if t in states and states[t][0] in ("FAILED", "CANCELLED")]
+            if failed:
+                tid, (state, msg) = failed[0]
+                job.row.status = f"{state}: part {job.part_tasks[tid]} {msg}".strip()
+                job.done = True
+                continue
+            for tid in [t for t in job.part_tasks if states.get(t, ("",))[0] == "COMPLETED"]:
+                del job.part_tasks[tid]
+            if job.merge_task:
+                state, msg = states.get(job.merge_task, ("UNKNOWN", ""))
+                if state in ("FAILED", "CANCELLED"):
+                    job.row.status = f"{state}: merge {msg}".strip()
+                    job.done = True
+                elif state == "COMPLETED":
+                    register_province(gee, job, registry_path, overwrite)
+                continue
+            if job.part_tasks:
+                job.row.status = f"uploading: {len(job.part_tasks)} of {len(job.parts)} parts left"
+                continue
+            try:
+                finish_province(gee, job, registry_path, overwrite, active)
+            except Exception as exc:
+                job.row.status = f"error: {exc}"
+                job.done = True
+        left = [j for j in jobs if not j.done]
+        if not left:
             return
         if time.monotonic() > deadline:
-            for row in pending.values():
-                row.status = "TIMEOUT waiting (task still running; check Tasks tab)"
+            for j in left:
+                j.row.status = f"TIMEOUT ({j.row.status}); re-run the same command to resume"
             return
-        print(f"   waiting for {len(pending)} task(s) ...")
+        print("   waiting: " + ", ".join(f"{j.row.province_en} ({j.row.status})" for j in left))
         sleep(poll_seconds)
 
 
@@ -705,7 +901,6 @@ class Row:
     asset_id: str = ""
     status: str = ""
     notes: str = ""
-    task_id: str = ""
 
     def as_dict(self) -> dict:
         return {c: getattr(self, c) for c in REPORT_COLUMNS}
@@ -743,12 +938,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--upload", action="store_true",
                     help="really upload to Earth Engine (default: dry run)")
     ap.add_argument("--wait", action="store_true",
-                    help="poll the tasks and register finished assets in the registry")
+                    help="poll the tasks, merge the parts and register finished assets; "
+                         "re-running the same command resumes")
     ap.add_argument("--overwrite", action="store_true",
                     help="allow replacing an existing registry entry; also deletes the "
-                         "existing asset with the planned id before uploading")
+                         "existing asset and parts with the planned ids before uploading")
+    ap.add_argument("--chunk-mb", type=float, default=DEFAULT_CHUNK_MB,
+                    help="coordinates sent per export request (Earth Engine limit 10 MiB)")
     ap.add_argument("--poll-seconds", type=float, default=30)
-    ap.add_argument("--wait-timeout-hours", type=float, default=4)
+    ap.add_argument("--wait-timeout-hours", type=float, default=12)
     return ap.parse_args(argv)
 
 
@@ -811,8 +1009,9 @@ def main(argv: list[str] | None = None) -> int:
                             status="error: no land-use layer found"))
 
     registry = load_registry(args.registry)
-    pending: dict[str, Row] = {}
-    folder_ready = False
+    jobs: list[ProvinceJob] = []
+    gee = None
+    active: dict[str, str] = {}
     for en in sorted(by_province):
         cands = sorted(by_province[en], key=lambda c: c[2] or 0, reverse=True)
         pkg, th, year, abbr = cands[0]
@@ -850,31 +1049,30 @@ def main(argv: list[str] | None = None) -> int:
                 if res.warnings:
                     row.status = "dry-run WARN"
                 continue
-            if not folder_ready:
-                ensure_folder(asset_root)
-                folder_ready = True
-            row.task_id = upload_table(row.asset_id, res.zip_path, args.overwrite)
-            row.status = f"upload started (task {row.task_id})"
-            print(f"   task id: {row.task_id}")
-            pending[row.task_id] = row
+            if gee is None:
+                gee = EarthEngine(project)
+                gee.ensure_folder(asset_root)
+                active = gee.active_tasks()
+            job = ProvinceJob(row=row, slug=slug, final_id=row.asset_id, features=res.features)
+            jobs.append(job)
+            if gee.exists(job.final_id):
+                if not args.overwrite:
+                    print(f"   {job.final_id} already exists; will check and register it")
+                    continue
+                gee.delete(job.final_id)
+                print(f"   removed existing asset {job.final_id}")
+            slim_shp = workdir / "slim" / slug / f"{slug}.shp"
+            start_parts(gee, job, slim_shp, asset_root, int(args.chunk_mb * 1e6), active,
+                        fresh=args.overwrite)
+            row.status = f"upload started ({len(job.part_tasks)} task(s))"
         except Exception as exc:
             row.status = f"error: {exc}"
             print(f"   ERROR: {exc}")
 
-    if args.wait and pending:
-        def on_done(r: Row, state: str, msg: str) -> None:
-            if state != "COMPLETED":
-                r.status = f"{state}: {msg}".strip(": ")
-                return
-            try:
-                data = merge_registry(load_registry(args.registry), r.province_en,
-                                      r.asset_id, int(r.year_be), args.overwrite)
-                save_registry(args.registry, data)
-                r.status = "COMPLETED, registered"
-            except RegistryConflict as exc:
-                r.status = f"COMPLETED, not registered: {exc}"
-        init_ee(project)
-        wait_for_tasks(pending, on_done, args.poll_seconds, args.wait_timeout_hours * 3600)
+    if args.wait and jobs:
+        drive_jobs(gee, [j for j in jobs if not j.row.status.startswith("error")],
+                   args.registry, args.overwrite, args.poll_seconds,
+                   args.wait_timeout_hours * 3600)
 
     print()
     print_table(rows)
