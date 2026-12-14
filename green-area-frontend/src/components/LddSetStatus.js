@@ -44,6 +44,9 @@ export default function LddSetStatus({ dataset, version }) {
   );
   if (!hasSetParts) return null;
 
+  // Parts in the set exclude withdrawn ones; the withdrawn count is shown apart.
+  const withdrawnCount = partStatus.filter(part => part.status === 'withdrawn').length;
+  const activeCount = partStatus.length - withdrawnCount;
   const shareReady = Number.isFinite(status.share);
   const shareText = shareReady ? `${(status.share * 100).toFixed(2)}%` : 'ยังคำนวณไม่ได้';
   const outsideAreaText = Number.isFinite(status.outside_area_m2)
@@ -60,7 +63,10 @@ export default function LddSetStatus({ dataset, version }) {
           {status.flagged ? 'ชุดยังไม่พร้อม' : 'ชุดครบ ไม่มีธง'}
         </span>
       </p>
-      <p>จำนวนส่วนในชุด: {partStatus.length} ส่วน · นับรวมในชุดแล้ว {Number(status.parts) || 0} ส่วน</p>
+      <p>
+        จำนวนส่วนในชุด: {activeCount} ส่วน{withdrawnCount > 0 ? ` (ถอนแล้ว ${withdrawnCount} ส่วน)` : ''} · นับรวมในชุดแล้ว{' '}
+        {Number(status.parts) || 0} ส่วน
+      </p>
       <p>
         พื้นที่นอกเขตจังหวัดทั้งชุด: {shareText}
         {outsideAreaText ? ` (${outsideAreaText})` : ''}
