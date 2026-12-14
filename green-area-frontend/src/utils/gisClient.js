@@ -1,6 +1,9 @@
 import { supabase, SUPABASE_URL } from '../lib/supabaseClient';
 import { LOCAL_TARGET, gisTarget } from './gisTarget';
 
+// One message for a prepare that failed because the set changed: the API error and the job page use it.
+export const SET_CHANGED_DURING_PREPARE_MESSAGE = 'มีส่วนของชุดถูกเพิ่ม แก้ หรือถอนระหว่างที่ระบบเตรียมข้อมูล กรุณากดขอลองใหม่';
+
 const messages = {
   401: 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่',
   403: 'ไม่มีสิทธิ์ดำเนินการนี้ กรุณาตรวจสิทธิ์อีกครั้ง',
@@ -27,7 +30,7 @@ const lddMessages = {
   GIS_GEOTIFF_QUOTA: 'พื้นที่ Local สำหรับ GeoTIFF เต็ม',
   GIS_GEOTIFF_IMMUTABLE: 'GeoTIFF ต้นฉบับแก้ไขไม่ได้ ให้อัปโหลดเป็นฉบับใหม่',
   GIS_GEOTIFF_DATASET_REQUIRED: 'Dataset NDVI/LST ไม่ตรงกับ Profile ของไฟล์',
-  GIS_SET_CHANGED_DURING_PREPARE: 'มีส่วนของชุดจังหวัดถูกเพิ่ม แก้ หรือถอน ระหว่างที่กำลังเตรียมข้อมูล กรุณากดเตรียมข้อมูล (prepare) ใหม่',
+  GIS_SET_CHANGED_DURING_PREPARE: SET_CHANGED_DURING_PREPARE_MESSAGE,
 };
 
 export class GisError extends Error {

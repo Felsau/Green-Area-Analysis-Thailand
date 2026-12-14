@@ -149,7 +149,7 @@ test('the route allowlist still applies to a hosted target', async () => {
 test('GIS_SET_CHANGED_DURING_PREPARE maps to Thai retry guidance', () => {
   const err = new GisError(409, 'GIS_SET_CHANGED_DURING_PREPARE');
   expect(err.status).toBe(409);
-  expect(err.message).toBe('มีส่วนของชุดจังหวัดถูกเพิ่ม แก้ หรือถอน ระหว่างที่กำลังเตรียมข้อมูล กรุณากดเตรียมข้อมูล (prepare) ใหม่');
+  expect(err.message).toBe('มีส่วนของชุดถูกเพิ่ม แก้ หรือถอนระหว่างที่ระบบเตรียมข้อมูล กรุณากดขอลองใหม่');
 });
 
 test('LDD set status route is allowlisted and requests no-store JSON', async () => {

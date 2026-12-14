@@ -1,5 +1,5 @@
 import { cloneElement, useCallback, useEffect, useId, useRef, useState } from 'react';
-import { gisConfigured, gisRequest } from '../utils/gisClient';
+import { gisConfigured, gisRequest, SET_CHANGED_DURING_PREPARE_MESSAGE } from '../utils/gisClient';
 import '../styles/gis.css';
 import LddPreparedPreview from './LddPreparedPreview';
 import LddPublicationActions from './LddPublicationActions';
@@ -275,7 +275,7 @@ function NativeReport({ report }) {
   if (report.provider_build === 'geotiff-local-v1') return <GeoTiffReport report={report} />;
   // Render a closed projection. Never dump raw responses, tokens or diagnostics.
   const stats = ['feature_count','total_area_m2','unknown_area_m2','area_U_m2','area_A_m2','unknown_code_count','composite_feature_count','geometry_error_count','valid_pixels','mean','min','max'];
-  const errors = { UNKNOWN_CODE_REVIEW_REQUIRED: 'พบรหัสการใช้ที่ดินที่ยังไม่รองรับ ต้องตรวจสอบก่อนใช้งาน',
+  const errors = { GIS_SET_CHANGED_DURING_PREPARE: SET_CHANGED_DURING_PREPARE_MESSAGE, UNKNOWN_CODE_REVIEW_REQUIRED: 'พบรหัสการใช้ที่ดินที่ยังไม่รองรับ ต้องตรวจสอบก่อนใช้งาน',
     MISSING_COMPONENT_DBF: 'ขาดไฟล์ .dbf', MISSING_COMPONENT_SHP: 'ขาดไฟล์ .shp', MISSING_COMPONENT_SHX: 'ขาดไฟล์ .shx', MISSING_COMPONENT_PRJ: 'ขาดไฟล์ .prj',
     CRS_MISMATCH: 'CRS ในไฟล์ไม่ตรงกับที่เลือก', OUTSIDE_PROVINCE: 'รูปพื้นที่อยู่นอกจังหวัดที่เลือก', ENCODING_INVALID: 'อ่านตัวอักษรตาม Encoding ไม่ได้',
     ENCODING_UNSPECIFIED: 'ไม่พบ Encoding กรุณาระบุหรือเพิ่มไฟล์ .cpg', GEOMETRY_INVALID: 'รูปพื้นที่ไม่สมบูรณ์',
@@ -365,6 +365,10 @@ function JobDetail({ id, version, onRetry, context }) {
   const [related, setRelated] = useState(null);
   const attempts = usePage(`/jobs/${id}/attempts`, {}, version);
   const [tick, setTick] = useState(0);
+  // A transient job whose latest attempt reported a set change (057 prepare) gets that message instead.
+  // It reuses the attempts this detail already reads for the selected job; no other job is read.
+  const latest = job?.error_code === 'transient' ? attempts.data.find(a => a.attempt_no === job.attempt_count) : null;
+  const setChanged = latest?.validation_report?.error_code === 'GIS_SET_CHANGED_DURING_PREPARE';
   useEffect(() => {
     const abort = new AbortController();
     setError(null); setJob(null); setRelated(null);
@@ -391,7 +395,7 @@ function JobDetail({ id, version, onRetry, context }) {
     {job && <><Status value={job.state} /><p>ตรวจสอบฉบับข้อมูล{related?.edition?.upload ? 'ที่อัปโหลด' : ''} · จำนวนครั้ง: {job.attempt_count} · ความคืบหน้า: {job.progress}%</p>
       <progress value={job.progress || 0} max="100" aria-label="ความคืบหน้าการตรวจสอบ" />
       <details className="gis-technical"><summary>ข้อมูลทางเทคนิคของงานและฉบับ</summary><p>Job ID: {id}</p><p>Edition ID: {job.edition_id}</p><p>Revision: {job.input_revision}</p></details>
-      {job.error_code && <p>{errorLabels[job.error_code] || 'ข้อผิดพลาดภายใน'}</p>}
+      {job.error_code && <p>{setChanged ? SET_CHANGED_DURING_PREPARE_MESSAGE : errorLabels[job.error_code] || 'ข้อผิดพลาดภายใน'}</p>}
       {job.state === 'failed' && !job.parent_job_id && ['transient', 'attempts_exhausted'].includes(job.error_code)
         && <button onClick={() => onRetry(job)}>ขอลองใหม่</button>}
       <NativeReport report={job.result?.report} /></>}
