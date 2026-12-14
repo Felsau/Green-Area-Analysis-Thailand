@@ -465,6 +465,25 @@ def test_upload_ldd_passes_set_part_only_when_given(api, store, runtime, monkeyp
     assert p2['set_part'] == 'Pak_Chong-01.shp'
 
 
+def test_upload_ldd_set_part_with_auto_crs_sends_values_read_from_the_stored_package(api, store, runtime):
+    # Both sides of the C32 cherry-pick in upload_ldd: set_part (C25/C27) and auto CRS/encoding (8572b4c).
+    # A real synthetic package goes through store.receive, so the API reads the stored object.
+    # crs=auto is what the upload form sends (the API's own default is still EPSG:32647); encoding is left
+    # at its default, 'auto'.
+    from tests.test_gis_ldd_declare import THAI, esri_utm, make_dbf
+    raw = zip_bytes([('LU_x_2568.shp', b''), ('LU_x_2568.shx', b''), ('LU_x_2568.dbf', make_dbf([THAI.encode('cp874')])),
+                     ('LU_x_2568.prj', esri_utm(48)), ('LU_x_2568.cpg', b'ANSI 874')])
+    response = api.post(f'/gis/datasets/{DATASET}/ldd-uploads',
+        params={'expected_revision': 3, 'source_label': 'synthetic-test-source', 'crs': 'auto', 'set_part': 'east-1'},
+        content=raw, headers={'Content-Type': 'application/zip'})
+    assert response.status_code == 201
+    payload = [p for name, p in runtime.calls if name == 'gis_ldd_command'][-1]['p_payload']
+    assert payload['set_part'] == 'east-1'
+    assert payload['crs'] == 'EPSG:32648'  # read from the .prj (the API default would be 47N)
+    assert payload['encoding'] == 'auto'   # the package has a .cpg, so the worker reads it
+    assert payload['sha256'] == hashlib.sha256(raw).hexdigest()
+
+
 @pytest.mark.parametrize('bad_part', ['', 'bad space', '../x', 'a/b', 'x' * 65])
 def test_upload_ldd_rejects_invalid_set_part_before_consuming_stream(api, store, runtime, monkeypatch, bad_part):
     async def forbidden(*_args, **_kwargs):
