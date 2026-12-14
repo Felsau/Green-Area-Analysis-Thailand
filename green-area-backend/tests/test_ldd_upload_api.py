@@ -451,12 +451,14 @@ def test_upload_ldd_passes_set_part_only_when_given(api, store, runtime, monkeyp
     async def fake_receive(*_args, **_kwargs):
         return {'sha256': 'a' * 64, 'byte_size': 10}
     monkeypatch.setattr(store, 'receive', fake_receive)
-    r1 = upload(api, b'zip-bytes')
+    # Explicit CRS/encoding: fake_receive stores no object, and 'auto' would make the API open it.
+    r1 = api.post(f'/gis/datasets/{DATASET}/ldd-uploads?expected_revision=3&source_label=synthetic-test-source&crs=EPSG:32647&encoding=cp874',
+        content=b'zip-bytes', headers={'Content-Type': 'application/zip'})
     assert r1.status_code == 201
     p1 = [p for name, p in runtime.calls if name == 'gis_ldd_command'][-1]['p_payload']
     assert 'set_part' not in p1
 
-    r2 = api.post(f'/gis/datasets/{DATASET}/ldd-uploads?expected_revision=3&source_label=synthetic-test-source&set_part=Pak_Chong-01.shp',
+    r2 = api.post(f'/gis/datasets/{DATASET}/ldd-uploads?expected_revision=3&source_label=synthetic-test-source&crs=EPSG:32647&encoding=cp874&set_part=Pak_Chong-01.shp',
         content=b'zip-bytes', headers={'Content-Type': 'application/zip'})
     assert r2.status_code == 201
     p2 = [p for name, p in runtime.calls if name == 'gis_ldd_command'][-1]['p_payload']
