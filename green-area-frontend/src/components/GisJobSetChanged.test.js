@@ -41,7 +41,7 @@ async function openJob() {
 }
 beforeEach(() => { vi.clearAllMocks(); gisConfigured.mockReturnValue(true); });
 
-test('C25-3 job status line says the set changed when the latest attempt reports it', async () => {
+test('C25-3 job status line shows "มีส่วนของชุดถูกเพิ่ม แก้ หรือถอนระหว่างที่ระบบเตรียมข้อมูล กรุณากดขอลองใหม่" when the latest attempt reports it', async () => {
   serve([attempt(1, null), attempt(2, setChangedReport)]);
   const detail = await openJob();
   const line = await within(detail).findByText(MESSAGE, { selector: 'p' });
