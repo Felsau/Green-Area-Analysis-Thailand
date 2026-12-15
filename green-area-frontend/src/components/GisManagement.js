@@ -166,6 +166,15 @@ function LddUploadFields({ dataset }) {
   </>;
 }
 
+// C32-3: the yearly LDD profile has no month; the submit sends month 0 for LDD, so the field shows only for GeoTIFF.
+function DatasetProfileFields() {
+  const [profile, setProfile] = useState('ldd_shapefile:landuse');
+  return <>
+    <Field label="ประเภทข้อมูล"><select name="profile" value={profile} onChange={event => setProfile(event.target.value)}><option value="ldd_shapefile:landuse">Shapefile LDD รายปี</option><option value="geotiff:ndvi">GeoTIFF NDVI</option><option value="geotiff:lst">GeoTIFF LST</option></select></Field>
+    {!profile.startsWith('ldd_shapefile:') && <Field label="เดือน GeoTIFF (0 = รายปี)" name="month" type="number" min="0" max="12" required defaultValue="0" />}
+  </>;
+}
+
 function FormDialog({ form, prepare, close, provinces }) {
   const [error, setError] = useState(null);
   const dataset = form.dataset;
@@ -219,8 +228,7 @@ function FormDialog({ form, prepare, close, provinces }) {
         <Field label="ชื่อชุดข้อมูล" name="title" required maxLength={200} />
         <Field label="จังหวัด"><select name="province" required><option value="">เลือกจังหวัด</option>{provinces.map(p => <option key={p.name_en} value={p.name_en}>{p.name_th || p.name_en}</option>)}</select></Field>
         <Field label="ปีข้อมูล (ค.ศ.)" name="data_year" type="number" min="1980" max={new Date().getFullYear() + 1} required defaultValue={new Date().getFullYear()} />
-        <Field label="ประเภทข้อมูล"><select name="profile"><option value="ldd_shapefile:landuse">Shapefile LDD รายปี</option><option value="geotiff:ndvi">GeoTIFF NDVI</option><option value="geotiff:lst">GeoTIFF LST</option></select></Field>
-        <Field label="เดือน GeoTIFF (0 = รายปี / LDD ใช้ 0 เสมอ)" name="month" type="number" min="0" max="12" required defaultValue="0" />
+        <DatasetProfileFields />
       </>}
       {form.type === 'title' && <Field label="ชื่อชุดข้อมูล" name="title" required maxLength={200} defaultValue={dataset.title} />}
       {form.type === 'processing' && <ProcessingFields provinces={provinces} />}
@@ -442,7 +450,7 @@ function DatasetDetail({ id, version, access, form, prepare, pending, onLoad, on
     {!dataset && !error && <p role="status">กำลังโหลดชุดข้อมูล…</p>}
     {dataset && <><h3 className="gis-dataset-title">{dataset.title}</h3><p>{dataset.province} · ปี {dataset.data_year} {dataset.month ? `/ เดือน ${dataset.month}` : '· รายปี'} · {labels[dataset.purpose]}</p>
       <p><span className={`gis-status${dataset.active_edition_id ? ' gis-status--active' : ''}`}>{dataset.active_edition_id ? 'มีฉบับที่ใช้งานอยู่' : 'ยังไม่เปิดใช้ข้อมูล'}</span></p>
-      <ol className="gis-workflow" aria-label="ขั้นตอนจัดการชุดข้อมูล"><li>สร้างชุดข้อมูล</li><li>อัปโหลดไฟล์</li><li>ส่งตรวจสอบ</li><li>ดูรายงาน</li></ol>
+      <p className="gis-kicker gis-step-label">ขั้นที่ 2 · อัปโหลดไฟล์ เดี่ยวหรือเป็นส่วนของชุด</p>
       <p className="gis-help">เริ่มจากอัปโหลดไฟล์เป็นฉบับใหม่ แล้วส่งตรวจสอบแต่ละฉบับ</p>
       <div className="gis-actions">
         {access.me.ldd_upload_enabled && dataset.kind === 'ldd_shapefile' && caps.includes('edit_draft') && <button className="gis-primary" disabled={pending} onClick={() => form({ type: 'upload', title: 'อัปโหลด LDD ZIP เป็นฉบับใหม่', path: `${path}/ldd-uploads`, dataset })}>อัปโหลด LDD ZIP</button>}
@@ -456,6 +464,7 @@ function DatasetDetail({ id, version, access, form, prepare, pending, onLoad, on
       </details>
       {!canActivate && <p className="gis-help">การเปิดใช้ / ถอน / ย้อนกลับฉบับยังปิดอยู่ใน Local Sandbox ข้อมูลอัปโหลดจะไม่แทนที่ข้อมูลวิเคราะห์เดิม</p>}
       {access.me.admin && !canActivate && <p>การเปิดใช้ / ถอน / ย้อนกลับฉบับถูกปิดไว้ใน Sandbox Gate จึงยังไม่มีคำสั่งเหล่านี้ให้ใช้งาน</p>}
+      <p className="gis-kicker gis-step-label">ขั้นที่ 3 · ดูรายงานผลตรวจ</p>
       {dataset.kind === 'ldd_shapefile' && <LddSetStatus dataset={dataset} version={version} />}
       <h3>ฉบับข้อมูล (หน้านี้)</h3><p>จำนวนฉบับในหน้านี้: {page.loading || page.error ? '—' : page.data.length}</p><PageState page={page} empty="ยังไม่มีฉบับข้อมูล อัปโหลดไฟล์เพื่อเริ่มขั้นตอนตรวจสอบ" />
       {page.data.map((e, index) => <article key={e.id} data-edition-id={e.id} className="gis-edition"><div className="gis-section-heading"><h4>ฉบับข้อมูล {index + 1} ในหน้านี้</h4>{dataset.active_edition_id === e.id && <span className="gis-status gis-status--active">ใช้งานอยู่</span>}</div>
@@ -687,8 +696,12 @@ function Workspace({ access, pendingCommand, setPendingCommand }) {
       <p>ดูจำนวนฉบับเฉพาะหน้ารายการของชุดข้อมูลที่เลือกด้านล่าง</p>
     </details>
     <div role="tabpanel" id="gis-panel-datasets" aria-labelledby="gis-tab-datasets" hidden={view !== 'datasets'}>
+    <ol className="gis-workflow" aria-label="ขั้นตอนจัดการชุดข้อมูล">
+      <li><strong>ขั้นที่ 1</strong> เลือกจังหวัดและปีของข้อมูล</li><li><strong>ขั้นที่ 2</strong> อัปโหลดไฟล์ เดี่ยวหรือเป็นส่วนของชุด</li>
+      <li><strong>ขั้นที่ 3</strong> ดูรายงานผลตรวจ</li><li><strong>ขั้นที่ 4</strong> เปิดใช้ฉบับที่ตรวจผ่าน</li>
+    </ol>
     <div className={`gis-master-detail${selectedDataset ? ' has-selection' : ''}`}>
-    <section className="gis-card gis-catalog"><h2>ชุดข้อมูล</h2><p className="gis-help">เลือกชุดข้อมูลเพื่ออัปโหลดไฟล์ จัดการฉบับ และติดตามผลตรวจ</p>
+    <section className="gis-card gis-catalog"><p className="gis-kicker gis-step-label">ขั้นที่ 1 · เลือกจังหวัดและปีของข้อมูล</p><h2>ชุดข้อมูล</h2><p className="gis-help">เลือกชุดข้อมูลเพื่ออัปโหลดไฟล์ จัดการฉบับ และติดตามผลตรวจ</p>
       <form className="gis-filters" onSubmit={event => { event.preventDefault(); const f = Object.fromEntries(new FormData(event.currentTarget)); setFilters(f); selectDataset(null); }}>
         <Field label="จังหวัด"><select name="province"><option value="">ทุกจังหวัด</option>{provinces.map(p => <option key={p.name_en} value={p.name_en}>{p.name_th || p.name_en}</option>)}</select></Field>
         <Field label="ปี (ค.ศ.)" name="data_year" type="number" min="1980" max={new Date().getFullYear() + 1} />
@@ -706,7 +719,7 @@ function Workspace({ access, pendingCommand, setPendingCommand }) {
       : <section className="gis-card gis-start"><span className="gis-kicker">เริ่มต้นจัดการข้อมูล</span><h2>เลือกชุดข้อมูลเพื่อเริ่มทำงาน</h2><p>เลือกจากรายการด้านซ้าย หรือสร้างชุดข้อมูลใหม่ ระบบจะเก็บไฟล์แต่ละครั้งเป็นฉบับแยกกัน</p><ol><li>สร้างชุดข้อมูลจังหวัดและปีที่ต้องการ</li><li>อัปโหลด Shapefile ZIP หรือ GeoTIFF</li><li>ส่งตรวจสอบและเปิดรายงานผล</li></ol></section>}
     </div></div>
     <div role="tabpanel" id="gis-panel-jobs" aria-labelledby="gis-tab-jobs" hidden={view !== 'jobs'}>
-    <section className="gis-card"><h2>งานตรวจสอบข้อมูล GIS</h2><p>ใช้ปุ่มรีเฟรชเพื่อติดตามงาน ระบบตรวจสอบต่อแม้ปิดหน้าเว็บ</p>
+    <section className="gis-card"><p className="gis-kicker gis-step-label">ขั้นที่ 3 · ดูรายงานผลตรวจ</p><h2>งานตรวจสอบข้อมูล GIS</h2><p>ใช้ปุ่มรีเฟรชเพื่อติดตามงาน ระบบตรวจสอบต่อแม้ปิดหน้าเว็บ</p>
       <div className="gis-context"><strong>{datasetInfo?.title || 'ทุกชุดข้อมูลที่มีสิทธิ์เข้าถึง'}</strong><p>{editionFilter ? editionFilter.label : 'แสดงทุกฉบับของขอบเขตที่เลือก'}</p>
         {selectedDataset && <div className="gis-actions"><button onClick={() => setView('datasets')}>กลับชุดข้อมูลที่เลือก</button><button onClick={() => { setEditionFilter(null); setJob(null); }}>แสดงทุกฉบับในชุดนี้</button><button onClick={() => selectDataset(null)}>ดูงานทุกชุดข้อมูล</button></div>}
       </div>

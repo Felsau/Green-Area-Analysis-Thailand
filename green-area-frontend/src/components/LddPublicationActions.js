@@ -8,6 +8,7 @@ export default function LddPublicationActions({ dataset, edition, editions, pend
     body:{...body,reason:title,...extra}});
   const active=dataset.active_edition_id===edition.id;
   return <section aria-label="เปิดใช้ LDD ใน Local Dashboard" className="gis-banner">
+    <p className="gis-kicker gis-step-label">ขั้นที่ 4 · เปิดใช้ฉบับที่ตรวจผ่าน</p>
     <p>ผู้ดูแลระบบ · LDD ในเครื่องเท่านั้น · ตรวจไฟล์จริงใหม่ก่อนเปลี่ยนฉบับ · ไม่รับรองว่าครบทั้งจังหวัด · ไม่เปลี่ยน NDVI/LST</p>
     {active && <p>ฉบับนี้ใช้งานอยู่</p>}
     {!active && <>

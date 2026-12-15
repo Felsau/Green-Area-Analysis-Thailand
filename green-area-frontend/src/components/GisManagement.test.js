@@ -450,7 +450,7 @@ test('dataset-centered workflow hides identifiers from headings and keeps valida
     ? Promise.resolve(page([{ ...ed, state: 'validated' }])) : respond(path, options));
   show(); await openDataset();
   const detail = screen.getByRole('region', { name: 'ชุดข้อมูลที่เลือก' });
-  expect(within(detail).getByRole('list', { name: 'ขั้นตอนจัดการชุดข้อมูล' })).toBeInTheDocument();
+  expect(within(screen.getByRole('tabpanel', { name: 'ชุดข้อมูล' })).getByRole('list', { name: 'ขั้นตอนจัดการชุดข้อมูล' })).toBeInTheDocument();
   expect(within(detail).getByText('ยังไม่เปิดใช้ข้อมูล')).toBeInTheDocument();
   expect(within(detail).getByText(/ตรวจผ่านแล้ว — ดูรายงาน/)).toBeInTheDocument();
   expect(screen.queryByRole('heading', { name: ed.id })).not.toBeInTheDocument();
