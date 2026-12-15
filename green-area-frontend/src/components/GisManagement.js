@@ -8,10 +8,10 @@ import GeoTiffPreparedPreview from './GeoTiffPreparedPreview';
 import GeoTiffPublicationActions from './GeoTiffPublicationActions';
 
 const labels = { draft: 'ฉบับร่าง', validating: 'กำลังตรวจสอบ', validated: 'ตรวจผ่านแล้ว', withdrawn: 'ถอนแล้ว',
-  queued: 'รอประมวลผล', running: 'กำลังประมวลผล', succeeded: 'สำเร็จ', failed: 'ไม่สำเร็จ', expired: 'Lease หมดอายุ',
+  queued: 'รอประมวลผล', running: 'กำลังประมวลผล', succeeded: 'สำเร็จ', failed: 'ไม่สำเร็จ', expired: 'ระบบขาดการติดต่อระหว่างตรวจ กรุณาลองใหม่',
   landuse: 'การใช้ที่ดิน LDD', ndvi: 'NDVI', lst: 'LST' };
 const errorLabels = { invalid_data: 'ข้อมูลไม่ผ่านการตรวจ', transient: 'ปัญหาชั่วคราวของระบบ',
-  attempts_exhausted: 'ครบจำนวนครั้งที่อนุญาต', lease_expired: 'Worker ขาดการติดต่อ', internal_error: 'ข้อผิดพลาดภายใน' };
+  attempts_exhausted: 'ครบจำนวนครั้งที่อนุญาต', lease_expired: 'ระบบขาดการติดต่อระหว่างตรวจ กรุณาลองใหม่', internal_error: 'ข้อผิดพลาดภายใน' };
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const setPartPattern = /^[A-Za-z0-9._-]{1,64}$/;
 
@@ -140,7 +140,7 @@ function ProcessingFields({ provinces }) {
 function LddUploadFields({ dataset }) {
   const [uploadMode, setUploadMode] = useState('single');
   return <>
-    <p>อัปโหลดเป็นฉบับใหม่ของ {dataset.province} ปี {dataset.data_year} (ค.ศ.) ไฟล์ต้นฉบับแก้ไขหรือเขียนทับไม่ได้ ไม่เปิดใช้อัตโนมัติ</p>
+    <p>อัปโหลดเป็นฉบับใหม่ของ {dataset.province} ปี {dataset.data_year} (ค.ศ.) ไฟล์ต้นฉบับแก้ไขหรือเขียนทับไม่ได้</p>
     <fieldset style={{ border: 'none', padding: 0, margin: '12px 0' }}>
       <legend>รูปแบบการอัปโหลด</legend>
       <label style={{ display: 'flex', gap: 8, alignItems: 'center', margin: '6px 0' }}>
@@ -153,7 +153,7 @@ function LddUploadFields({ dataset }) {
       </label>
     </fieldset>
     {uploadMode === 'set' && <>
-      <Field label="ชื่อส่วน (set_part)" name="set_part" required maxLength={64} pattern="[A-Za-z0-9._\-]{1,64}" placeholder="เช่น north, part-1, zone_01" />
+      <Field label="ชื่อส่วนของชุด" name="set_part" required maxLength={64} pattern="[A-Za-z0-9._\-]{1,64}" placeholder="เช่น north, part-1, zone_01" />
       <p className="gis-help">ระบุชื่อส่วนของชุดจังหวัดด้วยตัวอักษร A-Z, a-z, ตัวเลข 0-9 หรือ . _ - (1–64 ตัวอักษร) และไม่เว้นวรรค</p>
     </>}
     <Field label="ไฟล์ LDD Shapefile ZIP" name="file" type="file" accept=".zip,application/zip" required />
@@ -198,7 +198,7 @@ function FormDialog({ form, prepare, close, provinces }) {
           const query = { expected_revision: dataset.revision, crs: values.crs, encoding: values.encoding, source_label: values.source_label.trim() };
           if (values.upload_mode === 'set') {
             const setPart = String(values.set_part || '').trim();
-            if (!setPartPattern.test(setPart)) throw new Error('กรุณาระบุชื่อส่วน (set_part) ด้วย A-Z, a-z, 0-9 หรือ . _ - ความยาว 1–64 ตัวอักษร');
+            if (!setPartPattern.test(setPart)) throw new Error('กรุณาระบุชื่อส่วนของชุดด้วย A-Z, a-z, 0-9 หรือ . _ - ความยาว 1–64 ตัวอักษร');
             query.set_part = setPart;
           }
           prepare({ title: form.title, path: form.path, body: file, query });
@@ -209,7 +209,7 @@ function FormDialog({ form, prepare, close, provinces }) {
         else {
           body = { ...form.body, reason: values.reason.trim() };
           if (!body.reason) throw new Error('กรุณาระบุเหตุผล');
-          if (form.type === 'grant') { if (!uuid.test(values.user_id)) throw new Error('กรุณาระบุ UUID ของผู้ใช้ Local ที่มีอยู่แล้ว'); body.user_id = values.user_id; }
+          if (form.type === 'grant') { if (!uuid.test(values.user_id)) throw new Error('กรุณาระบุ UUID ของบัญชีในระบบที่มีอยู่แล้ว'); body.user_id = values.user_id; }
           if (form.type === 'withdraw') body.replacement_edition_id = values.replacement || null;
         }
         prepare({ title: form.title, path: form.path, method: form.method || 'POST', body });
@@ -225,7 +225,7 @@ function FormDialog({ form, prepare, close, provinces }) {
       {form.type === 'title' && <Field label="ชื่อชุดข้อมูล" name="title" required maxLength={200} defaultValue={dataset.title} />}
       {form.type === 'processing' && <ProcessingFields provinces={provinces} />}
       {form.type === 'geotiff_upload' && <>
-        <p>Local/Test เท่านั้น ผลตรวจผ่านยังไม่ใช่ผลวิเคราะห์หรือการเปิดใช้งาน ไม่มีการ Publish หรือเปลี่ยน Cache</p>
+        <p>ใช้ทดสอบในเครื่องเท่านั้น ผลตรวจผ่านยังไม่ใช่ผลวิเคราะห์</p>
         <Field label="ไฟล์ GeoTIFF" name="file" type="file" accept=".tif,.tiff,image/tiff" required />
         <Field label="CRS GeoTIFF"><select name="crs"><option value="EPSG:32647">EPSG:32647</option><option value="EPSG:32648">EPSG:32648</option><option value="EPSG:4326">EPSG:4326</option></select></Field>
         <Field label="แหล่งที่มาของข้อมูล" name="source_label" required maxLength={255} />
@@ -239,7 +239,7 @@ function FormDialog({ form, prepare, close, provinces }) {
       {form.type === 'upload' && <LddUploadFields dataset={dataset} />}
       {form.type === 'edition' && <><p>ยังไม่มี API สำหรับเลือก Fixture อัตโนมัติ ให้วาง Manifest ที่ลงทะเบียนไว้เท่านั้น Backend จะตรวจสอบอีกครั้ง ไม่มีการอัปโหลดไฟล์จริง</p>
         <ManifestField value={form.edition ? JSON.stringify(form.edition.manifest, null, 2) : ''} /></>}
-      {form.type === 'grant' && <Field label="UUID ผู้ใช้ Local" name="user_id" required maxLength={36} />}
+      {form.type === 'grant' && <Field label="UUID ผู้ใช้ในระบบ" name="user_id" required maxLength={36} />}
       {form.type === 'withdraw' && <Field label="ฉบับแทนที่ (เฉพาะเมื่อถอนฉบับที่ใช้งาน)"><select name="replacement" disabled={dataset.active_edition_id !== form.edition.id}>
         <option value="">ไม่ใช้ฉบับใดแทน</option>{form.replacements.map(e => <option key={e.id} value={e.id}>{e.id}</option>)}
       </select></Field>}
@@ -261,7 +261,7 @@ function LddAuditDetails({ audit }) {
     <p>แปลงที่ผ่าน {Number(outcomes.accepted) || 0} · ผ่านพร้อมข้อสังเกต {Number(outcomes.accepted_with_warnings) || 0} · ต้องตรวจสอบ {Number(outcomes.review_required) || 0} · ไม่ผ่าน {Number(outcomes.rejected) || 0}</p>
     {audit.outcome === 'review_required' && <p role="note">ฉบับนี้ต้องตรวจสอบก่อนใช้ ระบบยังไม่มีขั้นอนุมัติ จึงยังนำเข้าหรือเปิดใช้ไม่ได้ ให้แก้ไฟล์แล้วอัปโหลดใหม่</p>}
     <details><summary>รายละเอียดการตรวจ</summary>
-      <p>นโยบาย: {String(audit.policy_version || '—').slice(0, 40)} · Field Profile: {String(audit.field_profile || 'ยังไม่จับคู่').slice(0, 40)} · หน่วยพื้นที่ในไฟล์: {audit.declared_area_units === 'm2' ? 'ตารางเมตร' : 'ยืนยันไม่ได้'}</p>
+      <p>นโยบาย: {String(audit.policy_version || '—').slice(0, 40)} · รูปแบบตารางของไฟล์: {String(audit.field_profile || 'ยังไม่จับคู่').slice(0, 40)} · หน่วยพื้นที่ในไฟล์: {audit.declared_area_units === 'm2' ? 'ตารางเมตร' : 'ยืนยันไม่ได้'}</p>
       {Object.keys(roles).filter(key => typeof mapping[key] === 'string').map(key => <p key={key}>{roles[key]}: {mapping[key].slice(0, 40)}</p>)}
       <p>เกินเขตจังหวัด: เล็กน้อย {Number(boundary.minor) || 0} · ต้องตรวจสอบ {Number(boundary.review) || 0} · ไม่รับ {Number(boundary.fatal) || 0} แปลง · พื้นที่นอกเขต {Number(boundary.outside_area_m2) || 0} ตร.ม. (เส้นเขตเป็นค่าประมาณ)</p>
       {unknown.length > 0 && <><h5>รหัสที่ไม่รู้จัก (แสดงไม่เกิน 10 รายการ)</h5>
@@ -284,12 +284,12 @@ function NativeReport({ report }) {
     CRS_MISMATCH: 'CRS ในไฟล์ไม่ตรงกับที่เลือก', OUTSIDE_PROVINCE: 'รูปพื้นที่อยู่นอกจังหวัดที่เลือก', ENCODING_INVALID: 'อ่านตัวอักษรตาม Encoding ไม่ได้',
     ENCODING_UNSPECIFIED: 'ไม่พบ Encoding กรุณาระบุหรือเพิ่มไฟล์ .cpg', GEOMETRY_INVALID: 'รูปพื้นที่ไม่สมบูรณ์',
     SHAPEFILE_DATASET_COUNT: 'ไม่พบชั้นการใช้ที่ดิน (LU_*.shp) เพียงชั้นเดียวใน ZIP', UNSUPPORTED_ZIP_MEMBER: 'ZIP มีไฟล์ประเภทที่ไม่อนุญาต (โปรแกรม สคริปต์ ไฟล์ VRT หรือ ZIP ซ้อน)',
-    SOURCE_HASH_MISMATCH: 'SHA256 ของไฟล์ไม่ตรงกับต้นฉบับ', LDD_SHA256_MISMATCH: 'SHA256 ของไฟล์ไม่ตรงกับต้นฉบับ',
+    SOURCE_HASH_MISMATCH: 'ไฟล์ไม่ตรงกับต้นฉบับที่บันทึกไว้', LDD_SHA256_MISMATCH: 'ไฟล์ไม่ตรงกับต้นฉบับที่บันทึกไว้',
     NATIVE_MEMORY_LIMIT: 'ไฟล์นี้ใช้หน่วยความจำเกินขีดจำกัดการประมวลผล ยังไม่ได้รับการยืนยันว่าข้อมูล GIS ผิด',
     NATIVE_TIMEOUT: 'ประมวลผลนานเกินเวลาที่กำหนด ยังไม่ได้รับการยืนยันว่าข้อมูล GIS ผิด',
-    ATTRIBUTES_MISSING: 'ขาด Attributes ที่จำเป็นตาม Field Profile ที่อนุมัติ',
-    FIELD_NAME_AMBIGUOUS: 'มีชื่อ Field ซ้ำกันเมื่อไม่สนตัวพิมพ์ ระบบไม่เลือกให้เอง',
-    FIELD_MAPPING_AMBIGUOUS: 'ไฟล์ตรงกับ Field Profile มากกว่าหนึ่งแบบ ระบบไม่เลือกให้เอง',
+    ATTRIBUTES_MISSING: 'ขาดคอลัมน์ที่จำเป็นตามรูปแบบตารางของไฟล์ที่อนุมัติ',
+    FIELD_NAME_AMBIGUOUS: 'มีชื่อคอลัมน์ซ้ำกันเมื่อไม่สนตัวพิมพ์ ระบบไม่เลือกให้เอง',
+    FIELD_MAPPING_AMBIGUOUS: 'ไฟล์ตรงกับรูปแบบตารางของไฟล์มากกว่าหนึ่งแบบ ระบบไม่เลือกให้เอง',
     BOUNDARY_OUTSIDE_REVIEW_REQUIRED: 'บางแปลงมีส่วนเกินเขตจังหวัดมากกว่าเกณฑ์ ต้องตรวจสอบ',
     BOUNDARY_OUTSIDE_AREA_REVIEW_REQUIRED: 'พื้นที่ส่วนที่เกินเขตจังหวัดรวมเกินเกณฑ์ ต้องตรวจสอบ',
     AREA_DECLARED_MISMATCH_REVIEW_REQUIRED: 'พื้นที่ที่บันทึกในไฟล์ต่างจากพื้นที่ที่คำนวณจากรูปแปลงเกินเกณฑ์ ต้องตรวจสอบ',
@@ -309,18 +309,19 @@ function NativeReport({ report }) {
     'AREA_DECLARED_MISMATCH_REVIEW_REQUIRED', 'GEOMETRY_REPAIR_LIMIT_REVIEW_REQUIRED'];
   const errorCodes = (Array.isArray(report.errors) ? report.errors : []).map(e => String(e?.code || ''));
   const outcome = report.provider_build !== 'ldd-local-v1' || typeof report.valid !== 'boolean' ? null
-    : errorCodes.some(c => !reviewCodes.includes(c)) ? 'ไม่ผ่าน (Rejected)'
-    : errorCodes.length ? 'ต้องตรวจสอบก่อนใช้ (Review Required)'
-    : (Array.isArray(report.warnings) ? report.warnings : []).some(w => notes[w?.code]) ? 'ผ่านพร้อมข้อสังเกต (Accepted with Warnings)'
-    : 'ผ่าน (Accepted)';
+    : errorCodes.some(c => !reviewCodes.includes(c)) ? 'ไม่ผ่าน'
+    : errorCodes.length ? 'ต้องตรวจสอบก่อนใช้'
+    : (Array.isArray(report.warnings) ? report.warnings : []).some(w => notes[w?.code]) ? 'ผ่านพร้อมข้อสังเกต'
+    : 'ผ่าน';
   return <div className="gis-report"><h4>รายงานการตรวจ</h4>
-    <p>ผล: {report.valid === true ? 'ผ่าน' : report.valid === false ? 'ไม่ผ่าน' : 'ยังไม่ระบุ'} · {report.upload_id ? `ไฟล์อัปโหลด: ${String(report.upload_id).slice(0, 36)}` : `Fixture: ${String(report.fixture_id || '—').slice(0, 60)}`}</p>
+    <p>ผล: {report.valid === true ? 'ผ่าน' : report.valid === false ? 'ไม่ผ่าน' : 'ยังไม่ระบุ'}</p>
     {outcome && <p>จำแนกผล: {outcome}</p>}
     <LddAuditDetails audit={report.audit} />
     {report.error_code && <p>รหัสผลตรวจ: {errors[report.error_code] || String(report.error_code).slice(0, 60)}</p>}
     <ul>{(Array.isArray(report.checks) ? report.checks : []).slice(0, 12).filter(x => typeof x === 'string').map(x => <li key={x}>{x.slice(0, 60)}</li>)}</ul>
     {(Array.isArray(report.errors) ? report.errors : []).slice(0, 20).map((e, i) => <p key={i}>ปัญหา: {errors[e.code] || String(e.code || '').slice(0, 60)} ({Number(e.count) || 0})</p>)}
     {report.upload_id && <p>จังหวัด: {String(report.province || '').slice(0, 120)} · ปี {report.data_year} · {String(report.crs || '').slice(0, 20)} · Encoding {String(report.encoding || '').slice(0, 20)}</p>}
+    <details className="gis-technical"><summary>รายละเอียดทางเทคนิค</summary><p>{report.upload_id ? `รหัสไฟล์อัปโหลด: ${String(report.upload_id).slice(0, 36)}` : `ชุดข้อมูลทดสอบ: ${String(report.fixture_id || '—').slice(0, 60)}`}</p></details>
     {stats.filter(key => typeof report.statistics?.[key] === 'number').map(key => <p key={key}>{key}: {report.statistics[key]}</p>)}
     {(Array.isArray(report.warnings) ? report.warnings : []).slice(0, 16).map((w, i) => <p key={i}>ข้อสังเกต: {notes[w.code] || String(w.code || '').slice(0, 60)} ({Number(w.count) || 0})</p>)}
     {Array.isArray(report.values) && <details><summary>ค่าคำนวณจากข้อมูลจำลอง</summary><pre>{JSON.stringify(report.values.slice(0, 8).map(row => Array.isArray(row) ? row.slice(0, 16).map(v => typeof v === 'number' ? v : null) : null), null, 2)}</pre></details>}
@@ -346,8 +347,8 @@ function GeoTiffReport({ report }) {
     GEOTIFF_EXTERNAL_REFERENCE: 'ไฟล์มีการอ้างอิงข้อมูลภายนอกที่ไม่อนุญาต',
     GEOTIFF_METADATA_LIMIT: 'Metadata ของไฟล์เกินขีดจำกัด', GEOTIFF_SIZE_MISMATCH: 'ขนาดไฟล์ไม่ตรงกับต้นฉบับ',
     NATIVE_TIMEOUT: 'ใช้เวลาตรวจเกินกำหนด', NATIVE_MEMORY_LIMIT: 'ใช้หน่วยความจำเกินขีดจำกัด' };
-  return <div className="gis-report"><h4>รายงาน GeoTIFF — Local/Test</h4>
-    <p>ผล Validation: {report.valid ? 'ผ่าน' : 'ไม่ผ่าน'} · ไม่เปิดใช้ ไม่ Publish และไม่เปลี่ยน Cache</p>
+  return <div className="gis-report"><h4>รายงาน GeoTIFF — ใช้ทดสอบในเครื่องเท่านั้น</h4>
+    <p>ผลตรวจสอบ: {report.valid ? 'ผ่าน' : 'ไม่ผ่าน'} · ยังไม่ใช่ผลวิเคราะห์ และไม่เปลี่ยนข้อมูลที่ระบบใช้อยู่</p>
     {report.error_code && <p role="alert">{messages[report.error_code] || String(report.error_code).slice(0, 60)}</p>}
     <p>Profile: {m.profile || 'ยังอ่านไม่ได้'} · CRS: {m.crs || 'ยังอ่านไม่ได้'}</p>
     <p>Bands: {(m.bands || []).join(', ')} · Resolution: {(m.resolution || []).join(' × ')} · Data Type: {m.dtype || '—'}</p>
@@ -356,7 +357,7 @@ function GeoTiffReport({ report }) {
     {report.coverage && <p>พื้นที่ที่คำนวณ: {report.province} (ขอบเขตโดยประมาณ) · ครอบคลุมจังหวัด {(report.coverage.fraction_of_province * 100).toFixed(1)}% · ใช้พิกเซลของไฟล์ {(report.coverage.fraction_of_file * 100).toFixed(1)}%</p>}
     {(report.warnings || []).some(w => w.code === 'GEOTIFF_PARTIAL_PROVINCE_COVERAGE') && <p role="note">ไฟล์ครอบคลุมจังหวัดเพียงบางส่วน ค่านี้จึงแทนเฉพาะส่วนที่ครอบคลุม</p>}
     {['width','height','band_count','valid_pixels','nodata_pixels','nonfinite_pixels','outside_area_pixels','mean','min','max'].filter(k => k !== 'outside_area_pixels' || report.coverage).map(k => <p key={k}>{k}: {Number.isFinite(report.statistics?.[k]) ? report.statistics[k] : 'ไม่มีข้อมูล'}</p>)}
-    <details><summary>ต้นฉบับและผลตรวจ</summary><p>SHA256: {report.artifact_sha256}</p><p>File ID: {report.upload_id}</p>
+    <details className="gis-technical"><summary>รายละเอียดทางเทคนิค</summary><p>SHA256: {report.artifact_sha256}</p><p>File ID: {report.upload_id}</p>
       <p>{(report.checks || []).join(', ')}</p><p>ผ่านการตรวจไฟล์เท่านั้น ยังไม่ได้ยืนยันความถูกต้องของข้อมูลดาวเทียมหรือขอบเขตจังหวัด</p></details>
   </div>;
 }
@@ -398,12 +399,12 @@ function JobDetail({ id, version, onRetry, context }) {
     {!job && !error && <p role="status">กำลังโหลดงาน…</p>}
     {job && <><Status value={job.state} /><p>ตรวจสอบฉบับข้อมูล{related?.edition?.upload ? 'ที่อัปโหลด' : ''} · จำนวนครั้ง: {job.attempt_count} · ความคืบหน้า: {job.progress}%</p>
       <progress value={job.progress || 0} max="100" aria-label="ความคืบหน้าการตรวจสอบ" />
-      <details className="gis-technical"><summary>ข้อมูลทางเทคนิคของงานและฉบับ</summary><p>Job ID: {id}</p><p>Edition ID: {job.edition_id}</p><p>Revision: {job.input_revision}</p></details>
+      <details className="gis-technical"><summary>รายละเอียดทางเทคนิค</summary><p>รหัสงาน: {id}</p><p>รหัสฉบับ: {job.edition_id}</p><p>ครั้งที่แก้ไข: {job.input_revision}</p></details>
       {job.error_code && <p>{setChanged ? SET_CHANGED_DURING_PREPARE_MESSAGE : errorLabels[job.error_code] || 'ข้อผิดพลาดภายใน'}</p>}
       {job.state === 'failed' && !job.parent_job_id && ['transient', 'attempts_exhausted'].includes(job.error_code)
         && <button onClick={() => onRetry(job)}>ขอลองใหม่</button>}
       <NativeReport report={job.result?.report} /></>}
-    <h4>ประวัติการตรวจสอบ (หน้านี้)</h4><PageState page={attempts} empty="ยังไม่มีรอบการตรวจสอบ งานที่รออยู่จะเริ่มเมื่อ Worker พร้อม" />
+    <h4>ประวัติการตรวจสอบ (หน้านี้)</h4><PageState page={attempts} empty="ยังไม่มีรอบการตรวจสอบ งานที่รออยู่จะเริ่มเมื่อระบบพร้อมตรวจสอบ" />
     {attempts.data.map(a => <article key={a.id}><p>ครั้งที่ {a.attempt_no} · <Status value={a.state} /> · {a.progress}% · {errorLabels[a.error_code] || ''}</p><NativeReport report={a.validation_report} /></article>)}
     <PageControls page={attempts} />
   </section>;
@@ -411,7 +412,7 @@ function JobDetail({ id, version, onRetry, context }) {
 
 function EditionHistory({ id, version }) {
   const page = usePage(`/editions/${id}/history`, {}, version);
-  return <section className="gis-card"><h3>ประวัติฉบับที่เลือก</h3><details className="gis-technical"><summary>รหัสฉบับข้อมูล</summary>{id}</details><PageState page={page} />
+  return <section className="gis-card"><h3>ประวัติฉบับที่เลือก</h3><details className="gis-technical"><summary>รายละเอียดทางเทคนิค</summary>รหัสฉบับ: {id}</details><PageState page={page} />
     <ul>{page.data.map(row => <li key={row.id}>{row.created_at} · {row.operation} · {row.reason || '—'}</li>)}</ul><PageControls page={page} /></section>;
 }
 
@@ -438,18 +439,18 @@ function DatasetDetail({ id, version, access, form, prepare, pending, onLoad, on
   const canActivate = access.me.activation_enabled === true;
   const path = `/datasets/${id}`;
   return <section className="gis-card gis-dataset-detail" aria-label="ชุดข้อมูลที่เลือก"><div className="gis-section-heading"><h2 ref={heading} tabIndex="-1">รายละเอียดชุดข้อมูล</h2><button onClick={onClose}>กลับรายการชุดข้อมูล</button></div><ErrorNote error={error} />
-    {!dataset && !error && <p role="status">กำลังโหลด Dataset…</p>}
+    {!dataset && !error && <p role="status">กำลังโหลดชุดข้อมูล…</p>}
     {dataset && <><h3 className="gis-dataset-title">{dataset.title}</h3><p>{dataset.province} · ปี {dataset.data_year} {dataset.month ? `/ เดือน ${dataset.month}` : '· รายปี'} · {labels[dataset.purpose]}</p>
       <p><span className={`gis-status${dataset.active_edition_id ? ' gis-status--active' : ''}`}>{dataset.active_edition_id ? 'มีฉบับที่ใช้งานอยู่' : 'ยังไม่เปิดใช้ข้อมูล'}</span></p>
       <ol className="gis-workflow" aria-label="ขั้นตอนจัดการชุดข้อมูล"><li>สร้างชุดข้อมูล</li><li>อัปโหลดไฟล์</li><li>ส่งตรวจสอบ</li><li>ดูรายงาน</li></ol>
-      <p className="gis-help">เริ่มจากอัปโหลดไฟล์เป็นฉบับใหม่ แล้วส่งตรวจสอบแต่ละฉบับ ผลตรวจผ่านยังไม่เท่ากับการเปิดใช้งาน</p>
+      <p className="gis-help">เริ่มจากอัปโหลดไฟล์เป็นฉบับใหม่ แล้วส่งตรวจสอบแต่ละฉบับ</p>
       <div className="gis-actions">
         {access.me.ldd_upload_enabled && dataset.kind === 'ldd_shapefile' && caps.includes('edit_draft') && <button className="gis-primary" disabled={pending} onClick={() => form({ type: 'upload', title: 'อัปโหลด LDD ZIP เป็นฉบับใหม่', path: `${path}/ldd-uploads`, dataset })}>อัปโหลด LDD ZIP</button>}
-        {access.me.geotiff_upload_enabled && dataset.kind === 'geotiff' && caps.includes('edit_draft') && <button className="gis-primary" disabled={pending} onClick={() => form({ type: 'geotiff_upload', title: 'อัปโหลด GeoTIFF เป็นฉบับใหม่ — Local/Test', path: `${path}/geotiff-uploads`, dataset })}>อัปโหลด GeoTIFF</button>}
-        {caps.includes('edit_draft') && <button disabled={pending} onClick={() => form({ type: 'title', title: 'แก้ชื่อ Dataset', path, method: 'PATCH', dataset })}>แก้ชื่อ</button>}
+        {access.me.geotiff_upload_enabled && dataset.kind === 'geotiff' && caps.includes('edit_draft') && <button className="gis-primary" disabled={pending} onClick={() => form({ type: 'geotiff_upload', title: 'อัปโหลด GeoTIFF เป็นฉบับใหม่ — ใช้ทดสอบในเครื่องเท่านั้น', path: `${path}/geotiff-uploads`, dataset })}>อัปโหลด GeoTIFF</button>}
+        {caps.includes('edit_draft') && <button disabled={pending} onClick={() => form({ type: 'title', title: 'แก้ชื่อชุดข้อมูล', path, method: 'PATCH', dataset })}>แก้ชื่อ</button>}
         <button onClick={() => onJobs(null)}>งานและรายงานของชุดนี้</button>
       </div>
-      <details className="gis-technical"><summary>ตัวเลือกเพิ่มเติมและข้อมูลทางเทคนิค</summary><p>Dataset ID: {dataset.id}</p><p>Revision: {dataset.revision}</p><p>ฉบับที่ใช้งาน: {dataset.active_edition_id || 'ยังไม่มี'}</p>
+      <details className="gis-technical"><summary>รายละเอียดทางเทคนิค</summary><p>รหัสชุดข้อมูล: {dataset.id}</p><p>ครั้งที่แก้ไข: {dataset.revision}</p><p>ฉบับที่ใช้งานอยู่: {dataset.active_edition_id || 'ยังไม่มี'}</p>
         {gisDevTools() && <p>การสร้างฉบับด้วย Manifest ใช้สำหรับข้อมูลจำลองที่ลงทะเบียนไว้เท่านั้น</p>}
         {gisDevTools() && caps.includes('edit_draft') && <button disabled={pending} onClick={() => form({ type: 'edition', title: 'สร้างฉบับข้อมูลจำลอง', path: `${path}/editions`, dataset })}>สร้าง Edition</button>}
       </details>
@@ -459,11 +460,11 @@ function DatasetDetail({ id, version, access, form, prepare, pending, onLoad, on
       <h3>ฉบับข้อมูล (หน้านี้)</h3><p>จำนวนฉบับในหน้านี้: {page.loading || page.error ? '—' : page.data.length}</p><PageState page={page} empty="ยังไม่มีฉบับข้อมูล อัปโหลดไฟล์เพื่อเริ่มขั้นตอนตรวจสอบ" />
       {page.data.map((e, index) => <article key={e.id} data-edition-id={e.id} className="gis-edition"><div className="gis-section-heading"><h4>ฉบับข้อมูล {index + 1} ในหน้านี้</h4>{dataset.active_edition_id === e.id && <span className="gis-status gis-status--active">ใช้งานอยู่</span>}</div>
         <Status value={e.state} /><p>{e.manifest?.profile || labels[dataset.purpose]}{e.upload ? ' · ไฟล์อัปโหลด' : ' · ข้อมูลจำลอง'}</p>
-        <p className="gis-next-step">{e.state === 'validated' ? 'ตรวจผ่านแล้ว — ดูรายงานก่อนดำเนินการต่อ ฉบับนี้ไม่ได้เปิดใช้อัตโนมัติ' : e.state === 'validating' ? 'กำลังตรวจสอบ — ติดตามความคืบหน้าในงานและรายงาน' : e.state === 'withdrawn' ? 'ฉบับนี้ถูกถอนแล้ว หากต้องการใช้ต่อให้สร้างฉบับใหม่' : 'ขั้นตอนถัดไป: ส่งตรวจสอบ หรือเปิดงานและรายงานเพื่อดูผลตรวจล่าสุด'}</p>
-        <details className="gis-technical"><summary>ข้อมูลทางเทคนิคของฉบับ</summary><p>Edition ID: {e.id}</p><p>Revision: {e.input_revision} · Metadata V{e.manifest?.schema_version}</p><p>Fixture: {e.manifest?.fixture_id || '—'}</p></details>
+        <p className="gis-next-step">{e.state === 'validated' ? 'ตรวจผ่านแล้ว — ดูรายงานก่อนดำเนินการต่อ' : e.state === 'validating' ? 'กำลังตรวจสอบ — ติดตามความคืบหน้าในงานและรายงาน' : e.state === 'withdrawn' ? 'ฉบับนี้ถูกถอนแล้ว หากต้องการใช้ต่อให้สร้างฉบับใหม่' : 'ขั้นตอนถัดไป: ส่งตรวจสอบ หรือเปิดงานและรายงานเพื่อดูผลตรวจล่าสุด'}</p>
+        <details className="gis-technical"><summary>รายละเอียดทางเทคนิค</summary><p>รหัสฉบับ: {e.id}</p><p>ครั้งที่แก้ไข: {e.input_revision} · Metadata V{e.manifest?.schema_version}</p><p>Fixture: {e.manifest?.fixture_id || '—'}</p></details>
         {e.manifest?.schema_version === 3 && <p>Offline Synthetic Candidate — ใช้ส่วนประมวลผล NDVI/LST เพื่อดูรายงาน ไม่ใช่ผล GEE จริง</p>}
-        {e.manifest?.schema_version === 4 && <p>GeoTIFF Local/Test — ผลตรวจผ่านไม่ได้เปิดใช้งานหรือแทนที่ Cache</p>}
-        {e.upload && <details><summary>ข้อมูลไฟล์ต้นฉบับ</summary><p>File ID: {e.upload.upload_id}</p><p>SHA256: {e.upload.sha256}</p><p>{e.upload.byte_size} bytes · {e.upload.crs} · Encoding {e.upload.encoding} · อัปโหลด {e.upload.created_at}</p>{e.upload.source_label && <p>แหล่งที่มา: {e.upload.source_label}</p>}{e.upload.acquisition_date && <p>วันที่ข้อมูล: {e.upload.acquisition_date} (ตามที่ผู้ส่งระบุ ระบบไม่ได้ตรวจสอบ)</p>}</details>}
+        {e.manifest?.schema_version === 4 && <p>GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น</p>}
+        {e.upload && <details className="gis-technical"><summary>รายละเอียดทางเทคนิคของไฟล์ต้นฉบับ</summary><p>รหัสไฟล์: {e.upload.upload_id}</p><p>SHA256: {e.upload.sha256}</p><p>{e.upload.byte_size} bytes · {e.upload.crs} · Encoding {e.upload.encoding} · อัปโหลด {e.upload.created_at}</p>{e.upload.source_label && <p>แหล่งที่มา: {e.upload.source_label}</p>}{e.upload.acquisition_date && <p>วันที่ข้อมูล: {e.upload.acquisition_date} (ตามที่ผู้ส่งระบุ ระบบไม่ได้ตรวจสอบ)</p>}</details>}
         {gisDevTools() && e.manifest?.schema_version === 1 && !e.upload && <p>ฉบับ V1 แสดงเพื่อความเข้ากันได้ Worker Native ปัจจุบันรองรับเฉพาะ V2 จึงยังไม่เปิดส่งตรวจ V1 จากหน้านี้</p>}
         <div className="gis-actions">
           <button onClick={() => onJobs({ id: e.id, label: `ฉบับข้อมูล ${index + 1} ในหน้านี้` })}>งานและรายงานฉบับนี้</button>
@@ -472,10 +473,10 @@ function DatasetDetail({ id, version, access, form, prepare, pending, onLoad, on
           {caps.includes('clone_edition') && !e.upload && ![3,4].includes(e.manifest?.schema_version) && <button disabled={pending} onClick={() => prepare({ title: 'สำเนาเป็นฉบับร่างใหม่', path: `/editions/${e.id}/clone`, body: { expected_revision: e.input_revision } })}>สำเนาฉบับ</button>}
           {caps.includes('enqueue_validation') && e.state === 'draft' && (e.manifest?.schema_version === 2 || e.upload) && <button disabled={pending} onClick={() => prepare({ title: e.manifest?.schema_version === 4 ? 'ส่งตรวจสอบ GeoTIFF' : e.upload ? 'ส่งตรวจสอบไฟล์ LDD' : 'ส่งตรวจสอบข้อมูลจำลอง', path: `/editions/${e.id}/validation-jobs`, body: { expected_revision: e.input_revision } })}>ส่งตรวจสอบ</button>}
           {canActivate && e.state === 'validated' && dataset.active_edition_id !== e.id && <>
-            {caps.includes('sandbox_activate') && <button disabled={pending} onClick={() => form({ type: 'reason', title: 'เปิดใช้ฉบับใน Synthetic Sandbox', path: `${path}/activation`, body: { edition_id: e.id, expected_revision: dataset.revision, expected_active_edition_id: dataset.active_edition_id } })}>เปิดใช้ฉบับ</button>}
+            {caps.includes('sandbox_activate') && <button disabled={pending} onClick={() => form({ type: 'reason', title: 'เปิดใช้ฉบับใน Sandbox', path: `${path}/activation`, body: { edition_id: e.id, expected_revision: dataset.revision, expected_active_edition_id: dataset.active_edition_id } })}>เปิดใช้ฉบับ</button>}
             {caps.includes('sandbox_rollback') && <button disabled={pending} onClick={() => form({ type: 'reason', title: 'ขอย้อนกลับฉบับ (Backend ตรวจประวัติและสิทธิ์)', path: `${path}/rollback`, body: { edition_id: e.id, expected_revision: dataset.revision, expected_active_edition_id: dataset.active_edition_id } })}>ขอย้อนกลับฉบับ</button>}
           </>}
-          {canActivate && caps.includes('sandbox_withdraw') && ['draft', 'validated'].includes(e.state) && <button disabled={pending} onClick={() => form({ type: 'withdraw', title: 'ถอนฉบับใน Synthetic Sandbox', path: `/editions/${e.id}/withdrawal`, dataset, edition: e,
+          {canActivate && caps.includes('sandbox_withdraw') && ['draft', 'validated'].includes(e.state) && <button disabled={pending} onClick={() => form({ type: 'withdraw', title: 'ถอนฉบับใน Sandbox', path: `/editions/${e.id}/withdrawal`, dataset, edition: e,
             replacements: page.data.filter(r => r.state === 'validated' && r.id !== e.id),
             body: { expected_revision: e.input_revision, expected_dataset_revision: dataset.revision, expected_active_edition_id: dataset.active_edition_id } })}>ถอนฉบับ</button>}
         </div>{access.me.ldd_prepare_enabled && e.upload && e.manifest?.schema_version !== 4 && e.state === 'validated' && <LddPreparedPreview dataset={dataset} edition={e} version={version} pending={pending} onAction={prepare} />}
@@ -496,7 +497,7 @@ function ProcessingReport({ report }) {
   if (report.mode !== 'offline_synthetic' || report.synthetic !== true) return <p role="alert">ผลนี้ไม่ตรงกับโหมด Offline ที่อนุญาต</p>;
   const m = report.metadata || {};
   const errors = { PROCESSING_NO_VALID_PIXELS: 'ไม่มีพิกเซลที่ใช้ได้ จึงไม่มี Candidate Result',
-    TRANSIENT_SYNTHETIC: 'บริการจำลองขัดข้องชั่วคราว ระบบจะลองใหม่ตามงบ Retry',
+    TRANSIENT_SYNTHETIC: 'บริการจำลองขัดข้องชั่วคราว ระบบจะลองใหม่เองตามจำนวนครั้งที่กำหนด',
     NATIVE_TIMEOUT: 'ประมวลผลเกินเวลาที่อนุญาต', NATIVE_MEMORY_LIMIT: 'ใช้หน่วยความจำเกินขีดจำกัด' };
   return <div className="gis-report"><h4>Candidate / Offline Synthetic</h4>
     <p>ข้อมูลจำลองเท่านั้น ไม่ใช่ผล GEE หรือค่าของจังหวัด/อำเภอจริง ไม่มีการ Publish หรือเปลี่ยน Cache</p>
@@ -518,8 +519,8 @@ function DashboardProcessingReport({ report }) {
   const o = report.observation || {};
   const errors = { PROCESSING_NO_VALID_PIXELS: 'ไม่พบภาพดาวเทียมที่ใช้ได้ในช่วงเวลานี้ จึงไม่มีจุดข้อมูลใหม่',
     PROCESSING_RESULT_IMPLAUSIBLE: 'ค่าที่คำนวณได้อยู่นอกช่วงที่เป็นไปได้ จึงไม่บันทึกเป็นผลสำเร็จ',
-    NATIVE_PROCESS_FAILED: 'เชื่อมต่อ Google Earth Engine ไม่สำเร็จชั่วคราว ระบบจะลองใหม่ตามงบ Retry',
-    NATIVE_TIMEOUT: 'ประมวลผลเกินเวลาที่อนุญาต', WORKER_SHUTDOWN: 'Worker หยุดทำงานระหว่างประมวลผล' };
+    NATIVE_PROCESS_FAILED: 'เชื่อมต่อ Google Earth Engine ไม่สำเร็จชั่วคราว ระบบจะลองใหม่เองตามจำนวนครั้งที่กำหนด',
+    NATIVE_TIMEOUT: 'ประมวลผลเกินเวลาที่อนุญาต', WORKER_SHUTDOWN: 'ระบบขาดการติดต่อระหว่างประมวลผล กรุณาลองใหม่' };
   const unit = m.metric === 'lst' ? ' °C' : '';
   return <div className="gis-report"><h4>ผลประมวลผล Google Earth Engine</h4>
     <p>{report.valid ? `${o.from_cache ? 'มีจุดข้อมูลนี้ในอนุกรมเวลาของ Dashboard อยู่แล้ว ไม่ได้บันทึกใหม่' : 'บันทึกจุดข้อมูลลงอนุกรมเวลาของ Dashboard แล้ว'} (${report.cache?.table || m.cache_table})` : 'ยังไม่มีผลสำเร็จ'}</p>
@@ -566,7 +567,7 @@ function ProcessingPanel({ version, form, pending, provinces }) {
   return <section className="gis-card"><h2>ประมวลผล NDVI/LST</h2>
     <p>เลือกแหล่งข้อมูลได้เมื่อ Backend พร้อม: Offline Synthetic ใช้พิกเซลทดสอบ 4 จุด ไม่ใช่ค่าของพื้นที่จริง ส่วน Google Earth Engine ใช้ภาพดาวเทียมจริงผ่านวิธีเดียวกับ Dashboard</p>
     <button disabled={pending || provinces.length === 0} onClick={() => form({ type: 'processing', title: 'สร้างงานประมวลผล NDVI/LST', path: '/processing-jobs' })}>สร้างงานประมวลผล NDVI/LST</button>
-    <p>Worker ทำงานต่อเมื่อปิดหน้าเว็บ ใช้ปุ่มรีเฟรชเพื่อติดตามสถานะ</p><PageState page={jobs} />
+    <p>ระบบประมวลผลต่อแม้ปิดหน้าเว็บ ใช้ปุ่มรีเฟรชเพื่อติดตามสถานะ</p><PageState page={jobs} />
     <div className="gis-table-wrap"><table><thead><tr><th>งาน / ขอบเขต</th><th>สถานะ</th><th>ความคืบหน้า</th></tr></thead>
       <tbody>{jobs.data.map((j,index) => <tr key={j.id}><td><button data-processing-id={j.id} onClick={() => setSelected(j.id)}>ดูงานประมวลผล {index + 1}</button>
         <p>{j.mode === 'gee_dashboard' ? 'Google Earth Engine' : 'Offline Synthetic'} · {j.metadata?.metric?.toUpperCase()} · {j.metadata?.province} {j.metadata?.district || ''} · {j.metadata?.data_year}/{j.metadata?.month || 'รายปี'}</p></td>
@@ -579,7 +580,7 @@ function ProcessingPanel({ version, form, pending, provinces }) {
 
 function Officers({ version, form, pending }) {
   const page = usePage('/officers', {}, version);
-  return <section className="gis-card"><h2>เจ้าหน้าที่ GIS</h2><p>ใช้ UUID ของบัญชี Local ที่มีอยู่แล้ว ระบบจะไม่สร้างบัญชีใหม่หรือยกระดับเป็น Admin</p>
+  return <section className="gis-card"><h2>เจ้าหน้าที่ GIS</h2><p>ใช้ UUID ของบัญชีในระบบที่มีอยู่แล้ว ระบบจะไม่สร้างบัญชีใหม่หรือยกระดับเป็นผู้ดูแลระบบ</p>
     <button disabled={pending} onClick={() => form({ type: 'grant', title: 'เพิ่มสิทธิ์เจ้าหน้าที่ GIS', path: '/officers' })}>เพิ่มเจ้าหน้าที่</button>
     <PageState page={page} />
     <ul>{page.data.map(o => <li key={o.user_id}>{o.user_id} <button disabled={pending} onClick={() => form({ type: 'reason', title: 'ถอนสิทธิ์เจ้าหน้าที่ GIS', path: `/officers/${o.user_id}/revocation`, body: {} })}>ถอนสิทธิ์</button></li>)}</ul>
@@ -668,7 +669,7 @@ function Workspace({ access, pendingCommand, setPendingCommand }) {
   return <>
     <div className="gis-actions"><button onClick={refresh} disabled={busy}>โหลดข้อมูลและสิทธิ์ล่าสุด</button></div>
     <ErrorNote error={error} />{notice && <p role="status">{notice}</p>}
-    {uncertain && <aside className="gis-banner"><p>ยังไม่ทราบผลคำสั่งก่อนหน้า ระบบพักคำสั่งใหม่เพื่อป้องกันข้อมูลซ้ำ ใช้การโหลดสถานะล่าสุดหรือลองคำสั่งเดิมด้วย Key เดิม</p><button onClick={() => setShowConfirmation(true)}>ตรวจคำสั่งที่ยังไม่ทราบผล</button></aside>}
+    {uncertain && <aside className="gis-banner"><p>ยังไม่ทราบผลคำสั่งก่อนหน้า ระบบพักคำสั่งใหม่เพื่อป้องกันข้อมูลซ้ำ ใช้การโหลดสถานะล่าสุดหรือลองคำสั่งเดิมอีกครั้ง</p><button onClick={() => setShowConfirmation(true)}>ตรวจคำสั่งที่ยังไม่ทราบผล</button></aside>}
     <nav ref={navigation} className="gis-navigation" role="tablist" aria-label="ส่วนจัดการข้อมูล GIS" onKeyDown={event => {
       if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
       const tabs = [...event.currentTarget.querySelectorAll('[role="tab"]')];
@@ -679,10 +680,10 @@ function Workspace({ access, pendingCommand, setPendingCommand }) {
       {[['datasets','ชุดข้อมูล'],['jobs','งานและรายงาน'],...(access.me.processing_enabled ? [['processing','ประมวลผล NDVI/LST']] : []),...(access.me.capabilities.includes('grant_officer') ? [['officers','เจ้าหน้าที่ GIS']] : [])].map(([key,title]) =>
         <button key={key} id={`gis-tab-${key}`} role="tab" tabIndex={view === key ? 0 : -1} aria-selected={view === key} aria-controls={`gis-panel-${key}`} onClick={() => setView(key)}>{title}</button>)}
     </nav>
-    <details className="gis-overview"><summary>จำนวนรายการที่โหลด</summary><p>นับเฉพาะหน้า Dataset / Jobs ปัจจุบัน หน้าละไม่เกิน 20 รายการ ไม่ใช่ยอดรวมทั้งระบบ</p>
-      <p>Datasets: {datasets.loading || datasets.error ? '—' : datasets.data.length} · Jobs: {jobs.loading || jobs.error ? '—' : jobs.data.length}</p>
+    <details className="gis-overview"><summary>จำนวนรายการที่โหลด</summary><p>นับเฉพาะหน้ารายการชุดข้อมูลและงานตรวจสอบปัจจุบัน หน้าละไม่เกิน 20 รายการ ไม่ใช่ยอดรวมทั้งระบบ</p>
+      <p>ชุดข้อมูล: {datasets.loading || datasets.error ? '—' : datasets.data.length} · งานตรวจสอบ: {jobs.loading || jobs.error ? '—' : jobs.data.length}</p>
       <p>{['queued', 'running', 'succeeded', 'failed'].map(s => `${labels[s]}: ${jobs.loading || jobs.error ? '—' : jobs.data.filter(j => j.state === s).length}`).join(' · ')}</p>
-      <p>ดูจำนวน Editions เฉพาะหน้ารายการของ Dataset ที่เลือกด้านล่าง</p>
+      <p>ดูจำนวนฉบับเฉพาะหน้ารายการของชุดข้อมูลที่เลือกด้านล่าง</p>
     </details>
     <div role="tabpanel" id="gis-panel-datasets" aria-labelledby="gis-tab-datasets" hidden={view !== 'datasets'}>
     <div className={`gis-master-detail${selectedDataset ? ' has-selection' : ''}`}>
@@ -694,24 +695,24 @@ function Workspace({ access, pendingCommand, setPendingCommand }) {
         <button type="submit">กรองข้อมูล</button>
       </form>
       {access.me.capabilities.includes('create_dataset') && <button className="gis-primary" disabled={busy || uncertain || provinces.length === 0} onClick={() => setForm({ type: 'dataset', title: 'สร้างชุดข้อมูล', path: '/datasets' })}>สร้างชุดข้อมูล</button>}
-      <PageState page={datasets} empty="ยังไม่มีชุดข้อมูลที่ตรงกับตัวกรอง เริ่มด้วยสร้าง Dataset หรือปรับตัวกรอง" />
+      <PageState page={datasets} empty="ยังไม่มีชุดข้อมูลที่ตรงกับตัวกรอง เริ่มด้วยสร้างชุดข้อมูล หรือปรับตัวกรอง" />
       <ul className="gis-dataset-list" aria-label="รายการชุดข้อมูล">{datasets.data.map(d => <li key={d.id}>
         <button aria-label={d.title} aria-pressed={selectedDataset === d.id} className="gis-dataset-choice" onClick={() => selectDataset(d)}><strong>{d.title}</strong><span>{d.province} · {d.data_year}{d.month ? ` / ${d.month}` : ''}</span><span>{labels[d.purpose]} · {d.active_edition_id ? 'มีฉบับใช้งาน' : 'ยังไม่เปิดใช้'}</span></button>
       </li>)}</ul>
       <PageControls page={datasets} />
     </section>
     {selectedDataset ? <DatasetDetail key={selectedDataset} id={selectedDataset} version={version} access={access} form={setForm} prepare={prepare} pending={busy || uncertain} onLoad={setDatasetInfo} onJobs={openJobs} onClose={() => selectDataset(null)} />
-      : <section className="gis-card gis-start"><span className="gis-kicker">เริ่มต้นจัดการข้อมูล</span><h2>เลือกชุดข้อมูลเพื่อเริ่มทำงาน</h2><p>เลือกจากรายการด้านซ้าย หรือสร้างชุดข้อมูลใหม่ ระบบจะเก็บไฟล์แต่ละครั้งเป็นฉบับแยกกัน</p><ol><li>สร้างชุดข้อมูลจังหวัดและปีที่ต้องการ</li><li>อัปโหลด Shapefile ZIP หรือ GeoTIFF</li><li>ส่งตรวจสอบและเปิดรายงานผล</li></ol><p className="gis-help">การตรวจผ่านไม่เปิดใช้ข้อมูลโดยอัตโนมัติ</p></section>}
+      : <section className="gis-card gis-start"><span className="gis-kicker">เริ่มต้นจัดการข้อมูล</span><h2>เลือกชุดข้อมูลเพื่อเริ่มทำงาน</h2><p>เลือกจากรายการด้านซ้าย หรือสร้างชุดข้อมูลใหม่ ระบบจะเก็บไฟล์แต่ละครั้งเป็นฉบับแยกกัน</p><ol><li>สร้างชุดข้อมูลจังหวัดและปีที่ต้องการ</li><li>อัปโหลด Shapefile ZIP หรือ GeoTIFF</li><li>ส่งตรวจสอบและเปิดรายงานผล</li></ol></section>}
     </div></div>
     <div role="tabpanel" id="gis-panel-jobs" aria-labelledby="gis-tab-jobs" hidden={view !== 'jobs'}>
-    <section className="gis-card"><h2>งานตรวจสอบข้อมูล GIS</h2><p>ใช้ปุ่มรีเฟรชเพื่อติดตามงาน Worker ทำต่อได้เมื่อปิดหน้าเว็บ ไม่มีการเปิดใช้ Edition อัตโนมัติ</p>
+    <section className="gis-card"><h2>งานตรวจสอบข้อมูล GIS</h2><p>ใช้ปุ่มรีเฟรชเพื่อติดตามงาน ระบบตรวจสอบต่อแม้ปิดหน้าเว็บ</p>
       <div className="gis-context"><strong>{datasetInfo?.title || 'ทุกชุดข้อมูลที่มีสิทธิ์เข้าถึง'}</strong><p>{editionFilter ? editionFilter.label : 'แสดงทุกฉบับของขอบเขตที่เลือก'}</p>
         {selectedDataset && <div className="gis-actions"><button onClick={() => setView('datasets')}>กลับชุดข้อมูลที่เลือก</button><button onClick={() => { setEditionFilter(null); setJob(null); }}>แสดงทุกฉบับในชุดนี้</button><button onClick={() => selectDataset(null)}>ดูงานทุกชุดข้อมูล</button></div>}
       </div>
       <Field label="สถานะงาน"><select value={jobState} onChange={e => setJobState(e.target.value)}><option value="">ทุกสถานะ</option>{['queued','running','succeeded','failed'].map(s => <option key={s} value={s}>{labels[s]}</option>)}</select></Field>
       <PageState page={jobs} empty="ยังไม่มีงานในขอบเขตนี้ กลับไปเลือกฉบับข้อมูลแล้วกดส่งตรวจสอบ" />
       <div className="gis-table-wrap"><table><thead><tr><th>งานตรวจสอบ</th><th>สถานะ</th><th>ความคืบหน้า</th><th>ครั้งที่พยายาม</th></tr></thead><tbody>{jobs.data.map((j,index) => <tr key={j.id}>
-        <td><button data-job-id={j.id} onClick={() => setJob(j.id)}>ดูงานตรวจสอบ {index + 1}</button><details className="gis-technical"><summary>รหัสงานและฉบับ</summary><p>{j.id}</p><p>Edition ID: {j.edition_id}</p></details></td><td><Status value={j.state} /></td><td>{j.progress}%</td><td>{j.attempt_count}</td>
+        <td><button data-job-id={j.id} onClick={() => setJob(j.id)}>ดูงานตรวจสอบ {index + 1}</button><details className="gis-technical"><summary>รายละเอียดทางเทคนิค</summary><p>รหัสงาน: {j.id}</p><p>รหัสฉบับ: {j.edition_id}</p></details></td><td><Status value={j.state} /></td><td>{j.progress}%</td><td>{j.attempt_count}</td>
       </tr>)}</tbody></table></div><PageControls page={jobs} />
     </section>
     {view === 'jobs' && selectedJob && <JobDetail key={selectedJob} id={selectedJob} version={version} context={datasetInfo} onRetry={async job => {
@@ -727,11 +728,11 @@ function Workspace({ access, pendingCommand, setPendingCommand }) {
     {access.me.capabilities.includes('grant_officer') && <div role="tabpanel" id="gis-panel-officers" aria-labelledby="gis-tab-officers" hidden={view !== 'officers'}>{view === 'officers' && <Officers version={version} form={setForm} pending={busy || uncertain} />}</div>}
     {form && <FormDialog key={`${form.path}:${form.type}`} form={form} prepare={prepare} close={() => setForm(null)} provinces={provinces} />}
     {command && showConfirmation && <Modal title="ยืนยันคำสั่ง" onClose={() => { setShowConfirmation(false); if (!uncertain) setCommand(null); }} locked={busy}>
-      <p>{command.title}</p><p>ดำเนินการกับข้อมูลใน Local Sandbox เท่านั้น Backend จะตรวจสิทธิ์ Revision และสถานะล่าสุดอีกครั้ง</p>
-      {command.body instanceof Blob && <p>ไฟล์: {command.body.name} · {command.body.size} bytes · {command.query?.crs} · {command.query?.profile ? `Profile ${command.query.profile}` : `Encoding ${command.query?.encoding}`}{command.query?.set_part ? ` · ส่วน ${command.query.set_part}` : ''} · Dataset Revision {command.query?.expected_revision}</p>}
+      <p>{command.title}</p><p>ดำเนินการกับข้อมูลใน Local Sandbox เท่านั้น Backend จะตรวจสิทธิ์และสถานะล่าสุดอีกครั้ง</p>
+      {command.body instanceof Blob && <p>ไฟล์: {command.body.name} · {command.body.size} bytes · {command.query?.crs} · {command.query?.profile ? `Profile ${command.query.profile}` : `Encoding ${command.query?.encoding}`}{command.query?.set_part ? ` · ส่วน ${command.query.set_part}` : ''}</p>}
       {busy && command.body instanceof Blob && <div role="status"><progress aria-label="กำลังส่งไฟล์ GIS" /> กำลังส่งและจัดเก็บไฟล์ กรุณารอ Backend ยืนยัน</div>}
       <p>ชุดข้อมูล: {command.body.title || datasetInfo?.title || 'ตามขอบเขตที่ตรวจทาน'}</p>
-      <details className="gis-technical"><summary>รายละเอียดคำสั่งและรหัสอ้างอิง</summary><p>เป้าหมาย: {command.path.split('/').filter(part => uuid.test(part)).join(' / ') || 'รายการใหม่'}</p>
+      <details className="gis-technical"><summary>รายละเอียดทางเทคนิค</summary>{command.body instanceof Blob && <p>ครั้งที่แก้ไขของชุดข้อมูล: {command.query?.expected_revision}</p>}<p>ใช้ Idempotency-Key เดิมเมื่อลองคำสั่งเดิม</p><p>เป้าหมาย: {command.path.split('/').filter(part => uuid.test(part)).join(' / ') || 'รายการใหม่'}</p>
       <dl>{Object.entries({ ชื่อ: command.body.title, จังหวัด: command.body.province, ปี: command.body.data_year, เดือน: command.body.month,
         ประเภท: command.body.kind, วัตถุประสงค์: command.body.purpose, ผู้ใช้: command.body.user_id,
         ดัชนี: command.body.metric, อำเภอ: command.body.district, โหมด: command.body.mode, ชุดทดสอบ: command.body.scenario,
@@ -743,7 +744,7 @@ function Workspace({ access, pendingCommand, setPendingCommand }) {
       {command.body.manifest && <details><summary>ตรวจทาน Metadata</summary><dl>{['provider','crs','data_kind','byte_size','profile','provider_build','provenance','attributes','bands','resolution','nodata','units','scales','offsets']
         .filter(name => command.body.manifest[name] !== undefined).map(name => <div key={name}><dt>{name}</dt><dd>{String(command.body.manifest[name]).slice(0, 1000)}</dd></div>)}</dl></details>}
       {command.body.reason && <p>เหตุผล: {command.body.reason}</p>}
-      <p>หากการเชื่อมต่อขัดข้อง ให้ลองคำสั่งเดิมจากหน้าต่างนี้เพื่อใช้ Idempotency-Key เดิม ห้ามสร้างรายการใหม่ซ้ำก่อนตรวจสถานะ</p>
+      <p>หากการเชื่อมต่อขัดข้อง ให้ลองคำสั่งเดิมจากหน้าต่างนี้ ระบบจะรู้ว่าเป็นคำสั่งเดิมและไม่สร้างรายการซ้ำ ห้ามสร้างรายการใหม่ก่อนตรวจสถานะ</p>
       <ErrorNote error={error} /><div className="gis-actions"><button disabled={busy} onClick={confirm}>{busy ? 'กำลังส่งคำสั่ง…' : 'ยืนยันดำเนินการ'}</button>
         <button disabled={busy} onClick={() => { setShowConfirmation(false); if (!uncertain) setCommand(null); }}>{uncertain ? 'ปิดเพื่อดูสถานะ (เก็บคำสั่งเดิม)' : 'ยกเลิก'}</button></div>
     </Modal>}
@@ -758,7 +759,7 @@ export default function GisManagement({ access, userId, onBack }) {
     return next ? { owner: userId, value: next } : null;
   });
   return <main className="gis-page"><header className="gis-heading"><div><span className="gis-kicker">GREENLENS / LOCAL SANDBOX</span><h1>จัดการข้อมูล GIS</h1></div><button onClick={onBack}>กลับแผนที่</button></header>
-    <aside className="gis-banner"><strong>Local Sandbox · ตรวจผ่านไม่ได้เปิดใช้ข้อมูลอัตโนมัติ</strong><details><summary>ขอบเขตการใช้งานและข้อจำกัด</summary><p>{access.me?.ldd_upload_enabled || access.me?.geotiff_upload_enabled ? 'ไฟล์ที่อัปโหลดใช้เฉพาะ Local Sandbox ไม่เปลี่ยนแหล่งข้อมูลระบบเดิม และไม่เชื่อม GEE' : 'ยังไม่รองรับไฟล์อัปโหลดจริงหรือ GEE'} {access.me?.processing_enabled ? 'ผลในส่วน Offline Synthetic มาจากข้อมูลจำลอง ไม่ใช่ผลดาวเทียมหรือค่าของพื้นที่จริง' : 'ข้อมูล NDVI/LST ของระบบเดิมเป็นผลวิเคราะห์ดาวเทียม ไม่ใช่ข้อมูลภาคสนามหรืออุณหภูมิอากาศ'}</p></details></aside>
+    <aside className="gis-banner"><strong>Local Sandbox</strong><details><summary>ขอบเขตการใช้งานและข้อจำกัด</summary><p>{access.me?.ldd_upload_enabled || access.me?.geotiff_upload_enabled ? 'ไฟล์ที่อัปโหลดใช้เฉพาะ Local Sandbox ไม่เปลี่ยนแหล่งข้อมูลระบบเดิม และไม่เชื่อม GEE' : 'ยังไม่รองรับไฟล์อัปโหลดจริงหรือ GEE'} {access.me?.processing_enabled ? 'ผลประมวลผลจากข้อมูลจำลองไม่ใช่ผลดาวเทียมหรือค่าของพื้นที่จริง' : 'ข้อมูล NDVI/LST ของระบบเดิมเป็นผลวิเคราะห์ดาวเทียม ไม่ใช่ข้อมูลภาคสนามหรืออุณหภูมิอากาศ'}</p></details></aside>
     {!gisConfigured() ? <p role="alert">ระบบจัดการ GIS ปิดอยู่ หรือการตั้งค่าไม่ใช่ Local Target ที่อนุญาต</p>
       : access.loading && !access.me ? <p role="status">กำลังตรวจสอบสิทธิ์จาก Backend…</p>
         : access.error ? <><ErrorNote error={access.error} /><button onClick={access.refresh}>ตรวจสิทธิ์อีกครั้ง</button></>

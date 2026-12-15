@@ -86,9 +86,8 @@ export default function LddSetStatus({ dataset, version }) {
           <table>
             <thead>
               <tr>
-                <th>ชื่อส่วน (set_part)</th>
+                <th>ส่วนของชุด</th>
                 <th>สถานะ</th>
-                <th>ฉบับข้อมูล</th>
                 <th>อัปโหลดเมื่อ</th>
               </tr>
             </thead>
@@ -97,7 +96,6 @@ export default function LddSetStatus({ dataset, version }) {
                 <tr key={part.edition_id || `${part.set_part}-${index}`}>
                   <td>{part.set_part}</td>
                   <td>{PART_STATUS_LABELS[part.status] || part.status}</td>
-                  <td>{part.edition_id || '—'}</td>
                   <td>{part.uploaded_at || '—'}</td>
                 </tr>
               ))}
@@ -113,10 +111,9 @@ export default function LddSetStatus({ dataset, version }) {
             <table>
               <thead>
                 <tr>
-                  <th>ชื่อส่วน (set_part)</th>
+                  <th>ส่วนของชุด</th>
                   <th>รหัสข้อผิดพลาด</th>
                   <th>ผลต่อชุด</th>
-                  <th>ฉบับข้อมูล</th>
                 </tr>
               </thead>
               <tbody>
@@ -125,7 +122,6 @@ export default function LddSetStatus({ dataset, version }) {
                     <td>{file.set_part}</td>
                     <td>{file.report_error_code || file.job_error_code || '—'}</td>
                     <td>{file.blocking ? 'บล็อกชุด จนกว่าจะถอนไฟล์นี้' : 'ไม่บล็อก มีไฟล์ที่ผ่านแล้วในส่วนนี้'}</td>
-                    <td>{file.edition_id || '—'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -136,6 +132,20 @@ export default function LddSetStatus({ dataset, version }) {
 
       {withdrawnParts.length > 0 && (
         <p>ส่วนที่ถูกถอน: {withdrawnParts.join(', ')}</p>
+      )}
+
+      {(partStatus.some(part => part.edition_id) || failedFiles.some(file => file.edition_id)) && (
+        <details className="gis-technical">
+          <summary>รายละเอียดทางเทคนิค</summary>
+          <ul>
+            {partStatus.filter(part => part.edition_id).map((part, index) => (
+              <li key={`part-${part.edition_id}-${index}`}>{part.set_part} · รหัสฉบับ: {part.edition_id}</li>
+            ))}
+            {failedFiles.filter(file => file.edition_id).map((file, index) => (
+              <li key={`failed-${file.edition_id}-${index}`}>{file.set_part} (ไฟล์ที่ล้มเหลว) · รหัสฉบับ: {file.edition_id}</li>
+            ))}
+          </ul>
+        </details>
       )}
     </section>
   );

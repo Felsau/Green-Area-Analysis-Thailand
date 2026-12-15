@@ -36,7 +36,7 @@ test('verified geometry preserves holes and labels the data as preview only', as
     summary: { feature_count: 3, total_area_m2: 6400, area_by_code_m2: { 'A101/A401': 6400 }, metadata: { source_sha256: 'b'.repeat(64) } } });
   const svg = await screen.findByRole('img');
   expect(svg.querySelector('path').getAttribute('fill-rule')).toBe('evenodd');
-  expect(screen.getByText(/Local Preview เท่านั้น/)).toBeInTheDocument();
+  expect(screen.getByText(/ใช้ตรวจทานในเครื่องเท่านั้น/)).toBeInTheDocument();
   expect(screen.getByText('A101/A401')).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: /เปิดใช้ฉบับ/ })).not.toBeInTheDocument();
 });

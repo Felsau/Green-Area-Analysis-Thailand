@@ -32,7 +32,7 @@ describe('LddPublicationActions', () => {
       />
     );
 
-    expect(screen.getByText('ยังไม่ได้เปิดใช้ฉบับนี้ · ไม่เปลี่ยน NDVI/LST')).toBeInTheDocument();
+    expect(screen.getByText('ตรวจผ่านแล้วแต่ยังไม่ได้เปิดใช้')).toBeInTheDocument(); expect(screen.getByText(/ไม่เปลี่ยน NDVI\/LST/)).toBeInTheDocument();
     const activateButton = screen.getByRole('button', { name: 'เปิดใช้ LDD (Local)' });
     const rollbackButton = screen.getByRole('button', { name: 'ย้อนกลับมาฉบับนี้' });
     const withdrawButton = screen.getByRole('button', { name: 'ถอนฉบับนี้ (ไม่แทนที่)' });
@@ -92,7 +92,7 @@ describe('LddPublicationActions', () => {
       />
     );
 
-    expect(screen.getByText('กำลังเปิดใช้ฉบับนี้ · ไม่เปลี่ยน NDVI/LST')).toBeInTheDocument();
+    expect(screen.getByText('ฉบับนี้ใช้งานอยู่')).toBeInTheDocument(); expect(screen.getByText(/ไม่เปลี่ยน NDVI\/LST/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'เปิดใช้ LDD (Local)' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'ย้อนกลับมาฉบับนี้' })).not.toBeInTheDocument();
 

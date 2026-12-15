@@ -8,9 +8,11 @@ export default function LddPublicationActions({ dataset, edition, editions, pend
     body:{...body,reason:title,...extra}});
   const active=dataset.active_edition_id===edition.id;
   return <section aria-label="เปิดใช้ LDD ใน Local Dashboard" className="gis-banner">
-    <p>Admin · Local LDD เท่านั้น · ตรวจไฟล์จริงใหม่ก่อนเปลี่ยนฉบับ · ไม่รับรองว่าครบทั้งจังหวัด</p>
-    <p>{active?'กำลังเปิดใช้ฉบับนี้':'ยังไม่ได้เปิดใช้ฉบับนี้'} · ไม่เปลี่ยน NDVI/LST</p>
+    <p>ผู้ดูแลระบบ · LDD ในเครื่องเท่านั้น · ตรวจไฟล์จริงใหม่ก่อนเปลี่ยนฉบับ · ไม่รับรองว่าครบทั้งจังหวัด · ไม่เปลี่ยน NDVI/LST</p>
+    {active && <p>ฉบับนี้ใช้งานอยู่</p>}
     {!active && <>
+      {/* C32 item 7: the only "validated but not activated" warning, next to the activation button. */}
+      <p>ตรวจผ่านแล้วแต่ยังไม่ได้เปิดใช้</p>
       <button disabled={pending} onClick={()=>action('activation','เปิดใช้ LDD ใน Local Dashboard')}>เปิดใช้ LDD (Local)</button>
       <button disabled={pending} onClick={()=>action('rollback','ย้อนกลับ LDD ไปฉบับที่เคยเปิดใช้')}>ย้อนกลับมาฉบับนี้</button>
     </>}
@@ -19,6 +21,6 @@ export default function LddPublicationActions({ dataset, edition, editions, pend
     {active && editions.filter(e=>e.id!==edition.id && e.state==='validated' && e.upload).map(e=>
       <button key={e.id} disabled={pending} onClick={()=>action('withdrawal','ถอนฉบับและใช้ฉบับแทนที่ที่ตรวจไฟล์ใหม่',{
         replacement_edition_id:e.id})}>ถอนและใช้ฉบับ {e.id.slice(0,8)} แทน</button>)}
-    <p>Withdrawn เป็นสถานะปลายทาง เก็บไฟล์เดิมไว้ และไม่สามารถ Rollback มาฉบับที่ถอนแล้ว</p>
+    <p>ฉบับที่ถอนแล้วจะกลับมาใช้อีกไม่ได้ ระบบเก็บไฟล์เดิมไว้ และย้อนกลับมาฉบับที่ถอนแล้วไม่ได้</p>
   </section>;
 }

@@ -75,10 +75,10 @@ const lddReport = (errors, warnings, valid) => ({ provider_build: 'ldd-local-v1'
   warnings: [{ code: 'BOUNDARY_APPROXIMATE', count: 1 }, { code: 'LDD_POLICY_V2', count: 1 }, ...warnings] });
 
 test.each([
-  [[], [], true, 'ผ่าน (Accepted)'],
-  [[], [{ code: 'GEOMETRY_REPAIRED', count: 6 }, { code: 'BOUNDARY_OUTSIDE_MINOR', count: 3 }], true, 'ผ่านพร้อมข้อสังเกต (Accepted with Warnings)'],
-  [[{ code: 'UNKNOWN_CODE_REVIEW_REQUIRED', count: 2 }], [], false, 'ต้องตรวจสอบก่อนใช้ (Review Required)'],
-  [[{ code: 'OUTSIDE_PROVINCE', count: 1 }, { code: 'UNKNOWN_CODE_REVIEW_REQUIRED', count: 2 }], [], false, 'ไม่ผ่าน (Rejected)'],
+  [[], [], true, 'ผ่าน'],
+  [[], [{ code: 'GEOMETRY_REPAIRED', count: 6 }, { code: 'BOUNDARY_OUTSIDE_MINOR', count: 3 }], true, 'ผ่านพร้อมข้อสังเกต'],
+  [[{ code: 'UNKNOWN_CODE_REVIEW_REQUIRED', count: 2 }], [], false, 'ต้องตรวจสอบก่อนใช้'],
+  [[{ code: 'OUTSIDE_PROVINCE', count: 1 }, { code: 'UNKNOWN_CODE_REVIEW_REQUIRED', count: 2 }], [], false, 'ไม่ผ่าน'],
 ])('LDD report separates accepted, warnings, review and rejected (%#)', async (errors, warnings, valid, label) => {
   const report = lddReport(errors, warnings, valid);
   gisRequest.mockImplementation((path, options) => path === `/jobs/${job.id}` ? Promise.resolve({ ...job, state: 'succeeded', result: { report } }) : respond(path, options));
@@ -91,7 +91,7 @@ test('a plus-separated composite code is shown as a warning, not hidden and not 
   const report = lddReport([], [{ code: 'COMPOSITE_PLUS_SEPARATOR', count: 34 }], true);
   gisRequest.mockImplementation((path, options) => path === `/jobs/${job.id}` ? Promise.resolve({ ...job, state: 'succeeded', result: { report } }) : respond(path, options));
   show(); await openJob();
-  expect(await screen.findByText('จำแนกผล: ผ่านพร้อมข้อสังเกต (Accepted with Warnings)')).toBeInTheDocument();
+  expect(await screen.findByText('จำแนกผล: ผ่านพร้อมข้อสังเกต')).toBeInTheDocument();
   expect(screen.getByText(/รหัสผสมที่คั่นด้วย \+ อ่านเป็นรหัสผสมแบบ \//)).toHaveTextContent('(34)');
 });
 
@@ -99,7 +99,7 @@ test('an ANSI 874 .cpg and a .prj with a vertical system are explained as warnin
   const report = lddReport([], [{ code: 'CPG_ENCODING_ALIAS', count: 1 }, { code: 'CRS_VERTICAL_IGNORED', count: 1 }], true);
   gisRequest.mockImplementation((path, options) => path === `/jobs/${job.id}` ? Promise.resolve({ ...job, state: 'succeeded', result: { report } }) : respond(path, options));
   show(); await openJob();
-  expect(await screen.findByText('จำแนกผล: ผ่านพร้อมข้อสังเกต (Accepted with Warnings)')).toBeInTheDocument();
+  expect(await screen.findByText('จำแนกผล: ผ่านพร้อมข้อสังเกต')).toBeInTheDocument();
   expect(screen.getByText(/ระบุ encoding เป็น "ANSI 874" จึงอ่านเป็น cp874/)).toHaveTextContent('(1)');
   expect(screen.getByText(/มีระบบความสูง \(VERTCS\) ต่อท้าย/)).toHaveTextContent('(1)');
 });
@@ -110,8 +110,8 @@ test('GeoTIFF report separates file validation from analysis and activation', as
     units: 'unitless', output_units: 'unitless', scales: [1], offsets: [0] }, statistics: { valid_pixels: 3, mean: 0 } };
   gisRequest.mockImplementation((path, options) => path === `/jobs/${job.id}` ? Promise.resolve({ ...job, state: 'succeeded', result: { report } }) : respond(path, options));
   show(); await openJob();
-  expect(await screen.findByText('รายงาน GeoTIFF — Local/Test')).toBeInTheDocument();
-  expect(screen.getByText(/ผล Validation: ผ่าน/)).toHaveTextContent('ไม่เปลี่ยน Cache');
+  expect(await screen.findByText('รายงาน GeoTIFF — ใช้ทดสอบในเครื่องเท่านั้น')).toBeInTheDocument();
+  expect(screen.getByText(/ผลตรวจสอบ: ผ่าน/)).toHaveTextContent('ไม่เปลี่ยนข้อมูลที่ระบบใช้อยู่');
   expect(screen.getByText('mean: 0')).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'เปิดใช้ฉบับ' })).not.toBeInTheDocument();
 });
@@ -304,13 +304,13 @@ test('menu is controlled by backend-derived callback, not legacy admin profile',
   const open = vi.fn(); rerender(<UserMenu {...props} onOpenGis={open} />); fireEvent.click(screen.getByRole('menuitem', { name: /จัดการข้อมูล GIS/ })); expect(open).toHaveBeenCalledOnce();
 });
 test('shows real API page counts and officer actions; hides admin/gated actions', async () => {
-  show(); await openDataset(); expect(screen.getByText(/Datasets: 1/)).toBeInTheDocument();
+  show(); await openDataset(); expect(screen.getByText(/ชุดข้อมูล: 1 ·/)).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'ส่งตรวจสอบ' })).toBeInTheDocument(); expect(screen.queryByText('เจ้าหน้าที่ GIS', { selector: 'h2' })).not.toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'เปิดใช้ฉบับ' })).not.toBeInTheDocument();
 });
 test('empty/error states never invent counts', async () => {
   gisRequest.mockImplementation(path => path === '/datasets' ? Promise.reject(new GisError(503)) : Promise.resolve(page([])));
-  show(); expect(await screen.findByRole('alert')).toHaveTextContent('ยังไม่พร้อม'); expect(screen.getByText(/Datasets: —/)).toBeInTheDocument(); expect(screen.getByText(/Datasets: —/)).toBeInTheDocument();
+  show(); expect(await screen.findByRole('alert')).toHaveTextContent('ยังไม่พร้อม'); expect(screen.getByText(/ชุดข้อมูล: — ·/)).toBeInTheDocument(); expect(screen.getByText(/ชุดข้อมูล: — ·/)).toBeInTheDocument();
 });
 test('filters and opaque pagination are sent to API', async () => {
   gisRequest.mockImplementation((path, options) => path === '/datasets' ? Promise.resolve({ ...page([ds]), has_more: !options.query.cursor, next_cursor: 'opaque-cursor' }) : respond(path, options));
@@ -400,11 +400,11 @@ test('retry reads current edition and uses hash/revision, reports safe attempt f
   show(); await openJob(); fireEvent.click(await screen.findByText('ขอลองใหม่'));
   fireEvent.change(await screen.findByLabelText('เหตุผล'), { target: { value: 'ทดสอบ Retry' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); await confirm();
   await waitFor(() => expect(writes()).toHaveLength(1)); expect(writes()[0][1].body).toEqual({ expected_revision: ed.input_revision, input_hash: ed.input_hash, reason: 'ทดสอบ Retry' });
-  expect(screen.queryByText('DO_NOT_RENDER')).not.toBeInTheDocument(); expect(screen.queryByText(/secret:/)).not.toBeInTheDocument(); expect(screen.getByText('Lease หมดอายุ')).toBeInTheDocument();
+  expect(screen.queryByText('DO_NOT_RENDER')).not.toBeInTheDocument(); expect(screen.queryByText(/secret:/)).not.toBeInTheDocument(); expect(screen.getByText('ระบบขาดการติดต่อระหว่างตรวจ กรุณาลองใหม่')).toBeInTheDocument();
 });
 test('officer grant/revoke are admin-only, reasoned and confirmed', async () => {
   gisRequest.mockImplementation((path, options) => path === '/officers' && !options?.method ? Promise.resolve(page([{ user_id: ed.id }])) : respond(path, options));
-  show(admin); switchTab('เจ้าหน้าที่ GIS'); fireEvent.click(await screen.findByText('เพิ่มเจ้าหน้าที่')); fireEvent.change(await screen.findByLabelText('UUID ผู้ใช้ Local'), { target: { value: ed.id } });
+  show(admin); switchTab('เจ้าหน้าที่ GIS'); fireEvent.click(await screen.findByText('เพิ่มเจ้าหน้าที่')); fireEvent.change(await screen.findByLabelText('UUID ผู้ใช้ในระบบ'), { target: { value: ed.id } });
   fireEvent.change(await screen.findByLabelText('เหตุผล'), { target: { value: 'ทดสอบสิทธิ์' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); expect(writes()).toHaveLength(0); await confirm();
   await waitFor(() => expect(writes()).toHaveLength(1)); expect(writes()[0][1].body).toEqual({ user_id: ed.id, reason: 'ทดสอบสิทธิ์' });
   fireEvent.click(await screen.findByText('ถอนสิทธิ์')); fireEvent.change(await screen.findByLabelText('เหตุผล'), { target: { value: 'ถอนสิทธิ์ทดสอบ' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); await confirm();
@@ -427,7 +427,7 @@ test.each(['ขอย้อนกลับฉบับ', 'ถอนฉบับ'
 
 test('edition JSON is validated before review and preserves V2 metadata exactly', async () => {
   vi.stubEnv('VITE_GIS_DEV_TOOLS', 'true');
-  show(); await openDataset(); fireEvent.click(screen.getByText('ตัวเลือกเพิ่มเติมและข้อมูลทางเทคนิค')); fireEvent.click(screen.getByRole('button', { name: 'สร้าง Edition' }));
+  show(); await openDataset(); fireEvent.click(within(screen.getByRole('region', { name: 'ชุดข้อมูลที่เลือก' })).getAllByText('รายละเอียดทางเทคนิค')[0]); fireEvent.click(screen.getByRole('button', { name: 'สร้าง Edition' }));
   fireEvent.change(await screen.findByLabelText('Manifest JSON (Synthetic V1/V2)'), { target: { value: '{bad' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง'));
   expect(screen.getByRole('alert')).toHaveTextContent('JSON ไม่ถูกต้อง'); expect(writes()).toHaveLength(0);
   fireEvent.change(await screen.findByLabelText('Manifest JSON (Synthetic V1/V2)'), { target: { value: JSON.stringify(ed.manifest) } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); await confirm();
@@ -454,7 +454,7 @@ test('dataset-centered workflow hides identifiers from headings and keeps valida
   expect(within(detail).getByText('ยังไม่เปิดใช้ข้อมูล')).toBeInTheDocument();
   expect(within(detail).getByText(/ตรวจผ่านแล้ว — ดูรายงาน/)).toBeInTheDocument();
   expect(screen.queryByRole('heading', { name: ed.id })).not.toBeInTheDocument();
-  expect(screen.getByText('ข้อมูลทางเทคนิคของฉบับ')).toBeInTheDocument();
+  expect(within(detail.querySelector('article.gis-edition')).getByText('รายละเอียดทางเทคนิค')).toBeInTheDocument();
   expect(screen.getByRole('tab', { name: 'ชุดข้อมูล' })).toHaveAttribute('aria-selected','true');
 });
 
@@ -506,7 +506,7 @@ test('single LDD upload sends query without set_part', async () => {
   await openDataset();
   fireEvent.click(screen.getByRole('button', { name: 'อัปโหลด LDD ZIP', exact: true }));
   expect(screen.getByLabelText('อัปโหลดเดี่ยว (ทั้งจังหวัดในไฟล์เดียว)')).toBeChecked();
-  expect(screen.queryByLabelText('ชื่อส่วน (set_part)')).not.toBeInTheDocument();
+  expect(screen.queryByLabelText('ชื่อส่วนของชุด')).not.toBeInTheDocument();
   const file = new File(['PK mock'], 'province.zip', { type: 'application/zip' });
   fireEvent.change(await screen.findByLabelText('ไฟล์ LDD Shapefile ZIP'), { target: { files: [file] } });
   fireEvent.change(await screen.findByLabelText('แหล่งที่มาของข้อมูล'), { target: { value: 'กรมพัฒนาที่ดิน' } });
@@ -530,7 +530,7 @@ test('set LDD upload sends set_part and blocks submit with invalid name', async 
   await openDataset();
   fireEvent.click(screen.getByRole('button', { name: 'อัปโหลด LDD ZIP', exact: true }));
   fireEvent.click(screen.getByLabelText('เป็นส่วนหนึ่งของชุดจังหวัด'));
-  const setPartInput = await screen.findByLabelText('ชื่อส่วน (set_part)');
+  const setPartInput = await screen.findByLabelText('ชื่อส่วนของชุด');
   expect(setPartInput).toBeRequired();
   expect(setPartInput).toHaveAttribute('pattern', String.raw`[A-Za-z0-9._\-]{1,64}`);
   // Browsers compile the pattern attribute with the v flag; it must stay a valid regex there.
@@ -548,7 +548,7 @@ test('set LDD upload sends set_part and blocks submit with invalid name', async 
   fireEvent.submit(screen.getByRole('dialog').querySelector('form'));
   spy.mockRestore();
   expect(writes()).toHaveLength(0);
-  expect(screen.getByRole('alert')).toHaveTextContent('set_part');
+  expect(screen.getByRole('alert')).toHaveTextContent('ชื่อส่วนของชุด');
   expect(screen.getByRole('dialog')).toHaveTextContent('อัปโหลด LDD ZIP เป็นฉบับใหม่');
 
   fireEvent.change(setPartInput, { target: { value: 'north_part-1.shp' } });
