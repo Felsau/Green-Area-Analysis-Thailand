@@ -31,7 +31,7 @@ test('Admin publication uses existing confirmation callback and pointer CAS',()=
   const action=vi.fn(),edition={id:'edition-a',input_revision:1,input_hash:'a'.repeat(64),validated_result_id:'result-a',upload:{sha256:'b'.repeat(64)}};
   render(<LddPublicationActions dataset={{id:'dataset-a',revision:4,active_edition_id:'edition-b',province:'Bangkok Metropolis',data_year:2026}}
     edition={edition} editions={[edition]} pending={false} onAction={action}/>);
-  fireEvent.click(screen.getByText('เปิดใช้ LDD (Local)'));
+  fireEvent.click(screen.getByText('เปิดใช้ LDD (ใช้ทดสอบในเครื่องเท่านั้น)'));
   expect(action).toHaveBeenCalledWith(expect.objectContaining({path:'/datasets/dataset-a/ldd-publication/activation',
     body:expect.objectContaining({edition_id:'edition-a',expected_dataset_revision:4,expected_active_edition_id:'edition-b',coverage_mode:'validated_source_footprint'})}));
 });

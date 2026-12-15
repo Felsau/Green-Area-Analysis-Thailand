@@ -66,6 +66,9 @@ function statusTexts() {
 function expectPlainThai(state) {
   const text = visibleText();
   for (const word of FORBIDDEN) expect(text.includes(word), `${state}: "${word}" is visible`).toBe(false);
+  // C32-5 Local: the word table says "ใช้ทดสอบในเครื่องเท่านั้น" instead of (Local) / Local Sandbox.
+  expect(text, `${state}: "(Local)" is visible`).not.toMatch(/\(Local\)/i);
+  expect(text, `${state}: "Local Sandbox" is visible`).not.toMatch(/Local\s+Sandbox/i);
   for (const status of statusTexts()) expect(status, `${state}: status "${status}"`).not.toMatch(/[฀-๿]\s*\([A-Za-z][^)]*\)/);
 }
 function show(me = admin) { render(<GisManagement access={{ me, allowed: true, refresh: vi.fn(), loading: false }} userId="user" onBack={vi.fn()} />); }
@@ -190,7 +193,7 @@ test('C32-5/6 (c) GeoTIFF upload form, prepared preview, publication panel and r
   fireEvent.click(await screen.findByRole('button', { name: geo.title }));
   const detail = await screen.findByRole('region', { name: 'ชุดข้อมูลที่เลือก' });
   await within(detail).findByText('ฉบับข้อมูล 1 ในหน้านี้');
-  const publication = await within(detail).findByRole('region', { name: 'เปิดใช้ GeoTIFF ใน Local Dashboard' });
+  const publication = await within(detail).findByRole('region', { name: 'แผงเปิดใช้ GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น' });
   await waitFor(() => expect(within(publication).getByRole('button', { name: 'ถอน GeoTIFF (ไม่แทนที่)' })).toBeInTheDocument());
   await waitFor(() => expect(publication.querySelectorAll('p').length).toBeGreaterThan(1));
   fireEvent.click(within(detail).getByText('เตรียมข้อมูล / ดูตัวอย่าง GeoTIFF'));
@@ -220,7 +223,7 @@ test('C32-7 (b) the not-yet-activated warning shows once, beside the activation 
   await openDataset();
   expect(document.body.textContent.split(WARNING)).toHaveLength(2);
   const warning = screen.getByText(WARNING);
-  expect(warning.closest('section')).toContainElement(screen.getByRole('button', { name: 'เปิดใช้ LDD (Local)' }));
+  expect(warning.closest('section')).toContainElement(screen.getByRole('button', { name: 'เปิดใช้ LDD (ใช้ทดสอบในเครื่องเท่านั้น)' }));
   expect(warning.closest('section')).toContainElement(screen.getByText('ขั้นที่ 4 · เปิดใช้ฉบับที่ตรวจผ่าน'));
   for (const old of OLD_WARNINGS) expect(document.body.textContent).not.toContain(old);
   fireEvent.click(screen.getByRole('button', { name: 'อัปโหลด LDD ZIP' }));
@@ -275,7 +278,7 @@ test('C32-3 the page shows the four numbered steps in order, and each step label
   expect(within(screen.getByRole('region', { name: 'ชุดข้อมูลที่เลือก' })).getByRole('button', { name: 'อัปโหลด LDD ZIP' })).toBeInTheDocument();
   before(labels[1], screen.getByRole('button', { name: 'อัปโหลด LDD ZIP' }));
   before(screen.getByRole('button', { name: 'อัปโหลด LDD ZIP' }), labels[2]);
-  expect(labels[3].closest('section')).toContainElement(screen.getByRole('button', { name: 'เปิดใช้ LDD (Local)' }));
+  expect(labels[3].closest('section')).toContainElement(screen.getByRole('button', { name: 'เปิดใช้ LDD (ใช้ทดสอบในเครื่องเท่านั้น)' }));
 
   fireEvent.click(screen.getByRole('tab', { name: 'งานและรายงาน' }));
   expect(within(screen.getByRole('tabpanel', { name: 'งานและรายงาน' })).getByText(`ขั้นที่ 3 · ${STEPS[2]}`)).toBeInTheDocument();

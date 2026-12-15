@@ -7,14 +7,14 @@ export default function LddPublicationActions({ dataset, edition, editions, pend
   const action=(operation,title,extra={})=>onAction({title,path:`/datasets/${dataset.id}/ldd-publication/${operation}`,
     body:{...body,reason:title,...extra}});
   const active=dataset.active_edition_id===edition.id;
-  return <section aria-label="เปิดใช้ LDD ใน Local Dashboard" className="gis-banner">
+  return <section aria-label="แผงเปิดใช้ LDD ใช้ทดสอบในเครื่องเท่านั้น" className="gis-banner">
     <p className="gis-kicker gis-step-label">ขั้นที่ 4 · เปิดใช้ฉบับที่ตรวจผ่าน</p>
     <p>ผู้ดูแลระบบ · LDD ในเครื่องเท่านั้น · ตรวจไฟล์จริงใหม่ก่อนเปลี่ยนฉบับ · ไม่รับรองว่าครบทั้งจังหวัด · ไม่เปลี่ยน NDVI/LST</p>
     {active && <p>ฉบับนี้ใช้งานอยู่</p>}
     {!active && <>
       {/* C32 item 7: the only "validated but not activated" warning, next to the activation button. */}
       <p>ตรวจผ่านแล้วแต่ยังไม่ได้เปิดใช้</p>
-      <button disabled={pending} onClick={()=>action('activation','เปิดใช้ LDD ใน Local Dashboard')}>เปิดใช้ LDD (Local)</button>
+      <button disabled={pending} onClick={()=>action('activation','เปิดใช้ LDD ใน Local Dashboard')}>เปิดใช้ LDD (ใช้ทดสอบในเครื่องเท่านั้น)</button>
       <button disabled={pending} onClick={()=>action('rollback','ย้อนกลับ LDD ไปฉบับที่เคยเปิดใช้')}>ย้อนกลับมาฉบับนี้</button>
     </>}
     <button disabled={pending} onClick={()=>action('withdrawal','ถอนฉบับ LDD แบบถาวร โดยเก็บประวัติ',{

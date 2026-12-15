@@ -17,7 +17,7 @@ export default function GeoTiffPublicationActions({dataset,edition,editions,vers
     acknowledge_unverified_period:true,acknowledge_limited_coverage:true};
   const disabled=pending||!period||!coverage||!info?.certificate_id;
   const action=(op,title,extra={})=>onAction({title,path:`/datasets/${dataset.id}/geotiff-publication/${op}`,body:{...body,reason:title,...extra}});
-  return <section className="gis-banner" aria-label="เปิดใช้ GeoTIFF ใน Local Dashboard">
+  return <section className="gis-banner" aria-label="แผงเปิดใช้ GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น">
     <strong>GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น · {dataset.purpose.toUpperCase()} · {active?'ฉบับนี้ใช้งานอยู่':'ยังไม่ได้เปิดใช้'}</strong>
     <p>ไฟล์สำเร็จรูปที่อัปโหลดไม่ใช่ผลวิเคราะห์ GEE · ปี/เดือนยังไม่ผ่านการรับรองจากแหล่งอิสระ · ไม่รับรองว่าครบทั้งจังหวัด</p>
     {error&&<p role="alert">{error}</p>}
@@ -26,7 +26,7 @@ export default function GeoTiffPublicationActions({dataset,edition,editions,vers
       <label><input type="checkbox" checked={period} onChange={e=>setPeriod(e.target.checked)}/> ยอมรับว่าปีและเดือนเป็นค่าที่ระบุ ยังไม่ได้ยืนยันช่วงเวลาจริง</label>
       <label><input type="checkbox" checked={coverage} onChange={e=>setCoverage(e.target.checked)}/> ยอมรับเฉพาะขอบเขตไฟล์และสถิติพิกเซล ไม่ใช่สถิติทั้งจังหวัด</label>
       {!active&&<>
-        <button disabled={disabled||!info?.catalog_prepared||!info?.identity} onClick={()=>action('activation','เปิดใช้ GeoTIFF Local โดยยอมรับช่วงเวลาและขอบเขตที่ยังไม่รับรอง')}>เปิดใช้ GeoTIFF (Local)</button>
+        <button disabled={disabled||!info?.catalog_prepared||!info?.identity} onClick={()=>action('activation','เปิดใช้ GeoTIFF Local โดยยอมรับช่วงเวลาและขอบเขตที่ยังไม่รับรอง')}>เปิดใช้ GeoTIFF (ใช้ทดสอบในเครื่องเท่านั้น)</button>
         <button disabled={disabled||!info?.catalog_prepared||!info?.identity} onClick={()=>action('rollback','ย้อนกลับ GeoTIFF ไปฉบับที่เคยเปิดใช้ โดยตรวจไฟล์จริงใหม่')}>ย้อนกลับ GeoTIFF มาฉบับนี้</button>
       </>}
       <button disabled={disabled} onClick={()=>action('withdrawal','ถอนฉบับ GeoTIFF แบบถาวร โดยเก็บประวัติ',{replacement_edition_id:null})}>ถอน GeoTIFF (ไม่แทนที่)</button>

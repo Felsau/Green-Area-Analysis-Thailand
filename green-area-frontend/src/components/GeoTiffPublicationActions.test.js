@@ -8,7 +8,7 @@ const edition={id:'edition',state:'draft',input_revision:1,input_hash:'a'.repeat
 beforeEach(()=>gisRequest.mockResolvedValue({certificate_id:'certificate',validation_result_id:'validation',catalog_prepared:true,identity:{}}));
 test('Admin must explicitly acknowledge both limitations before confirmation',async()=>{
  const onAction=vi.fn();render(<GeoTiffPublicationActions dataset={dataset} edition={edition} editions={[edition]} version={1} pending={false} admin onAction={onAction}/>);
- await screen.findByText(/มีใบรับรองผลเตรียมข้อมูล/);const button=screen.getByRole('button',{name:'เปิดใช้ GeoTIFF (Local)'});expect(button).toBeDisabled();
+ await screen.findByText(/มีใบรับรองผลเตรียมข้อมูล/);const button=screen.getByRole('button',{name:'เปิดใช้ GeoTIFF (ใช้ทดสอบในเครื่องเท่านั้น)'});expect(button).toBeDisabled();
  for(const c of screen.getAllByRole('checkbox'))fireEvent.click(c);fireEvent.click(button);
  expect(onAction).toHaveBeenCalledWith(expect.objectContaining({path:'/datasets/dataset/geotiff-publication/activation',body:expect.objectContaining({certificate_id:'certificate',validation_result_id:'validation',month:0,product:'ndvi',expected_dataset_revision:4,acknowledge_unverified_period:true,acknowledge_limited_coverage:true})}));
 });

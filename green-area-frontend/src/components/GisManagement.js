@@ -462,7 +462,7 @@ function DatasetDetail({ id, version, access, form, prepare, pending, onLoad, on
         {gisDevTools() && <p>การสร้างฉบับด้วย Manifest ใช้สำหรับข้อมูลจำลองที่ลงทะเบียนไว้เท่านั้น</p>}
         {gisDevTools() && caps.includes('edit_draft') && <button disabled={pending} onClick={() => form({ type: 'edition', title: 'สร้างฉบับข้อมูลจำลอง', path: `${path}/editions`, dataset })}>สร้าง Edition</button>}
       </details>
-      {!canActivate && <p className="gis-help">การเปิดใช้ / ถอน / ย้อนกลับฉบับยังปิดอยู่ใน Local Sandbox ข้อมูลอัปโหลดจะไม่แทนที่ข้อมูลวิเคราะห์เดิม</p>}
+      {!canActivate && <p className="gis-help">การเปิดใช้ / ถอน / ย้อนกลับฉบับยังปิดอยู่ หน้านี้ใช้ทดสอบในเครื่องเท่านั้น ข้อมูลอัปโหลดจะไม่แทนที่ข้อมูลวิเคราะห์เดิม</p>}
       {access.me.admin && !canActivate && <p>การเปิดใช้ / ถอน / ย้อนกลับฉบับถูกปิดไว้ใน Sandbox Gate จึงยังไม่มีคำสั่งเหล่านี้ให้ใช้งาน</p>}
       <p className="gis-kicker gis-step-label">ขั้นที่ 3 · ดูรายงานผลตรวจ</p>
       {dataset.kind === 'ldd_shapefile' && <LddSetStatus dataset={dataset} version={version} />}
@@ -742,7 +742,7 @@ function Workspace({ access, pendingCommand, setPendingCommand }) {
     {access.me.capabilities.includes('grant_officer') && <div role="tabpanel" id="gis-panel-officers" aria-labelledby="gis-tab-officers" hidden={view !== 'officers'}>{view === 'officers' && <Officers version={version} form={setForm} pending={busy || uncertain} />}</div>}
     {form && <FormDialog key={`${form.path}:${form.type}`} form={form} prepare={prepare} close={() => setForm(null)} provinces={provinces} />}
     {command && showConfirmation && <Modal title="ยืนยันคำสั่ง" onClose={() => { setShowConfirmation(false); if (!uncertain) setCommand(null); }} locked={busy}>
-      <p>{command.title}</p><p>ดำเนินการกับข้อมูลใน Local Sandbox เท่านั้น ระบบหลังบ้านจะตรวจสิทธิ์และสถานะล่าสุดอีกครั้ง</p>
+      <p>{command.title}</p><p>คำสั่งนี้ใช้ทดสอบในเครื่องเท่านั้น ระบบหลังบ้านจะตรวจสิทธิ์และสถานะล่าสุดอีกครั้ง</p>
       {command.body instanceof Blob && <p>ไฟล์: {command.body.name} · {command.body.size} bytes · {command.query?.crs} · {command.query?.profile ? `Profile ${command.query.profile}` : `Encoding ${command.query?.encoding}`}{command.query?.set_part ? ` · ส่วน ${command.query.set_part}` : ''}</p>}
       {busy && command.body instanceof Blob && <div role="status"><progress aria-label="กำลังส่งไฟล์ GIS" /> กำลังส่งและจัดเก็บไฟล์ กรุณารอระบบหลังบ้านยืนยัน</div>}
       <p>ชุดข้อมูล: {command.body.title || datasetInfo?.title || 'ตามขอบเขตที่ตรวจทาน'}</p>
@@ -772,9 +772,9 @@ export default function GisManagement({ access, userId, onBack }) {
     const next = typeof value === 'function' ? value(old && old.owner === userId ? old.value : null) : value;
     return next ? { owner: userId, value: next } : null;
   });
-  return <main className="gis-page"><header className="gis-heading"><div><span className="gis-kicker">GREENLENS / LOCAL SANDBOX</span><h1>จัดการข้อมูล GIS</h1></div><button onClick={onBack}>กลับแผนที่</button></header>
-    <aside className="gis-banner"><strong>Local Sandbox</strong><details><summary>ขอบเขตการใช้งานและข้อจำกัด</summary><p>{access.me?.ldd_upload_enabled || access.me?.geotiff_upload_enabled ? 'ไฟล์ที่อัปโหลดใช้เฉพาะ Local Sandbox ไม่เปลี่ยนแหล่งข้อมูลระบบเดิม และไม่เชื่อม GEE' : 'ยังไม่รองรับไฟล์อัปโหลดจริงหรือ GEE'} {access.me?.processing_enabled ? 'ผลประมวลผลจากข้อมูลจำลองไม่ใช่ผลดาวเทียมหรือค่าของพื้นที่จริง' : 'ข้อมูล NDVI/LST ของระบบเดิมเป็นผลวิเคราะห์ดาวเทียม ไม่ใช่ข้อมูลภาคสนามหรืออุณหภูมิอากาศ'}</p></details></aside>
-    {!gisConfigured() ? <p role="alert">ระบบจัดการ GIS ปิดอยู่ หรือการตั้งค่าไม่ใช่ Local Target ที่อนุญาต</p>
+  return <main className="gis-page"><header className="gis-heading"><div><span className="gis-kicker">GREENLENS / ใช้ทดสอบในเครื่องเท่านั้น</span><h1>จัดการข้อมูล GIS</h1></div><button onClick={onBack}>กลับแผนที่</button></header>
+    <aside className="gis-banner"><strong>ใช้ทดสอบในเครื่องเท่านั้น</strong><details><summary>ขอบเขตการใช้งานและข้อจำกัด</summary><p>{access.me?.ldd_upload_enabled || access.me?.geotiff_upload_enabled ? 'ไฟล์ที่อัปโหลดใช้เฉพาะการทดสอบในเครื่อง ไม่เปลี่ยนแหล่งข้อมูลระบบเดิม และไม่เชื่อม GEE' : 'ยังไม่รองรับไฟล์อัปโหลดจริงหรือ GEE'} {access.me?.processing_enabled ? 'ผลประมวลผลจากข้อมูลจำลองไม่ใช่ผลดาวเทียมหรือค่าของพื้นที่จริง' : 'ข้อมูล NDVI/LST ของระบบเดิมเป็นผลวิเคราะห์ดาวเทียม ไม่ใช่ข้อมูลภาคสนามหรืออุณหภูมิอากาศ'}</p></details></aside>
+    {!gisConfigured() ? <p role="alert">ระบบจัดการ GIS ปิดอยู่ หรือการตั้งค่าไม่ใช่เครื่องทดสอบที่อนุญาต</p>
       : access.loading && !access.me ? <p role="status">กำลังตรวจสอบสิทธิ์จากระบบหลังบ้าน…</p>
         : access.error ? <><ErrorNote error={access.error} /><button onClick={access.refresh}>ตรวจสิทธิ์อีกครั้ง</button></>
           : !access.allowed ? <p role="alert">ไม่มีสิทธิ์จัดการข้อมูล GIS กรุณาติดต่อผู้ดูแลระบบ</p>
