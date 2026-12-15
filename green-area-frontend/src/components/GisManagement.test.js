@@ -29,6 +29,8 @@ async function openDataset() { fireEvent.click(await screen.findByRole('button',
 async function confirm() { const button = await screen.findByRole('button', { name: 'ยืนยันดำเนินการ' }); await act(async () => { fireEvent.click(button); }); }
 const writes = () => gisRequest.mock.calls.filter(([, options]) => options?.method);
 beforeEach(() => { vi.clearAllMocks(); gisConfigured.mockReturnValue(true); gisRequest.mockImplementation(respond); });
+// Developer tools (C32 item 4) are off by default; the tests that use them turn the flag on.
+afterEach(() => { vi.unstubAllEnvs(); });
 
 test('GeoTIFF upload requires confirmation and retains binary profile/revision', async () => {
   const geo = { ...ds, kind: 'geotiff', purpose: 'ndvi' };
@@ -115,6 +117,7 @@ test('GeoTIFF report separates file validation from analysis and activation', as
 });
 
 test('offline processing requires backend readiness and confirmation; district/month body is explicit', async () => {
+  vi.stubEnv('VITE_GIS_DEV_TOOLS', 'true');
   gisRequest.mockImplementation((path, options) => path === '/processing-options'
     ? Promise.resolve({ districts: [{ name_en: 'BangRak', name_th: 'บางรัก' }], live_enabled: false }) : respond(path, options));
   show({ ...officer, processing_enabled: true }); switchTab('ประมวลผล NDVI/LST');
@@ -156,6 +159,7 @@ test('GEE source appears only when the backend offers it and sends the gee_dashb
 });
 
 test('without backend GEE readiness there is no source selector and the body stays offline', async () => {
+  vi.stubEnv('VITE_GIS_DEV_TOOLS', 'true');
   gisRequest.mockImplementation((path, options) => path === '/processing-options'
     ? Promise.resolve({ districts: [], live_enabled: false }) : respond(path, options));
   show({ ...officer, processing_enabled: true }); switchTab('ประมวลผล NDVI/LST');
@@ -379,6 +383,7 @@ test.each([403, 409, 422, 429])('rejected mutation %s stays failed and reports a
   expect(screen.queryByText(/Backend ยืนยันบันทึก/)).not.toBeInTheDocument();
 });
 test('V1 metadata is preserved but not dispatched to V2 worker', async () => {
+  vi.stubEnv('VITE_GIS_DEV_TOOLS', 'true');
   gisRequest.mockImplementation((path, options) => path.endsWith('/editions') && !options.method ? Promise.resolve(page([{ ...ed, manifest: { ...ed.manifest, schema_version: 1 } }])) : respond(path, options));
   show(); await openDataset(); expect(screen.getByText(/Worker Native ปัจจุบัน/)).toBeInTheDocument(); expect(screen.queryByRole('button', { name: 'ส่งตรวจสอบ' })).not.toBeInTheDocument();
 });
@@ -421,6 +426,7 @@ test.each(['ขอย้อนกลับฉบับ', 'ถอนฉบับ'
 });
 
 test('edition JSON is validated before review and preserves V2 metadata exactly', async () => {
+  vi.stubEnv('VITE_GIS_DEV_TOOLS', 'true');
   show(); await openDataset(); fireEvent.click(screen.getByText('ตัวเลือกเพิ่มเติมและข้อมูลทางเทคนิค')); fireEvent.click(screen.getByRole('button', { name: 'สร้าง Edition' }));
   fireEvent.change(await screen.findByLabelText('Manifest JSON (Synthetic V1/V2)'), { target: { value: '{bad' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง'));
   expect(screen.getByRole('alert')).toHaveTextContent('JSON ไม่ถูกต้อง'); expect(writes()).toHaveLength(0);

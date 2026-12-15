@@ -42,6 +42,12 @@ export class GisError extends Error {
   }
 }
 
+// Developer-only tools (synthetic data, fixtures, manifests, V1/V2 notes) show only when
+// VITE_GIS_DEV_TOOLS is exactly 'true'. Read at render time so tests can stub the env.
+export function gisDevTools(env = import.meta.env) {
+  return env?.VITE_GIS_DEV_TOOLS === 'true';
+}
+
 // One fully stated target, or nothing. A flag alone never authorizes a target.
 export function gisConfigured(env = import.meta.env, location = window.location, authUrl = SUPABASE_URL) {
   return gisTarget(env, location, authUrl) !== null;

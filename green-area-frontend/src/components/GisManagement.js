@@ -1,5 +1,5 @@
 import { cloneElement, useCallback, useEffect, useId, useRef, useState } from 'react';
-import { gisConfigured, gisRequest, SET_CHANGED_DURING_PREPARE_MESSAGE } from '../utils/gisClient';
+import { gisConfigured, gisDevTools, gisRequest, SET_CHANGED_DURING_PREPARE_MESSAGE } from '../utils/gisClient';
 import '../styles/gis.css';
 import LddPreparedPreview from './LddPreparedPreview';
 import LddPublicationActions from './LddPublicationActions';
@@ -99,16 +99,18 @@ function ProcessingFields({ provinces }) {
   const [districts, setDistricts] = useState([]);
   const [metric, setMetric] = useState('ndvi');
   const [error, setError] = useState(null);
-  const [modes, setModes] = useState(['offline_synthetic']);
-  const [mode, setMode] = useState('offline_synthetic');
+  // Offline Synthetic is a developer tool: without VITE_GIS_DEV_TOOLS only a real source the backend offers is listed.
+  const dev = gisDevTools();
+  const [modes, setModes] = useState(dev ? ['offline_synthetic'] : []);
+  const [mode, setMode] = useState(dev ? 'offline_synthetic' : 'gee_dashboard');
   useEffect(() => {
     const abort = new AbortController();
     // Only the backend (migration 048 readiness) can offer the GEE source.
     gisRequest('/processing-options', { signal: abort.signal })
-      .then(value => { if (!abort.signal.aborted && Array.isArray(value.modes) && value.modes.includes('gee_dashboard')) setModes(['offline_synthetic', 'gee_dashboard']); })
+      .then(value => { if (!abort.signal.aborted && Array.isArray(value.modes) && value.modes.includes('gee_dashboard')) setModes(dev ? ['offline_synthetic', 'gee_dashboard'] : ['gee_dashboard']); })
       .catch(() => {});
     return () => abort.abort();
-  }, []);
+  }, [dev]);
   useEffect(() => {
     const abort = new AbortController();
     setDistricts([]); setError(null);
@@ -117,19 +119,20 @@ function ProcessingFields({ provinces }) {
       .catch(err => { if (!abort.signal.aborted) setError(err); });
     return () => abort.abort();
   }, [province]);
-  const gee = mode === 'gee_dashboard';
+  const gee = mode === 'gee_dashboard' && modes.includes('gee_dashboard');
   return <>
-    {modes.length > 1 && <Field label="แหล่งข้อมูล"><select name="mode" value={mode} onChange={e => setMode(e.target.value)}>
-      <option value="offline_synthetic">ข้อมูลจำลอง (Offline Synthetic)</option><option value="gee_dashboard">Google Earth Engine (ภาพดาวเทียมจริง)</option></select></Field>}
+    {(modes.length > 1 || (!dev && gee)) && <Field label="แหล่งข้อมูล"><select name="mode" value={mode} onChange={e => setMode(e.target.value)}>
+      {modes.includes('offline_synthetic') && <option value="offline_synthetic">ข้อมูลจำลอง (Offline Synthetic)</option>}<option value="gee_dashboard">Google Earth Engine (ภาพดาวเทียมจริง)</option></select></Field>}
+    {!dev && !gee && <p role="note">ยังไม่มีแหล่งข้อมูลจริงที่พร้อมใช้ ระบบจะให้สร้างงานได้เมื่อ Backend พร้อมใช้ Google Earth Engine</p>}
     {gee && <p role="note">ประมวลผลจากภาพดาวเทียมจริงใน Google Earth Engine ด้วยวิธีเดียวกับ Dashboard ผลจะเพิ่มหรือปรับปรุงจุดข้อมูลของช่วงเวลาที่เลือกในอนุกรมเวลา โดยไม่ลบข้อมูลช่วงเวลาอื่น ใช้เวลาประมาณ 1 นาที และใช้โควตา GEE ของโครงการ</p>}
-    {!gee && <p role="note">Offline Synthetic เท่านั้น: ใช้พิกเซลจำลอง ไม่ใช่ภาพดาวเทียมหรือค่าของพื้นที่ที่เลือก ไม่มีการเรียก Live GEE</p>}
+    {!gee && dev && <p role="note">Offline Synthetic เท่านั้น: ใช้พิกเซลจำลอง ไม่ใช่ภาพดาวเทียมหรือค่าของพื้นที่ที่เลือก ไม่มีการเรียก Live GEE</p>}
     <Field label="ดัชนีประมวลผล"><select name="metric" value={metric} onChange={e => setMetric(e.target.value)}><option value="ndvi">NDVI</option><option value="lst">LST</option></select></Field>
     <Field label="จังหวัดประมวลผล"><select name="province" required value={province} onChange={e => setProvince(e.target.value)}><option value="">เลือกจังหวัด</option>{provinces.map(p => <option key={p.name_en} value={p.name_en}>{p.name_th || p.name_en}</option>)}</select></Field>
     <Field label="ระดับพื้นที่"><select name="scope" value={scope} onChange={e => setScope(e.target.value)}><option value="province">จังหวัด</option><option value="district">อำเภอ</option></select></Field>
     {scope === 'district' && <Field label="อำเภอประมวลผล"><select key={province} name="district" required disabled={!districts.length}><option value="">เลือกอำเภอ</option>{districts.map(d => <option key={d.name_en} value={d.name_en}>{d.name_th || d.name_en}</option>)}</select></Field>}
     <Field label="ปีประมวลผล (ค.ศ.)" name="data_year" type="number" required min={metric === 'ndvi' ? 2017 : 2013} max={new Date().getFullYear()} defaultValue={new Date().getFullYear()} />
     <Field label="ช่วงเวลาประมวลผล"><select name="month"><option value="0">รายปี</option>{Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={i + 1}>เดือน {i + 1}</option>)}</select></Field>
-    {!gee && <Field label="ชุดข้อมูลจำลอง"><select name="scenario"><option value="standard">ข้อมูลทดสอบปกติ</option><option value="no_data">ไม่มีพิกเซลที่ใช้ได้</option><option value="transient_once">จำลองบริการขัดข้องครั้งแรก</option></select></Field>}
+    {!gee && dev && <Field label="ชุดข้อมูลจำลอง"><select name="scenario"><option value="standard">ข้อมูลทดสอบปกติ</option><option value="no_data">ไม่มีพิกเซลที่ใช้ได้</option><option value="transient_once">จำลองบริการขัดข้องครั้งแรก</option></select></Field>}
     <ErrorNote error={error} />
   </>;
 }
@@ -173,6 +176,7 @@ function FormDialog({ form, prepare, close, provinces }) {
         const values = Object.fromEntries(new FormData(event.currentTarget));
         let body;
         if (form.type === 'processing') {
+          if (values.mode !== 'gee_dashboard' && !gisDevTools()) throw new Error('ยังไม่มีแหล่งข้อมูลจริงที่พร้อมใช้ จึงยังสร้างงานประมวลผลไม่ได้');
           if (values.scope === 'district' && !values.district) throw new Error('กรุณาเลือกอำเภอที่โหลดจากจังหวัด');
           body = { province: values.province, district: values.scope === 'district' ? values.district : null,
             metric: values.metric, data_year: Number(values.data_year), month: Number(values.month),
@@ -446,8 +450,8 @@ function DatasetDetail({ id, version, access, form, prepare, pending, onLoad, on
         <button onClick={() => onJobs(null)}>งานและรายงานของชุดนี้</button>
       </div>
       <details className="gis-technical"><summary>ตัวเลือกเพิ่มเติมและข้อมูลทางเทคนิค</summary><p>Dataset ID: {dataset.id}</p><p>Revision: {dataset.revision}</p><p>ฉบับที่ใช้งาน: {dataset.active_edition_id || 'ยังไม่มี'}</p>
-        <p>การสร้างฉบับด้วย Manifest ใช้สำหรับข้อมูลจำลองที่ลงทะเบียนไว้เท่านั้น</p>
-        {caps.includes('edit_draft') && <button disabled={pending} onClick={() => form({ type: 'edition', title: 'สร้างฉบับข้อมูลจำลอง', path: `${path}/editions`, dataset })}>สร้าง Edition</button>}
+        {gisDevTools() && <p>การสร้างฉบับด้วย Manifest ใช้สำหรับข้อมูลจำลองที่ลงทะเบียนไว้เท่านั้น</p>}
+        {gisDevTools() && caps.includes('edit_draft') && <button disabled={pending} onClick={() => form({ type: 'edition', title: 'สร้างฉบับข้อมูลจำลอง', path: `${path}/editions`, dataset })}>สร้าง Edition</button>}
       </details>
       {!canActivate && <p className="gis-help">การเปิดใช้ / ถอน / ย้อนกลับฉบับยังปิดอยู่ใน Local Sandbox ข้อมูลอัปโหลดจะไม่แทนที่ข้อมูลวิเคราะห์เดิม</p>}
       {access.me.admin && !canActivate && <p>การเปิดใช้ / ถอน / ย้อนกลับฉบับถูกปิดไว้ใน Sandbox Gate จึงยังไม่มีคำสั่งเหล่านี้ให้ใช้งาน</p>}
@@ -460,11 +464,11 @@ function DatasetDetail({ id, version, access, form, prepare, pending, onLoad, on
         {e.manifest?.schema_version === 3 && <p>Offline Synthetic Candidate — ใช้ส่วนประมวลผล NDVI/LST เพื่อดูรายงาน ไม่ใช่ผล GEE จริง</p>}
         {e.manifest?.schema_version === 4 && <p>GeoTIFF Local/Test — ผลตรวจผ่านไม่ได้เปิดใช้งานหรือแทนที่ Cache</p>}
         {e.upload && <details><summary>ข้อมูลไฟล์ต้นฉบับ</summary><p>File ID: {e.upload.upload_id}</p><p>SHA256: {e.upload.sha256}</p><p>{e.upload.byte_size} bytes · {e.upload.crs} · Encoding {e.upload.encoding} · อัปโหลด {e.upload.created_at}</p>{e.upload.source_label && <p>แหล่งที่มา: {e.upload.source_label}</p>}{e.upload.acquisition_date && <p>วันที่ข้อมูล: {e.upload.acquisition_date} (ตามที่ผู้ส่งระบุ ระบบไม่ได้ตรวจสอบ)</p>}</details>}
-        {e.manifest?.schema_version === 1 && !e.upload && <p>ฉบับ V1 แสดงเพื่อความเข้ากันได้ Worker Native ปัจจุบันรองรับเฉพาะ V2 จึงยังไม่เปิดส่งตรวจ V1 จากหน้านี้</p>}
+        {gisDevTools() && e.manifest?.schema_version === 1 && !e.upload && <p>ฉบับ V1 แสดงเพื่อความเข้ากันได้ Worker Native ปัจจุบันรองรับเฉพาะ V2 จึงยังไม่เปิดส่งตรวจ V1 จากหน้านี้</p>}
         <div className="gis-actions">
           <button onClick={() => onJobs({ id: e.id, label: `ฉบับข้อมูล ${index + 1} ในหน้านี้` })}>งานและรายงานฉบับนี้</button>
           <button onClick={() => setHistory(history === e.id ? null : e.id)}>{history === e.id ? 'ปิดประวัติ' : 'ดูประวัติ'}</button>
-          {caps.includes('edit_draft') && e.state === 'draft' && !e.upload && ![3,4].includes(e.manifest?.schema_version) && <button disabled={pending} onClick={() => form({ type: 'edition', title: 'แก้ฉบับร่าง', path: `/editions/${e.id}`, method: 'PATCH', dataset, edition: e })}>แก้ Manifest</button>}
+          {gisDevTools() && caps.includes('edit_draft') && e.state === 'draft' && !e.upload && ![3,4].includes(e.manifest?.schema_version) && <button disabled={pending} onClick={() => form({ type: 'edition', title: 'แก้ฉบับร่าง', path: `/editions/${e.id}`, method: 'PATCH', dataset, edition: e })}>แก้ Manifest</button>}
           {caps.includes('clone_edition') && !e.upload && ![3,4].includes(e.manifest?.schema_version) && <button disabled={pending} onClick={() => prepare({ title: 'สำเนาเป็นฉบับร่างใหม่', path: `/editions/${e.id}/clone`, body: { expected_revision: e.input_revision } })}>สำเนาฉบับ</button>}
           {caps.includes('enqueue_validation') && e.state === 'draft' && (e.manifest?.schema_version === 2 || e.upload) && <button disabled={pending} onClick={() => prepare({ title: e.manifest?.schema_version === 4 ? 'ส่งตรวจสอบ GeoTIFF' : e.upload ? 'ส่งตรวจสอบไฟล์ LDD' : 'ส่งตรวจสอบข้อมูลจำลอง', path: `/editions/${e.id}/validation-jobs`, body: { expected_revision: e.input_revision } })}>ส่งตรวจสอบ</button>}
           {canActivate && e.state === 'validated' && dataset.active_edition_id !== e.id && <>
