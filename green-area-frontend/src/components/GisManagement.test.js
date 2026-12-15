@@ -39,7 +39,7 @@ test('GeoTIFF upload requires confirmation and retains binary profile/revision',
   fireEvent.click(screen.getByRole('button', { name: 'อัปโหลด GeoTIFF', exact: true }));
   const file = new File(['II* mock'], 'synthetic.tif', { type: 'image/tiff' });
   fireEvent.change(await screen.findByLabelText('ไฟล์ GeoTIFF'), { target: { files: [file] } });
-  expect(await screen.findByLabelText('Scientific Profile')).toHaveValue('ndvi_bands');
+  expect(await screen.findByLabelText('ชนิดค่าในไฟล์')).toHaveValue('ndvi_bands');
   fireEvent.change(await screen.findByLabelText('แหล่งที่มาของข้อมูล'), { target: { value: '  Sentinel-2 ส่งออกจาก GEE  ' } });
   fireEvent.change(await screen.findByLabelText('วันที่ข้อมูลดาวเทียม'), { target: { value: '2025-03-01' } });
   // jsdom does not include programmatically supplied files in FormData.
@@ -228,7 +228,7 @@ test('offline candidate cannot be presented as live GEE or automatically publish
       : path.startsWith('/processing-jobs/') ? Promise.resolve(page([])) : respond(path, options));
   show({ ...officer, processing_enabled: true }); switchTab('ประมวลผล NDVI/LST');
   fireEvent.click(await screen.findByRole('button', { name: 'ดูงานประมวลผล 1' }));
-  expect(await screen.findByText('Candidate / Offline Synthetic')).toBeInTheDocument();
+  expect(await screen.findByText('ผลประมวลผลจากข้อมูลจำลอง')).toBeInTheDocument();
   expect(screen.getByText(/ข้อมูลจำลองเท่านั้น ไม่ใช่ผล GEE/)).toBeInTheDocument();
   expect(screen.getByText('mean: 0.4921')).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'เปิดใช้ฉบับ' })).not.toBeInTheDocument();
@@ -366,7 +366,7 @@ test('sending an edition whose earlier job failed says no new job was created', 
   gisRequest.mockImplementation((path, options) => options?.method ? Promise.resolve({ ...job, state: 'failed', error_code: 'attempts_exhausted' }) : respond(path, options));
   show(); await openDataset(); fireEvent.click(screen.getByRole('button', { name: 'ส่งตรวจสอบ', exact: true })); await confirm();
   expect(await screen.findByText(/ระบบไม่ได้สร้างงานใหม่/)).toBeInTheDocument();
-  expect(screen.queryByText(/Backend ยืนยันบันทึกคำสั่งแล้ว/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/ระบบหลังบ้านยืนยันบันทึกคำสั่งแล้ว/)).not.toBeInTheDocument();
 });
 test('ambiguous server failure retains same command and key; double click blocked', async () => {
   let done; gisRequest.mockImplementation((path, options) => options?.method ? new Promise(resolve => { done = resolve; }) : respond(path, options));
@@ -380,7 +380,7 @@ test.each([403, 409, 422, 429])('rejected mutation %s stays failed and reports a
   gisRequest.mockImplementation((path, options) => options?.method ? Promise.reject(new GisError(status)) : respond(path, options));
   show(); await openDataset(); fireEvent.click(screen.getByRole('button', { name: 'ส่งตรวจสอบ', exact: true })); await confirm();
   await waitFor(() => expect(screen.getAllByRole('alert')[0]).toHaveTextContent(new GisError(status).message));
-  expect(screen.queryByText(/Backend ยืนยันบันทึก/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/ระบบหลังบ้านยืนยันบันทึก/)).not.toBeInTheDocument();
 });
 test('V1 metadata is preserved but not dispatched to V2 worker', async () => {
   vi.stubEnv('VITE_GIS_DEV_TOOLS', 'true');
@@ -393,7 +393,7 @@ test('admin actions require both gates; rejection never updates active pointer',
   view.rerender(<GisManagement access={access({ ...admin, activation_enabled: true })} userId="user" />);
   fireEvent.click(screen.getByText('เปิดใช้ฉบับ')); fireEvent.change(await screen.findByLabelText('เหตุผล'), { target: { value: 'ทดสอบ' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); await confirm();
   await waitFor(() => expect(writes()).toHaveLength(1)); expect(writes()[0][1].body).toEqual({ edition_id: ed.id, expected_revision: ds.revision, expected_active_edition_id: null, reason: 'ทดสอบ' });
-  expect(screen.queryByText(/Backend ยืนยันบันทึก/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/ระบบหลังบ้านยืนยันบันทึก/)).not.toBeInTheDocument();
 });
 test('retry reads current edition and uses hash/revision, reports safe attempt fields', async () => {
   gisRequest.mockImplementation((path, options) => path.endsWith('/attempts') ? Promise.resolve(page([{ id: 'a', state: 'expired', attempt_no: 1, progress: 0, validation_report: { valid: false, checks: ['bounded_input'], statistics: { mean: 1, secret: 99 }, access_token: 'DO_NOT_RENDER' } }])) : respond(path, options));
@@ -422,7 +422,7 @@ test.each(['ขอย้อนกลับฉบับ', 'ถอนฉบับ'
   expect(path.endsWith(action === 'ถอนฉบับ' ? '/withdrawal' : '/rollback')).toBe(true);
   expect(options.body).toMatchObject({ expected_active_edition_id: null, reason: 'คำสั่งทดสอบ' });
   if (action === 'ถอนฉบับ') expect(options.body).toMatchObject({ expected_revision: ed.input_revision, expected_dataset_revision: ds.revision, replacement_edition_id: null });
-  expect(screen.queryByText(/Backend ยืนยันบันทึก/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/ระบบหลังบ้านยืนยันบันทึก/)).not.toBeInTheDocument();
 });
 
 test('edition JSON is validated before review and preserves V2 metadata exactly', async () => {

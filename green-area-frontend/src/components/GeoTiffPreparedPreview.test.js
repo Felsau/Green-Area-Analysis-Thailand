@@ -12,7 +12,7 @@ test('verified preview clearly remains unpublished with units and limitations',a
   gisRequest.mockResolvedValue(ready);render(<GeoTiffPreparedPreview dataset={dataset} edition={edition} version={1} pending={false} onAction={vi.fn()}/>);
   fireEvent.click(screen.getByText('เตรียมข้อมูล / ดูตัวอย่าง GeoTIFF'));
   expect(await screen.findByRole('img')).toHaveAttribute('src','data:image/png;base64,iVBORw0KGgo=');
-  expect(screen.getByText(/ยังไม่ Publish/)).toBeInTheDocument();expect(screen.getByText(/ไม่เทียบเท่า GEE/)).toBeInTheDocument();
+  expect(screen.getByText(/ใช้ทดสอบในเครื่องเท่านั้น/)).toBeInTheDocument();expect(screen.getByText(/ไม่เทียบเท่า GEE/)).toBeInTheDocument();
   expect(screen.getByText(/ปี\/เดือนเป็นค่าที่ระบุ/)).toBeInTheDocument();expect(screen.getByText(/kelvin → celsius/)).toBeInTheDocument();
   expect(screen.queryByRole('button',{name:/เปิดใช้|Activate|Rollback/})).not.toBeInTheDocument();
 });
@@ -32,6 +32,6 @@ test('failed refresh removes old preview without fallback',async()=>{
 });
 test('unvalidated edition cannot enqueue',async()=>{
   gisRequest.mockResolvedValue({status:'not_prepared',validation_result_id:null});render(<GeoTiffPreparedPreview dataset={dataset} edition={edition} version={1} pending={false} onAction={vi.fn()}/>);
-  fireEvent.click(screen.getByText('เตรียมข้อมูล / ดูตัวอย่าง GeoTIFF'));await screen.findByText(/ต้องตรวจ Validation ก่อน/);
+  fireEvent.click(screen.getByText('เตรียมข้อมูล / ดูตัวอย่าง GeoTIFF'));await screen.findByText(/ต้องตรวจสอบไฟล์ก่อน/);
   expect(screen.getByText('สั่งเตรียม GeoTIFF')).toBeDisabled();
 });

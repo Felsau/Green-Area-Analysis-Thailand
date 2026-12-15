@@ -66,7 +66,7 @@ test('C32-4 by default the processing form offers no synthetic source and cannot
   show();
   const dialog = await openProcessingForm();
   expect(await within(dialog).findByRole('note')).toHaveTextContent('ยังไม่มีแหล่งข้อมูลจริงที่พร้อมใช้');
-  expect(within(dialog).queryByRole('option', { name: 'ข้อมูลจำลอง (Offline Synthetic)' })).toBeNull();
+  expect(within(dialog).queryByRole('option', { name: 'ข้อมูลจำลอง' })).toBeNull();
   expect(within(dialog).queryByLabelText('ชุดข้อมูลจำลอง')).toBeNull();
   fireEvent.change(within(dialog).getByLabelText('จังหวัดประมวลผล'), { target: { value: ds.province } });
   fireEvent.click(within(dialog).getByRole('button', { name: 'ตรวจทานคำสั่ง' }));
@@ -90,5 +90,5 @@ test('C32-4 with VITE_GIS_DEV_TOOLS=true the processing form offers the syntheti
   const source = await within(dialog).findByLabelText('แหล่งข้อมูล');
   expect([...source.options].map(o => o.value)).toEqual(['offline_synthetic', 'gee_dashboard']);
   expect(within(dialog).getByLabelText('ชุดข้อมูลจำลอง')).toBeInTheDocument();
-  expect(within(dialog).getByRole('note')).toHaveTextContent('Offline Synthetic เท่านั้น');
+  expect(within(dialog).getByRole('note')).toHaveTextContent('ข้อมูลจำลองเท่านั้น');
 });

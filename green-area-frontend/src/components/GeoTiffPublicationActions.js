@@ -18,10 +18,10 @@ export default function GeoTiffPublicationActions({dataset,edition,editions,vers
   const disabled=pending||!period||!coverage||!info?.certificate_id;
   const action=(op,title,extra={})=>onAction({title,path:`/datasets/${dataset.id}/geotiff-publication/${op}`,body:{...body,reason:title,...extra}});
   return <section className="gis-banner" aria-label="เปิดใช้ GeoTIFF ใน Local Dashboard">
-    <strong>Local Published GeoTIFF · {dataset.purpose.toUpperCase()} · {active?'กำลังเปิดใช้ฉบับนี้':'ยังไม่ได้เปิดใช้ฉบับนี้'}</strong>
-    <p>ข้อมูลอัปโหลด Ready Profile ไม่ใช่ผลวิเคราะห์ GEE · ปี/เดือนยังไม่ผ่านการรับรองจากแหล่งอิสระ · ไม่รับรองว่าครบทั้งจังหวัด</p>
+    <strong>GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น · {dataset.purpose.toUpperCase()} · {active?'ฉบับนี้ใช้งานอยู่':'ยังไม่ได้เปิดใช้'}</strong>
+    <p>ไฟล์สำเร็จรูปที่อัปโหลดไม่ใช่ผลวิเคราะห์ GEE · ปี/เดือนยังไม่ผ่านการรับรองจากแหล่งอิสระ · ไม่รับรองว่าครบทั้งจังหวัด</p>
     {error&&<p role="alert">{error}</p>}
-    <p>{info?.catalog_prepared?'มี Certificate ใน Catalog — ยังต้องตรวจไฟล์จริงใหม่ก่อนเปิดใช้':'ยังไม่พร้อมเปิดใช้: ต้อง Prepare และ Trusted Verify ก่อน'}</p>
+    <p>{info?.catalog_prepared?'มีใบรับรองผลเตรียมข้อมูลในระบบแล้ว — ยังต้องตรวจไฟล์จริงใหม่ก่อนเปิดใช้':'ยังไม่พร้อมเปิดใช้: ต้องเตรียมข้อมูลและตรวจไฟล์ผลลัพธ์จริงก่อน'}</p>
     {admin&&edition.state==='draft'&&<>
       <label><input type="checkbox" checked={period} onChange={e=>setPeriod(e.target.checked)}/> ยอมรับว่าปีและเดือนเป็นค่าที่ระบุ ยังไม่ได้ยืนยันช่วงเวลาจริง</label>
       <label><input type="checkbox" checked={coverage} onChange={e=>setCoverage(e.target.checked)}/> ยอมรับเฉพาะขอบเขตไฟล์และสถิติพิกเซล ไม่ใช่สถิติทั้งจังหวัด</label>
