@@ -1,0 +1,18 @@
+# C32 W7 proof run · 2026-12-14 22:18:04
+# cwd: <green-area-c17>\green-area-frontend
+# HEAD: e42a28496af549cf5b9904a166732fbcbd53f334 (07_11-chayakorn-c25)
+# command: npx vitest run src/components/GisJobSetChanged.test.js
+# env: node v22.17.0 · vitest vitest/2.1.9 win32-x64 node-v22.17.0 · node_modules from <green-area-c17>\green-area-frontend (junction in the worktree)
+# test file: committed at this HEAD
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m<home>/green-area-c17/green-area-frontend[39m
+
+ [32m✓[39m src/components/GisJobSetChanged.test.js [2m([22m[2m2 tests[22m[2m)[22m[90m 267[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 22:18:10
+[2m   Duration [22m 3.00s[2m (transform 253ms, setup 532ms, collect 370ms, tests 267ms, environment 1.25s, prepare 216ms)[22m
+
+exit=0

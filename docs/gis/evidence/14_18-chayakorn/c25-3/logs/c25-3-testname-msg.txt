@@ -1,0 +1,3 @@
+test(gis): name the Thai message in the C25-3 status line test
+
+Only the test name changes so the verbose run shows the message.

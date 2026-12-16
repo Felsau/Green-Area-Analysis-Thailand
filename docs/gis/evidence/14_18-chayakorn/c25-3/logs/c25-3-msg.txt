@@ -1,0 +1,8 @@
+fix(gis): say that the set changed when a prepare job failed for that reason
+
+Migration 057 fails such a prepare job as transient and puts
+GIS_SET_CHANGED_DURING_PREPARE in the attempt report. The job page now
+shows one Thai message for it, in the status line (when the latest
+attempt of a transient job has the code) and in the LDD report, and the
+API error text uses the same message. The status line reuses the
+attempts the job detail already reads for the selected job.
