@@ -1,0 +1,13 @@
+﻿cwd <green-area-c17>\green-area-frontend · HEAD 97708f2ca2a67895f790aee6da44bc2f080e85cb + working tree (round 6, not yet committed)
+
+ RUN  v2.1.9 <green-area-c17>/green-area-frontend
+
+ ✓ src/components/GisWording.test.js (8 tests) 2353ms
+   ✓ C32-5/6 (c) home, dataset detail, upload form, confirmation, failed report and jobs show no developer words 835ms
+   ✓ C32-5/6 (c) GeoTIFF upload form, prepared preview, publication panel and report show no developer words 349ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  21:53:27
+   Duration  6.15s (transform 366ms, setup 1.00s, collect 540ms, tests 2.35s, environment 1.55s, prepare 149ms)
+

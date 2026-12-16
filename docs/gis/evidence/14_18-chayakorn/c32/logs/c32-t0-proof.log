@@ -1,0 +1,4 @@
+C32 T0 proof 2026-12-14 21:30:22 cwd=<gis-w6-work> repo HEAD=bcc2915227f688e475068e61c5111a303104983f
+PS> & $py -I -B c27\c27_demo.py --repo <green-area-c17> --runtime-dir $rt --proof-only
+{"local_only": true, "broad_gate_closed": true, "ledger_top": 57, "ledger_source_match": true, "databases": ["postgres", "gis_t1_upgrade"]}
+exit=0

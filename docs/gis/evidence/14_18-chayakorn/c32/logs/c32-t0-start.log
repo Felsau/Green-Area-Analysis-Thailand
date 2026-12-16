@@ -1,0 +1,4 @@
+C32 T0 start 2026-12-14 21:29:38 cwd=<green-area-c17> HEAD=bcc2915227f688e475068e61c5111a303104983f branch=gis-unlock
+PS> & $py -I -B dev\gis_local\manage.py start --runtime-dir $rt
+{"ok": false, "code": "LOCAL_PROOF_REJECTED", "raw_diagnostics_suppressed": true}
+exit=2

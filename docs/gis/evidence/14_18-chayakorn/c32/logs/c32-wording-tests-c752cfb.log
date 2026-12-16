@@ -1,0 +1,1151 @@
+# C32 items 5-8 new tests on the pre-wording commit (expected to fail)
+# command: npx vitest run src/components/GisWording.test.js
+# cwd: <gis-w7-work>/wt-c752cfb/green-area-frontend (detached worktree)
+# HEAD: c752cfb514b917cd8e223c3922db31b64275a473
+# env: VITE_GIS_DEV_TOOLS unset; node v22.17.0
+# date: 2026-12-15 21:14:31
+
+ RUN  v2.1.9 <gis-w7-work>/wt-c752cfb/green-area-frontend
+
+ ❯ src/components/GisWording.test.js (3 tests | 3 failed) 4412ms
+   × C32-5/6 (c) home, dataset detail, upload form, confirmation, failed report and jobs show no developer words 160ms
+     → home: "Dataset" is visible: expected true to be false // Object.is equality
+   × C32-7 (b) the not-yet-activated warning shows once, beside the activation button 49ms
+     → expected 'GREENLENS / LOCAL SANDBOXจัดการข้อมูล…' not to contain 'ไม่เปิดใช้ข้อมูลโดยอัตโนมัติ'
+   × C32-8 (e) a failed report still shows every reason outside the technical boxes 4203ms
+     → Unable to find an element with the text: จำแนกผล: ไม่ผ่าน. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="รายละเอียดงานและรายงาน"
+  class="gis-card gis-job-detail"
+>
+  <h3
+    tabindex="-1"
+  >
+    รายละเอียดงานและรายงาน
+  </h3>
+  <p
+    class="gis-context"
+  >
+    ชุดข้อมูล: 
+    ทดสอบ LDD
+  </p>
+  <button>
+    รีเฟรชรายละเอียดงาน
+  </button>
+  <span
+    class="gis-status gis-status--failed"
+  >
+    ไม่สำเร็จ
+  </span>
+  <p>
+    ตรวจสอบฉบับข้อมูล
+    ที่อัปโหลด
+     · จำนวนครั้ง: 
+    1
+     · ความคืบหน้า: 
+    100
+    %
+  </p>
+  <progress
+    aria-label="ความคืบหน้าการตรวจสอบ"
+    max="100"
+    value="100"
+  />
+  <details
+    class="gis-technical"
+  >
+    <summary>
+      ข้อมูลทางเทคนิคของงานและฉบับ
+    </summary>
+    <p>
+      Job ID: 
+      30000000-0000-4000-8000-000000000003
+    </p>
+    <p>
+      Edition ID: 
+      20000000-0000-4000-8000-000000000003
+    </p>
+    <p>
+      Revision: 
+      4
+    </p>
+  </details>
+  <p>
+    ข้อมูลไม่ผ่านการตรวจ
+  </p>
+  <div
+    class="gis-report"
+  >
+    <h4>
+      รายงานการตรวจ
+    </h4>
+    <p>
+      ผล: 
+      ไม่ผ่าน
+       · 
+      ไฟล์อัปโหลด: 70000000-0000-4000-8000-000000000007
+    </p>
+    <p>
+      จำแนกผล: 
+      ไม่ผ่าน (Rejected)
+    </p>
+    <div
+      class="gis-report-audit"
+    >
+      <p>
+        แปลงที่ผ่าน 
+        0
+         · ผ่านพร้อมข้อสังเกต 
+        0
+         · ต้องตรวจสอบ 
+        0
+         · ไม่ผ่าน 
+        2
+      </p>
+      <details>
+        <summary>
+          รายละเอียดการตรวจ
+        </summary>
+        <p>
+          นโยบาย: 
+          ldd-policy-v2
+           · Field Profile: 
+          ldd-lu-text-v1
+           · หน่วยพื้นที่ในไฟล์: 
+          ตารางเมตร
+        </p>
+        <p>
+          เกินเขตจังหวัด: เล็กน้อย 
+          0
+           · ต้องตรวจสอบ 
+          1
+           · ไม่รับ 
+          0
+           แปลง · พื้นที่นอกเขต 
+          12.5
+           ตร.ม. (เส้นเขตเป็นค่าประมาณ)
+        </p>
+      </details>
+    </div>
+    <p>
+      รหัสผลตรวจ: 
+      ขาดไฟล์ .prj
+    </p>
+    <ul />
+    <p>
+      ปัญหา: 
+      ขาดไฟล์ .prj
+       (
+      1
+      )
+    </p>
+    <p>
+      ปัญหา: 
+      SHA256 ของไฟล์ไม่ตรงกับต้นฉบับ
+       (
+      1
+      )
+    </p>
+    <p>
+      จังหวัด: 
+      Bangkok Metropolis
+       · ปี 
+      2026
+       · 
+      EPSG:32647
+       · Encoding 
+      cp874
+    </p>
+    <p>
+      feature_count
+      : 
+      2
+    </p>
+  </div>
+  <h4>
+    ประวัติการตรวจสอบ (หน้านี้)
+  </h4>
+  <article>
+    <p>
+      ครั้งที่ 
+      1
+       · 
+      <span
+        class="gis-status gis-status--expired"
+      >
+        Lease หมดอายุ
+      </span>
+       · 
+      0
+      % · 
+      Worker ขาดการติดต่อ
+    </p>
+    <div
+      class="gis-report"
+    >
+      <h4>
+        รายงานการตรวจ
+      </h4>
+      <p>
+        ผล: 
+        ไม่ผ่าน
+         · 
+        ไฟล์อัปโหลด: 70000000-0000-4000-8000-000000000007
+      </p>
+      <p>
+        จำแนกผล: 
+        ไม่ผ่าน (Rejected)
+      </p>
+      <div
+        class="gis-report-audit"
+      >
+        <p>
+          แปลงที่ผ่าน 
+          0
+           · ผ่านพร้อมข้อสังเกต 
+          0
+           · ต้องตรวจสอบ 
+          0
+           · ไม่ผ่าน 
+          2
+        </p>
+        <details>
+          <summary>
+            รายละเอียดการตรวจ
+          </summary>
+          <p>
+            นโยบาย: 
+            ldd-policy-v2
+             · Field Profile: 
+            ldd-lu-text-v1
+             · หน่วยพื้นที่ในไฟล์: 
+            ตารางเมตร
+          </p>
+          <p>
+            เกินเขตจังหวัด: เล็กน้อย 
+            0
+             · ต้องตรวจสอบ 
+            1
+             · ไม่รับ 
+            0
+             แปลง · พื้นที่นอกเขต 
+            12.5
+             ตร.ม. (เส้นเขตเป็นค่าประมาณ)
+          </p>
+        </details>
+      </div>
+      <p>
+        รหัสผลตรวจ: 
+        ขาดไฟล์ .prj
+      </p>
+      <ul />
+      <p>
+        ปัญหา: 
+        ขาดไฟล์ .prj
+         (
+        1
+        )
+      </p>
+      <p>
+        ปัญหา: 
+        SHA256 ของไฟล์ไม่ตรงกับต้นฉบับ
+         (
+        1
+        )
+      </p>
+      <p>
+        จังหวัด: 
+        Bangkok Metropolis
+         · ปี 
+        2026
+         · 
+        EPSG:32647
+         · Encoding 
+        cp874
+      </p>
+      <p>
+        feature_count
+        : 
+        2
+      </p>
+    </div>
+  </article>
+  <div
+    class="gis-actions"
+  >
+    <button>
+      รีเฟรชรายการ
+    </button>
+    <button>
+      หน้าแรก
+    </button>
+  </div>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="รายละเอียดงานและรายงาน"
+  class="gis-card gis-job-detail"
+>
+  <h3
+    tabindex="-1"
+  >
+    รายละเอียดงานและรายงาน
+  </h3>
+  <p
+    class="gis-context"
+  >
+    ชุดข้อมูล: 
+    ทดสอบ LDD
+  </p>
+  <button>
+    รีเฟรชรายละเอียดงาน
+  </button>
+  <span
+    class="gis-status gis-status--failed"
+  >
+    ไม่สำเร็จ
+  </span>
+  <p>
+    ตรวจสอบฉบับข้อมูล
+    ที่อัปโหลด
+     · จำนวนครั้ง: 
+    1
+     · ความคืบหน้า: 
+    100
+    %
+  </p>
+  <progress
+    aria-label="ความคืบหน้าการตรวจสอบ"
+    max="100"
+    value="100"
+  />
+  <details
+    class="gis-technical"
+  >
+    <summary>
+      ข้อมูลทางเทคนิคของงานและฉบับ
+    </summary>
+    <p>
+      Job ID: 
+      30000000-0000-4000-8000-000000000003
+    </p>
+    <p>
+      Edition ID: 
+      20000000-0000-4000-8000-000000000003
+    </p>
+    <p>
+      Revision: 
+      4
+    </p>
+  </details>
+  <p>
+    ข้อมูลไม่ผ่านการตรวจ
+  </p>
+  <div
+    class="gis-report"
+  >
+    <h4>
+      รายงานการตรวจ
+    </h4>
+    <p>
+      ผล: 
+      ไม่ผ่าน
+       · 
+      ไฟล์อัปโหลด: 70000000-0000-4000-8000-000000000007
+    </p>
+    <p>
+      จำแนกผล: 
+      ไม่ผ่าน (Rejected)
+    </p>
+    <div
+      class="gis-report-audit"
+    >
+      <p>
+        แปลงที่ผ่าน 
+        0
+         · ผ่านพร้อมข้อสังเกต 
+        0
+         · ต้องตรวจสอบ 
+        0
+         · ไม่ผ่าน 
+        2
+      </p>
+      <details>
+        <summary>
+          รายละเอียดการตรวจ
+        </summary>
+        <p>
+          นโยบาย: 
+          ldd-policy-v2
+           · Field Profile: 
+          ldd-lu-text-v1
+           · หน่วยพื้นที่ในไฟล์: 
+          ตารางเมตร
+        </p>
+        <p>
+          เกินเขตจังหวัด: เล็กน้อย 
+          0
+           · ต้องตรวจสอบ 
+          1
+           · ไม่รับ 
+          0
+           แปลง · พื้นที่นอกเขต 
+          12.5
+           ตร.ม. (เส้นเขตเป็นค่าประมาณ)
+        </p>
+      </details>
+    </div>
+    <p>
+      รหัสผลตรวจ: 
+      ขาดไฟล์ .prj
+    </p>
+    <ul />
+    <p>
+      ปัญหา: 
+      ขาดไฟล์ .prj
+       (
+      1
+      )
+    </p>
+    <p>
+      ปัญหา: 
+      SHA256 ของไฟล์ไม่ตรงกับต้นฉบับ
+       (
+      1
+      )
+    </p>
+    <p>
+      จังหวัด: 
+      Bangkok Metropolis
+       · ปี 
+      2026
+       · 
+      EPSG:32647
+       · Encoding 
+      cp874
+    </p>
+    <p>
+      feature_count
+      : 
+      2
+    </p>
+  </div>
+  <h4>
+    ประวัติการตรวจสอบ (หน้านี้)
+  </h4>
+  <article>
+    <p>
+      ครั้งที่ 
+      1
+       · 
+      <span
+        class="gis-status gis-status--expired"
+      >
+        Lease หมดอายุ
+      </span>
+       · 
+      0
+      % · 
+      Worker ขาดการติดต่อ
+    </p>
+    <div
+      class="gis-report"
+    >
+      <h4>
+        รายงานการตรวจ
+      </h4>
+      <p>
+        ผล: 
+        ไม่ผ่าน
+         · 
+        ไฟล์อัปโหลด: 70000000-0000-4000-8000-000000000007
+      </p>
+      <p>
+        จำแนกผล: 
+        ไม่ผ่าน (Rejected)
+      </p>
+      <div
+        class="gis-report-audit"
+      >
+        <p>
+          แปลงที่ผ่าน 
+          0
+           · ผ่านพร้อมข้อสังเกต 
+          0
+           · ต้องตรวจสอบ 
+          0
+           · ไม่ผ่าน 
+          2
+        </p>
+        <details>
+          <summary>
+            รายละเอียดการตรวจ
+          </summary>
+          <p>
+            นโยบาย: 
+            ldd-policy-v2
+             · Field Profile: 
+            ldd-lu-text-v1
+             · หน่วยพื้นที่ในไฟล์: 
+            ตารางเมตร
+          </p>
+          <p>
+            เกินเขตจังหวัด: เล็กน้อย 
+            0
+             · ต้องตรวจสอบ 
+            1
+             · ไม่รับ 
+            0
+             แปลง · พื้นที่นอกเขต 
+            12.5
+             ตร.ม. (เส้นเขตเป็นค่าประมาณ)
+          </p>
+        </details>
+      </div>
+      <p>
+        รหัสผลตรวจ: 
+        ขาดไฟล์ .prj
+      </p>
+      <ul />
+      <p>
+        ปัญหา: 
+        ขาดไฟล์ .prj
+         (
+        1
+        )
+      </p>
+      <p>
+        ปัญหา: 
+        SHA256 ของไฟล์ไม่ตรงกับต้นฉบับ
+         (
+        1
+        )
+      </p>
+      <p>
+        จังหวัด: 
+        Bangkok Metropolis
+         · ปี 
+        2026
+         · 
+        EPSG:32647
+         · Encoding 
+        cp874
+      </p>
+      <p>
+        feature_count
+        : 
+        2
+      </p>
+    </div>
+  </article>
+  <div
+    class="gis-actions"
+  >
+    <button>
+      รีเฟรชรายการ
+    </button>
+    <button>
+      หน้าแรก
+    </button>
+  </div>
+</section>
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/GisWording.test.js > C32-5/6 (c) home, dataset detail, upload form, confirmation, failed report and jobs show no developer words
+AssertionError: home: "Dataset" is visible: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ expectPlainThai src/components/GisWording.test.js:68:95
+     66| function expectPlainThai(state) {
+     67|   const text = visibleText();
+     68|   for (const word of FORBIDDEN) expect(text.includes(word), `${state}:…
+       |                                                                                               ^
+     69|   for (const status of statusTexts()) expect(status, `${state}: status…
+     70| }
+ ❯ src/components/GisWording.test.js:92:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/GisWording.test.js > C32-7 (b) the not-yet-activated warning shows once, beside the activation button
+AssertionError: expected 'GREENLENS / LOCAL SANDBOXจัดการข้อมูล…' not to contain 'ไม่เปิดใช้ข้อมูลโดยอัตโนมัติ'
+
+Expected: "ไม่เปิดใช้ข้อมูลโดยอัตโนมัติ"
+Received: "GREENLENS / LOCAL SANDBOXจัดการข้อมูล GISกลับแผนที่Local Sandbox · ตรวจผ่านไม่ได้เปิดใช้ข้อมูลอัตโนมัติขอบเขตการใช้งานและข้อจำกัดไฟล์ที่อัปโหลดใช้เฉพาะ Local Sandbox ไม่เปลี่ยนแหล่งข้อมูลระบบเดิม และไม่เชื่อม GEE ผลในส่วน Offline Synthetic มาจากข้อมูลจำลอง ไม่ใช่ผลดาวเทียมหรือค่าของพื้นที่จริงโหลดข้อมูลและสิทธิ์ล่าสุดชุดข้อมูลงานและรายงานประมวลผล NDVI/LSTเจ้าหน้าที่ GISจำนวนรายการที่โหลดนับเฉพาะหน้า Dataset / Jobs ปัจจุบัน หน้าละไม่เกิน 20 รายการ ไม่ใช่ยอดรวมทั้งระบบDatasets: 1 · Jobs: 1รอประมวลผล: 0 · กำลังประมวลผล: 0 · สำเร็จ: 0 · ไม่สำเร็จ: 1ดูจำนวน Editions เฉพาะหน้ารายการของ Dataset ที่เลือกด้านล่างชุดข้อมูลเลือกชุดข้อมูลเพื่ออัปโหลดไฟล์ จัดการฉบับ และติดตามผลตรวจจังหวัดทุกจังหวัดกรุงเทพมหานครปี (ค.ศ.)ประเภททุกประเภทLDD ShapefileGeoTIFFกรองข้อมูลสร้างชุดข้อมูลทดสอบ LDDBangkok Metropolis · 2026การใช้ที่ดิน LDD · ยังไม่เปิดใช้รีเฟรชรายการหน้าแรกเริ่มต้นจัดการข้อมูลเลือกชุดข้อมูลเพื่อเริ่มทำงานเลือกจากรายการด้านซ้าย หรือสร้างชุดข้อมูลใหม่ ระบบจะเก็บไฟล์แต่ละครั้งเป็นฉบับแยกกันสร้างชุดข้อมูลจังหวัดและปีที่ต้องการอัปโหลด Shapefile ZIP หรือ GeoTIFFส่งตรวจสอบและเปิดรายงานผลการตรวจผ่านไม่เปิดใช้ข้อมูลโดยอัตโนมัติงานตรวจสอบข้อมูล GISใช้ปุ่มรีเฟรชเพื่อติดตามงาน Worker ทำต่อได้เมื่อปิดหน้าเว็บ ไม่มีการเปิดใช้ Edition อัตโนมัติทุกชุดข้อมูลที่มีสิทธิ์เข้าถึงแสดงทุกฉบับของขอบเขตที่เลือกสถานะงานทุกสถานะรอประมวลผลกำลังประมวลผลสำเร็จไม่สำเร็จงานตรวจสอบสถานะความคืบหน้าครั้งที่พยายามดูงานตรวจสอบ 1รหัสงานและฉบับ30000000-0000-4000-8000-000000000003Edition ID: 20000000-0000-4000-8000-000000000003ไม่สำเร็จ100%1รีเฟรชรายการหน้าแรก"
+
+ ❯ src/components/GisWording.test.js:119:73
+    117|   show();
+    118|   await screen.findByRole('button', { name: ds.title });
+    119|   for (const old of OLD_WARNINGS) expect(document.body.textContent).no…
+       |                                                                         ^
+    120|   await openDataset();
+    121|   expect(document.body.textContent.split(WARNING)).toHaveLength(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/components/GisWording.test.js > C32-8 (e) a failed report still shows every reason outside the technical boxes
+TestingLibraryElementError: Unable to find an element with the text: จำแนกผล: ไม่ผ่าน. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="รายละเอียดงานและรายงาน"
+  class="gis-card gis-job-detail"
+>
+  <h3
+    tabindex="-1"
+  >
+    รายละเอียดงานและรายงาน
+  </h3>
+  <p
+    class="gis-context"
+  >
+    ชุดข้อมูล: 
+    ทดสอบ LDD
+  </p>
+  <button>
+    รีเฟรชรายละเอียดงาน
+  </button>
+  <span
+    class="gis-status gis-status--failed"
+  >
+    ไม่สำเร็จ
+  </span>
+  <p>
+    ตรวจสอบฉบับข้อมูล
+    ที่อัปโหลด
+     · จำนวนครั้ง: 
+    1
+     · ความคืบหน้า: 
+    100
+    %
+  </p>
+  <progress
+    aria-label="ความคืบหน้าการตรวจสอบ"
+    max="100"
+    value="100"
+  />
+  <details
+    class="gis-technical"
+  >
+    <summary>
+      ข้อมูลทางเทคนิคของงานและฉบับ
+    </summary>
+    <p>
+      Job ID: 
+      30000000-0000-4000-8000-000000000003
+    </p>
+    <p>
+      Edition ID: 
+      20000000-0000-4000-8000-000000000003
+    </p>
+    <p>
+      Revision: 
+      4
+    </p>
+  </details>
+  <p>
+    ข้อมูลไม่ผ่านการตรวจ
+  </p>
+  <div
+    class="gis-report"
+  >
+    <h4>
+      รายงานการตรวจ
+    </h4>
+    <p>
+      ผล: 
+      ไม่ผ่าน
+       · 
+      ไฟล์อัปโหลด: 70000000-0000-4000-8000-000000000007
+    </p>
+    <p>
+      จำแนกผล: 
+      ไม่ผ่าน (Rejected)
+    </p>
+    <div
+      class="gis-report-audit"
+    >
+      <p>
+        แปลงที่ผ่าน 
+        0
+         · ผ่านพร้อมข้อสังเกต 
+        0
+         · ต้องตรวจสอบ 
+        0
+         · ไม่ผ่าน 
+        2
+      </p>
+      <details>
+        <summary>
+          รายละเอียดการตรวจ
+        </summary>
+        <p>
+          นโยบาย: 
+          ldd-policy-v2
+           · Field Profile: 
+          ldd-lu-text-v1
+           · หน่วยพื้นที่ในไฟล์: 
+          ตารางเมตร
+        </p>
+        <p>
+          เกินเขตจังหวัด: เล็กน้อย 
+          0
+           · ต้องตรวจสอบ 
+          1
+           · ไม่รับ 
+          0
+           แปลง · พื้นที่นอกเขต 
+          12.5
+           ตร.ม. (เส้นเขตเป็นค่าประมาณ)
+        </p>
+      </details>
+    </div>
+    <p>
+      รหัสผลตรวจ: 
+      ขาดไฟล์ .prj
+    </p>
+    <ul />
+    <p>
+      ปัญหา: 
+      ขาดไฟล์ .prj
+       (
+      1
+      )
+    </p>
+    <p>
+      ปัญหา: 
+      SHA256 ของไฟล์ไม่ตรงกับต้นฉบับ
+       (
+      1
+      )
+    </p>
+    <p>
+      จังหวัด: 
+      Bangkok Metropolis
+       · ปี 
+      2026
+       · 
+      EPSG:32647
+       · Encoding 
+      cp874
+    </p>
+    <p>
+      feature_count
+      : 
+      2
+    </p>
+  </div>
+  <h4>
+    ประวัติการตรวจสอบ (หน้านี้)
+  </h4>
+  <article>
+    <p>
+      ครั้งที่ 
+      1
+       · 
+      <span
+        class="gis-status gis-status--expired"
+      >
+        Lease หมดอายุ
+      </span>
+       · 
+      0
+      % · 
+      Worker ขาดการติดต่อ
+    </p>
+    <div
+      class="gis-report"
+    >
+      <h4>
+        รายงานการตรวจ
+      </h4>
+      <p>
+        ผล: 
+        ไม่ผ่าน
+         · 
+        ไฟล์อัปโหลด: 70000000-0000-4000-8000-000000000007
+      </p>
+      <p>
+        จำแนกผล: 
+        ไม่ผ่าน (Rejected)
+      </p>
+      <div
+        class="gis-report-audit"
+      >
+        <p>
+          แปลงที่ผ่าน 
+          0
+           · ผ่านพร้อมข้อสังเกต 
+          0
+           · ต้องตรวจสอบ 
+          0
+           · ไม่ผ่าน 
+          2
+        </p>
+        <details>
+          <summary>
+            รายละเอียดการตรวจ
+          </summary>
+          <p>
+            นโยบาย: 
+            ldd-policy-v2
+             · Field Profile: 
+            ldd-lu-text-v1
+             · หน่วยพื้นที่ในไฟล์: 
+            ตารางเมตร
+          </p>
+          <p>
+            เกินเขตจังหวัด: เล็กน้อย 
+            0
+             · ต้องตรวจสอบ 
+            1
+             · ไม่รับ 
+            0
+             แปลง · พื้นที่นอกเขต 
+            12.5
+             ตร.ม. (เส้นเขตเป็นค่าประมาณ)
+          </p>
+        </details>
+      </div>
+      <p>
+        รหัสผลตรวจ: 
+        ขาดไฟล์ .prj
+      </p>
+      <ul />
+      <p>
+        ปัญหา: 
+        ขาดไฟล์ .prj
+         (
+        1
+        )
+      </p>
+      <p>
+        ปัญหา: 
+        SHA256 ของไฟล์ไม่ตรงกับต้นฉบับ
+         (
+        1
+        )
+      </p>
+      <p>
+        จังหวัด: 
+        Bangkok Metropolis
+         · ปี 
+        2026
+         · 
+        EPSG:32647
+         · Encoding 
+        cp874
+      </p>
+      <p>
+        feature_count
+        : 
+        2
+      </p>
+    </div>
+  </article>
+  <div
+    class="gis-actions"
+  >
+    <button>
+      รีเฟรชรายการ
+    </button>
+    <button>
+      หน้าแรก
+    </button>
+  </div>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="รายละเอียดงานและรายงาน"
+  class="gis-card gis-job-detail"
+>
+  <h3
+    tabindex="-1"
+  >
+    รายละเอียดงานและรายงาน
+  </h3>
+  <p
+    class="gis-context"
+  >
+    ชุดข้อมูล: 
+    ทดสอบ LDD
+  </p>
+  <button>
+    รีเฟรชรายละเอียดงาน
+  </button>
+  <span
+    class="gis-status gis-status--failed"
+  >
+    ไม่สำเร็จ
+  </span>
+  <p>
+    ตรวจสอบฉบับข้อมูล
+    ที่อัปโหลด
+     · จำนวนครั้ง: 
+    1
+     · ความคืบหน้า: 
+    100
+    %
+  </p>
+  <progress
+    aria-label="ความคืบหน้าการตรวจสอบ"
+    max="100"
+    value="100"
+  />
+  <details
+    class="gis-technical"
+  >
+    <summary>
+      ข้อมูลทางเทคนิคของงานและฉบับ
+    </summary>
+    <p>
+      Job ID: 
+      30000000-0000-4000-8000-000000000003
+    </p>
+    <p>
+      Edition ID: 
+      20000000-0000-4000-8000-000000000003
+    </p>
+    <p>
+      Revision: 
+      4
+    </p>
+  </details>
+  <p>
+    ข้อมูลไม่ผ่านการตรวจ
+  </p>
+  <div
+    class="gis-report"
+  >
+    <h4>
+      รายงานการตรวจ
+    </h4>
+    <p>
+      ผล: 
+      ไม่ผ่าน
+       · 
+      ไฟล์อัปโหลด: 70000000-0000-4000-8000-000000000007
+    </p>
+    <p>
+      จำแนกผล: 
+      ไม่ผ่าน (Rejected)
+    </p>
+    <div
+      class="gis-report-audit"
+    >
+      <p>
+        แปลงที่ผ่าน 
+        0
+         · ผ่านพร้อมข้อสังเกต 
+        0
+         · ต้องตรวจสอบ 
+        0
+         · ไม่ผ่าน 
+        2
+      </p>
+      <details>
+        <summary>
+          รายละเอียดการตรวจ
+        </summary>
+        <p>
+          นโยบาย: 
+          ldd-policy-v2
+           · Field Profile: 
+          ldd-lu-text-v1
+           · หน่วยพื้นที่ในไฟล์: 
+          ตารางเมตร
+        </p>
+        <p>
+          เกินเขตจังหวัด: เล็กน้อย 
+          0
+           · ต้องตรวจสอบ 
+          1
+           · ไม่รับ 
+          0
+           แปลง · พื้นที่นอกเขต 
+          12.5
+           ตร.ม. (เส้นเขตเป็นค่าประมาณ)
+        </p>
+      </details>
+    </div>
+    <p>
+      รหัสผลตรวจ: 
+      ขาดไฟล์ .prj
+    </p>
+    <ul />
+    <p>
+      ปัญหา: 
+      ขาดไฟล์ .prj
+       (
+      1
+      )
+    </p>
+    <p>
+      ปัญหา: 
+      SHA256 ของไฟล์ไม่ตรงกับต้นฉบับ
+       (
+      1
+      )
+    </p>
+    <p>
+      จังหวัด: 
+      Bangkok Metropolis
+       · ปี 
+      2026
+       · 
+      EPSG:32647
+       · Encoding 
+      cp874
+    </p>
+    <p>
+      feature_count
+      : 
+      2
+    </p>
+  </div>
+  <h4>
+    ประวัติการตรวจสอบ (หน้านี้)
+  </h4>
+  <article>
+    <p>
+      ครั้งที่ 
+      1
+       · 
+      <span
+        class="gis-status gis-status--expired"
+      >
+        Lease หมดอายุ
+      </span>
+       · 
+      0
+      % · 
+      Worker ขาดการติดต่อ
+    </p>
+    <div
+      class="gis-report"
+    >
+      <h4>
+        รายงานการตรวจ
+      </h4>
+      <p>
+        ผล: 
+        ไม่ผ่าน
+         · 
+        ไฟล์อัปโหลด: 70000000-0000-4000-8000-000000000007
+      </p>
+      <p>
+        จำแนกผล: 
+        ไม่ผ่าน (Rejected)
+      </p>
+      <div
+        class="gis-report-audit"
+      >
+        <p>
+          แปลงที่ผ่าน 
+          0
+           · ผ่านพร้อมข้อสังเกต 
+          0
+           · ต้องตรวจสอบ 
+          0
+           · ไม่ผ่าน 
+          2
+        </p>
+        <details>
+          <summary>
+            รายละเอียดการตรวจ
+          </summary>
+          <p>
+            นโยบาย: 
+            ldd-policy-v2
+             · Field Profile: 
+            ldd-lu-text-v1
+             · หน่วยพื้นที่ในไฟล์: 
+            ตารางเมตร
+          </p>
+          <p>
+            เกินเขตจังหวัด: เล็กน้อย 
+            0
+             · ต้องตรวจสอบ 
+            1
+             · ไม่รับ 
+            0
+             แปลง · พื้นที่นอกเขต 
+            12.5
+             ตร.ม. (เส้นเขตเป็นค่าประมาณ)
+          </p>
+        </details>
+      </div>
+      <p>
+        รหัสผลตรวจ: 
+        ขาดไฟล์ .prj
+      </p>
+      <ul />
+      <p>
+        ปัญหา: 
+        ขาดไฟล์ .prj
+         (
+        1
+        )
+      </p>
+      <p>
+        ปัญหา: 
+        SHA256 ของไฟล์ไม่ตรงกับต้นฉบับ
+         (
+        1
+        )
+      </p>
+      <p>
+        จังหวัด: 
+        Bangkok Metropolis
+         · ปี 
+        2026
+         · 
+        EPSG:32647
+         · Encoding 
+        cp874
+      </p>
+      <p>
+        feature_count
+        : 
+        2
+      </p>
+    </div>
+  </article>
+  <div
+    class="gis-actions"
+  >
+    <button>
+      รีเฟรชรายการ
+    </button>
+    <button>
+      หน้าแรก
+    </button>
+  </div>
+</section>
+ ❯ waitForWrapper ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openJobReport src/components/GisWording.test.js:83:24
+     81|   fireEvent.click(await screen.findByRole('button', { name: 'ดูงานตรวจ…
+     82|   const detail = await screen.findByRole('region', { name: 'รายละเอียด…
+     83|   await within(detail).findAllByText('จำแนกผล: ไม่ผ่าน');
+       |                        ^
+     84|   return detail;
+     85| }
+ ❯ src/components/GisWording.test.js:146:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  21:14:34
+   Duration  6.96s (transform 257ms, setup 517ms, collect 357ms, tests 4.41s, environment 1.16s, prepare 164ms)
+

@@ -1,0 +1,63 @@
+# C32 part A: extended wording tests on the commit before part A (expected to fail)
+# command: npx vitest run src/components/GisWording.test.js
+# cwd: <gis-w7-work>/wt-c752cfb/green-area-frontend (detached worktree, test file copied from the new code)
+# HEAD: 7c0dfb99c21b7c53ce81c357ae46a39e9627e15f
+# env: VITE_GIS_DEV_TOOLS unset; node v22.17.0
+# date: 2026-12-15 22:03:42
+
+ RUN  v2.1.9 <gis-w7-work>/wt-c752cfb/green-area-frontend
+
+ ❯ src/components/GisWording.test.js (5 tests | 2 failed) 1020ms
+   ✓ C32-5/6 (c) home, dataset detail, upload form, confirmation, failed report and jobs show no developer words 558ms
+   × C32-5/6 (c) the NDVI/LST processing tab shows no developer words for GEE and synthetic jobs 71ms
+     → processing list: "Synthetic" is visible: expected true to be false // Object.is equality
+   × C32-5/6 (c) GeoTIFF upload form, prepared preview, publication panel and report show no developer words 120ms
+     → GeoTIFF dataset detail: "Edition" is visible: expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/GisWording.test.js > C32-5/6 (c) the NDVI/LST processing tab shows no developer words for GEE and synthetic jobs
+AssertionError: processing list: "Synthetic" is visible: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ expectPlainThai src/components/GisWording.test.js:68:95
+     66| function expectPlainThai(state) {
+     67|   const text = visibleText();
+     68|   for (const word of FORBIDDEN) expect(text.includes(word), `${state}:…
+       |                                                                                               ^
+     69|   for (const status of statusTexts()) expect(status, `${state}: status…
+     70| }
+ ❯ src/components/GisWording.test.js:142:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/GisWording.test.js > C32-5/6 (c) GeoTIFF upload form, prepared preview, publication panel and report show no developer words
+AssertionError: GeoTIFF dataset detail: "Edition" is visible: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ expectPlainThai src/components/GisWording.test.js:68:95
+     66| function expectPlainThai(state) {
+     67|   const text = visibleText();
+     68|   for (const word of FORBIDDEN) expect(text.includes(word), `${state}:…
+       |                                                                                               ^
+     69|   for (const status of statusTexts()) expect(status, `${state}: status…
+     70| }
+ ❯ src/components/GisWording.test.js:198:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  22:03:44
+   Duration  3.55s (transform 248ms, setup 518ms, collect 358ms, tests 1.02s, environment 1.17s, prepare 154ms)
+

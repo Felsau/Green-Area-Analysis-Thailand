@@ -1,0 +1,13 @@
+8ecec0c9f171507863f879665b0bdbaa76b176d6792bcaf85158fc47236dd61d *screens/c32-before-1-home.png
+c623d4464a6d033b2b5814529c130b1d7e34867a03dfb78b87b20e981535a0a3 *screens/c32-before-2-upload-form.png
+a2e2fc378c03ac5fe5d5ab8e362b823960b5254ce5c58e861da79e658f3ae540 *screens/c32-before-3-failed-report.png
+afc6723fd1223c29dea1f427fc6cf960057d7722a2ee18c805235cc883589351 *screens/c32-before-4-activate.png
+8ecec0c9f171507863f879665b0bdbaa76b176d6792bcaf85158fc47236dd61d *screens/c32-step1-1-home.png
+830c5b28e39595e3efbde8d389d319f8e7fb231931da04a8a075b385cfea94e7 *screens/c32-step1-2-upload-form.png
+d99f54bda2bbbdecc891cc75bb679332bc62d9ed9ee09e81754473c05a4cb1af *screens/c32-step1-2b-upload-form-manual-open.png
+a2e2fc378c03ac5fe5d5ab8e362b823960b5254ce5c58e861da79e658f3ae540 *screens/c32-step1-3-failed-report.png
+afc6723fd1223c29dea1f427fc6cf960057d7722a2ee18c805235cc883589351 *screens/c32-step1-4-activate.png
+fb97fde3eee4eb25ed31aa849707ae136ed51bd442e1a93625923b5cf9b5131a *screens/c32-after-1-home.png
+d98fecb2bb8025d382b85ec5eb3939487664a5a5c6a88eb9bcfa85588c2bca54 *screens/c32-after-2-upload-form.png
+32bdef536c6c877c140582f8f39775da803cb46ce37f3cf5f8242a005c6fd883 *screens/c32-after-3-failed-report.png
+1975ac9708f22ed2150768028f5ba23564d529dd2f045d21889e124ec8fe831c *screens/c32-after-4-activate.png

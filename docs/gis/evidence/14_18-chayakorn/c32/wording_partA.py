@@ -1,0 +1,60 @@
+import sys; sys.path.insert(0, '.')
+from edit_helper import edit
+D = '<green-area-c17>/green-area-frontend/src/components/'
+BE = 'ระบบหลังบ้าน'
+edit(D + 'GisManagement.js', [
+("<option value=\"offline_synthetic\">ข้อมูลจำลอง (Offline Synthetic)</option>", "<option value=\"offline_synthetic\">ข้อมูลจำลอง</option>"),
+("ระบบจะให้สร้างงานได้เมื่อ Backend พร้อมใช้ Google Earth Engine</p>", f"ระบบจะให้สร้างงานได้เมื่อ{BE}พร้อมใช้ Google Earth Engine</p>"),
+("<p role=\"note\">Offline Synthetic เท่านั้น: ใช้พิกเซลจำลอง", "<p role=\"note\">ข้อมูลจำลองเท่านั้น: ใช้พิกเซลจำลอง"),
+("<Field label=\"Scientific Profile\"><select name=\"profile\">", "<Field label=\"ชนิดค่าในไฟล์\"><select name=\"profile\">"),
+("ผลนี้ใช้ดูอย่างเดียว ยังไม่เปิดใช้เป็นข้อมูลของ Dashboard</p>", "ผลนี้ใช้ดูอย่างเดียว</p>"),
+("<p>Offline Synthetic Candidate — ใช้ส่วนประมวลผล NDVI/LST เพื่อดูรายงาน ไม่ใช่ผล GEE จริง</p>", "<p>ผลประมวลผลจากข้อมูลจำลอง — ใช้ส่วนประมวลผล NDVI/LST เพื่อดูรายงาน ไม่ใช่ผล GEE จริง</p>"),
+("title: 'ขอย้อนกลับฉบับ (Backend ตรวจประวัติและสิทธิ์)'", f"title: 'ขอย้อนกลับฉบับ · {BE}ตรวจประวัติและสิทธิ์อีกครั้ง'"),
+("return <p role=\"alert\">ผลนี้ไม่ตรงกับโหมด Offline ที่อนุญาต</p>;", "return <p role=\"alert\">ผลนี้ไม่ตรงกับโหมดข้อมูลจำลองที่อนุญาต</p>;"),
+("'ไม่มีพิกเซลที่ใช้ได้ จึงไม่มี Candidate Result',", "'ไม่มีพิกเซลที่ใช้ได้ จึงไม่มีผลประมวลผล',"),
+("<h4>Candidate / Offline Synthetic</h4>\n    <p>ข้อมูลจำลองเท่านั้น ไม่ใช่ผล GEE หรือค่าของจังหวัด/อำเภอจริง ไม่มีการ Publish หรือเปลี่ยน Cache</p>",
+ "<h4>ผลประมวลผลจากข้อมูลจำลอง</h4>\n    <p>ข้อมูลจำลองเท่านั้น ไม่ใช่ผล GEE หรือค่าของจังหวัด/อำเภอจริง ไม่เผยแพร่และไม่เปลี่ยนข้อมูลที่ระบบใช้อยู่</p>"),
+("<p>Scale {m.scale_m} m · Source Resolution {m.resolution} m · หน่วย {m.units}</p>", "<p>ขนาดพิกเซลที่ใช้ {m.scale_m} m · ความละเอียดต้นฉบับ {m.resolution} m · หน่วย {m.units}</p>"),
+("<details><summary>แหล่งข้อมูลและรุ่นประมวลผล</summary><p>Fixture: {m.fixture_id}</p>", "<details className=\"gis-technical\"><summary>รายละเอียดทางเทคนิค</summary><p>Fixture: {m.fixture_id}</p>"),
+("<details><summary>แหล่งข้อมูลและรุ่นประมวลผล</summary><p>Version: {m.processing_version}</p>", "<details className=\"gis-technical\"><summary>รายละเอียดทางเทคนิค</summary><p>Version: {m.processing_version}</p>"),
+("<details className=\"gis-technical\"><summary>รหัสงานประมวลผล</summary>{id}</details>", "<details className=\"gis-technical\"><summary>รายละเอียดทางเทคนิค</summary><p>รหัสงาน: {id}</p></details>"),
+("'Offline Synthetic / รอตรวจทาน ไม่มีการเปิดใช้ผลอัตโนมัติ'", "'ข้อมูลจำลอง / รอตรวจทาน ไม่มีการเปิดใช้ผลอัตโนมัติ'"),
+("<details><summary>ประวัติคำสั่งและ Audit</summary>", "<details className=\"gis-technical\"><summary>รายละเอียดทางเทคนิคของประวัติคำสั่ง</summary>"),
+("    <p>เลือกแหล่งข้อมูลได้เมื่อ Backend พร้อม: Offline Synthetic ใช้พิกเซลทดสอบ 4 จุด ไม่ใช่ค่าของพื้นที่จริง ส่วน Google Earth Engine ใช้ภาพดาวเทียมจริงผ่านวิธีเดียวกับ Dashboard</p>",
+ f"    {{/* C32-5: the synthetic sentence is a developer note, shown only with VITE_GIS_DEV_TOOLS. */}}\n    <p>เลือกแหล่งข้อมูลได้เมื่อ{BE}พร้อม: {{gisDevTools() ? 'ข้อมูลจำลองใช้พิกเซลทดสอบ 4 จุด ไม่ใช่ค่าของพื้นที่จริง ส่วน ' : ''}}Google Earth Engine ใช้ภาพดาวเทียมจริงผ่านวิธีเดียวกับ Dashboard</p>"),
+("{j.mode === 'gee_dashboard' ? 'Google Earth Engine' : 'Offline Synthetic'} ·", "{j.mode === 'gee_dashboard' ? 'Google Earth Engine' : 'ข้อมูลจำลอง'} ·"),
+("'ลองประมวลผล Offline Synthetic ใหม่'", "'ลองประมวลผลข้อมูลจำลองใหม่'"),
+("'Backend ยืนยันบันทึกคำสั่งแล้ว กรุณาดูสถานะล่าสุดในรายการ'", f"'{BE}ยืนยันบันทึกคำสั่งแล้ว กรุณาดูสถานะล่าสุดในรายการ'"),
+("title: 'ขอลองตรวจสอบใหม่ (Backend ตรวจสิทธิ์อีกครั้ง)'", f"title: 'ขอลองตรวจสอบใหม่ · {BE}ตรวจสิทธิ์อีกครั้ง'"),
+("เท่านั้น Backend จะตรวจสิทธิ์และสถานะล่าสุดอีกครั้ง</p>", f"เท่านั้น {BE}จะตรวจสิทธิ์และสถานะล่าสุดอีกครั้ง</p>"),
+("กรุณารอ Backend ยืนยัน</div>", f"กรุณารอ{BE}ยืนยัน</div>"),
+("<p role=\"status\">กำลังตรวจสอบสิทธิ์จาก Backend…</p>", f"<p role=\"status\">กำลังตรวจสอบสิทธิ์จาก{BE}…</p>"),
+])
+edit(D + 'GeoTiffPreparedPreview.js', [
+("{open?'ปิด Preview GeoTIFF':'เตรียมข้อมูล / ดูตัวอย่าง GeoTIFF'}", "{open?'ปิดตัวอย่าง GeoTIFF':'เตรียมข้อมูล / ดูตัวอย่าง GeoTIFF'}"),
+("<p><strong>Local Preview เพื่อการตรวจทาน — ยังไม่ Publish หรือเปิดใช้บน Dashboard</strong></p>\n      <p>ข้อมูล Ready Profile ที่อัปโหลด ไม่เทียบเท่า GEE Pipeline รายปีหรือรายเดือน</p>",
+ "<p><strong>ตัวอย่างข้อมูลที่เตรียมไว้ ใช้ทดสอบในเครื่องเท่านั้น</strong></p>\n      <p>ไฟล์สำเร็จรูปที่อัปโหลด ไม่เทียบเท่า GEE รายปีหรือรายเดือนของระบบ</p>"),
+("title:'เตรียม Raster และ Summary ของ GeoTIFF'", "title:'เตรียมภาพและสรุปค่าของ GeoTIFF'"),
+("<p>Native Validation: {data.validation_result_id?'มีผลตรวจผ่านปัจจุบัน':'ต้องตรวจ Validation ก่อน'}</p>\n        <p>Prepare/Verification: {data.status} · {data.job?.progress||0}% · Attempts {data.attempts?.length||0}</p>",
+ "<p>ผลตรวจสอบไฟล์: {data.validation_result_id?'มีผลตรวจผ่านปัจจุบัน':'ต้องตรวจสอบไฟล์ก่อน'}</p>\n        <p>สถานะเตรียมข้อมูล: {({not_prepared:'ยังไม่ได้เตรียม',queued:'รอระบบเตรียมข้อมูล',running:'กำลังเตรียม',succeeded:'เตรียมแล้ว รอตรวจไฟล์จริง',failed:'เตรียมไม่สำเร็จ',verified_for_local_review:'ตรวจไฟล์จริงผ่าน พร้อมให้ตรวจทาน',verification_revoked:'ไฟล์หายหรือเสียหาย — ไม่พร้อมใช้งาน'})[data.status]||data.status} · {data.job?.progress||0}% · จำนวนครั้งที่ลอง {data.attempts?.length||0}</p>"),
+("title:'ตรวจ Raster และ Summary ด้วย Trusted Verifier'", "title:'ตรวจไฟล์ผลลัพธ์จริงของ GeoTIFF'"),
+("          <p>Method <code>{meta.method_version}</code> · Edition <code>{meta.edition_id}</code></p>\n", ""),
+("<p>Preview สุ่มตำแหน่งแบบ nearest สูงสุด64×64 ไม่ใช้คำนวณสถิติ พิกเซล NoData โปร่งใส</p>", "<p>ภาพตัวอย่างย่อสูงสุด 64×64 พิกเซล ไม่ใช้คำนวณสถิติ พิกเซลที่ไม่มีข้อมูลแสดงเป็นโปร่งใส</p>"),
+("<caption>สถิติจาก Raster ที่เตรียมไว้ — พิกเซลที่ใช้ได้เท่านั้น</caption>", "<caption>สถิติจากภาพที่เตรียมไว้ — พิกเซลที่ใช้ได้เท่านั้น</caption>"),
+("<th>Mean / Min / Max</th>", "<th>ค่าเฉลี่ย / ต่ำสุด / สูงสุด</th>"),
+("<th>Valid / NoData / Total</th>", "<th>พิกเซลที่ใช้ได้ / ไม่มีข้อมูล / ทั้งหมด</th>"),
+("<th>CRS / Resolution</th>", "<th>ระบบพิกัด / ความละเอียด</th>"),
+("<th>Profile / Units</th>", "<th>ชนิดค่าในไฟล์ / หน่วย</th>"),
+("<th>NoData / Kelvin conversion</th>", "<th>ค่าที่หมายถึงไม่มีข้อมูล / จำนวนครั้งที่แปลงเคลวิน</th>"),
+("ครอบคลุมเฉพาะ Footprint ของไฟล์ ไม่รับรองว่าครบทั้งจังหวัด · Valid pixels {(100*meta.valid_pixel_fraction).toFixed(2)}%", "ครอบคลุมเฉพาะขอบเขตของไฟล์ ไม่รับรองว่าครบทั้งจังหวัด · พิกเซลที่ใช้ได้ {(100*meta.valid_pixel_fraction).toFixed(2)}%"),
+("<details><summary>Footprint, Affine Transform และที่มาของ Artifact</summary><pre",
+ "<details className=\"gis-technical\"><summary>รายละเอียดทางเทคนิค</summary><p>วิธีคำนวณ: <code>{meta.method_version}</code> · รหัสฉบับ: <code>{meta.edition_id}</code></p><pre"),
+])
+edit(D + 'GeoTiffPublicationActions.js', [
+("<strong>Local Published GeoTIFF · {dataset.purpose.toUpperCase()} · {active?'กำลังเปิดใช้ฉบับนี้':'ยังไม่ได้เปิดใช้ฉบับนี้'}</strong>",
+ "<strong>GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น · {dataset.purpose.toUpperCase()} · {active?'ฉบับนี้ใช้งานอยู่':'ยังไม่ได้เปิดใช้'}</strong>"),
+("<p>ข้อมูลอัปโหลด Ready Profile ไม่ใช่ผลวิเคราะห์ GEE ·", "<p>ไฟล์สำเร็จรูปที่อัปโหลดไม่ใช่ผลวิเคราะห์ GEE ·"),
+("'มี Certificate ใน Catalog — ยังต้องตรวจไฟล์จริงใหม่ก่อนเปิดใช้':'ยังไม่พร้อมเปิดใช้: ต้อง Prepare และ Trusted Verify ก่อน'",
+ "'มีใบรับรองผลเตรียมข้อมูลในระบบแล้ว — ยังต้องตรวจไฟล์จริงใหม่ก่อนเปิดใช้':'ยังไม่พร้อมเปิดใช้: ต้องเตรียมข้อมูลและตรวจไฟล์ผลลัพธ์จริงก่อน'"),
+])
+print('part A ok')

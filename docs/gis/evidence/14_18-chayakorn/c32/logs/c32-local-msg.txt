@@ -1,0 +1,6 @@
+fix(gis): say test-on-this-machine-only instead of Local on the GIS page
+
+The LDD and GeoTIFF activation buttons and panel labels, the page banner
+and kicker, and the confirmation dialog now use the word table's Thai
+phrase. Texts sent as the reason in a request body are unchanged. The
+no-developer-word test also rejects (Local) and Local Sandbox.

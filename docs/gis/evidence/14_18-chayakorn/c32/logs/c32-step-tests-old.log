@@ -1,0 +1,1083 @@
+# C32 item 3 new tests on the old code (expected: fail)
+# command: npx vitest run src/components/GisWording.test.js -t "C32-3|C32-7"
+# cwd: <gis-w7-work>/wt-c752cfb/green-area-frontend
+# HEAD: eaa49920d46ebef20fd95f843dc4e939e25b77cd (detached worktree <gis-w7-work>/wt-c752cfb, test file copied from the new code)
+# env: VITE_GIS_DEV_TOOLS unset; node v22.17.0
+# date: 2026-12-15 22:07:42
+
+ RUN  v2.1.9 <gis-w7-work>/wt-c752cfb/green-area-frontend
+
+ ❯ src/components/GisWording.test.js (7 tests | 3 failed | 4 skipped) 451ms
+   × C32-7 (b) the not-yet-activated warning shows once, beside the activation button 276ms
+     → Unable to find an element with the text: ขั้นที่ 4 · เปิดใช้ฉบับที่ตรวจผ่าน. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="gis-page"
+    >
+      <header
+        class="gis-heading"
+      >
+        <div>
+          <span
+            class="gis-kicker"
+          >
+            GREENLENS / LOCAL SANDBOX
+          </span>
+          <h1>
+            จัดการข้อมูล GIS
+          </h1>
+        </div>
+        <button>
+          กลับแผนที่
+        </button>
+      </header>
+      <aside
+        class="gis-banner"
+      >
+        <strong>
+          Local Sandbox
+        </strong>
+        <details>
+          <summary>
+            ขอบเขตการใช้งานและข้อจำกัด
+          </summary>
+          <p>
+            ไฟล์ที่อัปโหลดใช้เฉพาะ Local Sandbox ไม่เปลี่ยนแหล่งข้อมูลระบบเดิม และไม่เชื่อม GEE
+             
+            ผลประมวลผลจากข้อมูลจำลองไม่ใช่ผลดาวเทียมหรือค่าของพื้นที่จริง
+          </p>
+        </details>
+      </aside>
+      <div
+        class="gis-actions"
+      >
+        <button>
+          โหลดข้อมูลและสิทธิ์ล่าสุด
+        </button>
+      </div>
+      <nav
+        aria-label="ส่วนจัดการข้อมูล GIS"
+        class="gis-navigation"
+        role="tablist"
+      >
+        <button
+          aria-controls="gis-panel-datasets"
+          aria-selected="true"
+          id="gis-tab-datasets"
+          role="tab"
+          tabindex="0"
+        >
+          ชุดข้อมูล
+        </button>
+        <button
+          aria-controls="gis-panel-jobs"
+          aria-selected="false"
+          id="gis-tab-jobs"
+          role="tab"
+          tabindex="-1"
+        >
+          งานและรายงาน
+        </button>
+        <button
+          aria-controls="gis-panel-processing"
+          aria-selected="false"
+          id="gis-tab-processing"
+          role="tab"
+          tabindex="-1"
+        >
+          ประมวลผล NDVI/LST
+        </button>
+        <button
+          aria-controls="gis-panel-officers"
+          aria-selected="false"
+          id="gis-tab-officers"
+          role="tab"
+          tabindex="-1"
+        >
+          เจ้าหน้าที่ GIS
+        </button>
+      </nav>
+      <details
+        class="gis-overview"
+      >
+        <summary>
+          จำนวนรายการที่โหลด
+        </summary>
+        <p>
+          นับเฉพาะหน้ารายการชุดข้อมูลและงานตรวจสอบปัจจุบัน หน้าละไม่เกิน 20 รายการ ไม่ใช่ยอดรวมทั้งระบบ
+        </p>
+        <p>
+          ชุดข้อมูล: 
+          1
+           · งานตรวจสอบ: 
+          1
+        </p>
+        <p>
+          รอประมวลผล: 0 · กำลังประมวลผล: 0 · สำเร็จ: 0 · ไม่สำเร็จ: 1
+        </p>
+        <p>
+          ดูจำนวนฉบับเฉพาะหน้ารายการของชุดข้อมูลที่เลือกด้านล่าง
+        </p>
+      </details>
+      <div
+        aria-labelledby="gis-tab-datasets"
+        id="gis-panel-datasets"
+        role="tabpanel"
+      >
+        <div
+          class="gis-master-detail has-selection"
+        >
+          <section
+            class="gis-card gis-catalog"
+          >
+            <h2>
+              ชุดข้อมูล
+            </h2>
+            <p
+              class="gis-help"
+            >
+              เลือกชุดข้อมูลเพื่ออัปโหลดไฟล์ จัดการฉบับ และติดตามผลตรวจ
+            </p>
+            <form
+              class="gis-filters"
+            >
+              <div
+                class="gis-field"
+              >
+                <label
+                  for="_r_0_"
+                >
+                  จังหวัด
+                </label>
+                <select
+                  id="_r_0_"
+                  name="province"
+                >
+                  <option
+                    value=""
+                  >
+                    ทุกจังหวัด
+                  </option>
+                  <option
+                    value="Bangkok Metropolis"
+                  >
+                    กรุงเทพมหานคร
+                  </option>
+                </select>
+              </div>
+              <div
+                class="gis-field"
+              >
+                <label
+                  for="_r_1_"
+                >
+                  ปี (ค.ศ.)
+                </label>
+                <input
+                  id="_r_1_"
+                  max="2027"
+                  min="1980"
+                  name="data_year"
+                  type="number"
+                />
+              </div>
+              <div
+                class="gis-field"
+              >
+                <label
+                  for="_r_2_"
+                >
+                  ประเภท
+                </label>
+                <select
+                  id="_r_2_"
+                  name="kind"
+                >
+                  <option
+                    value=""
+                  >
+                    ทุกประเภท
+                  </option>
+                  <option
+                    value="ldd_shapefile"
+       ...
+   × C32-3 the page shows the four numbered steps in order, and each step labels its part of the page 94ms
+     → Unable to find an accessible element with the role "list" and name "ขั้นตอนจัดการชุดข้อมูล"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "ชุดข้อมูล":
+  <h2 />
+
+  Name "เลือกชุดข้อมูลเพื่อเริ่มทำงาน":
+  <h2 />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "จังหวัด":
+  <select
+    id="_r_4_"
+    name="province"
+  />
+
+  Name "ประเภท":
+  <select
+    id="_r_6_"
+    name="kind"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "ทุกจังหวัด":
+  <option
+    value=""
+  />
+
+  Name "กรุงเทพมหานคร":
+  <option
+    value="Bangkok Metropolis"
+  />
+
+  Name "ทุกประเภท":
+  <option
+    value=""
+  />
+
+  Name "LDD Shapefile":
+  <option
+    value="ldd_shapefile"
+  />
+
+  Name "GeoTIFF":
+  <option
+    value="geotiff"
+  />
+
+  --------------------------------------------------
+  spinbutton:
+
+  Name "ปี (ค.ศ.)":
+  <input
+    id="_r_5_"
+    max="2027"
+    min="1980"
+    name="data_year"
+    type="number"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "กรองข้อมูล":
+  <button
+    type="submit"
+  />
+
+  Name "สร้างชุดข้อมูล":
+  <button
+    class="gis-primary"
+  />
+
+  Name "ทดสอบ LDD":
+  <button
+    aria-label="ทดสอบ LDD"
+    aria-pressed="false"
+    class="gis-dataset-choice"
+  />
+
+  Name "รีเฟรชรายการ":
+  <button />
+
+  Name "หน้าแรก":
+  <button />
+
+  --------------------------------------------------
+  list:
+
+  Name "รายการชุดข้อมูล":
+  <ul
+    aria-label="รายการชุดข้อมูล"
+    class="gis-dataset-list"
+  />
+
+  Name "":
+  <ol />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<div
+  aria-labelledby="gis-tab-datasets"
+  id="gis-panel-datasets"
+  role="tabpanel"
+>
+  <div
+    class="gis-master-detail"
+  >
+    <section
+      class="gis-card gis-catalog"
+    >
+      <h2>
+        ชุดข้อมูล
+      </h2>
+      <p
+        class="gis-help"
+      >
+        เลือกชุดข้อมูลเพื่ออัปโหลดไฟล์ จัดการฉบับ และติดตามผลตรวจ
+      </p>
+      <form
+        class="gis-filters"
+      >
+        <div
+          class="gis-field"
+        >
+          <label
+            for="_r_4_"
+          >
+            จังหวัด
+          </label>
+          <select
+            id="_r_4_"
+            name="province"
+          >
+            <option
+              value=""
+            >
+              ทุกจังหวัด
+            </option>
+            <option
+              value="Bangkok Metropolis"
+            >
+              กรุงเทพมหานคร
+            </option>
+          </select>
+        </div>
+        <div
+          class="gis-field"
+        >
+          <label
+            for="_r_5_"
+          >
+            ปี (ค.ศ.)
+          </label>
+          <input
+            id="_r_5_"
+            max="2027"
+            min="1980"
+            name="data_year"
+            type="number"
+          />
+        </div>
+        <div
+          class="gis-field"
+        >
+          <label
+            for="_r_6_"
+          >
+            ประเภท
+          </label>
+          <select
+            id="_r_6_"
+            name="kind"
+          >
+            <option
+              value=""
+            >
+              ทุกประเภท
+            </option>
+            <option
+              value="ldd_shapefile"
+            >
+              LDD Shapefile
+            </option>
+            <option
+              value="geotiff"
+            >
+              GeoTIFF
+            </option>
+          </select>
+        </div>
+        <button
+          type="submit"
+        >
+          กรองข้อมูล
+        </button>
+      </form>
+      <button
+        class="gis-primary"
+      >
+        สร้างชุดข้อมูล
+      </button>
+      <ul
+        aria-label="รายการชุดข้อมูล"
+        class="gis-dataset-list"
+      >
+        <li>
+          <button
+            aria-label="ทดสอบ LDD"
+            aria-pressed="false"
+            class="gis-dataset-choice"
+          >
+            <strong>
+              ทดสอบ LDD
+            </strong>
+            <span>
+              Bangkok Metropolis
+               · 
+              2026
+            </span>
+            <span>
+              การใช้ที่ดิน LDD
+               · 
+              ยังไม่เปิดใช้
+            </span>
+          </button>
+        </li>
+      </ul>
+      <div
+        class="gis-actions"
+      >
+        <button>
+          รีเฟรชรายการ
+        </button>
+        <button>
+          หน้าแรก
+        </button>
+      </div>
+    </section>
+    <section
+      class="gis-card gis-start"
+    >
+      <span
+        class="gis-kicker"
+      >
+        เริ่มต้นจัดการข้อมูล
+      </span>
+      <h2>
+        เลือกชุดข้อมูลเพื่อเริ่มทำงาน
+      </h2>
+      <p>
+        เลือกจากรายการด้านซ้าย หรือสร้างชุดข้อมูลใหม่ ระบบจะเก็บไฟล์แต่ละครั้งเป็นฉบับแยกกัน
+      </p>
+      <ol>
+        <li>
+          สร้างชุดข้อมูลจังหวัดและปีที่ต้องการ
+        </li>
+        <li>
+          อัปโหลด Shapefile ZIP หรือ GeoTIFF
+        </li>
+        <li>
+          ส่งตรวจสอบและเปิดรายงานผล
+        </li>
+      </ol>
+    </section>
+  </div>
+</div>
+   × C32-3 (d) the create-dataset form hides the month for the yearly LDD profile and keeps it for GeoTIFF 80ms
+     → expected <input id="_r_g_" min="0" …(5)></input> to be null
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/GisWording.test.js > C32-7 (b) the not-yet-activated warning shows once, beside the activation button
+TestingLibraryElementError: Unable to find an element with the text: ขั้นที่ 4 · เปิดใช้ฉบับที่ตรวจผ่าน. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="gis-page"
+    >
+      <header
+        class="gis-heading"
+      >
+        <div>
+          <span
+            class="gis-kicker"
+          >
+            GREENLENS / LOCAL SANDBOX
+          </span>
+          <h1>
+            จัดการข้อมูล GIS
+          </h1>
+        </div>
+        <button>
+          กลับแผนที่
+        </button>
+      </header>
+      <aside
+        class="gis-banner"
+      >
+        <strong>
+          Local Sandbox
+        </strong>
+        <details>
+          <summary>
+            ขอบเขตการใช้งานและข้อจำกัด
+          </summary>
+          <p>
+            ไฟล์ที่อัปโหลดใช้เฉพาะ Local Sandbox ไม่เปลี่ยนแหล่งข้อมูลระบบเดิม และไม่เชื่อม GEE
+             
+            ผลประมวลผลจากข้อมูลจำลองไม่ใช่ผลดาวเทียมหรือค่าของพื้นที่จริง
+          </p>
+        </details>
+      </aside>
+      <div
+        class="gis-actions"
+      >
+        <button>
+          โหลดข้อมูลและสิทธิ์ล่าสุด
+        </button>
+      </div>
+      <nav
+        aria-label="ส่วนจัดการข้อมูล GIS"
+        class="gis-navigation"
+        role="tablist"
+      >
+        <button
+          aria-controls="gis-panel-datasets"
+          aria-selected="true"
+          id="gis-tab-datasets"
+          role="tab"
+          tabindex="0"
+        >
+          ชุดข้อมูล
+        </button>
+        <button
+          aria-controls="gis-panel-jobs"
+          aria-selected="false"
+          id="gis-tab-jobs"
+          role="tab"
+          tabindex="-1"
+        >
+          งานและรายงาน
+        </button>
+        <button
+          aria-controls="gis-panel-processing"
+          aria-selected="false"
+          id="gis-tab-processing"
+          role="tab"
+          tabindex="-1"
+        >
+          ประมวลผล NDVI/LST
+        </button>
+        <button
+          aria-controls="gis-panel-officers"
+          aria-selected="false"
+          id="gis-tab-officers"
+          role="tab"
+          tabindex="-1"
+        >
+          เจ้าหน้าที่ GIS
+        </button>
+      </nav>
+      <details
+        class="gis-overview"
+      >
+        <summary>
+          จำนวนรายการที่โหลด
+        </summary>
+        <p>
+          นับเฉพาะหน้ารายการชุดข้อมูลและงานตรวจสอบปัจจุบัน หน้าละไม่เกิน 20 รายการ ไม่ใช่ยอดรวมทั้งระบบ
+        </p>
+        <p>
+          ชุดข้อมูล: 
+          1
+           · งานตรวจสอบ: 
+          1
+        </p>
+        <p>
+          รอประมวลผล: 0 · กำลังประมวลผล: 0 · สำเร็จ: 0 · ไม่สำเร็จ: 1
+        </p>
+        <p>
+          ดูจำนวนฉบับเฉพาะหน้ารายการของชุดข้อมูลที่เลือกด้านล่าง
+        </p>
+      </details>
+      <div
+        aria-labelledby="gis-tab-datasets"
+        id="gis-panel-datasets"
+        role="tabpanel"
+      >
+        <div
+          class="gis-master-detail has-selection"
+        >
+          <section
+            class="gis-card gis-catalog"
+          >
+            <h2>
+              ชุดข้อมูล
+            </h2>
+            <p
+              class="gis-help"
+            >
+              เลือกชุดข้อมูลเพื่ออัปโหลดไฟล์ จัดการฉบับ และติดตามผลตรวจ
+            </p>
+            <form
+              class="gis-filters"
+            >
+              <div
+                class="gis-field"
+              >
+                <label
+                  for="_r_0_"
+                >
+                  จังหวัด
+                </label>
+                <select
+                  id="_r_0_"
+                  name="province"
+                >
+                  <option
+                    value=""
+                  >
+                    ทุกจังหวัด
+                  </option>
+                  <option
+                    value="Bangkok Metropolis"
+                  >
+                    กรุงเทพมหานคร
+                  </option>
+                </select>
+              </div>
+              <div
+                class="gis-field"
+              >
+                <label
+                  for="_r_1_"
+                >
+                  ปี (ค.ศ.)
+                </label>
+                <input
+                  id="_r_1_"
+                  max="2027"
+                  min="1980"
+                  name="data_year"
+                  type="number"
+                />
+              </div>
+              <div
+                class="gis-field"
+              >
+                <label
+                  for="_r_2_"
+                >
+                  ประเภท
+                </label>
+                <select
+                  id="_r_2_"
+                  name="kind"
+                >
+                  <option
+                    value=""
+                  >
+                    ทุกประเภท
+                  </option>
+                  <option
+                    value="ldd_shapefile"
+       ...
+ ❯ Object.getElementError ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/GisWording.test.js:224:62
+    222|   const warning = screen.getByText(WARNING);
+    223|   expect(warning.closest('section')).toContainElement(screen.getByRole…
+    224|   expect(warning.closest('section')).toContainElement(screen.getByText…
+       |                                                              ^
+    225|   for (const old of OLD_WARNINGS) expect(document.body.textContent).no…
+    226|   fireEvent.click(screen.getByRole('button', { name: 'อัปโหลด LDD ZIP'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/GisWording.test.js > C32-3 the page shows the four numbered steps in order, and each step labels its part of the page
+TestingLibraryElementError: Unable to find an accessible element with the role "list" and name "ขั้นตอนจัดการชุดข้อมูล"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "ชุดข้อมูล":
+  <h2 />
+
+  Name "เลือกชุดข้อมูลเพื่อเริ่มทำงาน":
+  <h2 />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "จังหวัด":
+  <select
+    id="_r_4_"
+    name="province"
+  />
+
+  Name "ประเภท":
+  <select
+    id="_r_6_"
+    name="kind"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "ทุกจังหวัด":
+  <option
+    value=""
+  />
+
+  Name "กรุงเทพมหานคร":
+  <option
+    value="Bangkok Metropolis"
+  />
+
+  Name "ทุกประเภท":
+  <option
+    value=""
+  />
+
+  Name "LDD Shapefile":
+  <option
+    value="ldd_shapefile"
+  />
+
+  Name "GeoTIFF":
+  <option
+    value="geotiff"
+  />
+
+  --------------------------------------------------
+  spinbutton:
+
+  Name "ปี (ค.ศ.)":
+  <input
+    id="_r_5_"
+    max="2027"
+    min="1980"
+    name="data_year"
+    type="number"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "กรองข้อมูล":
+  <button
+    type="submit"
+  />
+
+  Name "สร้างชุดข้อมูล":
+  <button
+    class="gis-primary"
+  />
+
+  Name "ทดสอบ LDD":
+  <button
+    aria-label="ทดสอบ LDD"
+    aria-pressed="false"
+    class="gis-dataset-choice"
+  />
+
+  Name "รีเฟรชรายการ":
+  <button />
+
+  Name "หน้าแรก":
+  <button />
+
+  --------------------------------------------------
+  list:
+
+  Name "รายการชุดข้อมูล":
+  <ul
+    aria-label="รายการชุดข้อมูล"
+    class="gis-dataset-list"
+  />
+
+  Name "":
+  <ol />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<div
+  aria-labelledby="gis-tab-datasets"
+  id="gis-panel-datasets"
+  role="tabpanel"
+>
+  <div
+    class="gis-master-detail"
+  >
+    <section
+      class="gis-card gis-catalog"
+    >
+      <h2>
+        ชุดข้อมูล
+      </h2>
+      <p
+        class="gis-help"
+      >
+        เลือกชุดข้อมูลเพื่ออัปโหลดไฟล์ จัดการฉบับ และติดตามผลตรวจ
+      </p>
+      <form
+        class="gis-filters"
+      >
+        <div
+          class="gis-field"
+        >
+          <label
+            for="_r_4_"
+          >
+            จังหวัด
+          </label>
+          <select
+            id="_r_4_"
+            name="province"
+          >
+            <option
+              value=""
+            >
+              ทุกจังหวัด
+            </option>
+            <option
+              value="Bangkok Metropolis"
+            >
+              กรุงเทพมหานคร
+            </option>
+          </select>
+        </div>
+        <div
+          class="gis-field"
+        >
+          <label
+            for="_r_5_"
+          >
+            ปี (ค.ศ.)
+          </label>
+          <input
+            id="_r_5_"
+            max="2027"
+            min="1980"
+            name="data_year"
+            type="number"
+          />
+        </div>
+        <div
+          class="gis-field"
+        >
+          <label
+            for="_r_6_"
+          >
+            ประเภท
+          </label>
+          <select
+            id="_r_6_"
+            name="kind"
+          >
+            <option
+              value=""
+            >
+              ทุกประเภท
+            </option>
+            <option
+              value="ldd_shapefile"
+            >
+              LDD Shapefile
+            </option>
+            <option
+              value="geotiff"
+            >
+              GeoTIFF
+            </option>
+          </select>
+        </div>
+        <button
+          type="submit"
+        >
+          กรองข้อมูล
+        </button>
+      </form>
+      <button
+        class="gis-primary"
+      >
+        สร้างชุดข้อมูล
+      </button>
+      <ul
+        aria-label="รายการชุดข้อมูล"
+        class="gis-dataset-list"
+      >
+        <li>
+          <button
+            aria-label="ทดสอบ LDD"
+            aria-pressed="false"
+            class="gis-dataset-choice"
+          >
+            <strong>
+              ทดสอบ LDD
+            </strong>
+            <span>
+              Bangkok Metropolis
+               · 
+              2026
+            </span>
+            <span>
+              การใช้ที่ดิน LDD
+               · 
+              ยังไม่เปิดใช้
+            </span>
+          </button>
+        </li>
+      </ul>
+      <div
+        class="gis-actions"
+      >
+        <button>
+          รีเฟรชรายการ
+        </button>
+        <button>
+          หน้าแรก
+        </button>
+      </div>
+    </section>
+    <section
+      class="gis-card gis-start"
+    >
+      <span
+        class="gis-kicker"
+      >
+        เริ่มต้นจัดการข้อมูล
+      </span>
+      <h2>
+        เลือกชุดข้อมูลเพื่อเริ่มทำงาน
+      </h2>
+      <p>
+        เลือกจากรายการด้านซ้าย หรือสร้างชุดข้อมูลใหม่ ระบบจะเก็บไฟล์แต่ละครั้งเป็นฉบับแยกกัน
+      </p>
+      <ol>
+        <li>
+          สร้างชุดข้อมูลจังหวัดและปีที่ต้องการ
+        </li>
+        <li>
+          อัปโหลด Shapefile ZIP หรือ GeoTIFF
+        </li>
+        <li>
+          ส่งตรวจสอบและเปิดรายงานผล
+        </li>
+      </ol>
+    </section>
+  </div>
+</div>
+ ❯ Object.getElementError ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/GisWording.test.js:266:77
+    264|   show();
+    265|   await screen.findByRole('button', { name: ds.title });
+    266|   const guide = within(screen.getByRole('tabpanel', { name: 'ชุดข้อมูล…
+       |                                                                             ^
+    267|   expect(within(guide).getAllByRole('listitem').map(li => li.textConte…
+    268| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/components/GisWording.test.js > C32-3 (d) the create-dataset form hides the month for the yearly LDD profile and keeps it for GeoTIFF
+AssertionError: expected <input id="_r_g_" min="0" …(5)></input> to be null
+
+- Expected: 
+null
+
++ Received: 
+<input
+  id="_r_g_"
+  max="12"
+  min="0"
+  name="month"
+  required=""
+  type="number"
+  value="0"
+/>
+
+ ❯ src/components/GisWording.test.js:293:50
+    291|   const profile = within(form).getByLabelText('ประเภทข้อมูล');
+    292|   expect(profile).toHaveValue('ldd_shapefile:landuse');
+    293|   expect(within(form).queryByLabelText(/เดือน/)).toBeNull();
+       |                                                  ^
+    294|   for (const value of ['geotiff:ndvi', 'geotiff:lst']) {
+    295|     fireEvent.change(profile, { target: { value } });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 skipped (7)
+   Start at  22:07:45
+   Duration  2.96s (transform 266ms, setup 509ms, collect 362ms, tests 451ms, environment 1.17s, prepare 174ms)
+

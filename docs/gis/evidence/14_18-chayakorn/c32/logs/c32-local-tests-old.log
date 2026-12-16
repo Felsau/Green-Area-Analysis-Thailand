@@ -1,0 +1,4658 @@
+# C32 Local wording: test (c) on the old code (expected: fail)
+# command: npx vitest run src/components/GisWording.test.js
+# cwd: <gis-w7-work>/wt-c752cfb/green-area-frontend
+# HEAD: a87c28df08be14f5e475cd3c574c8182849c3266 (detached worktree <gis-w7-work>/wt-c752cfb, test file copied from the new code)
+# env: VITE_GIS_DEV_TOOLS unset; node v22.17.0
+# date: 2026-12-15 22:40:00
+
+ RUN  v2.1.9 <gis-w7-work>/wt-c752cfb/green-area-frontend
+
+ ❯ src/components/GisWording.test.js (7 tests | 5 failed) 5358ms
+   × C32-5/6 (c) home, dataset detail, upload form, confirmation, failed report and jobs show no developer words 161ms
+     → home: "Local Sandbox" is visible: expected 'GREENLENS / LOCAL SANDBOXจัดการข้อมูล…' not to match /Local\s+Sandbox/i
+   × C32-5/6 (c) the NDVI/LST processing tab shows no developer words for GEE and synthetic jobs 88ms
+     → processing list: "Local Sandbox" is visible: expected 'GREENLENS / LOCAL SANDBOXจัดการข้อมูล…' not to match /Local\s+Sandbox/i
+   × C32-5/6 (c) GeoTIFF upload form, prepared preview, publication panel and report show no developer words 4088ms
+     → Unable to find role="region" and name "แผงเปิดใช้ GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น"
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="ชุดข้อมูลที่เลือก"
+  class="gis-card gis-dataset-detail"
+>
+  <div
+    class="gis-section-heading"
+  >
+    <h2
+      tabindex="-1"
+    >
+      รายละเอียดชุดข้อมูล
+    </h2>
+    <button>
+      กลับรายการชุดข้อมูล
+    </button>
+  </div>
+  <h3
+    class="gis-dataset-title"
+  >
+    ทดสอบ GeoTIFF
+  </h3>
+  <p>
+    Bangkok Metropolis
+     · ปี 
+    2026
+     
+    · รายปี
+     · 
+    NDVI
+  </p>
+  <p>
+    <span
+      class="gis-status"
+    >
+      ยังไม่เปิดใช้ข้อมูล
+    </span>
+  </p>
+  <p
+    class="gis-kicker gis-step-label"
+  >
+    ขั้นที่ 2 · อัปโหลดไฟล์ เดี่ยวหรือเป็นส่วนของชุด
+  </p>
+  <p
+    class="gis-help"
+  >
+    เริ่มจากอัปโหลดไฟล์เป็นฉบับใหม่ แล้วส่งตรวจสอบแต่ละฉบับ
+  </p>
+  <div
+    class="gis-actions"
+  >
+    <button
+      class="gis-primary"
+    >
+      อัปโหลด GeoTIFF
+    </button>
+    <button>
+      แก้ชื่อ
+    </button>
+    <button>
+      งานและรายงานของชุดนี้
+    </button>
+  </div>
+  <details
+    class="gis-technical"
+  >
+    <summary>
+      รายละเอียดทางเทคนิค
+    </summary>
+    <p>
+      รหัสชุดข้อมูล: 
+      10000000-0000-4000-8000-0000000000aa
+    </p>
+    <p>
+      ครั้งที่แก้ไข: 
+      3
+    </p>
+    <p>
+      ฉบับที่ใช้งานอยู่: 
+      ยังไม่มี
+    </p>
+  </details>
+  <p
+    class="gis-help"
+  >
+    การเปิดใช้ / ถอน / ย้อนกลับฉบับยังปิดอยู่ใน Local Sandbox ข้อมูลอัปโหลดจะไม่แทนที่ข้อมูลวิเคราะห์เดิม
+  </p>
+  <p>
+    การเปิดใช้ / ถอน / ย้อนกลับฉบับถูกปิดไว้ใน Sandbox Gate จึงยังไม่มีคำสั่งเหล่านี้ให้ใช้งาน
+  </p>
+  <p
+    class="gis-kicker gis-step-label"
+  >
+    ขั้นที่ 3 · ดูรายงานผลตรวจ
+  </p>
+  <h3>
+    ฉบับข้อมูล (หน้านี้)
+  </h3>
+  <p>
+    จำนวนฉบับในหน้านี้: 
+    1
+  </p>
+  <article
+    class="gis-edition"
+    data-edition-id="20000000-0000-4000-8000-0000000000bb"
+  >
+    <div
+      class="gis-section-heading"
+    >
+      <h4>
+        ฉบับข้อมูล 
+        1
+         ในหน้านี้
+      </h4>
+    </div>
+    <span
+      class="gis-status gis-status--draft"
+    >
+      ฉบับร่าง
+    </span>
+    <p>
+      ndvi_ready
+       · ไฟล์อัปโหลด
+    </p>
+    <p
+      class="gis-next-step"
+    >
+      ขั้นตอนถัดไป: ส่งตรวจสอบ หรือเปิดงานและรายงานเพื่อดูผลตรวจล่าสุด
+    </p>
+    <details
+      class="gis-technical"
+    >
+      <summary>
+        รายละเอียดทางเทคนิค
+      </summary>
+      <p>
+        รหัสฉบับ: 
+        20000000-0000-4000-8000-0000000000bb
+      </p>
+      <p>
+        ครั้งที่แก้ไข: 
+        1
+         · Metadata V
+        4
+      </p>
+      <p>
+        Fixture: 
+        —
+      </p>
+    </details>
+    <p>
+      GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น
+    </p>
+    <details
+      class="gis-technical"
+    >
+      <summary>
+        รายละเอียดทางเทคนิคของไฟล์ต้นฉบับ
+      </summary>
+      <p>
+        รหัสไฟล์: 
+        70000000-0000-4000-8000-000000000007
+      </p>
+      <p>
+        SHA256: 
+        cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+      </p>
+      <p>
+        1906
+         bytes · 
+        EPSG:32647
+         · Encoding 
+         · อัปโหลด 
+        2026-05-01T00:00:00Z
+      </p>
+      <p>
+        แหล่งที่มา: 
+        กรมพัฒนาที่ดิน
+      </p>
+    </details>
+    <div
+      class="gis-actions"
+    >
+      <button>
+        งานและรายงานฉบับนี้
+      </button>
+      <button>
+        ดูประวัติ
+      </button>
+      <button>
+        ส่งตรวจสอบ
+      </button>
+    </div>
+    <section
+      aria-label="เตรียมข้อมูลและ Preview GeoTIFF"
+      class="gis-ldd-preview"
+    >
+      <button
+        aria-expanded="false"
+      >
+        เตรียมข้อมูล / ดูตัวอย่าง GeoTIFF
+      </button>
+    </section>
+    <section
+      aria-label="เปิดใช้ GeoTIFF ใน Local Dashboard"
+      class="gis-banner"
+    >
+      <strong>
+        GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น · 
+        NDVI
+         · 
+        ยังไม่ได้เปิดใช้
+      </strong>
+      <p>
+        ไฟล์สำเร็จรูปที่อัปโหลดไม่ใช่ผลวิเคราะห์ GEE · ปี/เดือนยังไม่ผ่านการรับรองจากแหล่งอิสระ · ไม่รับรองว่าครบทั้งจังหวัด
+      </p>
+      <p>
+        มีใบรับรองผลเตรียมข้อมูลในระบบแล้ว — ยังต้องตรวจไฟล์จริงใหม่ก่อนเปิดใช้
+      </p>
+      <label>
+        <input
+          type="checkbox"
+        />
+         ยอมรับว่าปีและเดือนเป็นค่าที่ระบุ ยังไม่ได้ยืนยันช่วงเวลาจริง
+      </label>
+      <label>
+        <input
+          type="checkbox"
+        />
+         ยอมรับเฉพาะขอบเขตไฟล์และสถิติพิกเซล ไม่ใช่สถิติทั้งจังหวัด
+      </label>
+      <button
+        disabled=""
+      >
+        เปิดใช้ GeoTIFF (Local)
+      </button>
+      <button
+        disabled=""
+      >
+        ย้อนกลับ GeoTIFF มาฉบับนี้
+      </button>
+      <button
+        disabled=""
+      >
+        ถอน GeoTIFF (ไม่แทนที่)
+      </button>
+      <p>
+        ถอนใช้เป็นสถานะปลายทาง ไม่ลบไฟล์ และย้อนกลับมาฉบับที่ถอนแล้วไม่ได้
+      </p>
+    </section>
+  </article>
+  <div
+    class="gis-actions"
+  >
+    <button>
+      รีเฟรชรายการ
+    </button>
+    <button>
+      หน้าแรก
+    </button>
+  </div>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="ชุดข้อมูลที่เลือก"
+  class="gis-card gis-dataset-detail"
+>
+  <div
+    class="gis-section-heading"
+  >
+    <h2
+      tabindex="-1"
+    >
+      รายละเอียดชุดข้อมูล
+    </h2>
+    <button>
+      กลับรายการชุดข้อมูล
+    </button>
+  </div>
+  <h3
+    class="gis-dataset-title"
+  >
+    ทดสอบ GeoTIFF
+  </h3>
+  <p>
+    Bangkok Metropolis
+     · ปี 
+    2026
+     
+    · รายปี
+     · 
+    NDVI
+  </p>
+  <p>
+    <span
+      class="gis-status"
+    >
+      ยังไม่เปิดใช้ข้อมูล
+    </span>
+  </p>
+  <p
+    class="gis-kicker gis-step-label"
+  >
+    ขั้นที่ 2 · อัปโหลดไฟล์ เดี่ยวหรือเป็นส่วนของชุด
+  </p>
+  <p
+    class="gis-help"
+  >
+    เริ่มจากอัปโหลดไฟล์เป็นฉบับใหม่ แล้วส่งตรวจสอบแต่ละฉบับ
+  </p>
+  <div
+    class="gis-actions"
+  >
+    <button
+      class="gis-primary"
+    >
+      อัปโหลด GeoTIFF
+    </button>
+    <button>
+      แก้ชื่อ
+    </button>
+    <button>
+      งานและรายงานของชุดนี้
+    </button>
+  </div>
+  <details
+    class="gis-technical"
+  >
+    <summary>
+      รายละเอียดทางเทคนิค
+    </summary>
+    <p>
+      รหัสชุดข้อมูล: 
+      10000000-0000-4000-8000-0000000000aa
+    </p>
+    <p>
+      ครั้งที่แก้ไข: 
+      3
+    </p>
+    <p>
+      ฉบับที่ใช้งานอยู่: 
+      ยังไม่มี
+    </p>
+  </details>
+  <p
+    class="gis-help"
+  >
+    การเปิดใช้ / ถอน / ย้อนกลับฉบับยังปิดอยู่ใน Local Sandbox ข้อมูลอัปโหลดจะไม่แทนที่ข้อมูลวิเคราะห์เดิม
+  </p>
+  <p>
+    การเปิดใช้ / ถอน / ย้อนกลับฉบับถูกปิดไว้ใน Sandbox Gate จึงยังไม่มีคำสั่งเหล่านี้ให้ใช้งาน
+  </p>
+  <p
+    class="gis-kicker gis-step-label"
+  >
+    ขั้นที่ 3 · ดูรายงานผลตรวจ
+  </p>
+  <h3>
+    ฉบับข้อมูล (หน้านี้)
+  </h3>
+  <p>
+    จำนวนฉบับในหน้านี้: 
+    1
+  </p>
+  <article
+    class="gis-edition"
+    data-edition-id="20000000-0000-4000-8000-0000000000bb"
+  >
+    <div
+      class="gis-section-heading"
+    >
+      <h4>
+        ฉบับข้อมูล 
+        1
+         ในหน้านี้
+      </h4>
+    </div>
+    <span
+      class="gis-status gis-status--draft"
+    >
+      ฉบับร่าง
+    </span>
+    <p>
+      ndvi_ready
+       · ไฟล์อัปโหลด
+    </p>
+    <p
+      class="gis-next-step"
+    >
+      ขั้นตอนถัดไป: ส่งตรวจสอบ หรือเปิดงานและรายงานเพื่อดูผลตรวจล่าสุด
+    </p>
+    <details
+      class="gis-technical"
+    >
+      <summary>
+        รายละเอียดทางเทคนิค
+      </summary>
+      <p>
+        รหัสฉบับ: 
+        20000000-0000-4000-8000-0000000000bb
+      </p>
+      <p>
+        ครั้งที่แก้ไข: 
+        1
+         · Metadata V
+        4
+      </p>
+      <p>
+        Fixture: 
+        —
+      </p>
+    </details>
+    <p>
+      GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น
+    </p>
+    <details
+      class="gis-technical"
+    >
+      <summary>
+        รายละเอียดทางเทคนิคของไฟล์ต้นฉบับ
+      </summary>
+      <p>
+        รหัสไฟล์: 
+        70000000-0000-4000-8000-000000000007
+      </p>
+      <p>
+        SHA256: 
+        cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+      </p>
+      <p>
+        1906
+         bytes · 
+        EPSG:32647
+         · Encoding 
+         · อัปโหลด 
+        2026-05-01T00:00:00Z
+      </p>
+      <p>
+        แหล่งที่มา: 
+        กรมพัฒนาที่ดิน
+      </p>
+    </details>
+    <div
+      class="gis-actions"
+    >
+      <button>
+        งานและรายงานฉบับนี้
+      </button>
+      <button>
+        ดูประวัติ
+      </button>
+      <button>
+        ส่งตรวจสอบ
+      </button>
+    </div>
+    <section
+      aria-label="เตรียมข้อมูลและ Preview GeoTIFF"
+      class="gis-ldd-preview"
+    >
+      <button
+        aria-expanded="false"
+      >
+        เตรียมข้อมูล / ดูตัวอย่าง GeoTIFF
+      </button>
+    </section>
+    <section
+      aria-label="เปิดใช้ GeoTIFF ใน Local Dashboard"
+      class="gis-banner"
+    >
+      <strong>
+        GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น · 
+        NDVI
+         · 
+        ยังไม่ได้เปิดใช้
+      </strong>
+      <p>
+        ไฟล์สำเร็จรูปที่อัปโหลดไม่ใช่ผลวิเคราะห์ GEE · ปี/เดือนยังไม่ผ่านการรับรองจากแหล่งอิสระ · ไม่รับรองว่าครบทั้งจังหวัด
+      </p>
+      <p>
+        มีใบรับรองผลเตรียมข้อมูลในระบบแล้ว — ยังต้องตรวจไฟล์จริงใหม่ก่อนเปิดใช้
+      </p>
+      <label>
+        <input
+          type="checkbox"
+        />
+         ยอมรับว่าปีและเดือนเป็นค่าที่ระบุ ยังไม่ได้ยืนยันช่วงเวลาจริง
+      </label>
+      <label>
+        <input
+          type="checkbox"
+        />
+         ยอมรับเฉพาะขอบเขตไฟล์และสถิติพิกเซล ไม่ใช่สถิติทั้งจังหวัด
+      </label>
+      <button
+        disabled=""
+      >
+        เปิดใช้ GeoTIFF (Local)
+      </button>
+      <button
+        disabled=""
+      >
+        ย้อนกลับ GeoTIFF มาฉบับนี้
+      </button>
+      <button
+        disabled=""
+      >
+        ถอน GeoTIFF (ไม่แทนที่)
+      </button>
+      <p>
+        ถอนใช้เป็นสถานะปลายทาง ไม่ลบไฟล์ และย้อนกลับมาฉบับที่ถอนแล้วไม่ได้
+      </p>
+    </section>
+  </article>
+  <div
+    class="gis-actions"
+  >
+    <button>
+      รีเฟรชรายการ
+    </button>
+    <button>
+      หน้าแรก
+    </button>
+  </div>
+</section>
+   × C32-7 (b) the not-yet-activated warning shows once, beside the activation button 344ms
+     → Unable to find an accessible element with the role "button" and name "เปิดใช้ LDD (ใช้ทดสอบในเครื่องเท่านั้น)"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  <main
+    class="gis-page"
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header
+    class="gis-heading"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "จัดการข้อมูล GIS":
+  <h1 />
+
+  Name "ชุดข้อมูล":
+  <h2 />
+
+  Name "รายละเอียดชุดข้อมูล":
+  <h2
+    tabindex="-1"
+  />
+
+  Name "ทดสอบ LDD":
+  <h3
+    class="gis-dataset-title"
+  />
+
+  Name "สถานะชุดจังหวัด (LDD หลายไฟล์)":
+  <h4 />
+
+  Name "ไฟล์ที่ล้มเหลวในชุด":
+  <h5 />
+
+  Name "ฉบับข้อมูล (หน้านี้)":
+  <h3 />
+
+  Name "ฉบับข้อมูล 1 ในหน้านี้":
+  <h4 />
+
+  Name "ฉบับข้อมูล 2 ในหน้านี้":
+  <h4 />
+
+  --------------------------------------------------
+  button:
+
+  Name "กลับแผนที่":
+  <button />
+
+  Name "โหลดข้อมูลและสิทธิ์ล่าสุด":
+  <button />
+
+  Name "กรองข้อมูล":
+  <button
+    type="submit"
+  />
+
+  Name "สร้างชุดข้อมูล":
+  <button
+    class="gis-primary"
+  />
+
+  Name "ทดสอบ LDD":
+  <button
+    aria-label="ทดสอบ LDD"
+    aria-pressed="true"
+    class="gis-dataset-choice"
+  />
+
+  Name "รีเฟรชรายการ":
+  <button />
+
+  Name "หน้าแรก":
+  <button />
+
+  Name "กลับรายการชุดข้อมูล":
+  <button />
+
+  Name "อัปโหลด LDD ZIP":
+  <button
+    class="gis-primary"
+  />
+
+  Name "แก้ชื่อ":
+  <button />
+
+  Name "งานและรายงานของชุดนี้":
+  <button />
+
+  Name "งานและรายงานฉบับนี้":
+  <button />
+
+  Name "ดูประวัติ":
+  <button />
+
+  Name "เตรียมข้อมูล / ดูตัวอย่าง LDD":
+  <button
+    aria-expanded="false"
+  />
+
+  Name "เปิดใช้ LDD (Local)":
+  <button />
+
+  Name "ย้อนกลับมาฉบับนี้":
+  <button />
+
+  Name "ถอนฉบับนี้ (ไม่แทนที่)":
+  <button />
+
+  Name "งานและรายงานฉบับนี้":
+  <button />
+
+  Name "ดูประวัติ":
+  <button />
+
+  Name "ส่งตรวจสอบ":
+  <button />
+
+  Name "รีเฟรชรายการ":
+  <button />
+
+  Name "หน้าแรก":
+  <button />
+
+  --------------------------------------------------
+  complementary:
+
+  Name "":
+  <aside
+    class="gis-banner"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details />
+
+  Name "":
+  <details
+    class="gis-overview"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-next-step"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-next-step"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  tablist:
+
+  Name "ส่วนจัดการข้อมูล GIS":
+  <nav
+    aria-label="ส่วนจัดการข้อมูล GIS"
+    class="gis-navigation"
+    role="tablist"
+  />
+
+  --------------------------------------------------
+  tab:
+
+  Name "ชุดข้อมูล":
+  <button
+    aria-controls="gis-panel-datasets"
+    aria-selected="true"
+    id="gis-tab-datasets"
+    role="tab"
+    tabindex="0"
+  />
+
+  Name "งานและรายงาน":
+  <button
+    aria-controls="gis-panel-jobs"
+    aria-selected="false"
+    id="gis-tab-jobs"
+    role="tab"
+    tabindex="-1"
+  />
+
+  Name "ประมวลผล NDVI/LST":
+  <button
+    aria-controls="gis-panel-processing"
+    aria-selected="false"
+    id="gis-tab-processing"
+    role="tab"
+    tabindex="-1"
+  />
+
+  Name "เจ้าหน้าที่ GIS":
+  <button
+    aria-controls="gis-panel-officers"
+    aria-selected="false"
+    id="gis-tab-officers"
+    role="tab"
+    tabindex="-1"
+  />
+
+  --------------------------------------------------
+  tabpanel:
+
+  Name "ชุดข้อมูล":
+  <div
+    aria-labelledby="gis-tab-datasets"
+    id="gis-panel-datasets"
+    role="tabpanel"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "ขั้นตอนจัดการชุดข้อมูล":
+  <ol
+    aria-label="ขั้นตอนจัดการชุดข้อมูล"
+    class="gis-workflow"
+  />
+
+  Name "รายการชุดข้อมูล":
+  <ul
+    aria-label="รายการชุดข้อมูล"
+    class="gis-dataset-list"
+  />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "จังหวัด":
+  <select
+    id="_r_c_"
+    name="province"
+  />
+
+  Name "ประเภท":
+  <select
+    id="_r_e_"
+    name="kind"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "ทุกจังหวัด":
+  <option
+    value=""
+  />
+
+  Name "กรุงเทพมหานคร":
+  <option
+    value="Bangkok Metropolis"
+  />
+
+  Name "ทุกประเภท":
+  <option
+    value=""
+  />
+
+  Name "LDD Shapefile":
+  <option
+    value="ldd_shapefile"
+  />
+
+  Name "GeoTIFF":
+  <option
+    value="geotiff"
+  />
+
+  --------------------------------------------------
+  spinbutton:
+
+  Name "ปี (ค.ศ.)":
+  <input
+    id="_r_d_"
+    max="2027"
+    min="1980"
+    name="data_year"
+    type="number"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "ชุดข้อมูลที่เลือก":
+  <section
+    aria-label="ชุดข้อมูลที่เลือก"
+    class="gis-card gis-dataset-detail"
+  />
+
+  Name "สถานะชุดข้อมูล LDD หลายไฟล์":
+  <section
+    aria-label="สถานะชุดข้อมูล LDD หลายไฟล์"
+    class="gis-edition"
+  />
+
+  Name "เตรียมข้อมูลและ Preview LDD":
+  <section
+    aria-label="เตรียมข้อมูลและ Preview LDD"
+    class="gis-ldd-preview"
+  />
+
+  Name "เปิดใช้ LDD ใน Local Dashboard":
+  <section
+    aria-label="เปิดใช้ LDD ใน Local Dashboard"
+    class="gis-banner"
+  />
+
+  --------------------------------------------------
+  table:
+
+  Name "":
+  <table />
+
+  Name "":
+  <table />
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  <thead />
+
+  Name "":
+  <tbody />
+
+  Name "":
+  <thead />
+
+  Name "":
+  <tbody />
+
+  --------------------------------------------------
+  row:
+
+  Name "ส่วนของชุด สถานะ อัปโหลดเมื่อ":
+  <tr />
+
+  Name "north นับแล้ว 2026-05-01T00:00:00Z":
+  <tr />
+
+  Name "south ล้มเหลว 2026-05-02T00:00:00Z":
+  <tr />
+
+  Name "west ถูกถอน —":
+  <tr />
+
+  Name "ส่วนของชุด รหัสข้อผิดพลาด ผลต่อชุด":
+  <tr />
+
+  Name "south MISSING_COMPONENT_PRJ บล็อกชุด จนกว่าจะถอนไฟล์นี้":
+  <tr />
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "ส่วนของชุด":
+  <th />
+
+  Name "สถานะ":
+  <th />
+
+  Name "อัปโหลดเมื่อ":
+  <th />
+
+  Name "ส่วนของชุด":
+  <th />
+
+  Name "รหัสข้อผิดพลาด":
+  <th />
+
+  Name "ผลต่อชุด":
+  <th />
+
+  --------------------------------------------------
+  cell:
+
+  Name "north":
+  <td />
+
+  Name "นับแล้ว":
+  <td />
+
+  Name "2026-05-01T00:00:00Z":
+  <td />
+
+  Name "south":
+  <td />
+
+  Name "ล้มเหลว":
+  <td />
+
+  Name "2026-05-02T00:00:00Z":
+  <td />
+
+  Name "west":
+  <td />
+
+  Name "ถูกถอน":
+  <td />
+
+  Name "—":
+  <td />
+
+  Name "south":
+  <td />
+
+  Name "MISSING_COMPONENT_PRJ":
+  <td />
+
+  Name "บล็อกชุด จนกว่าจะถอนไฟล์นี้":
+  <td />
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  <article
+    class="gis-edition"
+    data-edition-id="20000000-0000-4000-8000-000000000002"
+  />
+
+  Name "":
+  <article
+    class="gis-edition"
+    data-edition-id="20000000-0000-4000-8000-000000000003"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="gis-page"
+    >
+      <header
+        class="gis-heading"
+      >
+        <div>
+          <span
+            class="gis-kicker"
+          >
+            GREENLENS / LOCAL SANDBOX
+          </span>
+          <h1>
+            จัดการข้อมูล GIS
+          </h1>
+        </div>
+        <button>
+          กลับแผนที่
+        </button>
+      </header>
+      <aside
+        class="gis-banner"
+      >
+        <strong>
+          Local Sandbox
+        </strong>
+        <details>
+          <summary>
+            ขอบเขตการใช้งานและข้อจำกัด
+          </summary>
+          <p>
+            ไฟล์ที่อัปโหลดใช้เฉพาะ Local Sandbox ไม่เปลี่ยนแหล่งข้อมูลระบบเดิม และไม่เชื่อม GEE
+             
+            ผลประมวลผลจากข้อมูลจำลองไม่ใช่ผลดาวเทียมหรือค่าของพื้นที่จริง
+          </p>
+        </details>
+      </aside>
+      <div
+        class="gis-actions"
+      >
+        <button>
+          โหลดข้อมูลและสิทธิ์ล่าสุด
+        </button>
+      </div>
+      <nav
+        aria-label="ส่วนจัดการข้อมูล GIS"
+        class="gis-navigation"
+        role="tablist"
+      >
+        <button
+          aria-controls="gis-panel-datasets"
+          aria-selected="true"
+          id="gis-tab-datasets"
+          role="tab"
+          tabindex="0"
+        >
+          ชุดข้อมูล
+        </button>
+        <button
+          aria-controls="gis-panel-jobs"
+          aria-selected="false"
+          id="gis-tab-jobs"
+          role="tab"
+          tabindex="-1"
+        >
+          งานและรายงาน
+        </button>
+        <button
+          aria-controls="gis-panel-processing"
+          aria-selected="false"
+          id="gis-tab-processing"
+          role="tab"
+          tabindex="-1"
+        >
+          ประมวลผล NDVI/LST
+        </button>
+        <button
+          aria-controls="gis-panel-officers"
+          aria-selected="false"
+          id="gis-tab-officers"
+          role="tab"
+          tabindex="-1"
+        >
+          เจ้าหน้าที่ GIS
+        </button>
+      </nav>
+      <details
+        class="gis-overview"
+      >
+        <summary>
+          จำนวนรายการที่โหลด
+        </summary>
+        <p>
+          นับเฉพาะหน้ารายการชุดข้อมูลและงานตรวจสอบปัจจุบัน หน้าละไม่เกิน 20 รายการ ไม่ใช่ยอดรวมทั้งระบบ
+        </p>
+        <p>
+          ชุดข้อมูล: 
+          1
+           · งานตรวจสอบ: 
+          1
+        </p>
+        <p>
+          รอประมวลผล: 0 · กำลังประมวลผล: 0 · สำเร็จ: 0 · ไม่สำเร็จ: 1
+        </p>
+        <p>
+          ดูจำนวนฉบับเฉพาะหน้ารายการของชุดข้อมูลที่เลือกด้านล่าง
+        </p>
+      </details>
+      <div
+        aria-labelledby="gis-tab-datasets"
+        id="gis-panel-datasets"
+        role="tabpanel"
+      >
+        <ol
+          aria-label="ขั้นตอนจัดการชุดข้อมูล"
+          class="gis-workflow"
+        >
+          <li>
+            <strong>
+              ขั้นที่ 1
+            </strong>
+             เลือกจังหวัดและปีของข้อมูล
+          </li>
+          <li>
+            <strong>
+              ขั้นที่ 2
+            </strong>
+             อัปโหลดไฟล์ เดี่ยวหรือเป็นส่วนของชุด
+          </li>
+          <li>
+            <strong>
+              ขั้นที่ 3
+            </strong>
+             ดูรายงานผลตรวจ
+          </li>
+          <li>
+            <strong>
+              ขั้นที่ 4
+            </strong>
+             เปิดใช้ฉบับที่ตรวจผ่าน
+          </li>
+        </ol>
+        <div
+          class="gis-master-detail has-selection"
+        >
+          <section
+            class="gis-card gis-catalog"
+          >
+            <p
+              class="gis-kicker gis-step-label"
+            >
+              ขั้นที่ 1 · เลือกจังหวัดและปีของข้อมูล
+            </p>
+            <h2>
+              ชุดข้อมูล
+            </h2>
+            <p
+              class="gis-help"
+            >
+              เลือกชุดข้อมูลเพื่ออัปโหลดไฟล์ จัดการฉบับ และติดตามผลตรวจ
+            </p>
+            <form
+              class="gis-filters"
+            >
+              <div
+                class="gis-field"
+              >
+                <label
+                  for="_r_c_"
+                >
+                  จังหวัด
+                </label>
+                <select
+                  id="_r_c_"
+                  name="province"
+                >
+                  <option
+                    value=""
+                  >
+                    ทุกจังหวัด
+                  </option>
+                  <option
+                    value="Bangkok Metropolis"
+                  >
+                    กรุงเทพมหานคร
+                  </option>
+                </select>
+              </div>
+              <div
+                class="gis-field"
+              >
+                <label
+                  for="_r_d_"
+                >
+     ...
+   × C32-3 the page shows the four numbered steps in order, and each step labels its part of the page 337ms
+     → Unable to find an accessible element with the role "button" and name "เปิดใช้ LDD (ใช้ทดสอบในเครื่องเท่านั้น)"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  <main
+    class="gis-page"
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header
+    class="gis-heading"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "จัดการข้อมูล GIS":
+  <h1 />
+
+  Name "ชุดข้อมูล":
+  <h2 />
+
+  Name "รายละเอียดชุดข้อมูล":
+  <h2
+    tabindex="-1"
+  />
+
+  Name "ทดสอบ LDD":
+  <h3
+    class="gis-dataset-title"
+  />
+
+  Name "สถานะชุดจังหวัด (LDD หลายไฟล์)":
+  <h4 />
+
+  Name "ไฟล์ที่ล้มเหลวในชุด":
+  <h5 />
+
+  Name "ฉบับข้อมูล (หน้านี้)":
+  <h3 />
+
+  Name "ฉบับข้อมูล 1 ในหน้านี้":
+  <h4 />
+
+  Name "ฉบับข้อมูล 2 ในหน้านี้":
+  <h4 />
+
+  --------------------------------------------------
+  button:
+
+  Name "กลับแผนที่":
+  <button />
+
+  Name "โหลดข้อมูลและสิทธิ์ล่าสุด":
+  <button />
+
+  Name "กรองข้อมูล":
+  <button
+    type="submit"
+  />
+
+  Name "สร้างชุดข้อมูล":
+  <button
+    class="gis-primary"
+  />
+
+  Name "ทดสอบ LDD":
+  <button
+    aria-label="ทดสอบ LDD"
+    aria-pressed="true"
+    class="gis-dataset-choice"
+  />
+
+  Name "รีเฟรชรายการ":
+  <button />
+
+  Name "หน้าแรก":
+  <button />
+
+  Name "กลับรายการชุดข้อมูล":
+  <button />
+
+  Name "อัปโหลด LDD ZIP":
+  <button
+    class="gis-primary"
+  />
+
+  Name "แก้ชื่อ":
+  <button />
+
+  Name "งานและรายงานของชุดนี้":
+  <button />
+
+  Name "งานและรายงานฉบับนี้":
+  <button />
+
+  Name "ดูประวัติ":
+  <button />
+
+  Name "เตรียมข้อมูล / ดูตัวอย่าง LDD":
+  <button
+    aria-expanded="false"
+  />
+
+  Name "เปิดใช้ LDD (Local)":
+  <button />
+
+  Name "ย้อนกลับมาฉบับนี้":
+  <button />
+
+  Name "ถอนฉบับนี้ (ไม่แทนที่)":
+  <button />
+
+  Name "งานและรายงานฉบับนี้":
+  <button />
+
+  Name "ดูประวัติ":
+  <button />
+
+  Name "ส่งตรวจสอบ":
+  <button />
+
+  Name "รีเฟรชรายการ":
+  <button />
+
+  Name "หน้าแรก":
+  <button />
+
+  --------------------------------------------------
+  complementary:
+
+  Name "":
+  <aside
+    class="gis-banner"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details />
+
+  Name "":
+  <details
+    class="gis-overview"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-next-step"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-next-step"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  tablist:
+
+  Name "ส่วนจัดการข้อมูล GIS":
+  <nav
+    aria-label="ส่วนจัดการข้อมูล GIS"
+    class="gis-navigation"
+    role="tablist"
+  />
+
+  --------------------------------------------------
+  tab:
+
+  Name "ชุดข้อมูล":
+  <button
+    aria-controls="gis-panel-datasets"
+    aria-selected="true"
+    id="gis-tab-datasets"
+    role="tab"
+    tabindex="0"
+  />
+
+  Name "งานและรายงาน":
+  <button
+    aria-controls="gis-panel-jobs"
+    aria-selected="false"
+    id="gis-tab-jobs"
+    role="tab"
+    tabindex="-1"
+  />
+
+  Name "ประมวลผล NDVI/LST":
+  <button
+    aria-controls="gis-panel-processing"
+    aria-selected="false"
+    id="gis-tab-processing"
+    role="tab"
+    tabindex="-1"
+  />
+
+  Name "เจ้าหน้าที่ GIS":
+  <button
+    aria-controls="gis-panel-officers"
+    aria-selected="false"
+    id="gis-tab-officers"
+    role="tab"
+    tabindex="-1"
+  />
+
+  --------------------------------------------------
+  tabpanel:
+
+  Name "ชุดข้อมูล":
+  <div
+    aria-labelledby="gis-tab-datasets"
+    id="gis-panel-datasets"
+    role="tabpanel"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "ขั้นตอนจัดการชุดข้อมูล":
+  <ol
+    aria-label="ขั้นตอนจัดการชุดข้อมูล"
+    class="gis-workflow"
+  />
+
+  Name "รายการชุดข้อมูล":
+  <ul
+    aria-label="รายการชุดข้อมูล"
+    class="gis-dataset-list"
+  />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "จังหวัด":
+  <select
+    id="_r_k_"
+    name="province"
+  />
+
+  Name "ประเภท":
+  <select
+    id="_r_m_"
+    name="kind"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "ทุกจังหวัด":
+  <option
+    value=""
+  />
+
+  Name "กรุงเทพมหานคร":
+  <option
+    value="Bangkok Metropolis"
+  />
+
+  Name "ทุกประเภท":
+  <option
+    value=""
+  />
+
+  Name "LDD Shapefile":
+  <option
+    value="ldd_shapefile"
+  />
+
+  Name "GeoTIFF":
+  <option
+    value="geotiff"
+  />
+
+  --------------------------------------------------
+  spinbutton:
+
+  Name "ปี (ค.ศ.)":
+  <input
+    id="_r_l_"
+    max="2027"
+    min="1980"
+    name="data_year"
+    type="number"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "ชุดข้อมูลที่เลือก":
+  <section
+    aria-label="ชุดข้อมูลที่เลือก"
+    class="gis-card gis-dataset-detail"
+  />
+
+  Name "สถานะชุดข้อมูล LDD หลายไฟล์":
+  <section
+    aria-label="สถานะชุดข้อมูล LDD หลายไฟล์"
+    class="gis-edition"
+  />
+
+  Name "เตรียมข้อมูลและ Preview LDD":
+  <section
+    aria-label="เตรียมข้อมูลและ Preview LDD"
+    class="gis-ldd-preview"
+  />
+
+  Name "เปิดใช้ LDD ใน Local Dashboard":
+  <section
+    aria-label="เปิดใช้ LDD ใน Local Dashboard"
+    class="gis-banner"
+  />
+
+  --------------------------------------------------
+  table:
+
+  Name "":
+  <table />
+
+  Name "":
+  <table />
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  <thead />
+
+  Name "":
+  <tbody />
+
+  Name "":
+  <thead />
+
+  Name "":
+  <tbody />
+
+  --------------------------------------------------
+  row:
+
+  Name "ส่วนของชุด สถานะ อัปโหลดเมื่อ":
+  <tr />
+
+  Name "north นับแล้ว 2026-05-01T00:00:00Z":
+  <tr />
+
+  Name "south ล้มเหลว 2026-05-02T00:00:00Z":
+  <tr />
+
+  Name "west ถูกถอน —":
+  <tr />
+
+  Name "ส่วนของชุด รหัสข้อผิดพลาด ผลต่อชุด":
+  <tr />
+
+  Name "south MISSING_COMPONENT_PRJ บล็อกชุด จนกว่าจะถอนไฟล์นี้":
+  <tr />
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "ส่วนของชุด":
+  <th />
+
+  Name "สถานะ":
+  <th />
+
+  Name "อัปโหลดเมื่อ":
+  <th />
+
+  Name "ส่วนของชุด":
+  <th />
+
+  Name "รหัสข้อผิดพลาด":
+  <th />
+
+  Name "ผลต่อชุด":
+  <th />
+
+  --------------------------------------------------
+  cell:
+
+  Name "north":
+  <td />
+
+  Name "นับแล้ว":
+  <td />
+
+  Name "2026-05-01T00:00:00Z":
+  <td />
+
+  Name "south":
+  <td />
+
+  Name "ล้มเหลว":
+  <td />
+
+  Name "2026-05-02T00:00:00Z":
+  <td />
+
+  Name "west":
+  <td />
+
+  Name "ถูกถอน":
+  <td />
+
+  Name "—":
+  <td />
+
+  Name "south":
+  <td />
+
+  Name "MISSING_COMPONENT_PRJ":
+  <td />
+
+  Name "บล็อกชุด จนกว่าจะถอนไฟล์นี้":
+  <td />
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  <article
+    class="gis-edition"
+    data-edition-id="20000000-0000-4000-8000-000000000002"
+  />
+
+  Name "":
+  <article
+    class="gis-edition"
+    data-edition-id="20000000-0000-4000-8000-000000000003"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="gis-page"
+    >
+      <header
+        class="gis-heading"
+      >
+        <div>
+          <span
+            class="gis-kicker"
+          >
+            GREENLENS / LOCAL SANDBOX
+          </span>
+          <h1>
+            จัดการข้อมูล GIS
+          </h1>
+        </div>
+        <button>
+          กลับแผนที่
+        </button>
+      </header>
+      <aside
+        class="gis-banner"
+      >
+        <strong>
+          Local Sandbox
+        </strong>
+        <details>
+          <summary>
+            ขอบเขตการใช้งานและข้อจำกัด
+          </summary>
+          <p>
+            ไฟล์ที่อัปโหลดใช้เฉพาะ Local Sandbox ไม่เปลี่ยนแหล่งข้อมูลระบบเดิม และไม่เชื่อม GEE
+             
+            ผลประมวลผลจากข้อมูลจำลองไม่ใช่ผลดาวเทียมหรือค่าของพื้นที่จริง
+          </p>
+        </details>
+      </aside>
+      <div
+        class="gis-actions"
+      >
+        <button>
+          โหลดข้อมูลและสิทธิ์ล่าสุด
+        </button>
+      </div>
+      <nav
+        aria-label="ส่วนจัดการข้อมูล GIS"
+        class="gis-navigation"
+        role="tablist"
+      >
+        <button
+          aria-controls="gis-panel-datasets"
+          aria-selected="true"
+          id="gis-tab-datasets"
+          role="tab"
+          tabindex="0"
+        >
+          ชุดข้อมูล
+        </button>
+        <button
+          aria-controls="gis-panel-jobs"
+          aria-selected="false"
+          id="gis-tab-jobs"
+          role="tab"
+          tabindex="-1"
+        >
+          งานและรายงาน
+        </button>
+        <button
+          aria-controls="gis-panel-processing"
+          aria-selected="false"
+          id="gis-tab-processing"
+          role="tab"
+          tabindex="-1"
+        >
+          ประมวลผล NDVI/LST
+        </button>
+        <button
+          aria-controls="gis-panel-officers"
+          aria-selected="false"
+          id="gis-tab-officers"
+          role="tab"
+          tabindex="-1"
+        >
+          เจ้าหน้าที่ GIS
+        </button>
+      </nav>
+      <details
+        class="gis-overview"
+      >
+        <summary>
+          จำนวนรายการที่โหลด
+        </summary>
+        <p>
+          นับเฉพาะหน้ารายการชุดข้อมูลและงานตรวจสอบปัจจุบัน หน้าละไม่เกิน 20 รายการ ไม่ใช่ยอดรวมทั้งระบบ
+        </p>
+        <p>
+          ชุดข้อมูล: 
+          1
+           · งานตรวจสอบ: 
+          1
+        </p>
+        <p>
+          รอประมวลผล: 0 · กำลังประมวลผล: 0 · สำเร็จ: 0 · ไม่สำเร็จ: 1
+        </p>
+        <p>
+          ดูจำนวนฉบับเฉพาะหน้ารายการของชุดข้อมูลที่เลือกด้านล่าง
+        </p>
+      </details>
+      <div
+        aria-labelledby="gis-tab-datasets"
+        id="gis-panel-datasets"
+        role="tabpanel"
+      >
+        <ol
+          aria-label="ขั้นตอนจัดการชุดข้อมูล"
+          class="gis-workflow"
+        >
+          <li>
+            <strong>
+              ขั้นที่ 1
+            </strong>
+             เลือกจังหวัดและปีของข้อมูล
+          </li>
+          <li>
+            <strong>
+              ขั้นที่ 2
+            </strong>
+             อัปโหลดไฟล์ เดี่ยวหรือเป็นส่วนของชุด
+          </li>
+          <li>
+            <strong>
+              ขั้นที่ 3
+            </strong>
+             ดูรายงานผลตรวจ
+          </li>
+          <li>
+            <strong>
+              ขั้นที่ 4
+            </strong>
+             เปิดใช้ฉบับที่ตรวจผ่าน
+          </li>
+        </ol>
+        <div
+          class="gis-master-detail has-selection"
+        >
+          <section
+            class="gis-card gis-catalog"
+          >
+            <p
+              class="gis-kicker gis-step-label"
+            >
+              ขั้นที่ 1 · เลือกจังหวัดและปีของข้อมูล
+            </p>
+            <h2>
+              ชุดข้อมูล
+            </h2>
+            <p
+              class="gis-help"
+            >
+              เลือกชุดข้อมูลเพื่ออัปโหลดไฟล์ จัดการฉบับ และติดตามผลตรวจ
+            </p>
+            <form
+              class="gis-filters"
+            >
+              <div
+                class="gis-field"
+              >
+                <label
+                  for="_r_k_"
+                >
+                  จังหวัด
+                </label>
+                <select
+                  id="_r_k_"
+                  name="province"
+                >
+                  <option
+                    value=""
+                  >
+                    ทุกจังหวัด
+                  </option>
+                  <option
+                    value="Bangkok Metropolis"
+                  >
+                    กรุงเทพมหานคร
+                  </option>
+                </select>
+              </div>
+              <div
+                class="gis-field"
+              >
+                <label
+                  for="_r_l_"
+                >
+     ...
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/GisWording.test.js > C32-5/6 (c) home, dataset detail, upload form, confirmation, failed report and jobs show no developer words
+AssertionError: home: "Local Sandbox" is visible: expected 'GREENLENS / LOCAL SANDBOXจัดการข้อมูล…' not to match /Local\s+Sandbox/i
+
+- Expected: 
+/Local\s+Sandbox/i
+
++ Received: 
+"GREENLENS / LOCAL SANDBOXจัดการข้อมูล GISกลับแผนที่Local Sandboxขอบเขตการใช้งานและข้อจำกัดไฟล์ที่อัปโหลดใช้เฉพาะ Local Sandbox ไม่เปลี่ยนแหล่งข้อมูลระบบเดิม และไม่เชื่อม GEE ผลประมวลผลจากข้อมูลจำลองไม่ใช่ผลดาวเทียมหรือค่าของพื้นที่จริงโหลดข้อมูลและสิทธิ์ล่าสุดชุดข้อมูลงานและรายงานประมวลผล NDVI/LSTเจ้าหน้าที่ GISจำนวนรายการที่โหลดนับเฉพาะหน้ารายการชุดข้อมูลและงานตรวจสอบปัจจุบัน หน้าละไม่เกิน 20 รายการ ไม่ใช่ยอดรวมทั้งระบบชุดข้อมูล: 1 · งานตรวจสอบ: 1รอประมวลผล: 0 · กำลังประมวลผล: 0 · สำเร็จ: 0 · ไม่สำเร็จ: 1ดูจำนวนฉบับเฉพาะหน้ารายการของชุดข้อมูลที่เลือกด้านล่างขั้นที่ 1 เลือกจังหวัดและปีของข้อมูลขั้นที่ 2 อัปโหลดไฟล์ เดี่ยวหรือเป็นส่วนของชุดขั้นที่ 3 ดูรายงานผลตรวจขั้นที่ 4 เปิดใช้ฉบับที่ตรวจผ่านขั้นที่ 1 · เลือกจังหวัดและปีของข้อมูลชุดข้อมูลเลือกชุดข้อมูลเพื่ออัปโหลดไฟล์ จัดการฉบับ และติดตามผลตรวจจังหวัดทุกจังหวัดกรุงเทพมหานครปี (ค.ศ.)ประเภททุกประเภทLDD ShapefileGeoTIFFกรองข้อมูลสร้างชุดข้อมูลทดสอบ LDDBangkok Metropolis · 2026การใช้ที่ดิน LDD · ยังไม่เปิดใช้รีเฟรชรายการหน้าแรกเริ่มต้นจัดการข้อมูลเลือกชุดข้อมูลเพื่อเริ่มทำงานเลือกจากรายการด้านซ้าย หรือสร้างชุดข้อมูลใหม่ ระบบจะเก็บไฟล์แต่ละครั้งเป็นฉบับแยกกันสร้างชุดข้อมูลจังหวัดและปีที่ต้องการอัปโหลด Shapefile ZIP หรือ GeoTIFFส่งตรวจสอบและเปิดรายงานผล"
+
+ ❯ expectPlainThai src/components/GisWording.test.js:71:60
+     69|   // C32-5 Local: the word table says "ใช้ทดสอบในเครื่องเท่านั้น" inst…
+     70|   expect(text, `${state}: "(Local)" is visible`).not.toMatch(/\(Local\…
+     71|   expect(text, `${state}: "Local Sandbox" is visible`).not.toMatch(/Lo…
+       |                                                            ^
+     72|   for (const status of statusTexts()) expect(status, `${state}: status…
+     73| }
+ ❯ src/components/GisWording.test.js:95:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/components/GisWording.test.js > C32-5/6 (c) the NDVI/LST processing tab shows no developer words for GEE and synthetic jobs
+AssertionError: processing list: "Local Sandbox" is visible: expected 'GREENLENS / LOCAL SANDBOXจัดการข้อมูล…' not to match /Local\s+Sandbox/i
+
+- Expected: 
+/Local\s+Sandbox/i
+
++ Received: 
+"GREENLENS / LOCAL SANDBOXจัดการข้อมูล GISกลับแผนที่Local Sandboxขอบเขตการใช้งานและข้อจำกัดไฟล์ที่อัปโหลดใช้เฉพาะ Local Sandbox ไม่เปลี่ยนแหล่งข้อมูลระบบเดิม และไม่เชื่อม GEE ผลประมวลผลจากข้อมูลจำลองไม่ใช่ผลดาวเทียมหรือค่าของพื้นที่จริงโหลดข้อมูลและสิทธิ์ล่าสุดชุดข้อมูลงานและรายงานประมวลผล NDVI/LSTเจ้าหน้าที่ GISจำนวนรายการที่โหลดนับเฉพาะหน้ารายการชุดข้อมูลและงานตรวจสอบปัจจุบัน หน้าละไม่เกิน 20 รายการ ไม่ใช่ยอดรวมทั้งระบบชุดข้อมูล: 1 · งานตรวจสอบ: 1รอประมวลผล: 0 · กำลังประมวลผล: 0 · สำเร็จ: 0 · ไม่สำเร็จ: 1ดูจำนวนฉบับเฉพาะหน้ารายการของชุดข้อมูลที่เลือกด้านล่างประมวลผล NDVI/LSTเลือกแหล่งข้อมูลได้เมื่อระบบหลังบ้านพร้อม: Google Earth Engine ใช้ภาพดาวเทียมจริงผ่านวิธีเดียวกับ Dashboardสร้างงานประมวลผล NDVI/LSTระบบประมวลผลต่อแม้ปิดหน้าเว็บ ใช้ปุ่มรีเฟรชเพื่อติดตามสถานะงาน / ขอบเขตสถานะความคืบหน้าดูงานประมวลผล 1Google Earth Engine · NDVI · Bangkok Metropolis  · 2026/1สำเร็จ100%ดูงานประมวลผล 2ข้อมูลจำลอง · NDVI · Bangkok Metropolis  · /รายปีสำเร็จ100%รีเฟรชรายการหน้าแรก"
+
+ ❯ expectPlainThai src/components/GisWording.test.js:71:60
+     69|   // C32-5 Local: the word table says "ใช้ทดสอบในเครื่องเท่านั้น" inst…
+     70|   expect(text, `${state}: "(Local)" is visible`).not.toMatch(/\(Local\…
+     71|   expect(text, `${state}: "Local Sandbox" is visible`).not.toMatch(/Lo…
+       |                                                            ^
+     72|   for (const status of statusTexts()) expect(status, `${state}: status…
+     73| }
+ ❯ src/components/GisWording.test.js:145:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/components/GisWording.test.js > C32-5/6 (c) GeoTIFF upload form, prepared preview, publication panel and report show no developer words
+TestingLibraryElementError: Unable to find role="region" and name "แผงเปิดใช้ GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น"
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="ชุดข้อมูลที่เลือก"
+  class="gis-card gis-dataset-detail"
+>
+  <div
+    class="gis-section-heading"
+  >
+    <h2
+      tabindex="-1"
+    >
+      รายละเอียดชุดข้อมูล
+    </h2>
+    <button>
+      กลับรายการชุดข้อมูล
+    </button>
+  </div>
+  <h3
+    class="gis-dataset-title"
+  >
+    ทดสอบ GeoTIFF
+  </h3>
+  <p>
+    Bangkok Metropolis
+     · ปี 
+    2026
+     
+    · รายปี
+     · 
+    NDVI
+  </p>
+  <p>
+    <span
+      class="gis-status"
+    >
+      ยังไม่เปิดใช้ข้อมูล
+    </span>
+  </p>
+  <p
+    class="gis-kicker gis-step-label"
+  >
+    ขั้นที่ 2 · อัปโหลดไฟล์ เดี่ยวหรือเป็นส่วนของชุด
+  </p>
+  <p
+    class="gis-help"
+  >
+    เริ่มจากอัปโหลดไฟล์เป็นฉบับใหม่ แล้วส่งตรวจสอบแต่ละฉบับ
+  </p>
+  <div
+    class="gis-actions"
+  >
+    <button
+      class="gis-primary"
+    >
+      อัปโหลด GeoTIFF
+    </button>
+    <button>
+      แก้ชื่อ
+    </button>
+    <button>
+      งานและรายงานของชุดนี้
+    </button>
+  </div>
+  <details
+    class="gis-technical"
+  >
+    <summary>
+      รายละเอียดทางเทคนิค
+    </summary>
+    <p>
+      รหัสชุดข้อมูล: 
+      10000000-0000-4000-8000-0000000000aa
+    </p>
+    <p>
+      ครั้งที่แก้ไข: 
+      3
+    </p>
+    <p>
+      ฉบับที่ใช้งานอยู่: 
+      ยังไม่มี
+    </p>
+  </details>
+  <p
+    class="gis-help"
+  >
+    การเปิดใช้ / ถอน / ย้อนกลับฉบับยังปิดอยู่ใน Local Sandbox ข้อมูลอัปโหลดจะไม่แทนที่ข้อมูลวิเคราะห์เดิม
+  </p>
+  <p>
+    การเปิดใช้ / ถอน / ย้อนกลับฉบับถูกปิดไว้ใน Sandbox Gate จึงยังไม่มีคำสั่งเหล่านี้ให้ใช้งาน
+  </p>
+  <p
+    class="gis-kicker gis-step-label"
+  >
+    ขั้นที่ 3 · ดูรายงานผลตรวจ
+  </p>
+  <h3>
+    ฉบับข้อมูล (หน้านี้)
+  </h3>
+  <p>
+    จำนวนฉบับในหน้านี้: 
+    1
+  </p>
+  <article
+    class="gis-edition"
+    data-edition-id="20000000-0000-4000-8000-0000000000bb"
+  >
+    <div
+      class="gis-section-heading"
+    >
+      <h4>
+        ฉบับข้อมูล 
+        1
+         ในหน้านี้
+      </h4>
+    </div>
+    <span
+      class="gis-status gis-status--draft"
+    >
+      ฉบับร่าง
+    </span>
+    <p>
+      ndvi_ready
+       · ไฟล์อัปโหลด
+    </p>
+    <p
+      class="gis-next-step"
+    >
+      ขั้นตอนถัดไป: ส่งตรวจสอบ หรือเปิดงานและรายงานเพื่อดูผลตรวจล่าสุด
+    </p>
+    <details
+      class="gis-technical"
+    >
+      <summary>
+        รายละเอียดทางเทคนิค
+      </summary>
+      <p>
+        รหัสฉบับ: 
+        20000000-0000-4000-8000-0000000000bb
+      </p>
+      <p>
+        ครั้งที่แก้ไข: 
+        1
+         · Metadata V
+        4
+      </p>
+      <p>
+        Fixture: 
+        —
+      </p>
+    </details>
+    <p>
+      GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น
+    </p>
+    <details
+      class="gis-technical"
+    >
+      <summary>
+        รายละเอียดทางเทคนิคของไฟล์ต้นฉบับ
+      </summary>
+      <p>
+        รหัสไฟล์: 
+        70000000-0000-4000-8000-000000000007
+      </p>
+      <p>
+        SHA256: 
+        cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+      </p>
+      <p>
+        1906
+         bytes · 
+        EPSG:32647
+         · Encoding 
+         · อัปโหลด 
+        2026-05-01T00:00:00Z
+      </p>
+      <p>
+        แหล่งที่มา: 
+        กรมพัฒนาที่ดิน
+      </p>
+    </details>
+    <div
+      class="gis-actions"
+    >
+      <button>
+        งานและรายงานฉบับนี้
+      </button>
+      <button>
+        ดูประวัติ
+      </button>
+      <button>
+        ส่งตรวจสอบ
+      </button>
+    </div>
+    <section
+      aria-label="เตรียมข้อมูลและ Preview GeoTIFF"
+      class="gis-ldd-preview"
+    >
+      <button
+        aria-expanded="false"
+      >
+        เตรียมข้อมูล / ดูตัวอย่าง GeoTIFF
+      </button>
+    </section>
+    <section
+      aria-label="เปิดใช้ GeoTIFF ใน Local Dashboard"
+      class="gis-banner"
+    >
+      <strong>
+        GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น · 
+        NDVI
+         · 
+        ยังไม่ได้เปิดใช้
+      </strong>
+      <p>
+        ไฟล์สำเร็จรูปที่อัปโหลดไม่ใช่ผลวิเคราะห์ GEE · ปี/เดือนยังไม่ผ่านการรับรองจากแหล่งอิสระ · ไม่รับรองว่าครบทั้งจังหวัด
+      </p>
+      <p>
+        มีใบรับรองผลเตรียมข้อมูลในระบบแล้ว — ยังต้องตรวจไฟล์จริงใหม่ก่อนเปิดใช้
+      </p>
+      <label>
+        <input
+          type="checkbox"
+        />
+         ยอมรับว่าปีและเดือนเป็นค่าที่ระบุ ยังไม่ได้ยืนยันช่วงเวลาจริง
+      </label>
+      <label>
+        <input
+          type="checkbox"
+        />
+         ยอมรับเฉพาะขอบเขตไฟล์และสถิติพิกเซล ไม่ใช่สถิติทั้งจังหวัด
+      </label>
+      <button
+        disabled=""
+      >
+        เปิดใช้ GeoTIFF (Local)
+      </button>
+      <button
+        disabled=""
+      >
+        ย้อนกลับ GeoTIFF มาฉบับนี้
+      </button>
+      <button
+        disabled=""
+      >
+        ถอน GeoTIFF (ไม่แทนที่)
+      </button>
+      <p>
+        ถอนใช้เป็นสถานะปลายทาง ไม่ลบไฟล์ และย้อนกลับมาฉบับที่ถอนแล้วไม่ได้
+      </p>
+    </section>
+  </article>
+  <div
+    class="gis-actions"
+  >
+    <button>
+      รีเฟรชรายการ
+    </button>
+    <button>
+      หน้าแรก
+    </button>
+  </div>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="ชุดข้อมูลที่เลือก"
+  class="gis-card gis-dataset-detail"
+>
+  <div
+    class="gis-section-heading"
+  >
+    <h2
+      tabindex="-1"
+    >
+      รายละเอียดชุดข้อมูล
+    </h2>
+    <button>
+      กลับรายการชุดข้อมูล
+    </button>
+  </div>
+  <h3
+    class="gis-dataset-title"
+  >
+    ทดสอบ GeoTIFF
+  </h3>
+  <p>
+    Bangkok Metropolis
+     · ปี 
+    2026
+     
+    · รายปี
+     · 
+    NDVI
+  </p>
+  <p>
+    <span
+      class="gis-status"
+    >
+      ยังไม่เปิดใช้ข้อมูล
+    </span>
+  </p>
+  <p
+    class="gis-kicker gis-step-label"
+  >
+    ขั้นที่ 2 · อัปโหลดไฟล์ เดี่ยวหรือเป็นส่วนของชุด
+  </p>
+  <p
+    class="gis-help"
+  >
+    เริ่มจากอัปโหลดไฟล์เป็นฉบับใหม่ แล้วส่งตรวจสอบแต่ละฉบับ
+  </p>
+  <div
+    class="gis-actions"
+  >
+    <button
+      class="gis-primary"
+    >
+      อัปโหลด GeoTIFF
+    </button>
+    <button>
+      แก้ชื่อ
+    </button>
+    <button>
+      งานและรายงานของชุดนี้
+    </button>
+  </div>
+  <details
+    class="gis-technical"
+  >
+    <summary>
+      รายละเอียดทางเทคนิค
+    </summary>
+    <p>
+      รหัสชุดข้อมูล: 
+      10000000-0000-4000-8000-0000000000aa
+    </p>
+    <p>
+      ครั้งที่แก้ไข: 
+      3
+    </p>
+    <p>
+      ฉบับที่ใช้งานอยู่: 
+      ยังไม่มี
+    </p>
+  </details>
+  <p
+    class="gis-help"
+  >
+    การเปิดใช้ / ถอน / ย้อนกลับฉบับยังปิดอยู่ใน Local Sandbox ข้อมูลอัปโหลดจะไม่แทนที่ข้อมูลวิเคราะห์เดิม
+  </p>
+  <p>
+    การเปิดใช้ / ถอน / ย้อนกลับฉบับถูกปิดไว้ใน Sandbox Gate จึงยังไม่มีคำสั่งเหล่านี้ให้ใช้งาน
+  </p>
+  <p
+    class="gis-kicker gis-step-label"
+  >
+    ขั้นที่ 3 · ดูรายงานผลตรวจ
+  </p>
+  <h3>
+    ฉบับข้อมูล (หน้านี้)
+  </h3>
+  <p>
+    จำนวนฉบับในหน้านี้: 
+    1
+  </p>
+  <article
+    class="gis-edition"
+    data-edition-id="20000000-0000-4000-8000-0000000000bb"
+  >
+    <div
+      class="gis-section-heading"
+    >
+      <h4>
+        ฉบับข้อมูล 
+        1
+         ในหน้านี้
+      </h4>
+    </div>
+    <span
+      class="gis-status gis-status--draft"
+    >
+      ฉบับร่าง
+    </span>
+    <p>
+      ndvi_ready
+       · ไฟล์อัปโหลด
+    </p>
+    <p
+      class="gis-next-step"
+    >
+      ขั้นตอนถัดไป: ส่งตรวจสอบ หรือเปิดงานและรายงานเพื่อดูผลตรวจล่าสุด
+    </p>
+    <details
+      class="gis-technical"
+    >
+      <summary>
+        รายละเอียดทางเทคนิค
+      </summary>
+      <p>
+        รหัสฉบับ: 
+        20000000-0000-4000-8000-0000000000bb
+      </p>
+      <p>
+        ครั้งที่แก้ไข: 
+        1
+         · Metadata V
+        4
+      </p>
+      <p>
+        Fixture: 
+        —
+      </p>
+    </details>
+    <p>
+      GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น
+    </p>
+    <details
+      class="gis-technical"
+    >
+      <summary>
+        รายละเอียดทางเทคนิคของไฟล์ต้นฉบับ
+      </summary>
+      <p>
+        รหัสไฟล์: 
+        70000000-0000-4000-8000-000000000007
+      </p>
+      <p>
+        SHA256: 
+        cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+      </p>
+      <p>
+        1906
+         bytes · 
+        EPSG:32647
+         · Encoding 
+         · อัปโหลด 
+        2026-05-01T00:00:00Z
+      </p>
+      <p>
+        แหล่งที่มา: 
+        กรมพัฒนาที่ดิน
+      </p>
+    </details>
+    <div
+      class="gis-actions"
+    >
+      <button>
+        งานและรายงานฉบับนี้
+      </button>
+      <button>
+        ดูประวัติ
+      </button>
+      <button>
+        ส่งตรวจสอบ
+      </button>
+    </div>
+    <section
+      aria-label="เตรียมข้อมูลและ Preview GeoTIFF"
+      class="gis-ldd-preview"
+    >
+      <button
+        aria-expanded="false"
+      >
+        เตรียมข้อมูล / ดูตัวอย่าง GeoTIFF
+      </button>
+    </section>
+    <section
+      aria-label="เปิดใช้ GeoTIFF ใน Local Dashboard"
+      class="gis-banner"
+    >
+      <strong>
+        GeoTIFF ใช้ทดสอบในเครื่องเท่านั้น · 
+        NDVI
+         · 
+        ยังไม่ได้เปิดใช้
+      </strong>
+      <p>
+        ไฟล์สำเร็จรูปที่อัปโหลดไม่ใช่ผลวิเคราะห์ GEE · ปี/เดือนยังไม่ผ่านการรับรองจากแหล่งอิสระ · ไม่รับรองว่าครบทั้งจังหวัด
+      </p>
+      <p>
+        มีใบรับรองผลเตรียมข้อมูลในระบบแล้ว — ยังต้องตรวจไฟล์จริงใหม่ก่อนเปิดใช้
+      </p>
+      <label>
+        <input
+          type="checkbox"
+        />
+         ยอมรับว่าปีและเดือนเป็นค่าที่ระบุ ยังไม่ได้ยืนยันช่วงเวลาจริง
+      </label>
+      <label>
+        <input
+          type="checkbox"
+        />
+         ยอมรับเฉพาะขอบเขตไฟล์และสถิติพิกเซล ไม่ใช่สถิติทั้งจังหวัด
+      </label>
+      <button
+        disabled=""
+      >
+        เปิดใช้ GeoTIFF (Local)
+      </button>
+      <button
+        disabled=""
+      >
+        ย้อนกลับ GeoTIFF มาฉบับนี้
+      </button>
+      <button
+        disabled=""
+      >
+        ถอน GeoTIFF (ไม่แทนที่)
+      </button>
+      <p>
+        ถอนใช้เป็นสถานะปลายทาง ไม่ลบไฟล์ และย้อนกลับมาฉบับที่ถอนแล้วไม่ได้
+      </p>
+    </section>
+  </article>
+  <div
+    class="gis-actions"
+  >
+    <button>
+      รีเฟรชรายการ
+    </button>
+    <button>
+      หน้าแรก
+    </button>
+  </div>
+</section>
+ ❯ waitForWrapper ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/GisWording.test.js:196:44
+    194|   const detail = await screen.findByRole('region', { name: 'ชุดข้อมูลท…
+    195|   await within(detail).findByText('ฉบับข้อมูล 1 ในหน้านี้');
+    196|   const publication = await within(detail).findByRole('region', { name…
+       |                                            ^
+    197|   await waitFor(() => expect(within(publication).getByRole('button', {…
+    198|   await waitFor(() => expect(publication.querySelectorAll('p').length)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/components/GisWording.test.js > C32-7 (b) the not-yet-activated warning shows once, beside the activation button
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "เปิดใช้ LDD (ใช้ทดสอบในเครื่องเท่านั้น)"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  <main
+    class="gis-page"
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header
+    class="gis-heading"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "จัดการข้อมูล GIS":
+  <h1 />
+
+  Name "ชุดข้อมูล":
+  <h2 />
+
+  Name "รายละเอียดชุดข้อมูล":
+  <h2
+    tabindex="-1"
+  />
+
+  Name "ทดสอบ LDD":
+  <h3
+    class="gis-dataset-title"
+  />
+
+  Name "สถานะชุดจังหวัด (LDD หลายไฟล์)":
+  <h4 />
+
+  Name "ไฟล์ที่ล้มเหลวในชุด":
+  <h5 />
+
+  Name "ฉบับข้อมูล (หน้านี้)":
+  <h3 />
+
+  Name "ฉบับข้อมูล 1 ในหน้านี้":
+  <h4 />
+
+  Name "ฉบับข้อมูล 2 ในหน้านี้":
+  <h4 />
+
+  --------------------------------------------------
+  button:
+
+  Name "กลับแผนที่":
+  <button />
+
+  Name "โหลดข้อมูลและสิทธิ์ล่าสุด":
+  <button />
+
+  Name "กรองข้อมูล":
+  <button
+    type="submit"
+  />
+
+  Name "สร้างชุดข้อมูล":
+  <button
+    class="gis-primary"
+  />
+
+  Name "ทดสอบ LDD":
+  <button
+    aria-label="ทดสอบ LDD"
+    aria-pressed="true"
+    class="gis-dataset-choice"
+  />
+
+  Name "รีเฟรชรายการ":
+  <button />
+
+  Name "หน้าแรก":
+  <button />
+
+  Name "กลับรายการชุดข้อมูล":
+  <button />
+
+  Name "อัปโหลด LDD ZIP":
+  <button
+    class="gis-primary"
+  />
+
+  Name "แก้ชื่อ":
+  <button />
+
+  Name "งานและรายงานของชุดนี้":
+  <button />
+
+  Name "งานและรายงานฉบับนี้":
+  <button />
+
+  Name "ดูประวัติ":
+  <button />
+
+  Name "เตรียมข้อมูล / ดูตัวอย่าง LDD":
+  <button
+    aria-expanded="false"
+  />
+
+  Name "เปิดใช้ LDD (Local)":
+  <button />
+
+  Name "ย้อนกลับมาฉบับนี้":
+  <button />
+
+  Name "ถอนฉบับนี้ (ไม่แทนที่)":
+  <button />
+
+  Name "งานและรายงานฉบับนี้":
+  <button />
+
+  Name "ดูประวัติ":
+  <button />
+
+  Name "ส่งตรวจสอบ":
+  <button />
+
+  Name "รีเฟรชรายการ":
+  <button />
+
+  Name "หน้าแรก":
+  <button />
+
+  --------------------------------------------------
+  complementary:
+
+  Name "":
+  <aside
+    class="gis-banner"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details />
+
+  Name "":
+  <details
+    class="gis-overview"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-next-step"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-next-step"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  tablist:
+
+  Name "ส่วนจัดการข้อมูล GIS":
+  <nav
+    aria-label="ส่วนจัดการข้อมูล GIS"
+    class="gis-navigation"
+    role="tablist"
+  />
+
+  --------------------------------------------------
+  tab:
+
+  Name "ชุดข้อมูล":
+  <button
+    aria-controls="gis-panel-datasets"
+    aria-selected="true"
+    id="gis-tab-datasets"
+    role="tab"
+    tabindex="0"
+  />
+
+  Name "งานและรายงาน":
+  <button
+    aria-controls="gis-panel-jobs"
+    aria-selected="false"
+    id="gis-tab-jobs"
+    role="tab"
+    tabindex="-1"
+  />
+
+  Name "ประมวลผล NDVI/LST":
+  <button
+    aria-controls="gis-panel-processing"
+    aria-selected="false"
+    id="gis-tab-processing"
+    role="tab"
+    tabindex="-1"
+  />
+
+  Name "เจ้าหน้าที่ GIS":
+  <button
+    aria-controls="gis-panel-officers"
+    aria-selected="false"
+    id="gis-tab-officers"
+    role="tab"
+    tabindex="-1"
+  />
+
+  --------------------------------------------------
+  tabpanel:
+
+  Name "ชุดข้อมูล":
+  <div
+    aria-labelledby="gis-tab-datasets"
+    id="gis-panel-datasets"
+    role="tabpanel"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "ขั้นตอนจัดการชุดข้อมูล":
+  <ol
+    aria-label="ขั้นตอนจัดการชุดข้อมูล"
+    class="gis-workflow"
+  />
+
+  Name "รายการชุดข้อมูล":
+  <ul
+    aria-label="รายการชุดข้อมูล"
+    class="gis-dataset-list"
+  />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "จังหวัด":
+  <select
+    id="_r_c_"
+    name="province"
+  />
+
+  Name "ประเภท":
+  <select
+    id="_r_e_"
+    name="kind"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "ทุกจังหวัด":
+  <option
+    value=""
+  />
+
+  Name "กรุงเทพมหานคร":
+  <option
+    value="Bangkok Metropolis"
+  />
+
+  Name "ทุกประเภท":
+  <option
+    value=""
+  />
+
+  Name "LDD Shapefile":
+  <option
+    value="ldd_shapefile"
+  />
+
+  Name "GeoTIFF":
+  <option
+    value="geotiff"
+  />
+
+  --------------------------------------------------
+  spinbutton:
+
+  Name "ปี (ค.ศ.)":
+  <input
+    id="_r_d_"
+    max="2027"
+    min="1980"
+    name="data_year"
+    type="number"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "ชุดข้อมูลที่เลือก":
+  <section
+    aria-label="ชุดข้อมูลที่เลือก"
+    class="gis-card gis-dataset-detail"
+  />
+
+  Name "สถานะชุดข้อมูล LDD หลายไฟล์":
+  <section
+    aria-label="สถานะชุดข้อมูล LDD หลายไฟล์"
+    class="gis-edition"
+  />
+
+  Name "เตรียมข้อมูลและ Preview LDD":
+  <section
+    aria-label="เตรียมข้อมูลและ Preview LDD"
+    class="gis-ldd-preview"
+  />
+
+  Name "เปิดใช้ LDD ใน Local Dashboard":
+  <section
+    aria-label="เปิดใช้ LDD ใน Local Dashboard"
+    class="gis-banner"
+  />
+
+  --------------------------------------------------
+  table:
+
+  Name "":
+  <table />
+
+  Name "":
+  <table />
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  <thead />
+
+  Name "":
+  <tbody />
+
+  Name "":
+  <thead />
+
+  Name "":
+  <tbody />
+
+  --------------------------------------------------
+  row:
+
+  Name "ส่วนของชุด สถานะ อัปโหลดเมื่อ":
+  <tr />
+
+  Name "north นับแล้ว 2026-05-01T00:00:00Z":
+  <tr />
+
+  Name "south ล้มเหลว 2026-05-02T00:00:00Z":
+  <tr />
+
+  Name "west ถูกถอน —":
+  <tr />
+
+  Name "ส่วนของชุด รหัสข้อผิดพลาด ผลต่อชุด":
+  <tr />
+
+  Name "south MISSING_COMPONENT_PRJ บล็อกชุด จนกว่าจะถอนไฟล์นี้":
+  <tr />
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "ส่วนของชุด":
+  <th />
+
+  Name "สถานะ":
+  <th />
+
+  Name "อัปโหลดเมื่อ":
+  <th />
+
+  Name "ส่วนของชุด":
+  <th />
+
+  Name "รหัสข้อผิดพลาด":
+  <th />
+
+  Name "ผลต่อชุด":
+  <th />
+
+  --------------------------------------------------
+  cell:
+
+  Name "north":
+  <td />
+
+  Name "นับแล้ว":
+  <td />
+
+  Name "2026-05-01T00:00:00Z":
+  <td />
+
+  Name "south":
+  <td />
+
+  Name "ล้มเหลว":
+  <td />
+
+  Name "2026-05-02T00:00:00Z":
+  <td />
+
+  Name "west":
+  <td />
+
+  Name "ถูกถอน":
+  <td />
+
+  Name "—":
+  <td />
+
+  Name "south":
+  <td />
+
+  Name "MISSING_COMPONENT_PRJ":
+  <td />
+
+  Name "บล็อกชุด จนกว่าจะถอนไฟล์นี้":
+  <td />
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  <article
+    class="gis-edition"
+    data-edition-id="20000000-0000-4000-8000-000000000002"
+  />
+
+  Name "":
+  <article
+    class="gis-edition"
+    data-edition-id="20000000-0000-4000-8000-000000000003"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="gis-page"
+    >
+      <header
+        class="gis-heading"
+      >
+        <div>
+          <span
+            class="gis-kicker"
+          >
+            GREENLENS / LOCAL SANDBOX
+          </span>
+          <h1>
+            จัดการข้อมูล GIS
+          </h1>
+        </div>
+        <button>
+          กลับแผนที่
+        </button>
+      </header>
+      <aside
+        class="gis-banner"
+      >
+        <strong>
+          Local Sandbox
+        </strong>
+        <details>
+          <summary>
+            ขอบเขตการใช้งานและข้อจำกัด
+          </summary>
+          <p>
+            ไฟล์ที่อัปโหลดใช้เฉพาะ Local Sandbox ไม่เปลี่ยนแหล่งข้อมูลระบบเดิม และไม่เชื่อม GEE
+             
+            ผลประมวลผลจากข้อมูลจำลองไม่ใช่ผลดาวเทียมหรือค่าของพื้นที่จริง
+          </p>
+        </details>
+      </aside>
+      <div
+        class="gis-actions"
+      >
+        <button>
+          โหลดข้อมูลและสิทธิ์ล่าสุด
+        </button>
+      </div>
+      <nav
+        aria-label="ส่วนจัดการข้อมูล GIS"
+        class="gis-navigation"
+        role="tablist"
+      >
+        <button
+          aria-controls="gis-panel-datasets"
+          aria-selected="true"
+          id="gis-tab-datasets"
+          role="tab"
+          tabindex="0"
+        >
+          ชุดข้อมูล
+        </button>
+        <button
+          aria-controls="gis-panel-jobs"
+          aria-selected="false"
+          id="gis-tab-jobs"
+          role="tab"
+          tabindex="-1"
+        >
+          งานและรายงาน
+        </button>
+        <button
+          aria-controls="gis-panel-processing"
+          aria-selected="false"
+          id="gis-tab-processing"
+          role="tab"
+          tabindex="-1"
+        >
+          ประมวลผล NDVI/LST
+        </button>
+        <button
+          aria-controls="gis-panel-officers"
+          aria-selected="false"
+          id="gis-tab-officers"
+          role="tab"
+          tabindex="-1"
+        >
+          เจ้าหน้าที่ GIS
+        </button>
+      </nav>
+      <details
+        class="gis-overview"
+      >
+        <summary>
+          จำนวนรายการที่โหลด
+        </summary>
+        <p>
+          นับเฉพาะหน้ารายการชุดข้อมูลและงานตรวจสอบปัจจุบัน หน้าละไม่เกิน 20 รายการ ไม่ใช่ยอดรวมทั้งระบบ
+        </p>
+        <p>
+          ชุดข้อมูล: 
+          1
+           · งานตรวจสอบ: 
+          1
+        </p>
+        <p>
+          รอประมวลผล: 0 · กำลังประมวลผล: 0 · สำเร็จ: 0 · ไม่สำเร็จ: 1
+        </p>
+        <p>
+          ดูจำนวนฉบับเฉพาะหน้ารายการของชุดข้อมูลที่เลือกด้านล่าง
+        </p>
+      </details>
+      <div
+        aria-labelledby="gis-tab-datasets"
+        id="gis-panel-datasets"
+        role="tabpanel"
+      >
+        <ol
+          aria-label="ขั้นตอนจัดการชุดข้อมูล"
+          class="gis-workflow"
+        >
+          <li>
+            <strong>
+              ขั้นที่ 1
+            </strong>
+             เลือกจังหวัดและปีของข้อมูล
+          </li>
+          <li>
+            <strong>
+              ขั้นที่ 2
+            </strong>
+             อัปโหลดไฟล์ เดี่ยวหรือเป็นส่วนของชุด
+          </li>
+          <li>
+            <strong>
+              ขั้นที่ 3
+            </strong>
+             ดูรายงานผลตรวจ
+          </li>
+          <li>
+            <strong>
+              ขั้นที่ 4
+            </strong>
+             เปิดใช้ฉบับที่ตรวจผ่าน
+          </li>
+        </ol>
+        <div
+          class="gis-master-detail has-selection"
+        >
+          <section
+            class="gis-card gis-catalog"
+          >
+            <p
+              class="gis-kicker gis-step-label"
+            >
+              ขั้นที่ 1 · เลือกจังหวัดและปีของข้อมูล
+            </p>
+            <h2>
+              ชุดข้อมูล
+            </h2>
+            <p
+              class="gis-help"
+            >
+              เลือกชุดข้อมูลเพื่ออัปโหลดไฟล์ จัดการฉบับ และติดตามผลตรวจ
+            </p>
+            <form
+              class="gis-filters"
+            >
+              <div
+                class="gis-field"
+              >
+                <label
+                  for="_r_c_"
+                >
+                  จังหวัด
+                </label>
+                <select
+                  id="_r_c_"
+                  name="province"
+                >
+                  <option
+                    value=""
+                  >
+                    ทุกจังหวัด
+                  </option>
+                  <option
+                    value="Bangkok Metropolis"
+                  >
+                    กรุงเทพมหานคร
+                  </option>
+                </select>
+              </div>
+              <div
+                class="gis-field"
+              >
+                <label
+                  for="_r_d_"
+                >
+     ...
+ ❯ Object.getElementError ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/GisWording.test.js:226:62
+    224|   expect(document.body.textContent.split(WARNING)).toHaveLength(2);
+    225|   const warning = screen.getByText(WARNING);
+    226|   expect(warning.closest('section')).toContainElement(screen.getByRole…
+       |                                                              ^
+    227|   expect(warning.closest('section')).toContainElement(screen.getByText…
+    228|   for (const old of OLD_WARNINGS) expect(document.body.textContent).no…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/components/GisWording.test.js > C32-3 the page shows the four numbered steps in order, and each step labels its part of the page
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "เปิดใช้ LDD (ใช้ทดสอบในเครื่องเท่านั้น)"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  <main
+    class="gis-page"
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header
+    class="gis-heading"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "จัดการข้อมูล GIS":
+  <h1 />
+
+  Name "ชุดข้อมูล":
+  <h2 />
+
+  Name "รายละเอียดชุดข้อมูล":
+  <h2
+    tabindex="-1"
+  />
+
+  Name "ทดสอบ LDD":
+  <h3
+    class="gis-dataset-title"
+  />
+
+  Name "สถานะชุดจังหวัด (LDD หลายไฟล์)":
+  <h4 />
+
+  Name "ไฟล์ที่ล้มเหลวในชุด":
+  <h5 />
+
+  Name "ฉบับข้อมูล (หน้านี้)":
+  <h3 />
+
+  Name "ฉบับข้อมูล 1 ในหน้านี้":
+  <h4 />
+
+  Name "ฉบับข้อมูล 2 ในหน้านี้":
+  <h4 />
+
+  --------------------------------------------------
+  button:
+
+  Name "กลับแผนที่":
+  <button />
+
+  Name "โหลดข้อมูลและสิทธิ์ล่าสุด":
+  <button />
+
+  Name "กรองข้อมูล":
+  <button
+    type="submit"
+  />
+
+  Name "สร้างชุดข้อมูล":
+  <button
+    class="gis-primary"
+  />
+
+  Name "ทดสอบ LDD":
+  <button
+    aria-label="ทดสอบ LDD"
+    aria-pressed="true"
+    class="gis-dataset-choice"
+  />
+
+  Name "รีเฟรชรายการ":
+  <button />
+
+  Name "หน้าแรก":
+  <button />
+
+  Name "กลับรายการชุดข้อมูล":
+  <button />
+
+  Name "อัปโหลด LDD ZIP":
+  <button
+    class="gis-primary"
+  />
+
+  Name "แก้ชื่อ":
+  <button />
+
+  Name "งานและรายงานของชุดนี้":
+  <button />
+
+  Name "งานและรายงานฉบับนี้":
+  <button />
+
+  Name "ดูประวัติ":
+  <button />
+
+  Name "เตรียมข้อมูล / ดูตัวอย่าง LDD":
+  <button
+    aria-expanded="false"
+  />
+
+  Name "เปิดใช้ LDD (Local)":
+  <button />
+
+  Name "ย้อนกลับมาฉบับนี้":
+  <button />
+
+  Name "ถอนฉบับนี้ (ไม่แทนที่)":
+  <button />
+
+  Name "งานและรายงานฉบับนี้":
+  <button />
+
+  Name "ดูประวัติ":
+  <button />
+
+  Name "ส่งตรวจสอบ":
+  <button />
+
+  Name "รีเฟรชรายการ":
+  <button />
+
+  Name "หน้าแรก":
+  <button />
+
+  --------------------------------------------------
+  complementary:
+
+  Name "":
+  <aside
+    class="gis-banner"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details />
+
+  Name "":
+  <details
+    class="gis-overview"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  Name "":
+  <details
+    class="gis-technical"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-help"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-next-step"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-kicker gis-step-label"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="gis-next-step"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  tablist:
+
+  Name "ส่วนจัดการข้อมูล GIS":
+  <nav
+    aria-label="ส่วนจัดการข้อมูล GIS"
+    class="gis-navigation"
+    role="tablist"
+  />
+
+  --------------------------------------------------
+  tab:
+
+  Name "ชุดข้อมูล":
+  <button
+    aria-controls="gis-panel-datasets"
+    aria-selected="true"
+    id="gis-tab-datasets"
+    role="tab"
+    tabindex="0"
+  />
+
+  Name "งานและรายงาน":
+  <button
+    aria-controls="gis-panel-jobs"
+    aria-selected="false"
+    id="gis-tab-jobs"
+    role="tab"
+    tabindex="-1"
+  />
+
+  Name "ประมวลผล NDVI/LST":
+  <button
+    aria-controls="gis-panel-processing"
+    aria-selected="false"
+    id="gis-tab-processing"
+    role="tab"
+    tabindex="-1"
+  />
+
+  Name "เจ้าหน้าที่ GIS":
+  <button
+    aria-controls="gis-panel-officers"
+    aria-selected="false"
+    id="gis-tab-officers"
+    role="tab"
+    tabindex="-1"
+  />
+
+  --------------------------------------------------
+  tabpanel:
+
+  Name "ชุดข้อมูล":
+  <div
+    aria-labelledby="gis-tab-datasets"
+    id="gis-panel-datasets"
+    role="tabpanel"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "ขั้นตอนจัดการชุดข้อมูล":
+  <ol
+    aria-label="ขั้นตอนจัดการชุดข้อมูล"
+    class="gis-workflow"
+  />
+
+  Name "รายการชุดข้อมูล":
+  <ul
+    aria-label="รายการชุดข้อมูล"
+    class="gis-dataset-list"
+  />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "จังหวัด":
+  <select
+    id="_r_k_"
+    name="province"
+  />
+
+  Name "ประเภท":
+  <select
+    id="_r_m_"
+    name="kind"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "ทุกจังหวัด":
+  <option
+    value=""
+  />
+
+  Name "กรุงเทพมหานคร":
+  <option
+    value="Bangkok Metropolis"
+  />
+
+  Name "ทุกประเภท":
+  <option
+    value=""
+  />
+
+  Name "LDD Shapefile":
+  <option
+    value="ldd_shapefile"
+  />
+
+  Name "GeoTIFF":
+  <option
+    value="geotiff"
+  />
+
+  --------------------------------------------------
+  spinbutton:
+
+  Name "ปี (ค.ศ.)":
+  <input
+    id="_r_l_"
+    max="2027"
+    min="1980"
+    name="data_year"
+    type="number"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "ชุดข้อมูลที่เลือก":
+  <section
+    aria-label="ชุดข้อมูลที่เลือก"
+    class="gis-card gis-dataset-detail"
+  />
+
+  Name "สถานะชุดข้อมูล LDD หลายไฟล์":
+  <section
+    aria-label="สถานะชุดข้อมูล LDD หลายไฟล์"
+    class="gis-edition"
+  />
+
+  Name "เตรียมข้อมูลและ Preview LDD":
+  <section
+    aria-label="เตรียมข้อมูลและ Preview LDD"
+    class="gis-ldd-preview"
+  />
+
+  Name "เปิดใช้ LDD ใน Local Dashboard":
+  <section
+    aria-label="เปิดใช้ LDD ใน Local Dashboard"
+    class="gis-banner"
+  />
+
+  --------------------------------------------------
+  table:
+
+  Name "":
+  <table />
+
+  Name "":
+  <table />
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  <thead />
+
+  Name "":
+  <tbody />
+
+  Name "":
+  <thead />
+
+  Name "":
+  <tbody />
+
+  --------------------------------------------------
+  row:
+
+  Name "ส่วนของชุด สถานะ อัปโหลดเมื่อ":
+  <tr />
+
+  Name "north นับแล้ว 2026-05-01T00:00:00Z":
+  <tr />
+
+  Name "south ล้มเหลว 2026-05-02T00:00:00Z":
+  <tr />
+
+  Name "west ถูกถอน —":
+  <tr />
+
+  Name "ส่วนของชุด รหัสข้อผิดพลาด ผลต่อชุด":
+  <tr />
+
+  Name "south MISSING_COMPONENT_PRJ บล็อกชุด จนกว่าจะถอนไฟล์นี้":
+  <tr />
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "ส่วนของชุด":
+  <th />
+
+  Name "สถานะ":
+  <th />
+
+  Name "อัปโหลดเมื่อ":
+  <th />
+
+  Name "ส่วนของชุด":
+  <th />
+
+  Name "รหัสข้อผิดพลาด":
+  <th />
+
+  Name "ผลต่อชุด":
+  <th />
+
+  --------------------------------------------------
+  cell:
+
+  Name "north":
+  <td />
+
+  Name "นับแล้ว":
+  <td />
+
+  Name "2026-05-01T00:00:00Z":
+  <td />
+
+  Name "south":
+  <td />
+
+  Name "ล้มเหลว":
+  <td />
+
+  Name "2026-05-02T00:00:00Z":
+  <td />
+
+  Name "west":
+  <td />
+
+  Name "ถูกถอน":
+  <td />
+
+  Name "—":
+  <td />
+
+  Name "south":
+  <td />
+
+  Name "MISSING_COMPONENT_PRJ":
+  <td />
+
+  Name "บล็อกชุด จนกว่าจะถอนไฟล์นี้":
+  <td />
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  <article
+    class="gis-edition"
+    data-edition-id="20000000-0000-4000-8000-000000000002"
+  />
+
+  Name "":
+  <article
+    class="gis-edition"
+    data-edition-id="20000000-0000-4000-8000-000000000003"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="gis-page"
+    >
+      <header
+        class="gis-heading"
+      >
+        <div>
+          <span
+            class="gis-kicker"
+          >
+            GREENLENS / LOCAL SANDBOX
+          </span>
+          <h1>
+            จัดการข้อมูล GIS
+          </h1>
+        </div>
+        <button>
+          กลับแผนที่
+        </button>
+      </header>
+      <aside
+        class="gis-banner"
+      >
+        <strong>
+          Local Sandbox
+        </strong>
+        <details>
+          <summary>
+            ขอบเขตการใช้งานและข้อจำกัด
+          </summary>
+          <p>
+            ไฟล์ที่อัปโหลดใช้เฉพาะ Local Sandbox ไม่เปลี่ยนแหล่งข้อมูลระบบเดิม และไม่เชื่อม GEE
+             
+            ผลประมวลผลจากข้อมูลจำลองไม่ใช่ผลดาวเทียมหรือค่าของพื้นที่จริง
+          </p>
+        </details>
+      </aside>
+      <div
+        class="gis-actions"
+      >
+        <button>
+          โหลดข้อมูลและสิทธิ์ล่าสุด
+        </button>
+      </div>
+      <nav
+        aria-label="ส่วนจัดการข้อมูล GIS"
+        class="gis-navigation"
+        role="tablist"
+      >
+        <button
+          aria-controls="gis-panel-datasets"
+          aria-selected="true"
+          id="gis-tab-datasets"
+          role="tab"
+          tabindex="0"
+        >
+          ชุดข้อมูล
+        </button>
+        <button
+          aria-controls="gis-panel-jobs"
+          aria-selected="false"
+          id="gis-tab-jobs"
+          role="tab"
+          tabindex="-1"
+        >
+          งานและรายงาน
+        </button>
+        <button
+          aria-controls="gis-panel-processing"
+          aria-selected="false"
+          id="gis-tab-processing"
+          role="tab"
+          tabindex="-1"
+        >
+          ประมวลผล NDVI/LST
+        </button>
+        <button
+          aria-controls="gis-panel-officers"
+          aria-selected="false"
+          id="gis-tab-officers"
+          role="tab"
+          tabindex="-1"
+        >
+          เจ้าหน้าที่ GIS
+        </button>
+      </nav>
+      <details
+        class="gis-overview"
+      >
+        <summary>
+          จำนวนรายการที่โหลด
+        </summary>
+        <p>
+          นับเฉพาะหน้ารายการชุดข้อมูลและงานตรวจสอบปัจจุบัน หน้าละไม่เกิน 20 รายการ ไม่ใช่ยอดรวมทั้งระบบ
+        </p>
+        <p>
+          ชุดข้อมูล: 
+          1
+           · งานตรวจสอบ: 
+          1
+        </p>
+        <p>
+          รอประมวลผล: 0 · กำลังประมวลผล: 0 · สำเร็จ: 0 · ไม่สำเร็จ: 1
+        </p>
+        <p>
+          ดูจำนวนฉบับเฉพาะหน้ารายการของชุดข้อมูลที่เลือกด้านล่าง
+        </p>
+      </details>
+      <div
+        aria-labelledby="gis-tab-datasets"
+        id="gis-panel-datasets"
+        role="tabpanel"
+      >
+        <ol
+          aria-label="ขั้นตอนจัดการชุดข้อมูล"
+          class="gis-workflow"
+        >
+          <li>
+            <strong>
+              ขั้นที่ 1
+            </strong>
+             เลือกจังหวัดและปีของข้อมูล
+          </li>
+          <li>
+            <strong>
+              ขั้นที่ 2
+            </strong>
+             อัปโหลดไฟล์ เดี่ยวหรือเป็นส่วนของชุด
+          </li>
+          <li>
+            <strong>
+              ขั้นที่ 3
+            </strong>
+             ดูรายงานผลตรวจ
+          </li>
+          <li>
+            <strong>
+              ขั้นที่ 4
+            </strong>
+             เปิดใช้ฉบับที่ตรวจผ่าน
+          </li>
+        </ol>
+        <div
+          class="gis-master-detail has-selection"
+        >
+          <section
+            class="gis-card gis-catalog"
+          >
+            <p
+              class="gis-kicker gis-step-label"
+            >
+              ขั้นที่ 1 · เลือกจังหวัดและปีของข้อมูล
+            </p>
+            <h2>
+              ชุดข้อมูล
+            </h2>
+            <p
+              class="gis-help"
+            >
+              เลือกชุดข้อมูลเพื่ออัปโหลดไฟล์ จัดการฉบับ และติดตามผลตรวจ
+            </p>
+            <form
+              class="gis-filters"
+            >
+              <div
+                class="gis-field"
+              >
+                <label
+                  for="_r_k_"
+                >
+                  จังหวัด
+                </label>
+                <select
+                  id="_r_k_"
+                  name="province"
+                >
+                  <option
+                    value=""
+                  >
+                    ทุกจังหวัด
+                  </option>
+                  <option
+                    value="Bangkok Metropolis"
+                  >
+                    กรุงเทพมหานคร
+                  </option>
+                </select>
+              </div>
+              <div
+                class="gis-field"
+              >
+                <label
+                  for="_r_l_"
+                >
+     ...
+ ❯ Object.getElementError ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Green-Area-Analysis-Thailand/green-area-frontend/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/GisWording.test.js:281:64
+    279|   before(labels[1], screen.getByRole('button', { name: 'อัปโหลด LDD ZI…
+    280|   before(screen.getByRole('button', { name: 'อัปโหลด LDD ZIP' }), labe…
+    281|   expect(labels[3].closest('section')).toContainElement(screen.getByRo…
+       |                                                                ^
+    282| 
+    283|   fireEvent.click(screen.getByRole('tab', { name: 'งานและรายงาน' }));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 2 passed (7)
+   Start at  22:40:03
+   Duration  7.91s (transform 273ms, setup 514ms, collect 388ms, tests 5.36s, environment 1.17s, prepare 173ms)
+

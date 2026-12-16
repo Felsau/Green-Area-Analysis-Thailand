@@ -1,0 +1,17 @@
+# C32 Local wording: test (c) on the new code (expected: pass)
+# command: npx vitest run src/components/GisWording.test.js
+# cwd: <green-area-c17>/green-area-frontend
+# HEAD: a87c28df08be14f5e475cd3c574c8182849c3266 + uncommitted Local wording changes (committed right after this run)
+# env: VITE_GIS_DEV_TOOLS unset; node v22.17.0
+# date: 2026-12-15 22:40:11
+
+ RUN  v2.1.9 <green-area-c17>/green-area-frontend
+
+ ✓ src/components/GisWording.test.js (7 tests) 1508ms
+   ✓ C32-5/6 (c) home, dataset detail, upload form, confirmation, failed report and jobs show no developer words 556ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  22:40:14
+   Duration  4.04s (transform 255ms, setup 517ms, collect 370ms, tests 1.51s, environment 1.17s, prepare 178ms)
+

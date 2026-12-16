@@ -1,0 +1,67 @@
+C32 cherry-pick 2026-12-14 21:42:18 cwd=<green-area-c17> branch=07_11-chayakorn-c25 HEAD=bcc2915227f688e475068e61c5111a303104983f core.autocrlf=true
+$ git cherry-pick d372198
+Auto-merging green-area-frontend/src/components/GisManagement.js
+CONFLICT (content): Merge conflict in green-area-frontend/src/components/GisManagement.js
+error: could not apply d372198... fix(gis): describe the LDD fields the upload actually accepts
+hint: After resolving the conflicts, mark them with
+hint: "git add/rm <pathspec>", then run
+hint: "git cherry-pick --continue".
+hint: You can instead skip this commit with "git cherry-pick --skip".
+hint: To abort and get back to the state before "git cherry-pick",
+hint: run "git cherry-pick --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+exit=1
+UU green-area-frontend/src/components/GisManagement.js
+resolved GisManagement.js: kept <LddUploadFields dataset={dataset} /> (C27); applied d372198's encoding option + help text inside LddUploadFields
+[07_11-chayakorn-c25 ac14a78] fix(gis): describe the LDD fields the upload actually accepts
+ Author: felsau <email omitted>
+ Date: Sat Nov 21 20:06:13 2026 +0700
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+exit=0
+ac14a784118ef9156f1e23e64102ff54b085cf03 felsau | fix(gis): describe the LDD fields the upload actually accepts
+$ git cherry-pick 8572b4c
+Auto-merging green-area-backend/gis_schemas.py
+Auto-merging green-area-backend/routers/gis.py
+CONFLICT (content): Merge conflict in green-area-backend/routers/gis.py
+Auto-merging green-area-frontend/src/components/GisManagement.js
+CONFLICT (content): Merge conflict in green-area-frontend/src/components/GisManagement.js
+Auto-merging green-area-frontend/src/components/GisManagement.test.js
+CONFLICT (content): Merge conflict in green-area-frontend/src/components/GisManagement.test.js
+error: could not apply 8572b4c... feat(gis): read an LDD package's CRS and Thai encoding instead of asking
+hint: After resolving the conflicts, mark them with
+hint: "git add/rm <pathspec>", then run
+hint: "git cherry-pick --continue".
+hint: You can instead skip this commit with "git cherry-pick --skip".
+hint: To abort and get back to the state before "git cherry-pick",
+hint: run "git cherry-pick --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+exit=1
+A  green-area-backend/gis_ldd_declare.py
+M  green-area-backend/gis_ldd_storage.py
+M  green-area-backend/gis_schemas.py
+UU green-area-backend/routers/gis.py
+A  green-area-backend/tests/test_gis_ldd_declare.py
+UU green-area-frontend/src/components/GisManagement.js
+UU green-area-frontend/src/components/GisManagement.test.js
+resolved routers/gis.py: kept C27 payload dict + set_part; added 8572b4c's _ldd_declarations call and passed resolved crs/encoding into payload; kept _ldd_declarations function
+resolved GisManagement.js: kept <LddUploadFields>; replaced CRS/encoding selects + help text inside it with 8572b4c's <details> block (crs default auto) and new help text
+resolved GisManagement.test.js: kept C27 findByLabelText; took 8572b4c's 'auto' CRS expectation; kept 8572b4c's submitLdd + 2 new tests
+semantic (no textual conflict): 2 C27 tests (single/set LDD upload query) expected crs 'EPSG:32647' default -> changed to 'auto' per 8572b4c default; GisManagement.test.js 56/56 pass; test_gis_ldd_declare.py 28 passed
+[07_11-chayakorn-c25 b35cb13] feat(gis): read an LDD package's CRS and Thai encoding instead of asking
+ Author: felsau <email omitted>
+ Date: Sat Nov 21 20:35:26 2026 +0700
+ 7 files changed, 364 insertions(+), 8 deletions(-)
+ create mode 100644 green-area-backend/gis_ldd_declare.py
+ create mode 100644 green-area-backend/tests/test_gis_ldd_declare.py
+exit=0
+$ git cherry-pick 2840456
+Auto-merging green-area-backend/tests/test_gis_runtime_unit.py
+[07_11-chayakorn-c25 a28e3bd] test(gis): compute future token times when the test runs
+ Author: felsau <email omitted>
+ Date: Sat Nov 21 20:35:57 2026 +0700
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+exit=0
+a28e3bd a28e3bd8f62d68cba10f03c987f076af6f519223 felsau | test(gis): compute future token times when the test runs
+b35cb13 b35cb1350b402d77b0df6d5004a56ca524272b8b felsau | feat(gis): read an LDD package's CRS and Thai encoding instead of asking
+ac14a78 ac14a784118ef9156f1e23e64102ff54b085cf03 felsau | fix(gis): describe the LDD fields the upload actually accepts
+bcc2915 bcc2915227f688e475068e61c5111a303104983f Chayakorn05 | fix(gis-ui): escape the hyphen in the set_part pattern so browsers accept it

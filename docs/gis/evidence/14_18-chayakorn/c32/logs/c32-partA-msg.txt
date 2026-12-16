@@ -1,0 +1,8 @@
+fix(gis): use Thai words in the NDVI/LST and GeoTIFF parts of the GIS page
+
+The processing tab names synthetic jobs and reports in Thai, and its
+intro mentions synthetic data only when developer tools are on. Report
+IDs and checksums move into the technical boxes. GeoTIFF upload, preview,
+publication and report text follow the same word table; no logic or
+request body changes. Backend reads as one Thai word across the page.
+The no-developer-word test now covers the processing tab and GeoTIFF.

@@ -1,0 +1,9 @@
+feat(gis): lay out the GIS page as four numbered steps
+
+The datasets tab opens with the four steps in the order a user works:
+choose province and year, upload a file alone or as a set part, read the
+validation report, then activate a validated edition. Each part of the
+page carries its step label, and the not-yet-activated warning stays in
+step 4 beside the activation button. The create-dataset form hides the
+month for the yearly LDD profile, which already submits month 0. Officer
+and NDVI/LST tabs stay after the steps; no request or page is added.

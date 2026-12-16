@@ -1,0 +1,10 @@
+# C32 backend: rerun of the 2 CRLF failures on LF copies of the same commit
+# date: 2026-12-14 21:47:56 +0700
+# HEAD: a28e3bd8f62d68cba10f03c987f076af6f519223 (files = raw blobs of HEAD:green-area-backend via git cat-file --batch, no checkout, no config change)
+# cwd: <scratchpad>/c32-lf-a28e3bd/green-area-backend
+# command: $py -m pytest -q -p no:cacheprovider "tests/test_source_integrity.py::test_v2_binding_ignores_comments_docstrings_and_unrelated_code[gee_utils.py-<lambda>2]" "tests/test_source_integrity.py::test_v2_binding_ignores_comments_docstrings_and_unrelated_code[routers/lst.py-<lambda>1]"
+# env: PYTHONDONTWRITEBYTECODE=1, GIS_NATIVE_RUNTIME unset
+
+..                                                                       [100%]
+2 passed in 0.52s
+exit=0

@@ -1,0 +1,6 @@
+﻿== T0 gateway key renewal 2026-12-16 (user approved in chat: ต่ออายุ key)
+{"renewed_at": "2026-12-16T00:30:00", "database_changed": false, "restarted": ["gateway"], "old": [{"role": "anon", "exp": "2026-12-15T21:16:38"}, {"role": "service_role", "exp": "2026-12-15T21:16:38"}], "new": [{"role": "anon", "iat": "2026-12-16T00:30:00", "exp": "2026-12-23T00:30:00"}, {"role": "service_role", "iat": "2026-12-16T00:30:00", "exp": "2026-12-23T00:30:00"}]}
+-- proof-only after renewal
+{"local_only": true, "broad_gate_closed": true, "ledger_top": 57, "ledger_source_match": true, "databases": ["postgres", "gis_t1_upgrade"]}
+-- readiness diag after renewal
+{"runtime_built": true, "attest": {"database": true, "cluster": true, "instance": true, "baseline_fingerprint": true, "containers_healthy": true}, "rpc_type": "dict", "rpc": {"runtime_instance": true, "database_name": true, "cluster_name": true, "mode": true, "baseline_fingerprint": true, "missing_versions": [], "contract_version": "1.1.0-t2"}}

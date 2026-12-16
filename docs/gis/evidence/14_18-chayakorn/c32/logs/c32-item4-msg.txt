@@ -1,0 +1,7 @@
+feat(gis): hide developer tools unless VITE_GIS_DEV_TOOLS is true
+
+The synthetic processing source and test data, the manifest edition form
+and its fixture note, and the V1/V2 edition note now show only when the
+flag is 'true'. The code stays. Without the flag the processing form lists
+only a source the backend offers and refuses to send a synthetic job.
+Existing tests that use these tools turn the flag on.

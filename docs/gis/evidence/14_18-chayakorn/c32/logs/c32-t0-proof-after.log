@@ -1,0 +1,3 @@
+# C32 after-shots proof-only · 2026-12-15 22:49:25 · HEAD 97708f2 on gis-unlock (local)
+{"local_only": true, "broad_gate_closed": true, "ledger_top": 57, "ledger_source_match": true, "databases": ["postgres", "gis_t1_upgrade"]}
+exit=0

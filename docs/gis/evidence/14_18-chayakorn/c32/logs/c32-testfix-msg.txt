@@ -1,0 +1,8 @@
+test(gis): send explicit CRS and encoding in the set_part upload test
+
+The test replaces store.receive with a fake that stores no object. Since
+8572b4c the API opens the stored package when encoding is 'auto' (the
+default), so the fake hash failed with FileNotFoundError. The test now sends
+crs=EPSG:32647 and encoding=cp874, which skips that read; it still checks
+that set_part is sent only when given. The 'auto' path is covered by
+tests/test_gis_ldd_declare.py.

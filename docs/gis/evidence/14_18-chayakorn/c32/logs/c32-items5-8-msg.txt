@@ -1,0 +1,8 @@
+fix(gis): use one Thai word per meaning on the GIS management page
+
+Lease and Worker states read as the system is checking or lost contact.
+Edition, revision, job and file codes and checksums move into closed
+technical boxes. Status labels drop their English in brackets, including
+the set part column. The not-yet-activated warning stays only beside the
+LDD activation button. Failed reports keep every reason; only the words
+change. Old tests that expected the old words now expect the new ones.

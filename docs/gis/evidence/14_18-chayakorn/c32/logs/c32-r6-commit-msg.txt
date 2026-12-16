@@ -1,0 +1,15 @@
+fix(gis): keep raw report codes in the technical box and say what they mean
+
+The LDD report closed its technical box right after the upload ID, so the
+six counts (feature_count and the rest) and the warning codes were printed
+after it, outside the box. They now sit inside it with the check names.
+
+Outside the box the report shows Thai lines for the passed checks and the
+marker warnings, written from what gis_worker/ldd_provider.py does for each
+code; an unknown code shows a plain line that points to the technical box.
+The reason the file failed and the parcel count line stay outside.
+
+Also: report bullets get left padding (base.css resets it to 0, so they hung
+outside the border), "Sandbox Gate" and the two "ใน Sandbox" dialog titles
+use the test-machine wording, and the ZIP help text in the upload form now
+comes before the folded CRS/encoding box.

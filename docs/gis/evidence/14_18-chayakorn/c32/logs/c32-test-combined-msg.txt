@@ -1,0 +1,8 @@
+test(gis): check that a set part upload with auto CRS sends the values read from the package
+
+The C32 cherry-pick of 8572b4c merged two changes in upload_ldd: set_part
+(C25/C27) and the CRS/encoding read from the stored package. The new test
+uploads a synthetic package with .prj (UTM 48N) and .cpg through the real
+store, with crs=auto as the form sends and set_part=east-1, and checks that
+the command payload carries set_part, crs EPSG:32648 and encoding auto
+(kept because the package has a .cpg). No existing test changes.

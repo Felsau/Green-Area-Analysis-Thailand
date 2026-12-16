@@ -1,0 +1,58 @@
+move 2026-12-14 21:28:35
+before: branch=07_11-chayakorn-c25 gis-unlock=44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f
+after: branch=gis-unlock HEAD=bcc2915227f688e475068e61c5111a303104983f status=[]
+ls-remote:
+44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f	refs/heads/gis-unlock
+
+demo closed (user Ctrl+C) · close report: ledger_unchanged true (postgres, gis_t1_upgrade) · old_profiles_unchanged true · public_legacy_unchanged true · source_unchanged true · owned_workers_removed true · cleanup_errors []
+restore 2026-12-14 21:42:11
+rev-parse gis-unlock: 44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f
+branch=07_11-chayakorn-c25 HEAD=bcc2915227f688e475068e61c5111a303104983f status=[]
+ls-remote:
+44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f	refs/heads/gis-unlock
+
+== after-shots: move 2026-12-14 21:54:05
+before: branch=07_11-chayakorn-c25 HEAD=579558c0236af0b1e1c23d4d99afb905eb70ca97 gis-unlock=44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f status=[]
+after: branch=gis-unlock HEAD=579558c0236af0b1e1c23d4d99afb905eb70ca97 status=[]
+ls-remote:
+44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f	refs/heads/gis-unlock
+
+after-demo closed (user Ctrl+C) · close report: ledger_unchanged true (postgres, gis_t1_upgrade) · old_profiles_unchanged true · public_legacy_unchanged true · source_unchanged true · owned_workers_removed FALSE · cleanup_errors [OWNED_WORKER_STOP_FAILED x2]
+leftover (created 2026-12-14T14:56Z by this demo run): gis-ldd-prepare-worker-4ae8bcab8710, gis-ldd-worker-ba9044de6929 -> docker stop
+gis-ldd-prepare-worker-4ae8bcab8710
+gis-ldd-worker-ba9044de6929
+gis-ldd-prepare-worker-4ae8bcab8710 Exited (0) Less than a second ago
+gis-ldd-worker-ba9044de6929 Exited (0) Less than a second ago
+restore 2026-12-14 22:00:27
+rev-parse gis-unlock: 44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f
+branch=07_11-chayakorn-c25 HEAD=579558c0236af0b1e1c23d4d99afb905eb70ca97 status=[]
+ls-remote:
+bcc2915227f688e475068e61c5111a303104983f	refs/heads/07_11-chayakorn-c25
+44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f	refs/heads/gis-unlock
+unpushed on 07_11-chayakorn-c25: 4
+after restore: proof-only returns WRONG_BRANCH as expected (proof requires HEAD on gis-unlock); ledger already confirmed unchanged by the demo close report
+
+== C32 after-shots (round 5): move 2026-12-15 22:49:17
+before: branch=07_11-chayakorn-c25 HEAD=97708f2ca2a67895f790aee6da44bc2f080e85cb gis-unlock=44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f status=[]
+after: branch=gis-unlock HEAD=97708f2ca2a67895f790aee6da44bc2f080e85cb status=[]
+ls-remote:
+44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f	refs/heads/gis-unlock
+== C32 after-shots (round 5): restore 2026-12-16 00:46:46
+close report: ledger_unchanged/old_profiles_unchanged/public_legacy_unchanged true (postgres, gis_t1_upgrade) · source_unchanged true · owned_workers_removed true · cleanup_errors []
+status before restore:
+HEAD before: 97708f2ca2a67895f790aee6da44bc2f080e85cb on gis-unlock
+after: branch 07_11-chayakorn-c25 HEAD 97708f2ca2a67895f790aee6da44bc2f080e85cb
+rev-parse gis-unlock: 44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f
+ls-remote gis-unlock: 44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f	refs/heads/gis-unlock
+unpushed on 07_11-chayakorn-c25: 14
+status after:
+== C32 after-shots (round 6): move 2026-12-16 21:57:25
+before: branch 07_11-chayakorn-c25 HEAD a33612f97f3ef9368ddcb9f2a35b58d2e3a64110 gis-unlock 44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f status-lines 0
+after: branch gis-unlock HEAD a33612f97f3ef9368ddcb9f2a35b58d2e3a64110 status-lines 0
+ls-remote gis-unlock: 44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f	refs/heads/gis-unlock
+== C32 after-shots (round 6): restore 2026-12-16 22:12:26
+before: branch gis-unlock HEAD a33612f97f3ef9368ddcb9f2a35b58d2e3a64110 status-lines 0
+after: branch 07_11-chayakorn-c25 HEAD a33612f97f3ef9368ddcb9f2a35b58d2e3a64110 status-lines 0
+rev-parse gis-unlock: 44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f
+ls-remote gis-unlock: 44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f	refs/heads/gis-unlock
+unpushed 07_11-chayakorn-c25 vs origin: 15

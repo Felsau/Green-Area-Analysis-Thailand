@@ -1,0 +1,1 @@
+﻿{"local_only": true, "broad_gate_closed": true, "ledger_top": 57, "ledger_source_match": true, "databases": ["postgres", "gis_t1_upgrade"]}
