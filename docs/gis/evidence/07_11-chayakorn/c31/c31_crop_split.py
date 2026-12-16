@@ -1,7 +1,7 @@
 """C31 sensitivity input: tree area under rubber (A302) and oil palm (A303) parcels.
 
 The main result removes every A3 + A4 code (task definition, close to the Royal Forest
-Department definition). FAO FRA counts rubber as planted forest, so a sensitivity variant
+Department definition). FAO FRA counts rubber-wood plantations as Forest (SRC-01 p.4 note 7), so a sensitivity variant
 keeps rubber. This script measures, on the same clipped 10 m WorldCover raster and the same
 pixel-centre rule as c31_ldd_breakdown.py:
 - A302_pure: parcels whose every code part is A302 (rubber)

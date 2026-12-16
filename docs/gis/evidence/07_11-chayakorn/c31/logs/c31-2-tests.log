@@ -1,0 +1,32 @@
+cwd <green-area-w5>\docs\gis\evidence\07_11-chayakorn\c31 · 2026-12-16 22:53 · python -m pytest -q -rs -p no:cacheprovider tests (after filling SRC-01/02/07 and the rubber wording fix)
+.....................................                                    [100%]
+============================== warnings summary ===============================
+tests/test_c31.py::test_ldd_breakdown_synthetic
+tests/test_c31_clip.py::test_clip_keeps_only_province
+  <gis-w6-work>\venv-c29\Lib\site-packages\rasterio\transform.py:178: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    return Affine.translation(west, north) * Affine.scale(xsize, -ysize)
+
+tests/test_c31_clip.py::test_clip_keeps_only_province
+  <gis-w6-work>\venv-c29\Lib\site-packages\rasterio\merge.py:341: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    output_transform = Affine.translation(dst_w, dst_n) * Affine.scale(
+
+tests/test_c31_clip.py::test_clip_keeps_only_province
+tests/test_c31_clip.py::test_clip_keeps_only_province
+  <gis-w6-work>\venv-c29\Lib\site-packages\rasterio\windows.py:387: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    left, bottom = transform * (col_min, row_max)
+
+tests/test_c31_clip.py::test_clip_keeps_only_province
+tests/test_c31_clip.py::test_clip_keeps_only_province
+  <gis-w6-work>\venv-c29\Lib\site-packages\rasterio\windows.py:388: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    right, top = transform * (col_max, row_min)
+
+tests/test_c31_clip.py::test_clip_keeps_only_province
+  <gis-w6-work>\venv-c29\Lib\site-packages\rasterio\windows.py:360: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    x, y = transform * (window.col_off or 0.0, window.row_off or 0.0)
+
+tests/test_c31_clip.py::test_clip_keeps_only_province
+  <gis-w6-work>\venv-c29\Lib\site-packages\rasterio\windows.py:361: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    return Affine.translation(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+37 passed, 9 warnings in 1.42s

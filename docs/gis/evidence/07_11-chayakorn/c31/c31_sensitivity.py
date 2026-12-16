@@ -2,7 +2,7 @@
 
 pct_fao = (canopy_m2 - (A3_total + A4 - A302_pure)) / province_m2
 i.e. remove oil palm, other A3 tree crops and fruit trees (A4) but keep pure rubber (A302)
-parcels, because FAO FRA counts rubber as planted forest. Mixed codes that include A302 stay
+parcels, because FAO FRA counts rubber-wood plantations as Forest (SRC-01 p.4 note 7). Mixed codes that include A302 stay
 removed. Main result (task / RFD definition) stays pct_main from c31-recalc.csv.
 
 Usage: python -I c31_sensitivity.py  (reads c31-recalc.csv, c31-ldd-breakdown.csv,
