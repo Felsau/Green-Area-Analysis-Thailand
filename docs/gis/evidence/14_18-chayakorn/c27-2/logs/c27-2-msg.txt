@@ -1,0 +1,5 @@
+fix(gis): count only set parts that are not withdrawn
+
+The set panel showed every set_part, withdrawn ones included, as the
+number of parts. It now counts parts that are not withdrawn and shows
+the withdrawn count apart, for example 2 parts (1 withdrawn).

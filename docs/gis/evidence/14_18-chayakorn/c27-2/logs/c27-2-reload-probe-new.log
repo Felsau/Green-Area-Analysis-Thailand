@@ -1,0 +1,19 @@
+# C32 W7 proof run · 2026-12-14 22:18:39
+# cwd: <green-area-c17>\green-area-frontend
+# HEAD: e42a28496af549cf5b9904a166732fbcbd53f334 (07_11-chayakorn-c25)
+# command: npx vitest run src/components/LddSetStatusReloadProbe.test.js
+# env: node v22.17.0 · vitest vitest/2.1.9 win32-x64 node-v22.17.0 · node_modules from <green-area-c17>\green-area-frontend (junction in the worktree)
+# test file: probe from <gis-w7-work>\c27-2\LddSetStatusReloadProbe.test.js, copied in for the run and never committed
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m<home>/green-area-c17/green-area-frontend[39m
+
+ [32m✓[39m src/components/LddSetStatusReloadProbe.test.js [2m([22m[2m1 test[22m[2m)[22m[33m 327[2mms[22m[39m
+   [33m[2m✓[22m[39m C27-2 set panel reloads by itself after an upload succeeds [33m326[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 22:18:44
+[2m   Duration [22m 2.96s[2m (transform 261ms, setup 521ms, collect 359ms, tests 327ms, environment 1.23s, prepare 205ms)[22m
+
+exit=0

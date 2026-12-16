@@ -1,0 +1,12 @@
+== C27-2 withdraw shot: move 2026-12-14 22:25:22
+before: gis-unlock=44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f HEAD=e42a28496af549cf5b9904a166732fbcbd53f334 branch=07_11-chayakorn-c25 status=[]
+after: gis-unlock=e42a28496af549cf5b9904a166732fbcbd53f334 HEAD=e42a28496af549cf5b9904a166732fbcbd53f334 branch=gis-unlock status=[]
+remote:
+44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f	refs/heads/gis-unlock
+{"local_only": true, "broad_gate_closed": true, "ledger_top": 57, "ledger_source_match": true, "databases": ["postgres", "gis_t1_upgrade"]}
+
+demo closed by user Ctrl+C 2026-12-14 22:49:01 · close report: ledger_unchanged/old_profiles_unchanged/public_legacy_unchanged true on postgres and gis_t1_upgrade, source_unchanged true, owned_workers_removed true, cleanup_errors []
+== restore
+rev-parse gis-unlock: 44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f
+HEAD=e42a28496af549cf5b9904a166732fbcbd53f334 branch=07_11-chayakorn-c25 status=[]
+ls-remote gis-unlock: 44b7f82cbfe1eb6ba7a8860f26b808fd066b8d4f	refs/heads/gis-unlock

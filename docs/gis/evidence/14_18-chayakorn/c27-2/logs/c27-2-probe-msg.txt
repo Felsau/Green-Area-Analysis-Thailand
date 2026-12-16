@@ -1,0 +1,4 @@
+test(gis): keep a guard that the set panel reloads after an upload
+
+The C27 symptom did not reproduce in vitest or on T0, so this test
+passes before and after the C27-2 change. It guards against a regression.

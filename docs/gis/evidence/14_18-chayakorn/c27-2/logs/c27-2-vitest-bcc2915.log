@@ -1,0 +1,44 @@
+# C32 W7 proof run · 2026-12-14 22:18:13
+# cwd: <gis-w7-work>\wt-bcc2915\green-area-frontend
+# HEAD: bcc2915227f688e475068e61c5111a303104983f (HEAD)
+# command: npx vitest run src/components/LddSetStatusParts.test.js
+# env: node v22.17.0 · vitest vitest/2.1.9 win32-x64 node-v22.17.0 · node_modules from <green-area-c17>\green-area-frontend (junction in the worktree)
+# test file: copied into the worktree from the commit that adds it (not committed at this HEAD)
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m<home>/gis-w7-work/wt-bcc2915/green-area-frontend[39m
+
+ [31m❯[39m src/components/LddSetStatusParts.test.js [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[90m 229[2mms[22m[39m
+[31m   [31m×[31m C27-2 set panel counts parts that are not withdrawn and shows the withdrawn count apart[90m 227[2mms[22m[31m[39m
+[31m     → [2mexpect([22m[31melement[31m[2m).toHaveTextContent()[22m
+
+Expected element to have text content:
+[32m  จำนวนส่วนในชุด: 2 ส่วน (ถอนแล้ว 1 ส่วน) · นับรวมในชุดแล้ว 2 ส่วน[31m
+Received:
+[31m  จำนวนส่วนในชุด: 3 ส่วน · นับรวมในชุดแล้ว 2 ส่วน[31m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/LddSetStatusParts.test.js[2m > [22mC27-2 set panel counts parts that are not withdrawn and shows the withdrawn count apart
+[31m[1mError[22m: [2mexpect([22m[31melement[31m[2m).toHaveTextContent()[22m
+
+Expected element to have text content:
+[32m  จำนวนส่วนในชุด: 2 ส่วน (ถอนแล้ว 1 ส่วน) · นับรวมในชุดแล้ว 2 ส่วน[31m
+Received:
+[31m  จำนวนส่วนในชุด: 3 ส่วน · นับรวมในชุดแล้ว 2 ส่วน[31m[39m
+[36m [2m❯[22m src/components/LddSetStatusParts.test.js:[2m40:55[22m[39m
+    [90m 38| [39m  [35mawait[39m [34mopenDataset[39m()[33m;[39m
+    [90m 39| [39m  [35mconst[39m panel [33m=[39m [35mawait[39m screen[33m.[39m[34mfindByRole[39m([32m'region'[39m[33m,[39m { name[33m:[39m [32m'สถานะชุดข้อ[39m…
+    [90m 40| [39m  [34mexpect[39m([34mwithin[39m(panel)[33m.[39m[34mgetByText[39m([36m/^จำนวนส่วนในชุด:/[39m))[33m.[39m[34mtoHaveTextConten[39m…
+    [90m   | [39m                                                      [31m^[39m
+    [90m 41| [39m})[33m;[39m
+    [90m 42| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 22:18:19
+[2m   Duration [22m 2.85s[2m (transform 254ms, setup 533ms, collect 357ms, tests 229ms, environment 1.23s, prepare 209ms)[22m
+
+exit=1
