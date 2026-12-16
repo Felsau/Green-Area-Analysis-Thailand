@@ -389,7 +389,7 @@ test('V1 metadata is preserved but not dispatched to V2 worker', async () => {
 });
 test('admin actions require both gates; rejection never updates active pointer', async () => {
   gisRequest.mockImplementation((path, options) => path.endsWith('/editions') && !options.method ? Promise.resolve(page([{ ...ed, state: 'validated' }])) : options?.method ? Promise.reject(new GisError(409)) : respond(path, options));
-  const view = show(admin); await openDataset(); expect(screen.getByText(/Sandbox Gate/)).toBeInTheDocument(); expect(screen.queryByRole('button', { name: 'เปิดใช้ฉบับ' })).not.toBeInTheDocument();
+  const view = show(admin); await openDataset(); expect(screen.getByText(/ถูกปิดไว้ในการตั้งค่าของเครื่องทดสอบ/)).toBeInTheDocument(); expect(screen.queryByRole('button', { name: 'เปิดใช้ฉบับ' })).not.toBeInTheDocument();
   view.rerender(<GisManagement access={access({ ...admin, activation_enabled: true })} userId="user" />);
   fireEvent.click(screen.getByText('เปิดใช้ฉบับ')); fireEvent.change(await screen.findByLabelText('เหตุผล'), { target: { value: 'ทดสอบ' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); await confirm();
   await waitFor(() => expect(writes()).toHaveLength(1)); expect(writes()[0][1].body).toEqual({ edition_id: ed.id, expected_revision: ds.revision, expected_active_edition_id: null, reason: 'ทดสอบ' });

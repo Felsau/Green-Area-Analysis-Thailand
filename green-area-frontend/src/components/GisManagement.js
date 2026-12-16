@@ -158,11 +158,11 @@ function LddUploadFields({ dataset }) {
     </>}
     <Field label="ไฟล์ LDD Shapefile ZIP" name="file" type="file" accept=".zip,application/zip" required />
     <Field label="แหล่งที่มาของข้อมูล" name="source_label" required maxLength={255} />
+    <p>ไฟล์ ZIP ต้องมี .shp .shx .dbf .prj ของชั้นการใช้ที่ดิน (ไฟล์ชื่อ LU_…) ระบบรับรูปแบบตารางของกรมพัฒนาที่ดินปี 2566–2568 ซึ่งมีรหัส LU_CODE ประเภทหลัก (LUL1_CODE หรือ LU_ID_L1) และพื้นที่ (Shape_Area หรือ AREA_SQM) ไม่ต้องแก้ชื่อคอลัมน์เอง ระบบอ่าน CRS จากไฟล์ .prj และอ่าน Encoding ภาษาไทยให้เองโดยอัตโนมัติ (จังหวัดส่วนใหญ่เป็น UTM 47N ที่เหลือเป็น 48N) เจ้าหน้าที่ต้องเปิดส่วนกำหนดเองก็ต่อเมื่อระบบแจ้งว่าอ่านไม่ได้ ถ้าเลือกเองแล้วไม่ตรงกับไฟล์ ระบบจะแจ้งกลับ ปีข้อมูลอ้างอิงจากชุดข้อมูล ไม่ได้เดาจากชื่อไฟล์</p>
     <details><summary>กำหนด CRS และ Encoding เอง (เฉพาะเมื่อระบบอ่านไฟล์ไม่ได้)</summary>
       <Field label="CRS ที่คาดว่าใช้ในไฟล์"><select name="crs" defaultValue="auto"><option value="auto">อ่านจากไฟล์ .prj อัตโนมัติ (แนะนำ)</option><option value="EPSG:32647">UTM 47N / WGS84 (EPSG:32647)</option><option value="EPSG:32648">UTM 48N / WGS84 (EPSG:32648)</option><option value="EPSG:4326">WGS84 (EPSG:4326)</option></select></Field>
       <Field label="Encoding ภาษาไทย"><select name="encoding"><option value="auto">อ่านอัตโนมัติ (จาก .cpg หรือเดาจากตารางถ้าไม่มี .cpg)</option><option value="utf-8">UTF-8</option><option value="cp874">Windows-874</option><option value="tis-620">TIS-620</option></select></Field>
     </details>
-    <p>ไฟล์ ZIP ต้องมี .shp .shx .dbf .prj ของชั้นการใช้ที่ดิน (ไฟล์ชื่อ LU_…) ระบบรับรูปแบบตารางของกรมพัฒนาที่ดินปี 2566–2568 ซึ่งมีรหัส LU_CODE ประเภทหลัก (LUL1_CODE หรือ LU_ID_L1) และพื้นที่ (Shape_Area หรือ AREA_SQM) ไม่ต้องแก้ชื่อคอลัมน์เอง ระบบอ่าน CRS จากไฟล์ .prj และอ่าน Encoding ภาษาไทยให้เองโดยอัตโนมัติ (จังหวัดส่วนใหญ่เป็น UTM 47N ที่เหลือเป็น 48N) เจ้าหน้าที่ต้องเปิดส่วนกำหนดเองก็ต่อเมื่อระบบแจ้งว่าอ่านไม่ได้ ถ้าเลือกเองแล้วไม่ตรงกับไฟล์ ระบบจะแจ้งกลับ ปีข้อมูลอ้างอิงจากชุดข้อมูล ไม่ได้เดาจากชื่อไฟล์</p>
   </>;
 }
 
@@ -321,17 +321,39 @@ function NativeReport({ report }) {
     : errorCodes.length ? 'ต้องตรวจสอบก่อนใช้'
     : (Array.isArray(report.warnings) ? report.warnings : []).some(w => notes[w?.code]) ? 'ผ่านพร้อมข้อสังเกต'
     : 'ผ่าน';
+  // C32-5: check names and report marker codes are written by gis_worker/ldd_provider.py (assess, CHECKS and the
+  // base/markers list); each Thai line says what that code means there. Raw codes stay in the technical box.
+  const checkText = { source_hash_match: 'ไฟล์ตรงกับต้นฉบับที่บันทึกไว้ตอนอัปโหลด',
+    archive_safety: 'ZIP ผ่านการตรวจความปลอดภัย (ขนาด จำนวนไฟล์ ชื่อไฟล์ ชนิดไฟล์ การเข้ารหัส และอัตราการบีบอัด)',
+    components: 'มีไฟล์ .shp .shx .dbf .prj ครบ และจำนวนแปลงในไฟล์ .shp .shx .dbf ตรงกัน',
+    encoding: 'อ่านตัวอักษรในตารางได้ครบตาม Encoding', crs: 'ระบบพิกัดในไฟล์ .prj ตรงกับที่ระบุ',
+    dataset_association: 'พบเส้นเขตของจังหวัดที่ชุดข้อมูลระบุ และตารางรหัสการใช้ที่ดินที่ใช้ตรวจถูกต้อง',
+    attributes: 'คอลัมน์ตรงกับรูปแบบตารางของไฟล์ที่อนุมัติ', geometry: 'ไม่พบรูปแปลงที่ผิดพลาด',
+    province_bounds: 'แปลงอยู่ในเขตจังหวัดตามเกณฑ์', ldd_codes: 'ไม่พบรหัสการใช้ที่ดินที่ระบบไม่รู้จัก' };
+  const markers = { BOUNDARY_APPROXIMATE: 'ตรวจเขตจังหวัดด้วยเส้นเขตโดยประมาณ ไม่ใช่เส้นเขตจากผู้ผลิตข้อมูล',
+    BOUNDARY_FROM_DATA_PRODUCER: 'ตรวจเขตจังหวัดด้วยเส้นเขตที่มากับข้อมูลของผู้ผลิตข้อมูล ซึ่งไม่ใช่แหล่งอิสระ',
+    DATA_YEAR_METADATA_DECLARED: 'ปีข้อมูลมาจากที่ระบุไว้ในชุดข้อมูล ระบบไม่ได้อ่านหรือตรวจปีจากไฟล์',
+    LDD_POLICY_V2: 'ตรวจด้วยเกณฑ์ตรวจไฟล์ LDD รุ่นที่ 2' };
+  const markerText = code => markers[code] || (String(code || '').startsWith('FIELD_PROFILE_')
+    ? 'จับคู่คอลัมน์ได้ตรงกับรูปแบบตารางของไฟล์ที่อนุมัติ' : 'ข้อสังเกตอื่น (ดูรหัสในรายละเอียดทางเทคนิค)');
+  const checkList = (Array.isArray(report.checks) ? report.checks : []).slice(0, 12).filter(x => typeof x === 'string').map(x => x.slice(0, 60));
+  const warningList = (Array.isArray(report.warnings) ? report.warnings : []).slice(0, 16);
   return <div className="gis-report"><h4>รายงานการตรวจ</h4>
     <p>ผล: {report.valid === true ? 'ผ่าน' : report.valid === false ? 'ไม่ผ่าน' : 'ยังไม่ระบุ'}</p>
     {outcome && <p>จำแนกผล: {outcome}</p>}
     <LddAuditDetails audit={report.audit} />
     {report.error_code && <p>รหัสผลตรวจ: {errors[report.error_code] || String(report.error_code).slice(0, 60)}</p>}
-    <ul>{(Array.isArray(report.checks) ? report.checks : []).slice(0, 12).filter(x => typeof x === 'string').map(x => <li key={x}>{x.slice(0, 60)}</li>)}</ul>
+    {checkList.length > 0 && <><p>ขั้นตรวจที่ผ่าน</p>
+      <ul>{checkList.filter(x => checkText[x]).map(x => <li key={x}>{checkText[x]}</li>)}
+        {checkList.some(x => !checkText[x]) && <li>การตรวจอื่นอีก {checkList.filter(x => !checkText[x]).length} รายการ (ดูชื่อในรายละเอียดทางเทคนิค)</li>}</ul></>}
     {(Array.isArray(report.errors) ? report.errors : []).slice(0, 20).map((e, i) => <p key={i}>ปัญหา: {errors[e.code] || String(e.code || '').slice(0, 60)} ({Number(e.count) || 0})</p>)}
     {report.upload_id && <p>จังหวัด: {String(report.province || '').slice(0, 120)} · ปี {report.data_year} · {String(report.crs || '').slice(0, 20)} · Encoding {String(report.encoding || '').slice(0, 20)}</p>}
-    <details className="gis-technical"><summary>รายละเอียดทางเทคนิค</summary><p>{report.upload_id ? `รหัสไฟล์อัปโหลด: ${String(report.upload_id).slice(0, 36)}` : `ชุดข้อมูลทดสอบ: ${String(report.fixture_id || '—').slice(0, 60)}`}</p></details>
-    {stats.filter(key => typeof report.statistics?.[key] === 'number').map(key => <p key={key}>{key}: {report.statistics[key]}</p>)}
-    {(Array.isArray(report.warnings) ? report.warnings : []).slice(0, 16).map((w, i) => <p key={i}>ข้อสังเกต: {notes[w.code] || String(w.code || '').slice(0, 60)} ({Number(w.count) || 0})</p>)}
+    {warningList.map((w, i) => <p key={i}>ข้อสังเกต: {notes[w.code] ? `${notes[w.code]} (${Number(w.count) || 0})` : markerText(w.code)}</p>)}
+    <details className="gis-technical"><summary>รายละเอียดทางเทคนิค</summary><p>{report.upload_id ? `รหัสไฟล์อัปโหลด: ${String(report.upload_id).slice(0, 36)}` : `ชุดข้อมูลทดสอบ: ${String(report.fixture_id || '—').slice(0, 60)}`}</p>
+      {checkList.length > 0 && <p>ขั้นตรวจที่ผ่าน (รหัส): {checkList.join(', ')}</p>}
+      {stats.filter(key => typeof report.statistics?.[key] === 'number').map(key => <p key={key}>{key}: {report.statistics[key]}</p>)}
+      {warningList.map((w, i) => <p key={i}>รหัสข้อสังเกต: {String(w.code || '').slice(0, 60)} ({Number(w.count) || 0})</p>)}
+    </details>
     {Array.isArray(report.values) && <details><summary>ค่าคำนวณจากข้อมูลจำลอง</summary><pre>{JSON.stringify(report.values.slice(0, 8).map(row => Array.isArray(row) ? row.slice(0, 16).map(v => typeof v === 'number' ? v : null) : null), null, 2)}</pre></details>}
   </div>;
 }
@@ -463,7 +485,7 @@ function DatasetDetail({ id, version, access, form, prepare, pending, onLoad, on
         {gisDevTools() && caps.includes('edit_draft') && <button disabled={pending} onClick={() => form({ type: 'edition', title: 'สร้างฉบับข้อมูลจำลอง', path: `${path}/editions`, dataset })}>สร้าง Edition</button>}
       </details>
       {!canActivate && <p className="gis-help">การเปิดใช้ / ถอน / ย้อนกลับฉบับยังปิดอยู่ หน้านี้ใช้ทดสอบในเครื่องเท่านั้น ข้อมูลอัปโหลดจะไม่แทนที่ข้อมูลวิเคราะห์เดิม</p>}
-      {access.me.admin && !canActivate && <p>การเปิดใช้ / ถอน / ย้อนกลับฉบับถูกปิดไว้ใน Sandbox Gate จึงยังไม่มีคำสั่งเหล่านี้ให้ใช้งาน</p>}
+      {access.me.admin && !canActivate && <p>การเปิดใช้ / ถอน / ย้อนกลับฉบับถูกปิดไว้ในการตั้งค่าของเครื่องทดสอบ จึงยังไม่มีคำสั่งเหล่านี้ให้ใช้งาน</p>}
       <p className="gis-kicker gis-step-label">ขั้นที่ 3 · ดูรายงานผลตรวจ</p>
       {dataset.kind === 'ldd_shapefile' && <LddSetStatus dataset={dataset} version={version} />}
       <h3>ฉบับข้อมูล (หน้านี้)</h3><p>จำนวนฉบับในหน้านี้: {page.loading || page.error ? '—' : page.data.length}</p><PageState page={page} empty="ยังไม่มีฉบับข้อมูล อัปโหลดไฟล์เพื่อเริ่มขั้นตอนตรวจสอบ" />
@@ -482,10 +504,10 @@ function DatasetDetail({ id, version, access, form, prepare, pending, onLoad, on
           {caps.includes('clone_edition') && !e.upload && ![3,4].includes(e.manifest?.schema_version) && <button disabled={pending} onClick={() => prepare({ title: 'สำเนาเป็นฉบับร่างใหม่', path: `/editions/${e.id}/clone`, body: { expected_revision: e.input_revision } })}>สำเนาฉบับ</button>}
           {caps.includes('enqueue_validation') && e.state === 'draft' && (e.manifest?.schema_version === 2 || e.upload) && <button disabled={pending} onClick={() => prepare({ title: e.manifest?.schema_version === 4 ? 'ส่งตรวจสอบ GeoTIFF' : e.upload ? 'ส่งตรวจสอบไฟล์ LDD' : 'ส่งตรวจสอบข้อมูลจำลอง', path: `/editions/${e.id}/validation-jobs`, body: { expected_revision: e.input_revision } })}>ส่งตรวจสอบ</button>}
           {canActivate && e.state === 'validated' && dataset.active_edition_id !== e.id && <>
-            {caps.includes('sandbox_activate') && <button disabled={pending} onClick={() => form({ type: 'reason', title: 'เปิดใช้ฉบับใน Sandbox', path: `${path}/activation`, body: { edition_id: e.id, expected_revision: dataset.revision, expected_active_edition_id: dataset.active_edition_id } })}>เปิดใช้ฉบับ</button>}
+            {caps.includes('sandbox_activate') && <button disabled={pending} onClick={() => form({ type: 'reason', title: 'เปิดใช้ฉบับ (ใช้ทดสอบในเครื่องเท่านั้น)', path: `${path}/activation`, body: { edition_id: e.id, expected_revision: dataset.revision, expected_active_edition_id: dataset.active_edition_id } })}>เปิดใช้ฉบับ</button>}
             {caps.includes('sandbox_rollback') && <button disabled={pending} onClick={() => form({ type: 'reason', title: 'ขอย้อนกลับฉบับ · ระบบหลังบ้านตรวจประวัติและสิทธิ์อีกครั้ง', path: `${path}/rollback`, body: { edition_id: e.id, expected_revision: dataset.revision, expected_active_edition_id: dataset.active_edition_id } })}>ขอย้อนกลับฉบับ</button>}
           </>}
-          {canActivate && caps.includes('sandbox_withdraw') && ['draft', 'validated'].includes(e.state) && <button disabled={pending} onClick={() => form({ type: 'withdraw', title: 'ถอนฉบับใน Sandbox', path: `/editions/${e.id}/withdrawal`, dataset, edition: e,
+          {canActivate && caps.includes('sandbox_withdraw') && ['draft', 'validated'].includes(e.state) && <button disabled={pending} onClick={() => form({ type: 'withdraw', title: 'ถอนฉบับ (ใช้ทดสอบในเครื่องเท่านั้น)', path: `/editions/${e.id}/withdrawal`, dataset, edition: e,
             replacements: page.data.filter(r => r.state === 'validated' && r.id !== e.id),
             body: { expected_revision: e.input_revision, expected_dataset_revision: dataset.revision, expected_active_edition_id: dataset.active_edition_id } })}>ถอนฉบับ</button>}
         </div>{access.me.ldd_prepare_enabled && e.upload && e.manifest?.schema_version !== 4 && e.state === 'validated' && <LddPreparedPreview dataset={dataset} edition={e} version={version} pending={pending} onAction={prepare} />}
