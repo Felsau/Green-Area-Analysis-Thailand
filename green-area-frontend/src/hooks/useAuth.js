@@ -194,9 +194,13 @@ export function useAuth() {
     }
   }, [session]);
 
+  // scope 'local' ends only this browser's session. supabase-js defaults to
+  // 'global', which revokes every session of the account, so one logout used to
+  // sign out every other device sharing it (e.g. the shared user-test account).
+  // deleteAccount keeps the global default on purpose.
   const signOut = useCallback(async () => {
     if (!supabaseConfigured) return;
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: 'local' });
   }, []);
 
   return {
