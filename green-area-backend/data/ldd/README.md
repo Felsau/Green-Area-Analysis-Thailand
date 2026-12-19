@@ -64,9 +64,10 @@ WGS84 ของแอปจึงตรง) ส่วน `Shape_Area` เป็�
 3. ทดสอบ:
    ```bash
    # สัดส่วน 5 ประเภท + detail 96 ประเภท (พื้นที่ทางการจาก polygon)
-   curl "http://localhost:8000/analysis/landuse/Bangkok%20Metropolis?source=ldd"
+   # ทุก endpoint ต้องล็อกอิน: ใส่ access token ของ Supabase (ดูจาก DevTools หลังล็อกอิน)
+   curl -H "Authorization: Bearer $TOKEN" "http://localhost:8000/analysis/landuse/Bangkok%20Metropolis?source=ldd"
    # tiles สำหรับวางทับแผนที่
-   curl "http://localhost:8000/maps/Bangkok%20Metropolis/landuse-tiles?source=ldd"
+   curl -H "Authorization: Bearer $TOKEN" "http://localhost:8000/maps/Bangkok%20Metropolis/landuse-tiles?source=ldd"
    ```
    ผลควรมี `"source":"ldd"`, `"classes"` 5 แถว, และ (เฉพาะ summary) `"detail"` เรียงพื้นที่มากสุด
 

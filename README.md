@@ -14,7 +14,7 @@
 
 ## Features
 
-- **NDVI / พื้นที่สีเขียว** — รายปี + 12 เดือน · ระดับจังหวัด และอำเภอ · ป่าทึบ (dense forest) + พื้นที่สีเขียวต่อคน (m²/คน) เทียบ**ค่าอ้างอิง** WHO 9 m² — ค่านี้นับพืชพรรณทุกชนิดจาก NDVI ไม่ใช่สวนสาธารณะที่เข้าถึงได้ตามนิยาม WHO จึงไม่ใช้ตัดสินผ่าน/ไม่ผ่าน (ดู `green-area-frontend/src/utils/greenMetric.js`)
+- **NDVI / พื้นที่สีเขียว** — รายปี + 12 เดือน · ระดับจังหวัด และอำเภอ · ป่าทึบ (dense forest) + พื้นที่สีเขียวต่อคน (m²/คน) เทียบ**ค่าอ้างอิง** 10 m²/คน (เป้าหมาย Green Bangkok 2030 · ค่า "WHO 9" ไม่พบในเอกสาร WHO จึงเลิกใช้) — ค่านี้นับพืชพรรณทุกชนิดจาก NDVI ไม่ใช่สวนสาธารณะที่เข้าถึงได้ตามนิยาม WHO จึงไม่ใช้ตัดสินผ่าน/ไม่ผ่าน (ดู `green-area-frontend/src/utils/greenMetric.js`)
 - **คุณภาพข้อมูล NDVI** — ทุกค่า NDVI บอกด้วยว่า median composite ปีนั้นทำจากภาพ Sentinel-2 กี่ภาพ · ปลอดเมฆเฉลี่ยกี่ภาพต่อ pixel · ความไม่แน่นอนของค่ากลางรายปี (±NDVI ที่ 2σ) เทียบเกณฑ์ **GCOS-245** · และมีภาพครบทั้ง 3 ฤดูตามนิยาม **กรมอุตุนิยมวิทยา** หรือไม่ — แสดงทั้งบนหน้าจอ รายงาน PDF และ CSV
 - **เรือนยอดไม้ 30% (กฎ 3-30-300)** — % เรือนยอดปกคลุมต่อจังหวัด/อำเภอ เทียบเกณฑ์ 30% ของ Konijnendijk (2023) พร้อมระยะห่างจากเกณฑ์เป็นจุด% และ km² · นับเฉพาะไม้ยืนต้นจาก **ESA WorldCover** (คนละนิยามกับ "พื้นที่สีเขียว" ที่มาจาก NDVI จึงอ่านคู่กับค่าอ้างอิง WHO ได้) + แนวโน้มรายปีจาก **Dynamic World**
 - **LST (อุณหภูมิพื้นผิว)** — รายปี + รายเดือน · คู่กับ NDVI เพื่อดูความสัมพันธ์พื้นที่สีเขียว ↔ ความร้อน (UHI)
@@ -43,13 +43,13 @@
     ┌─────────────────────────────────────────┐
     │  Supabase                               │
     │  · Auth (GoTrue)  — บัญชีผู้ใช้ + JWT      │
-    │  · Postgres       — cache 15 ตาราง       │
+    │  · Postgres       — cache 16 ตาราง       │
     └─────────────────────────────────────────┘
 ```
 
 - **Frontend** ([green-area-frontend/](green-area-frontend/)) — React 19 + Vite, DeckGL choropleth + raster tiles, MapLibre GL, Turf.js (วาด polygon), Recharts, jsPDF + html2canvas (รายงาน), supabase-js (auth)
 - **Backend** ([green-area-backend/](green-area-backend/)) — FastAPI, supabase-py, earthengine-api, PyJWT (verify Supabase token ในเครื่องด้วย JWKS), matplotlib + Pillow (thumbnails), slowapi (rate limit)
-- **Database / Auth** — Supabase: Auth (GoTrue) จัดการบัญชีผู้ใช้ + ออก JWT · Postgres 15 ตาราง — cache หลีกเลี่ยง GEE compute ซ้ำ (NDVI/LST/urban/recommend รายจังหวัด+รายอำเภอ) + ตารางอ้างอิง `provinces` / `districts` / `province_population` (normalize ชื่อไทย/ภาค/พื้นที่/ประชากร) + `saved_areas` (พื้นที่ที่ผู้ใช้วาดเอง) + `profiles` (โปรไฟล์ + role ผูกกับ `auth.users`)
+- **Database / Auth** — Supabase: Auth (GoTrue) จัดการบัญชีผู้ใช้ + ออก JWT · Postgres 16 ตาราง — cache หลีกเลี่ยง GEE compute ซ้ำ (NDVI/LST/urban/recommend รายจังหวัด+รายอำเภอ) + ตารางอ้างอิง `provinces` / `districts` / `province_population` (normalize ชื่อไทย/ภาค/พื้นที่/ประชากร) + `saved_areas` (พื้นที่ที่ผู้ใช้วาดเอง) + `profiles` (โปรไฟล์ + role ผูกกับ `auth.users`)
 
 ---
 
@@ -75,6 +75,15 @@
   - `013_saved_areas_user_id.sql` (ผูก saved_areas กับ user_id — ลบบัญชีแล้วพื้นที่ที่บันทึกถูกลบตาม)
   - `014_ndvi_data_quality.sql` (คอลัมน์ `data_quality` jsonb — คุณภาพ/ความไม่แน่นอนของ NDVI composite)
   - `015_canopy_cover.sql` (คอลัมน์ `canopy` jsonb — ตัวชี้วัดเรือนยอด 30% ตามกฎ 3-30-300)
+  - `016_validation.sql` (ตารางผลตรวจความถูกต้องเทียบ ESA WorldCover — NFR-08)
+  - `017_null_safe_unique.sql` (UNIQUE ที่ NULL เลี่ยงไม่ได้ — urban_ndvi_annual, planting_recommendations)
+  - `018_enable_rls.sql` (เปิด RLS ทุกตาราง deny-all + saved_areas ต้องมีเจ้าของ)
+  - `019_drop_owner_token.sql` (ตัด owner_token — เจ้าของพื้นที่คือ user_id อย่างเดียว)
+  - `020_drop_dead_tile_url.sql` (ตัด planting_recommendations.tile_url ที่ไม่มีโค้ดใช้)
+  - `021_district_fk_urban_recommend.sql` (composite FK อำเภอ → districts ให้ urban_ndvi_annual / planting_recommendations)
+  - `022_access_300m.sql` (ตาราง access_300m — cache ของ FR-18 ประชากรในระยะ 300 ม.)
+  - `023_drop_who_urban_pass.sql` · `024_urban_unique_constraint.sql` · `025_drop_who_status.sql` (ตัดคอลัมน์ผ่าน/ไม่ผ่าน WHO + UNIQUE NULLS NOT DISTINCT)
+  - `026_lst_cache_version_backfill.sql` (เลื่อน cache_version ตาราง LST 1 → 2)
 - **ตั้งค่า Supabase Auth (จำเป็นสำหรับระบบล็อกอิน)** — ในหน้า Dashboard:
   1. **Authentication → Providers → Email** — **ปิด** "Confirm email" · แอปไม่มีหน้ายืนยันอีเมล สมัครแล้วเข้าใช้งานได้ทันที ถ้าเปิดไว้ผู้ใช้จะล็อกอินไม่ได้และเจอข้อความ "บัญชีนี้ยังไม่ได้ยืนยันอีเมล"
   2. **Authentication → URL Configuration → Site URL / Redirect URLs** — ใส่ URL ของแอป (`http://localhost:3000` สำหรับ dev) ให้ลิงก์รีเซ็ตรหัสผ่านเด้งกลับมาถูก · อีเมลฉบับเดียวที่ระบบส่งคือลิงก์รีเซ็ตรหัสผ่าน
@@ -163,6 +172,8 @@ docker build --target production --build-arg VITE_API_URL=https://your-backend.e
 | `SLOW_REQUEST_MS` | – | threshold log request ช้า (default `5000`) |
 | `LOG_LEVEL` | – | `INFO` (default), `DEBUG`, `WARNING` |
 | `THAILAND_GEOJSON_PATH` / `DISTRICTS_GEOJSON_PATH` | – | override path ของ geojson (ดู Deploy notes) |
+| `EE_CREDENTIALS_JSON` | ⚠️ | เนื้อไฟล์ credentials ของ Earth Engine — ใช้บน Render ที่ไม่มีไฟล์ `~/.config/earthengine` |
+| `SHARED_ACCOUNT_EMAILS` | – | อีเมลบัญชีทดสอบที่ใช้ร่วมกัน (คั่นด้วยจุลภาค) — `PATCH`/`DELETE /account/me` ตอบ 403 · ไม่ตั้ง = ไม่ล็อกบัญชีไหน |
 
 ### Frontend (`.env.local`)
 
@@ -171,6 +182,7 @@ docker build --target production --build-arg VITE_API_URL=https://your-backend.e
 | `VITE_SUPABASE_URL` | ✅ | URL ของ Supabase project (เดียวกับ backend) |
 | `VITE_SUPABASE_ANON_KEY` | ✅ | `anon`/publishable key — ปลอดภัยที่จะ ship ลง browser (RLS คุมสิทธิ์) |
 | `VITE_API_URL` | – | URL ของ backend (default `http://localhost:8000`) |
+| `VITE_SHARED_ACCOUNT_EMAILS` | – | อีเมลเดียวกับ `SHARED_ACCOUNT_EMAILS` — ซ่อนปุ่มแก้ชื่อ/อีเมล/รหัสผ่าน/ลบบัญชี (เปลี่ยนอีเมลและรหัสผ่านวิ่งตรงไป Supabase จึงกันได้แค่ที่หน้าจอ) |
 
 ---
 
@@ -191,10 +203,10 @@ green-area-backend/
   validation.py            # NFR-08 — เทียบ green_area_pct (NDVI) กับ ESA WorldCover
   generate_districts.py    # one-time: สร้าง thailand_districts.json (+ add_district_th_names.py)
   validate_green_area.py   # NFR-08 — validation report ทุกจังหวัด (`python validate_green_area.py`)
-  migrations/              # SQL schema สำหรับ Supabase (000–013)
+  migrations/              # SQL schema สำหรับ Supabase (000–026)
   routers/
     account.py             # /account/me — โปรไฟล์ (GET/PATCH) + ลบบัญชี (DELETE)
-    saved.py               # /saved-areas — CRUD พื้นที่ที่วาดเอง (ผูก user_id + owner-token fallback)
+    saved.py               # /saved-areas — CRUD พื้นที่ที่วาดเอง (เจ้าของ = user_id · admin token ลบได้ · รายการรวมอยู่ที่ /admin/saved-areas)
     ndvi/                  # /ndvi · monthly · district variants (endpoints.py + compute.py)
     lst.py                 # /lst · LST annual + monthly (จังหวัด/อำเภอ)
     maps/
@@ -220,7 +232,7 @@ green-area-frontend/
     utils/
       apiClient.js         # authenticated fetch (แนบ Supabase access token)
       export/, reportPdf/  # PDF/CSV report (code-split ออกจาก main bundle)
-      mapLayers/, fetchTiles.js, ownerToken.js, ...
+      mapLayers/, fetchTiles.js, sharedAccount.js, ...
   public/
     thailand.json          # ขอบเขตจังหวัด (GADM 4.1)
     thailand_districts.json # ขอบเขตอำเภอ — generate ด้วย generate_districts.py

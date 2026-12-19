@@ -20,17 +20,18 @@ npm test          # run test suite once (vitest)
 
 ```
 src/
-  App.js                # entry — DeckGL setup + state composition
+  App.js                # entry — auth, landing gate, lazy-load Dashboard
+  Dashboard.js          # DeckGL setup + state composition
   App.test.js           # smoke test (renders + sidebar empty state)
   constants.js          # API_BASE, CURRENT_YEAR, PROVINCE_TH, MAP_STYLE
   setupTests.js         # jest-dom + TextEncoder polyfill + fetch mock
   components/
     AppHeader.js
-    Sidebar.js          # tabs: stats / trend / compare / ranking / recommend
+    Sidebar.js          # tabs: stats / trend / cooling / compare / recommend · ไม่เลือกจังหวัด = OverviewPanel (อันดับ + ตารางทุกจังหวัด)
     MapTooltip.js
     Toast.js            # global error/info toast (pub/sub)
   hooks/
-    useNdviCache.js     # โหลด /cache ตอน mount
+    useNdviCache.js     # โหลด /cache/ndvi-latest ตอน mount
     useProvinceData.js  # NDVI + LST ระดับจังหวัด
     useDistrictData.js  # NDVI + LST ระดับอำเภอ + ขอบเขตอำเภอ
     useTrendData.js     # trend หลายปี
@@ -38,7 +39,7 @@ src/
     useRankingData.js   # อันดับ m²/คน ในเขต built-up (urban subset)
     useRecommendData.js # AI heatmap + top spots + year picker
   utils/
-    mapLayers.js        # buildMapLayers() — สร้าง DeckGL layers
+    mapLayers/          # buildMapLayers() — สร้าง DeckGL layers (แยกไฟล์ตามชั้น)
     exportUtils.js      # PDF report (jsPDF + html2canvas + Sarabun TTF)
     toast.js            # pub/sub emitter
 ```

@@ -16,7 +16,7 @@
 
 ระบบ **Green Area Analysis Thailand** เป็นเว็บแอปพลิเคชันวิเคราะห์พื้นที่สีเขียวและ
 ปรากฏการณ์เกาะความร้อนเมือง (Urban Heat Island) จากภาพดาวเทียม ครอบคลุม 77 จังหวัด
-928 อำเภอ ของประเทศไทย พร้อมอัลกอริทึมแนะนำพื้นที่ปลูกต้นไม้ (AI Priority) และ
+926 อำเภอ ของประเทศไทย (ทางการ 928 — GADM รวมบางไทรไว้ในบางซ้าย และกัลยาณิวัฒนาไว้ในแม่แจ่ม) พร้อมอัลกอริทึมแนะนำพื้นที่ปลูกต้นไม้ (AI Priority) และ
 รายงาน PDF
 
 เอกสารนี้แบ่งความต้องการเป็น 2 กลุ่ม:
@@ -29,7 +29,7 @@
 
 | มาตรฐาน/กรอบ | ใช้กับ | อ้างอิง |
 |---|---|---|
-| WHO — พื้นที่สีเขียวขั้นต่ำ ~9 ม²/คน | ranking, urban subset | `[R1]` |
+| ค่าอ้างอิง 10 ม²/คน (เป้าหมาย Green Bangkok 2030 · ค่า WHO ~9 ไม่พบในเอกสาร WHO จึงเลิกใช้) | ranking, urban subset | `[R1]` |
 | **3–30–300 rule** (ต้นไม้ในสายตา 3 ต้น · canopy 30% · สวนใน 300 ม.) | benchmark ระดับย่าน | `[R2]` |
 | Multi-objective tree-planting prioritization | สูตร Priority Score | `[R3] [R4] [R5]` |
 | Tree Equity Score (canopy + ความร้อน + ตัวชี้วัดสังคม) | ดัชนีความเป็นธรรม | `[R6]` |
@@ -49,7 +49,7 @@
 | Sentinel-2 (NDVI จาก B8/B4, 10 m) | แหล่งข้อมูล NDVI หลัก | `[R27]` |
 | Google Earth Engine | compute backend ของทั้งระบบ | `[R28]` |
 | WorldPop (ประชากร 100 m) | ปัจจัย `pop_need` ใน Priority Score | `[R29]` |
-| GADM v4.1 (ขอบเขตการปกครอง) | clip จังหวัด/อำเภอ 77/928 | `[R30]` |
+| GADM v4.1 (ขอบเขตการปกครอง) | clip จังหวัด/อำเภอ 77/926 (+ ทะเลสาบสงขลา 2 รูป) | `[R30]` |
 | Landsat C2 L2 Product Guide (`ST_B10`) | ระเบียบวิธีข้อมูล LST | `[R31]` |
 | Dynamic World V1 (land cover 10 m รายวัน, deep learning) | ชั้นการใช้ที่ดิน provider แรก + `isa_frac` ของปัจจัย peri-urban | `[R36]` |
 | SRTM 30 m (ความสูง/ความชัน) | ตัดพื้นที่ลาดชัน > 30° ออกจาก plantable mask | `[R37]` |
@@ -68,7 +68,7 @@
 | FR-02 | คำนวณค่า LST (Land Surface Temperature) รายปีและรายเดือน ระดับจังหวัดและอำเภอ | `[R14] [R15]` |
 | FR-03 | แสดงแผนที่ระบายสี NDVI/LST และระดับ 3-30-300 รายจังหวัดผ่าน deck.gl | — |
 | FR-04 | เปรียบเทียบหลายจังหวัดพร้อมกัน | — |
-| FR-05 | จัดอันดับจังหวัดตามค่าพื้นที่สีเขียวต่อคน (urban subset — เขต built-up) เทียบ**ค่าอ้างอิง** WHO 9 m²/คน · ไม่ตัดสินผ่าน/ไม่ผ่าน เพราะระบบวัดพืชพรรณทุกชนิด ไม่ใช่พื้นที่สาธารณะที่เข้าถึงได้ตามนิยาม WHO | `[R1]` |
+| FR-05 | จัดอันดับจังหวัดตามค่าพื้นที่สีเขียวต่อคน (urban subset — เขต built-up) เทียบ**ค่าอ้างอิง** 10 m²/คน · ไม่ตัดสินผ่าน/ไม่ผ่าน เพราะระบบวัดพืชพรรณทุกชนิด ไม่ใช่พื้นที่สาธารณะที่เข้าถึงได้ตามนิยาม WHO | `[R1]` |
 | FR-06 | คำนวณ AI Priority Score และแสดงเป็น Heatmap layer | `[R3]` |
 | FR-07 | แสดง 10 พิกัดที่ควรปลูกต้นไม้มากที่สุด พร้อม priority score | `[R3]` |
 | FR-08 | แนะนำพันธุ์ไม้พื้นถิ่นตาม 6 ภูมิภาค พร้อมเหตุผลทางนิเวศ (21 ชนิด) | `[R5]` |
@@ -327,7 +327,7 @@ https://www.who.int/europe/publications/i/item/9789289052498
 
 **[R29]** Tatem, A. J. (2017). *WorldPop, open data for spatial demography.* **Scientific Data**, 4, 170004. https://doi.org/10.1038/sdata.2017.4 — ชุดข้อมูลประชากรเชิงพื้นที่ (WorldPop, 100 m) ที่ `routers/recommend/scoring.py` ใช้เป็นปัจจัย `pop_need` ใน Priority Score.
 
-**[R30]** Hijmans, R. J., Garcia, N., & Wieczorek, J. (2021). *GADM database of Global Administrative Areas, version 4.1.* University of California, Berkeley. https://gadm.org/ — ขอบเขตการปกครอง (77 จังหวัด / 928 อำเภอ) ที่ระบบใช้ clip ข้อมูลและ generate districts (`generate_districts.py`).
+**[R30]** Hijmans, R. J., Garcia, N., & Wieczorek, J. (2021). *GADM database of Global Administrative Areas, version 4.1.* University of California, Berkeley. https://gadm.org/ — ขอบเขตการปกครอง (77 จังหวัด / 926 อำเภอ + ทะเลสาบสงขลา 2 รูป = 928 รูป) ที่ระบบใช้ clip ข้อมูลและ generate districts (`generate_districts.py`).
 
 **[R31]** U.S. Geological Survey (2022). *Landsat 8-9 Collection 2 Level 2 Science Product Guide.* Version 5.0. Sioux Falls, SD: USGS EROS Center. — เอกสารระเบียบวิธีของ Landsat Collection 2 Level-2 (band `ST_B10`) ที่ระบบดึงมาคำนวณ LST (`gee_utils.py`) ใช้คู่กับอัลกอริทึม `[R14]`.
 
