@@ -21,7 +21,9 @@ CURRENT_YEAR = datetime.now().year
 SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN")
-WHO_STANDARD_M2 = 9
+# ค่าอ้างอิง m²/คน = เป้าหมาย Green Bangkok 2030 (10 m²/คน) · ค่า "WHO 9" ไม่พบในเอกสาร WHO จึงเลิกใช้
+# ชื่อตัวแปรและฟิลด์ API (*_who_reference_count) คงไว้ตามเดิมเพื่อไม่ให้สัญญา API เปลี่ยน
+WHO_STANDARD_M2 = 10
 
 # ปี WorldPop (GP/100m/pop) ที่ใช้คำนวณประชากร — coverage ใน GEE = 2000–2020
 # 2021 ไม่มีจริงสำหรับ THA → default 2020 (ปีล่าสุด) · override ผ่าน env ได้
@@ -220,8 +222,8 @@ def current_admin(x_admin_token: str | None = Header(default=None),
     raise HTTPException(status_code=401, detail="Unauthorized")
 
 
-def require_admin_or_user(x_admin_token: str | None = Header(default=None),
-                          authorization: str | None = Header(default=None)) -> None:
+def require_admin(x_admin_token: str | None = Header(default=None),
+                  authorization: str | None = Header(default=None)) -> None:
     """เหมือน current_admin แต่ไม่คืนตัวตน — ใช้เป็น dependency กั้น endpoint เฉย ๆ"""
     current_admin(x_admin_token, authorization)
 

@@ -1,5 +1,5 @@
 // Urban Subset (Phase B-3) — พืชพรรณต่อประชากรเฉพาะในเขต Built-up.
-// ไม่ตัดสินผ่าน/ไม่ผ่าน WHO — เหตุผลอยู่ใน utils/greenMetric.js
+// ไม่ตัดสินผ่าน/ไม่ผ่านค่าอ้างอิง 10 m²/คน — เหตุผลอยู่ใน utils/greenMetric.js
 import { fmt, fmtInt } from '../helpers';
 import { COLOR, sectionTitle, table, calloutBox, note } from '../components';
 import {
@@ -8,7 +8,7 @@ import {
 
 export const urbanSections = (ctx) => {
   const { urbanResp, ndviStats } = ctx;
-  // ตอบโจทย์ "WHO 9 m²/คน เปรียบกับอะไรกันแน่?" โดย clip ด้วย ESA WorldCover Built-up
+  // ตอบโจทย์ "ค่า m²/คน เปรียบกับอะไรกันแน่?" โดย clip ด้วย ESA WorldCover Built-up
   if (!(urbanResp && urbanResp.urban_area_km2 != null && urbanResp.urban_area_km2 > 0)) return [];
 
   const u = urbanResp;
@@ -58,7 +58,7 @@ export const urbanSections = (ctx) => {
       `การจำกัดขอบเขตเหลือเฉพาะเขตเมืองทำให้ค่าลดลง <b>${(provVal / urbanVal).toFixed(1)} เท่า</b> ` +
       `— ส่วนต่างคือพืชพรรณนอกเขตชุมชน (ป่า/เกษตร) ที่ประชากรในเมืองไม่ได้ใช้ประโยชน์โดยตรง · ` +
       `ค่าที่เหลือ <b>${fmt(urbanVal, 2)} m²/คน</b> ${describeVsWhoReference(urbanVal, WHO_REFERENCE_M2)} ` +
-      `แต่ยัง<b>ไม่ใช่</b>ปริมาณพื้นที่สาธารณะที่เข้าถึงได้ตามนิยามของ WHO`;
+      `แต่ยัง<b>ไม่ใช่</b>ปริมาณพื้นที่สีเขียวในเมืองที่เป้าหมาย 10 m²/คน นับ`;
     uHtml += calloutBox(
       `<b>เปรียบเทียบ:</b><br/>` +
       `• ระดับจังหวัด (รวมป่า+เกษตร): <b>${fmt(provVal, 2)} m²/คน</b><br/>` +

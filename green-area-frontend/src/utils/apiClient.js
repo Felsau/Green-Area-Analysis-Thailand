@@ -10,12 +10,21 @@ export function setApiAuthToken(token) {
   currentToken = token || null;
 }
 
-// url ต้องขึ้นต้นด้วย API_BASE เท่านั้นถึงจะแนบ token — ทุก call site วันนี้ใช้
+// url ต้องมี origin เดียวกับ API_BASE เท่านั้นถึงจะแนบ token — ทุก call site วันนี้ใช้
 // ${API_BASE}/... อยู่แล้วก็จริง แต่ apiFetch เป็น wrapper ที่ทุกคนเรียกได้ ถ้าวันหลัง
 // เผลอส่ง URL ที่มาจาก response ตรงๆ (เช่น GEE tile_url จาก maps/tiles.py) เข้ามา
-// การเช็คนี้กัน access token หลุดไปโดเมนที่สาม
+// การเช็คนี้กัน access token หลุดไปโดเมนที่สาม · เทียบ origin ไม่ใช่ startsWith เพราะ
+// ${API_BASE}.evil.com ก็ขึ้นต้นด้วย API_BASE · URL ที่แปลงไม่ได้ = ไม่แนบ
+function isApiOrigin(url) {
+  try {
+    return new URL(url).origin === new URL(API_BASE).origin;
+  } catch {
+    return false;
+  }
+}
+
 function withAuthHeaders(url, options = {}) {
-  if (!currentToken || !url.startsWith(API_BASE)) return options;
+  if (!currentToken || !isApiOrigin(url)) return options;
   return {
     ...options,
     headers: { ...(options.headers || {}), Authorization: `Bearer ${currentToken}` },

@@ -21,7 +21,7 @@
 - **Land use (การใช้ที่ดิน)** — 5 ประเภทหลักตามกรมพัฒนาที่ดิน (LDD): ชุมชน · เกษตร · ป่าไม้ · น้ำ · เบ็ดเตล็ด · เลือกแหล่งข้อมูลได้ระหว่าง **Dynamic World** (รายปี ทั้งประเทศ) กับ **LDD 1:25,000** (รายจังหวัด, 96 ประเภทละเอียด — ถ้าตั้ง GEE asset)
 - **AI Recommend** — heatmap ลำดับความสำคัญพื้นที่ควรปลูก (NDVI deficit + LST anomaly + ความหนาแน่นประชากร + การเข้าถึงพื้นที่สีเขียว + peri-urban) · top-N จุด พร้อมป้ายประเภทการใช้ที่ดิน + แนวทางปลูก + พันธุ์ไม้ไทยที่เหมาะกับพื้นที่
 - **i-Tree ecosystem services** — ประเมินจำนวนต้นไม้ / การลดความร้อน / CO₂ / มลพิษอากาศ / การหน่วงน้ำฝน + มูลค่าเป็นบาท
-- **แผนที่ interactive** — raster tiles (NDVI / LST / land use) ซ้อนบนแผนที่ 3D (DeckGL) · swipe เปรียบเทียบ 2 ปี · time-lapse animation
+- **แผนที่ interactive** — raster tiles (NDVI / LST / land use) ซ้อนบนแผนที่ (DeckGL) · swipe เปรียบเทียบ 2 ปี · time-lapse animation
 - **วาดพื้นที่เอง (custom area)** — วาด polygon บนแผนที่แล้ววิเคราะห์ NDVI/ประชากร/m²ต่อคน/LST/AI Recommend เฉพาะพื้นที่นั้น · บันทึกไว้ในบัญชีได้
 - **รายงาน PDF** — สรุปผลวิเคราะห์ + บริบทการใช้ที่ดิน export เป็น PDF/CSV
 - **บัญชีผู้ใช้** — สมัคร (ใช้งานได้ทันที ไม่ต้องยืนยันอีเมล) / ล็อกอิน / ลืมรหัสผ่าน (Supabase Auth) · โปรไฟล์ (ชื่อ, หน่วยงาน) · ลบบัญชีถาวร · role `admin` สำหรับล้าง cache
@@ -47,7 +47,7 @@
     └─────────────────────────────────────────┘
 ```
 
-- **Frontend** ([green-area-frontend/](green-area-frontend/)) — React 19 + Vite, DeckGL 3D extrusion + raster tiles, MapLibre GL, Turf.js (วาด polygon), Recharts, jsPDF + html2canvas (รายงาน), supabase-js (auth)
+- **Frontend** ([green-area-frontend/](green-area-frontend/)) — React 19 + Vite, DeckGL choropleth + raster tiles, MapLibre GL, Turf.js (วาด polygon), Recharts, jsPDF + html2canvas (รายงาน), supabase-js (auth)
 - **Backend** ([green-area-backend/](green-area-backend/)) — FastAPI, supabase-py, earthengine-api, PyJWT (verify Supabase token ในเครื่องด้วย JWKS), matplotlib + Pillow (thumbnails), slowapi (rate limit)
 - **Database / Auth** — Supabase: Auth (GoTrue) จัดการบัญชีผู้ใช้ + ออก JWT · Postgres 15 ตาราง — cache หลีกเลี่ยง GEE compute ซ้ำ (NDVI/LST/urban/recommend รายจังหวัด+รายอำเภอ) + ตารางอ้างอิง `provinces` / `districts` / `province_population` (normalize ชื่อไทย/ภาค/พื้นที่/ประชากร) + `saved_areas` (พื้นที่ที่ผู้ใช้วาดเอง) + `profiles` (โปรไฟล์ + role ผูกกับ `auth.users`)
 

@@ -1,4 +1,4 @@
-// NDVI section (map + indicator table + WHO caveat) + NDVI monthly chart.
+// NDVI section (map + indicator table + reference-line caveat) + NDVI monthly chart.
 import { fmt, fmtInt } from '../helpers';
 import { COLOR, sectionTitle, table, calloutBox, note, imageBox } from '../components';
 import { monthlyBarChart } from '../charts';
@@ -100,9 +100,9 @@ export const ndviSections = (ctx) => {
     ndviHtml += validationMethodNote(ndviStats.validation);
   }
 
-  // Note about WHO standard caveat — central interpretive issue
+  // Note about the 10 m²/person reference caveat — central interpretive issue
   ndviHtml += calloutBox(
-    `<b>ข้อควรระวัง:</b> เกณฑ์ WHO 9 m²/คน อ้างอิงถึง <b>"พื้นที่สีเขียวที่ประชาชนเข้าถึงได้"</b> (สวนสาธารณะ สวนเมือง) ไม่ใช่พื้นที่ที่ NDVI &gt; 0.3 ทั้งหมด · รายงานนี้ใช้ NDVI &gt; 0.3 ซึ่งรวมป่าและพื้นที่เกษตรในชนบท จึงอาจประเมินสูงเกินจริงสำหรับพื้นที่ที่ประชาชนใช้พักผ่อนได้`,
+    `<b>ข้อควรระวัง:</b> ค่าอ้างอิง 10 m²/คน (เป้าหมาย Green Bangkok 2030) หมายถึง <b>"พื้นที่สีเขียวในเมือง"</b> (สวนสาธารณะ สวนเมือง) ไม่ใช่พื้นที่ที่ NDVI &gt; 0.3 ทั้งหมด · รายงานนี้ใช้ NDVI &gt; 0.3 ซึ่งรวมป่าและพื้นที่เกษตรในชนบท จึงอาจประเมินสูงเกินจริงสำหรับพื้นที่ที่ประชาชนใช้พักผ่อนได้`,
     COLOR.orange
   );
 

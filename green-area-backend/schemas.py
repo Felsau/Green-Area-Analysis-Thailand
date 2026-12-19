@@ -191,7 +191,7 @@ class RankingRow(BaseModel):
 class RankingResponse(BaseModel):
     year: int
     total_cached: int
-    # จำนวนจังหวัดที่อยู่เหนือ/ใต้ค่าอ้างอิง WHO — ชื่อฟิลด์เลี่ยงคำว่า pass/fail ตั้งใจ
+    # จำนวนจังหวัดที่อยู่เหนือ/ใต้ค่าอ้างอิง 10 m²/คน (ชื่อฟิลด์ยังมีคำว่า who ตามเดิม) — ชื่อฟิลด์เลี่ยงคำว่า pass/fail ตั้งใจ
     above_who_reference_count: int
     below_who_reference_count: int
     data: list[RankingRow]

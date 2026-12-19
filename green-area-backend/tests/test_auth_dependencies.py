@@ -1,4 +1,4 @@
-"""Auth dependency tests — require_user / require_admin_or_user (dependencies.py)
+"""Auth dependency tests — require_user / require_admin (dependencies.py)
 
 Mock ทุกอย่างที่แตะ Supabase จริง (SUPABASE_URL=None ปิด local JWKS path,
 get_supabase()/supa_call ปลอมด้วย SimpleNamespace) — ไม่มี test ไหนยิง network จริง
@@ -10,7 +10,7 @@ import pytest
 from fastapi import HTTPException
 
 import dependencies
-from dependencies import require_admin_or_user, require_user
+from dependencies import require_admin, require_user
 
 
 def _fake_user_response(user_id="uid-1", email="user@example.com"):
@@ -72,12 +72,12 @@ class TestRequireUser:
 class TestRequireAdminOrUser:
     def test_valid_admin_token_passes(self, monkeypatch):
         monkeypatch.setattr(dependencies, "ADMIN_TOKEN", "secret-token")
-        require_admin_or_user(x_admin_token="secret-token", authorization=None)  # ไม่ raise = ผ่าน
+        require_admin(x_admin_token="secret-token", authorization=None)  # ไม่ raise = ผ่าน
 
     def test_wrong_admin_token_and_no_auth_raises_401(self, monkeypatch):
         monkeypatch.setattr(dependencies, "ADMIN_TOKEN", "secret-token")
         with pytest.raises(HTTPException) as exc:
-            require_admin_or_user(x_admin_token="wrong", authorization=None)
+            require_admin(x_admin_token="wrong", authorization=None)
         assert exc.value.status_code == 401
 
     def test_authenticated_admin_role_passes(self, monkeypatch):
@@ -89,7 +89,7 @@ class TestRequireAdminOrUser:
         monkeypatch.setattr(dependencies, "supa_call",
             lambda fn, **kw: SimpleNamespace(data=[{"role": "admin"}]))
 
-        require_admin_or_user(x_admin_token=None, authorization="Bearer sometoken")  # ไม่ raise = ผ่าน
+        require_admin(x_admin_token=None, authorization="Bearer sometoken")  # ไม่ raise = ผ่าน
 
     def test_authenticated_non_admin_raises_401(self, monkeypatch):
         monkeypatch.setattr(dependencies, "ADMIN_TOKEN", "secret-token")
@@ -101,11 +101,33 @@ class TestRequireAdminOrUser:
             lambda fn, **kw: SimpleNamespace(data=[{"role": "user"}]))
 
         with pytest.raises(HTTPException) as exc:
-            require_admin_or_user(x_admin_token=None, authorization="Bearer sometoken")
+            require_admin(x_admin_token=None, authorization="Bearer sometoken")
         assert exc.value.status_code == 401
 
     def test_nothing_provided_raises_401(self, monkeypatch):
         monkeypatch.setattr(dependencies, "ADMIN_TOKEN", "secret-token")
         with pytest.raises(HTTPException) as exc:
-            require_admin_or_user(x_admin_token=None, authorization=None)
+            require_admin(x_admin_token=None, authorization=None)
         assert exc.value.status_code == 401
+
+
+class TestRequireAdminName:
+    """D7: ชื่อเดิม require_admin_or_user ชวนเข้าใจว่าผู้ใช้ทั่วไปเข้าได้ ทั้งที่ต้องเป็น
+    แอดมินทั้งสองทาง → เปลี่ยนเป็น require_admin · route ที่กั้นสิทธิ์ต้องใช้ชื่อใหม่"""
+
+    def test_old_name_removed(self):
+        assert hasattr(dependencies, "require_admin")
+        assert not hasattr(dependencies, "require_admin_or_user")
+
+    def test_admin_routes_depend_on_require_admin(self):
+        import main
+        guarded = {("DELETE", "/cache"), ("DELETE", "/cache/{province_name}"),
+                   ("GET", "/admin/saved-areas")}
+        found = set()
+        for route in main.app.routes:
+            for method in getattr(route, "methods", None) or ():
+                if (method, route.path) in guarded:
+                    calls = [d.call for d in route.dependant.dependencies]
+                    assert getattr(dependencies, "require_admin", None) in calls
+                    found.add((method, route.path))
+        assert found == guarded

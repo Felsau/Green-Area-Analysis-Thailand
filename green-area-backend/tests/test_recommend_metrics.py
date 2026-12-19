@@ -83,3 +83,21 @@ class TestSiteMetricsRouting:
         monkeypatch.setattr(ep, "supa_call", _boom)
         # DB ล่ม → คืน (None, None) เพื่อให้ species fallback ลำดับภาค (ไม่ทำ endpoint พัง)
         assert _site_metrics("Chiang Mai", "Mueang", 2024) == (None, None)
+
+    def test_logs_warning_on_db_error(self, monkeypatch, caplog):
+        # D7: คืน None เหมือนเดิม แต่ต้องมี log บอกตาราง จังหวัด อำเภอ และปี (เดิมหายเงียบ)
+        import logging
+        import routers.recommend.endpoints as ep
+        def _boom(fn, **kw):
+            raise RuntimeError("db down")
+        monkeypatch.setattr(ep, "supa_call", _boom)
+        with caplog.at_level(logging.WARNING, logger=ep.logger.name):
+            assert _site_metrics("Chiang Mai", "Mueang", 2024) == (None, None)
+        warnings = [r.getMessage() for r in caplog.records if r.levelno == logging.WARNING]
+        assert len(warnings) == 2   # ตาราง LST + ตาราง NDVI
+        for table, msg in zip(("district_lst_annual", "district_ndvi_annual"), warnings):
+            assert table in msg
+            assert "Chiang Mai" in msg
+            assert "Mueang" in msg
+            assert "2024" in msg
+            assert "db down" in msg

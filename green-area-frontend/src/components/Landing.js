@@ -11,14 +11,14 @@ import { meanUrbanNdvi, splitIndexRows } from '../utils/rankingRows';
 
 const FEATURES = [
   ['สถิติเชิงพื้นที่', 'Spatial statistics',
-   'NDVI · LST · พื้นที่สีเขียวต่อหัวเทียบค่าอ้างอิง WHO ระดับจังหวัดถึงอำเภอ'],
+   'NDVI · LST · พื้นที่สีเขียวต่อหัวเทียบค่าอ้างอิง 10 m²/คน ระดับจังหวัดถึงอำเภอ'],
   ['แนวโน้ม + พยากรณ์', 'Trends & forecast',
    'ย้อนหลังหลายปี พร้อมพยากรณ์ 3 ปีด้วย OLS regression และช่วงเชื่อมั่น 95%'],
   ['เทียบภาพดาวเทียม', 'Satellite compare',
    'เลื่อนเทียบสองปีแบบ swipe หรือดูแผนที่ผลต่าง (Δ)'],
   ['ผลความเย็น', 'Cooling effect',
    'Regression ของ LST ต่อ NDVI ระดับอำเภอ — ยิ่งเขียวยิ่งเย็น'],
-  ['AI แนะนำจุดปลูก', 'AI recommendation',
+  ['แนะนำจุดปลูก', 'Planting recommendation',
    'Heatmap จัดลำดับพื้นที่ที่ควรปลูก พร้อมพันธุ์ไม้แนะนำรายภาค'],
   ['รายงาน + แชร์', 'Reports & sharing',
    'ส่งออก PDF/CSV พร้อมพิกัด และลิงก์แชร์ระดับอำเภอ'],
@@ -64,7 +64,7 @@ function IndexRow({ r, i, onEnter }) {
       href="#dashboard"
       role="row"
       onClick={(e) => { e.preventDefault(); onEnter(); }}
-      aria-label={`${r.th} — ${r.val} ตารางเมตรต่อคน${r.warn ? ' (ต่ำกว่าค่าอ้างอิง WHO)' : ''}`}
+      aria-label={`${r.th} — ${r.val} ตารางเมตรต่อคน${r.warn ? ' (ต่ำกว่าค่าอ้างอิง 10 ตร.ม./คน)' : ''}`}
     >
       <span className="c__row-rank" role="cell">{String(r.rank).padStart(2, '0')}</span>
       <span className="c__row-name" role="cell">
@@ -113,7 +113,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
   }, []);
 
   // backend ranks ascending (rank 1 = lowest m²/person). Build a "greenest few"
-  // head and a "lowest few" tail for the editorial index, with real WHO flags.
+  // head and a "lowest few" tail for the editorial index, with real reference-line flags.
   const { topRows, lowRows, total, whoFail } = useMemo(() => {
     const data = ranking?.data ?? [];
     if (!data.length) return { topRows: [], lowRows: [], total: 0, whoFail: 0 };
@@ -256,7 +256,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
                     />
                     <div className="c__plate-tag">
                       <b>{lowRows.at(-1)?.th ?? 'กรุงเทพมหานคร'}</b>
-                      <span>{lowRows.length ? `${lowRows.at(-1).val} m²/คน · ต่ำสุดของประเทศ` : 'NDVI 0.27 · 4.1 m²/คน'}</span>
+                      <span>{lowRows.length ? `${lowRows.at(-1).val} m²/คน · ต่ำสุดของประเทศ` : 'กำลังโหลดข้อมูล'}</span>
                     </div>
                   </div>
                 </div>
@@ -343,7 +343,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
                   <h2 className="c__h2" id="methodHeading">แหล่งข้อมูลและกระบวนการ</h2>
                 </div>
                 {whoFail > 0 && (
-                  <p className="c__sec-note">{whoFail} จังหวัดมีพืชพรรณในเขตเมืองต่ำกว่าค่าอ้างอิง WHO (9 ตร.ม./คน)</p>
+                  <p className="c__sec-note">{whoFail} จังหวัดมีพืชพรรณในเขตเมืองต่ำกว่าค่าอ้างอิง 10 ตร.ม./คน (เป้าหมาย Green Bangkok 2030)</p>
                 )}
               </div>
               <div className="c__method-grid c-reveal c-reveal--delay-1">

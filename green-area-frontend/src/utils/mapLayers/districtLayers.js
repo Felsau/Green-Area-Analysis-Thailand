@@ -1,7 +1,6 @@
 // District-level map — FLAT NDVI choropleth + on-map Thai labels.
-// (3D extrusion is kept for the province/national hero view only; at district
-// level a clean 2D choropleth reads far better — crisp boundaries, clear
-// "no data" state, and labels for identification.)
+// (Flat like the province view: crisp boundaries, a clear "no data" state,
+// and labels for identification.)
 import { GeoJsonLayer, IconLayer } from '@deck.gl/layers';
 import * as turf from '@turf/turf';
 import { getNdviRgba } from '../../colorUtils';

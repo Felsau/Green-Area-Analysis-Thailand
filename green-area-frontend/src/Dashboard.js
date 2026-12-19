@@ -20,6 +20,7 @@ import { useDistrictData } from './hooks/useDistrictData';
 import { useTrendData }    from './hooks/useTrendData';
 import { useCompareData }  from './hooks/useCompareData';
 import { useRankingData }  from './hooks/useRankingData';
+import { useSufficiencyData } from './hooks/useSufficiencyData';
 import { useRecommendData } from './hooks/useRecommendData';
 import { useTimelapseData } from './hooks/useTimelapseData';
 import { useCoolingData } from './hooks/useCoolingData';
@@ -71,6 +72,7 @@ export default function Dashboard({
   const trend    = useTrendData();
   const compare  = useCompareData();
   const ranking  = useRankingData(selectedYear);
+  const sufficiency = useSufficiencyData();
   const recommend = useRecommendData();
   const timelapse = useTimelapseData();
   const cooling = useCoolingData();
@@ -116,6 +118,9 @@ export default function Dashboard({
   // เก็บไว้เฉพาะ session นี้ ไม่เขียน localStorage — การ *จำ* ค่าข้ามการเปิดเว็บเป็น
   // รายการที่ต้องขอความยินยอมตาม PDPA (ดู CATEGORIES ใน utils/consent.js)
   const [basemap, setBasemap] = useState('map');
+  // สีจังหวัดบนแผนที่: 'ndvi' (เดิม) หรือ 'sufficiency' (ระดับตามเกณฑ์ 3-30-300
+  // — สลับได้จากแผงสรุปประเทศ)
+  const [choropleth, setChoropleth] = useState('ndvi');
 
   // Raster/swipe overlays read poorly over the dark basemap (the blue→red /
   // green palettes get muddied). Force the light, neutral basemap whenever an
@@ -284,7 +289,7 @@ export default function Dashboard({
   }, []);
 
   // Single raster overlay — exit swipe + flatten to top-down so the pixel data
-  // reads cleanly (3D extrusion is for the choropleth, not the raster).
+  // reads cleanly.
   const enableOverlay = useCallback((kind) => {
     swipe.reset();
     raster.setOverlay(kind);
@@ -314,13 +319,26 @@ export default function Dashboard({
     const zoom = Math.min(10, Math.max(6, Math.log2(4 / maxSpan) + 7));
     setViewState({
       longitude: (minLng + maxLng) / 2, latitude: (minLat + maxLat) / 2,
-      zoom, pitch: 40, bearing: 0,
+      zoom, pitch: 0, bearing: 0,
       transitionDuration: 800, transitionInterpolator: new FlyToInterpolator(),
     });
     // Intentional partial deps — hook fns are stable (setters + refs); listing the
     // hook objects would re-create this each render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [thailandData]);
+
+  // เกณฑ์ 3-30-300 โหลดตามอันดับรายปี — endpoint อ่าน cache อย่างเดียว ไม่เรียก GEE
+  useEffect(() => {
+    if (ranking.rankingData.length) sufficiency.fetchSufficiency(selectedYear);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ranking.rankingData]);
+
+  // แถวเกณฑ์รายจังหวัด สำหรับระบายสีตามระดับ — null เมื่อไม่ได้เปิดโหมดนี้
+  // หรือยังไม่มีข้อมูล (แผนที่กลับไปใช้สเกล NDVI)
+  const sufficiencyByProvince = useMemo(() => {
+    if (choropleth !== 'sufficiency' || !sufficiency.sufficiencyData.length) return null;
+    return Object.fromEntries(sufficiency.sufficiencyData.map(r => [r.province, r]));
+  }, [choropleth, sufficiency.sufficiencyData]);
 
   // All Deck.GL layers (province choropleth + swipe rasters + draw overlay),
   // memoised in independent groups — see useMapLayers.
@@ -331,6 +349,7 @@ export default function Dashboard({
     selectProvince, viewportBounds, onSwipeTileLoad,
     satelliteBase: basemap === 'satellite',
     selectedYear,
+    sufficiencyByProvince,
   });
 
   const sidebarData = {
@@ -372,6 +391,9 @@ export default function Dashboard({
     rankingData:    ranking.rankingData,
     rankingStats:   ranking.rankingStats,
     rankingLoading: ranking.rankingLoading,
+    choropleth,
+    sufficiencyData:    sufficiency.sufficiencyData,
+    sufficiencyLoading: sufficiency.sufficiencyLoading,
     selectedYear,
     recommendData:    recommend.recommendData,
     recommendLoading: recommend.recommendLoading,
@@ -404,6 +426,7 @@ export default function Dashboard({
     setCompareYear:     compare.setCompareYear,
     onFetchCompare:     compare.fetchCompareData,
     onFetchRanking:     ranking.fetchRanking,
+    setChoropleth,
     setSelectedYear,
     onFetchRecommend:    recommend.fetchRecommendation,
     onToggleRecommend:   () => recommend.setRecommendVisible(v => !v),
@@ -444,11 +467,12 @@ export default function Dashboard({
       </aside>
 
       <div className="canvas" ref={canvasRef}>
+        {/* แผนที่แบน: ปิดการหมุน/เอียง ทิศเหนืออยู่บนเสมอ */}
         <DeckGL
           viewState={viewState}
           onViewStateChange={handleViewStateChange}
           onClick={handleMapClick}
-          controller={true}
+          controller={{ dragRotate: false, touchRotate: false }}
           layers={layers}
           getCursor={getCursor}
           glOptions={{ preserveDrawingBuffer: true }}
@@ -461,7 +485,8 @@ export default function Dashboard({
           tileInfo={swipe.active
             ? (swipe.mode === 'diff' ? swipe.diffTile : swipe.tileA)
             : raster.tileInfo}
-          choropleth={timelapseMetric === 'lst' ? 'lst' : 'ndvi'}
+          choropleth={timelapseMetric === 'lst' ? 'lst'
+            : (!timelapseMetric && sufficiencyByProvince) ? 'sufficiency' : 'ndvi'}
         />
 
         <MapOverlayControls

@@ -18,7 +18,7 @@ export const buildRankingReport = async (data) => {
     html: cover({
       kicker: 'PROVINCE RANKING',
       heading: `อันดับพื้นที่สีเขียว ปี ${rankingYear}`,
-      subheading: 'จัดอันดับจาก green area m²/คน (urban subset) เทียบค่าอ้างอิง WHO',
+      subheading: 'จัดอันดับจาก green area m²/คน (urban subset) เทียบค่าอ้างอิง 10 m²/คน',
       accent: COLOR.green,
       miniMapDataUrl: miniMap,
       year: rankingYear,
@@ -33,13 +33,13 @@ export const buildRankingReport = async (data) => {
       ['รายการ', 'จำนวน', 'สัดส่วน'],
       [
         ['จังหวัดทั้งหมดในระบบ', String(rankingStats.total), '100%'],
-        ['สูงกว่าค่าอ้างอิง WHO 9 m²/คน', String(rankingStats.whoPass), `${passPct}%`],
+        ['สูงกว่าค่าอ้างอิง 10 m²/คน', String(rankingStats.whoPass), `${passPct}%`],
         ['ต่ำกว่าค่าอ้างอิง', String(rankingStats.whoFail), `${(100 - parseFloat(passPct)).toFixed(1)}%`],
       ],
       { firstColWidth: 240 }
     );
     // ไม่เรียกว่าผ่าน/ไม่ผ่านเกณฑ์ — ตัวชี้วัดนี้นับพืชพรรณทุกชนิด ไม่ใช่พื้นที่สาธารณะ
-    // ตามนิยาม WHO (ดู utils/greenMetric.js)
+    // ตามที่เป้าหมาย 10 m²/คน นับ (ดู utils/greenMetric.js)
     h += calloutBox(WHO_CAVEAT_FULL, COLOR.orange);
     sections.push({ label: 'Summary', html: h });
   }
@@ -47,7 +47,7 @@ export const buildRankingReport = async (data) => {
   if (rankingData?.length > 0) {
     sections.push({
       label: 'ต่ำที่สุด',
-      // เลี่ยงคำว่า "วิกฤต" — จังหวัดต่ำสุดในตารางนี้ก็ยังสูงกว่าค่าอ้างอิง WHO
+      // เลี่ยงคำว่า "วิกฤต" — จังหวัดต่ำสุดในตารางนี้ก็ยังสูงกว่าค่าอ้างอิง 10 m²/คน
       html: sectionTitle('จังหวัดพื้นที่สีเขียวต่อคนต่ำที่สุด (Urban Subset, เทียบกันเอง)', { color: COLOR.red }) +
         table(
           ['อันดับ', 'จังหวัด', 'm²/คน', 'NDVI Mean', 'Green % (Urban)'],

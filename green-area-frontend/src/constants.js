@@ -109,7 +109,7 @@ export const INITIAL_VIEW_STATE = {
   longitude: 101.0,
   latitude: 13.0,
   zoom: 5.5,
-  pitch: 25,
+  pitch: 0,
   bearing: 0,
 };
 
@@ -136,6 +136,8 @@ export const LANDUSE_SOURCES = [
 // ยังไม่ครอบคลุมจังหวัดนี้ → UI ไม่โชว์ตัวเลือก LDD (คงไว้ที่ Dynamic World)
 export const LDD_PROVINCES = ['Bangkok Metropolis'];
 
-// WHO urban green-space standard (m² per person) — single source of truth for
+// Green-space reference (m² per person) = the Green Bangkok 2030 target of 10 m²/person
+// (C40 Cities 2020; ONEP press release 3 Nov 2023). The often-quoted "WHO 9 m²" is not
+// in the WHO source documents, so it is no longer used. Single source of truth for
 // deficit math + report copy. Mirrors WHO_STANDARD_M2 in the backend.
-export const WHO_STANDARD_M2 = 9;
+export const WHO_STANDARD_M2 = 10;
