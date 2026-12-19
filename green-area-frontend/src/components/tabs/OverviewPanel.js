@@ -6,6 +6,7 @@ import { Note } from '../ui/Metric';
 import { splitLeastMost } from '../../utils/rankingRows';
 import SufficiencySection from './overview/SufficiencySection';
 import PopulationHeatScatter from './overview/PopulationHeatScatter';
+import FullRankingTable from './overview/FullRankingTable';
 
 // 77 — total Thai provinces. The ranking only covers provinces that already have
 // cached data, so we show coverage (X/77) to avoid implying it's the whole country.
@@ -20,7 +21,7 @@ export default function OverviewPanel({ data, handlers }) {
   } = data;
   const {
     onFetchRanking, setSelectedYear, onComputeMissing, onCancelCompute,
-    setChoropleth,
+    setChoropleth, onSelectProvince,
   } = handlers;
 
   const cacheCount = Object.keys(ndviCache || {}).length;
@@ -185,6 +186,15 @@ export default function OverviewPanel({ data, handlers }) {
                 ))}
               </div>
             </section>
+          )}
+
+          {rankingData.length > 0 && (
+            <FullRankingTable
+              rankingData={rankingData}
+              year={rankingStats.year ?? selectedYear}
+              totalProvinces={TOTAL_PROVINCES}
+              onSelectProvince={onSelectProvince}
+            />
           )}
         </>
       )}

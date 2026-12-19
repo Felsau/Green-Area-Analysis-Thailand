@@ -53,3 +53,27 @@
   justify-content: space-between;
   gap: 8px;
 }
+
+/* Full ranking table (all provinces), collapsed by default */
+.full-rank { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.full-rank__scroll { overflow-x: auto; max-height: 420px; overflow-y: auto; }
+.full-rank__table { width: 100%; border-collapse: collapse; font-size: var(--t-xs); }
+.full-rank__table th {
+  position: sticky; top: 0; background: var(--paper, var(--bg)); text-align: left;
+  border-bottom: 1px solid var(--rule); white-space: nowrap;
+}
+.full-rank__table th button {
+  all: unset; cursor: pointer; padding: 4px 6px; color: var(--ink-2); font-weight: 500;
+}
+.full-rank__table th button:focus-visible { outline: 2px solid var(--accent, currentColor); }
+.full-rank__table td {
+  padding: 4px 6px; border-bottom: 1px dotted var(--rule); white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.full-rank__table td:not(:nth-child(2)) { font-family: var(--mono); }
+.full-rank__link {
+  all: unset; cursor: pointer; color: var(--ink-1);
+  text-decoration: underline dotted; text-underline-offset: 3px;
+}
+.full-rank__link:hover { text-decoration-style: solid; }
+.full-rank__link:focus-visible { outline: 2px solid currentColor; }

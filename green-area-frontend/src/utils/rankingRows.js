@@ -40,3 +40,27 @@ export function splitLeastMost(data, k = 5) {
   const most = mostCount ? data.slice(data.length - mostCount).reverse() : [];
   return { least, most };
 }
+
+/**
+ * ตารางเต็มของแท็บภาพรวม: กรองด้วยชื่อจังหวัด (ไทยหรืออังกฤษ) แล้วเรียงตามคอลัมน์
+ * ค่า null อยู่ท้ายเสมอไม่ว่าจะเรียงทางไหน เพื่อไม่ให้ช่องว่างขึ้นมาเป็นอันดับแรก
+ * nameOf: province (อังกฤษ) -> ชื่อที่แสดง
+ */
+export function sortFilterRanking(data, { key = 'rank', dir = 'asc', query = '' } = {}, nameOf = (p) => p) {
+  const q = query.trim().toLowerCase();
+  const rows = q
+    ? data.filter((r) => nameOf(r.province).toLowerCase().includes(q)
+        || r.province.toLowerCase().includes(q))
+    : data.slice();
+  const sign = dir === 'desc' ? -1 : 1;
+  const val = (r) => (key === 'province' ? nameOf(r.province) : r[key]);
+  return rows.sort((a, b) => {
+    const va = val(a);
+    const vb = val(b);
+    if (va == null && vb == null) return 0;
+    if (va == null) return 1;
+    if (vb == null) return -1;
+    if (typeof va === 'string') return sign * va.localeCompare(vb, 'th');
+    return sign * (va - vb);
+  });
+}

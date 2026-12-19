@@ -22,6 +22,7 @@ export function useRankingData(selectedYear) {
       const data = await res.json();
       setRankingData(data.data || []);
       setRankingStats({
+        year:     data.year ?? y,   // ปีของข้อมูลที่โหลดจริง (dropdown อาจเปลี่ยนไปแล้ว)
         total:    data.total_cached,
         whoPass:  data.above_who_reference_count,
         whoFail:  data.below_who_reference_count,
