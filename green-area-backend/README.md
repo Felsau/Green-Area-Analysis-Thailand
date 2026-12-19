@@ -36,6 +36,7 @@ admin (`DELETE /cache`) รับได้ทั้ง `X-Admin-Token` หรื
 | GET | `/analysis/context/{province}` | ค่าเฉลี่ยของจังหวัดที่มี cache (ทั้งจังหวัด) + อันดับ m²/คน จาก urban subset — ใช้ในรายงาน PDF |
 | GET | `/analysis/timeseries/{province}` | NDVI+LST รายปีจาก cache + Mann-Kendall + forecast 3 ปี (95% PI) |
 | POST | `/analysis/custom-area` | วิเคราะห์ polygon ที่วาดเอง — NDVI/green/ป่าทึบ + ประชากร (WorldPop จริง) + m²/คน เทียบค่าอ้างอิง 10 + LST |
+| GET | `/analysis/sufficiency?year=2025` | เกณฑ์ 3-30-300 รายจังหวัด — ขา "30" เรือนยอด (`ndvi_annual.canopy`) + ขา "300" ประชากรในระยะ 300 ม. จากต้นไม้ (`access_300m`) · อ่าน cache อย่างเดียว |
 | GET | `/analysis/ranking?year=2026` | อันดับจังหวัดตาม m²/คน ใน**เขต built-up** (อ่านจาก `urban_ndvi_annual`) — **ไม่ต้องล็อกอิน** (teaser หน้า Landing) |
 | GET | `/maps/{province}/ndvi-tiles` · `lst-tiles` · `landuse-tiles` | raster tile URL (XYZ) ซ้อนบนแผนที่ |
 | GET | `/maps/{province}/ndvi-diff-tiles` · `lst-diff-tiles` | tile ส่วนต่าง 2 ปี (swipe compare) |
@@ -46,11 +47,14 @@ admin (`DELETE /cache`) รับได้ทั้ง `X-Admin-Token` หรื
 | GET | `/saved-areas` · `/saved-areas/{id}` | รายการ / รายละเอียดพื้นที่ที่บันทึก (flag `mine`) |
 | DELETE | `/saved-areas/{id}` | ลบพื้นที่ — เฉพาะเจ้าของ (`user_id`) หรือ admin · `X-Owner-Token` ถูกตัดทิ้งใน migration 019 ส่งมาก็ไม่มีผล (403) |
 | GET | `/account/me` | โปรไฟล์ผู้ใช้ปัจจุบัน (display_name, role, organization) |
-| PATCH | `/account/me` | แก้ display_name / organization |
-| DELETE | `/account/me` | ลบบัญชีถาวร (auth.users + profiles + saved_areas ที่ผูกไว้) |
+| PATCH | `/account/me` | แก้ display_name / organization · บัญชีใน `SHARED_ACCOUNT_EMAILS` ได้ 403 |
+| DELETE | `/account/me` | ลบบัญชีถาวร (auth.users + profiles + saved_areas ที่ผูกไว้) · บัญชีใน `SHARED_ACCOUNT_EMAILS` ได้ 403 |
 | GET | `/cache/ndvi-latest` | NDVI ปีล่าสุดต่อจังหวัด `{จังหวัด: ndvi_mean}` — ใช้ระบายสีแผนที่ (ยุบฝั่ง server ไม่ให้ browser ดึงทุกปีมาคัดเอง) |
 | GET | `/cache` · `/cache/districts` | ดูสถานะ cache (ตรวจสอบ/ดีบัก — ตัดที่ `CACHE_INSPECT_LIMIT` แถว พร้อม flag `truncated`) |
 | DELETE | `/cache` · `/cache/{province}` | ล้าง cache (`X-Admin-Token: $ADMIN_TOKEN` หรือ user role=admin) |
+| GET | `/admin/users` | (admin) รายชื่อผู้ใช้ + บทบาท + อีเมล (คนใหม่สุดก่อน สูงสุด 500) |
+| PATCH | `/admin/users/{user_id}/role` | (admin) เปลี่ยนบทบาท — กันแอดมินคนสุดท้ายถอดตัวเอง |
+| GET | `/admin/saved-areas` | (admin) รายการพื้นที่ที่บันทึกของทุกคน (ไม่คืน geometry/ผลวิเคราะห์) |
 | GET | `/health` | liveness probe (ไม่แตะ DB/GEE) — สำหรับ load-balancer |
 
 API docs interactive: `http://localhost:8000/docs`
@@ -130,6 +134,8 @@ Threshold) — ฤดูใช้นิยามกรมอุตุนิย�
 | `tests/test_endpoints.py` | API endpoints (`/`, `/compare`, `/cache`, `/analysis/ranking`, `/timelapse` ทั้ง NDVI/LST, `/analysis/cooling`, POST `/analysis/custom-area` + `/recommend/custom-area` validation, `/saved-areas` CRUD + ownership/admin auth) + auth gate (endpoint ที่ต้องล็อกอิน reject anonymous · `/ranking` + `/health` ยัง public) ผ่าน FastAPI `TestClient` + mock `supa_call` |
 | `tests/test_ttl_cache.py` | `TTLCache` (shared tile-URL cache) — hit/miss, TTL expiry, size-bounded eviction, thread-safe concurrent `set()` |
 | `tests/test_validation.py` | NFR-08 — ความคลาดเคลื่อนของ `green_area_pct` เทียบ ESA WorldCover, เกณฑ์ ±10 จุด%, การแยกสาเหตุรายคลาส และ **การกระทบยอด** `error_pp = net_pp + reference_scale_delta_pp` |
+
+ไฟล์เทสต์อื่น: `test_admin_users.py` (จัดการบทบาท + กันแอดมินคนสุดท้าย) · `test_cache_version.py` (cache เก่าถูกคำนวณใหม่) · `test_canopy.py` (เรือนยอด 30%) · `test_gee_utils.py` · `test_geodata_assets.py` (ไฟล์ขอบเขตอยู่ครบทั้งสองที่ + จำนวนรูป) · `test_shared_account.py` (ล็อกบัญชีทดสอบร่วม) · `test_species_data.py` (บัญชีพันธุ์ไม้) · `test_sufficiency.py` (`/analysis/sufficiency`)
 
 Pure helpers ทดสอบได้โดยไม่ต้องมี credential · endpoint tests mock ทุก call ไป
 Supabase/GEE จึงไม่แตะ external service จริง

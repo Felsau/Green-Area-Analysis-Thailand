@@ -38,9 +38,12 @@ src/
     useCompareData.js   # เปรียบเทียบหลายจังหวัด
     useRankingData.js   # อันดับ m²/คน ในเขต built-up (urban subset)
     useRecommendData.js # AI heatmap + top spots + year picker
+    ...                 # อีก 17 ตัว เช่น useAuth (ล็อกอิน), useAdmin (จัดการบทบาท), useSufficiencyData (3-30-300),
+                        # useCoolingData, useTimelapseData, useSavedAreas, useDrawArea, useConsent, useTheme
   utils/
     mapLayers/          # buildMapLayers() — สร้าง DeckGL layers (แยกไฟล์ตามชั้น)
-    exportUtils.js      # PDF report (jsPDF + html2canvas + Sarabun TTF)
+    exportUtils.js      # re-export เฉพาะ CSV จาก export/csv · PNG/PDF โหลดแบบ dynamic จาก export/image และ reportPdf/ (ฟอนต์ใน public/fonts)
+    sharedAccount.js    # อ่าน VITE_SHARED_ACCOUNT_EMAILS — บัญชีทดสอบร่วม
     toast.js            # pub/sub emitter
 ```
 
@@ -54,6 +57,9 @@ src/
   · ต้องรัน `green-area-backend/migrations/010_create_profiles.sql` และตั้งค่า
   Auth ใน Supabase Dashboard ก่อนใช้งานได้จริง (สำคัญ: **ปิด** "Confirm email")
   — ดูรายละเอียดใน `.env.example`
+- `VITE_SHARED_ACCOUNT_EMAILS` (optional) — อีเมลบัญชีทดสอบที่ใช้ร่วมกัน คั่นด้วยจุลภาค ·
+  หน้าบัญชีจะซ่อนปุ่มแก้ชื่อ/อีเมล/รหัสผ่าน/ลบบัญชี · ใส่ค่าเดียวกับ `SHARED_ACCOUNT_EMAILS`
+  ฝั่ง backend (ที่ตอบ 403) · ต้อง build ใหม่หลังเปลี่ยนค่า
 
 ## Auth
 
@@ -65,6 +71,8 @@ src/
   service-role key — ดู `green-area-backend/routers/account.py`
 - เข้าสู่ระบบเป็นเงื่อนไขบังคับก่อนเข้าแดชบอร์ด (`src/components/auth/AuthGate.js`) —
   หน้า Landing ยังเป็นหน้าการตลาดก่อนล็อกอินเหมือนเดิม
+- ออกจากระบบใช้ `signOut({ scope: 'local' })` — ออกเฉพาะเบราว์เซอร์นี้ (ค่าเริ่มต้นของ
+  supabase-js คือ `global` ซึ่งเตะทุกเครื่องที่ใช้บัญชีเดียวกัน) · ลบบัญชียังใช้ global
 
 ## Error handling
 
