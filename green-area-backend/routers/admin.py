@@ -18,8 +18,10 @@ import logging
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
-from dependencies import (current_admin, get_supabase, internal_error,
-                          require_admin, supa_call)
+from cache_status import cache_status
+from dependencies import (DISTRICT_GEOMETRIES, OptionalYearParam, current_admin,
+                          ensure_district, ensure_province, get_supabase,
+                          internal_error, require_admin, resolve_year, supa_call)
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 logger = logging.getLogger(__name__)
@@ -149,3 +151,43 @@ def list_all_saved_areas(province: str | None = None):
     except Exception:
         logger.error("❌ อ่านรายการพื้นที่ทั้งหมดไม่สำเร็จ", exc_info=True)
         raise internal_error()
+
+
+@router.get("/cache-status", dependencies=[Depends(require_admin)])
+def get_cache_status(province: str, year: OptionalYearParam = None,
+                     district: str | None = None):
+    """ความพร้อมของผลคำนวณสำหรับจังหวัด (และอำเภอ) กับปีที่เลือก — อ่านอย่างเดียว
+
+    ใช้ก่อนให้คนนอกทดสอบ: แถวที่ไม่ "ready" จะทำให้คนแรกที่เปิดต้องรอ Earth Engine
+    คำนวณ · ปุ่มคำนวณในหน้าแอดมินเรียก warm_path (endpoint เดียวกับที่ผู้ใช้เรียก)
+    ดูกฎความสดของแต่ละชุดข้อมูลใน cache_status.py
+    """
+    ensure_province(province)
+    if district:
+        ensure_district(province, district)
+    year = resolve_year(year)
+
+    def read_row(table, prov, dist, yr, style):
+        def _q(s):
+            q = (s.table(table).select("*").eq("province", prov).eq("year", yr))
+            if style == "column":
+                q = q.eq("district", dist) if dist else q.is_("district", "null")
+            elif dist:
+                q = q.eq("district", dist)
+            return q.limit(1).execute()
+        data = supa_call(_q).data
+        return data[0] if data else None
+
+    try:
+        rows = cache_status(read_row, province, year, district)
+        names = supa_call(lambda s: s.table("districts").select("name_en,name_th")
+                          .eq("province", province).execute()).data or []
+    except Exception:
+        logger.error("❌ อ่านสถานะ cache ไม่สำเร็จ", exc_info=True)
+        raise internal_error()
+    th = {r["name_en"]: r.get("name_th") for r in names}
+    districts = sorted(({"name": d, "name_th": th.get(d) or d}
+                        for (p, d) in DISTRICT_GEOMETRIES if p == province),
+                       key=lambda r: r["name_th"])
+    return {"province": province, "district": district, "year": year,
+            "districts": districts, "rows": rows}

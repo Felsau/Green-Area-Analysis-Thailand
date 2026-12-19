@@ -54,6 +54,7 @@ admin (`DELETE /cache`) รับได้ทั้ง `X-Admin-Token` หรื
 | DELETE | `/cache` · `/cache/{province}` | ล้าง cache (`X-Admin-Token: $ADMIN_TOKEN` หรือ user role=admin) |
 | GET | `/admin/users` | (admin) รายชื่อผู้ใช้ + บทบาท + อีเมล (คนใหม่สุดก่อน สูงสุด 500) |
 | PATCH | `/admin/users/{user_id}/role` | (admin) เปลี่ยนบทบาท — กันแอดมินคนสุดท้ายถอดตัวเอง |
+| GET | `/admin/cache-status?province=&district=&year=` | (admin) ความพร้อมของผลคำนวณแต่ละชุดของที่และปีนั้น — ready / stale / missing + `warm_path` ที่เรียกเพื่อคำนวณเตรียมไว้ (อ่านอย่างเดียว · กฎความสดเดียวกับ endpoint จริง ดู `cache_status.py`) |
 | GET | `/admin/saved-areas` | (admin) รายการพื้นที่ที่บันทึกของทุกคน (ไม่คืน geometry/ผลวิเคราะห์) |
 | GET | `/health` | liveness probe (ไม่แตะ DB/GEE) — สำหรับ load-balancer |
 

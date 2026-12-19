@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { useAdmin } from '../hooks/useAdmin';
+import CacheStatusSection from './admin/CacheStatusSection';
 
 const ROLE_OPTIONS = [
   { value: 'user',  label: 'เจ้าหน้าที่ GIS' },
@@ -131,6 +132,8 @@ export default function AdminModal({ open, onClose }) {
               <p className="admin__hint">ยังไม่มีผู้ใช้งานในระบบ</p>
             )}
           </section>
+
+          <CacheStatusSection />
 
           <section className="account__section">
             <h3 className="account__section-head account__section-head--crit">

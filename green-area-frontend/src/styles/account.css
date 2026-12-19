@@ -253,3 +253,11 @@
 }
 
 .admin__role-select:disabled { opacity: 0.55; cursor: progress; }
+
+/* admin: data readiness form (province / district / year) */
+.admin__cache-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
