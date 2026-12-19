@@ -4,7 +4,7 @@ from typing import Annotated
 from fastapi import Header, HTTPException, Query
 from supabase import create_client, Client
 from dotenv import load_dotenv
-from datetime import datetime
+from datetime import datetime, timezone
 import httpx
 import jwt
 from jwt import PyJWKClient
@@ -121,6 +121,40 @@ def latest_full_year() -> int:
     ทุกที่จึงใช้ปีนี้ ส่วนปีปัจจุบันยังขอได้ถ้าส่ง year มาเอง
     """
     return datetime.now().year - 1
+
+
+def computed_before_year_end(row: dict) -> bool:
+    """แถว cache ของปี Y ที่คำนวณตอนปี Y ยังไม่จบ และตอนนี้ปี Y จบแล้ว → ต้องคำนวณใหม่.
+
+    ค่าของปีที่ยังไม่จบมาจากภาพเท่าที่ถ่ายได้ถึงวันคำนวณ ถ้าไม่ทิ้ง พอขึ้นปีใหม่ปีนั้นจะ
+    กลายเป็นปีเริ่มต้นของหน้าเว็บ (latest_full_year) โดยยังแสดงค่าจากภาพไม่ครบปีไปตลอด
+    endpoint ลบแถวเก่าแล้ว insert แถวใหม่ created_at จึงเป็นเวลาคำนวณล่าสุดเสมอ แถวที่
+    คำนวณหลังปีจบแล้วจึงไม่วนคำนวณซ้ำ · เส้นแบ่ง 1 ม.ค. ปีถัดไป UTC (วันที่ของภาพ)
+    แถวที่ไม่มี year หรือ created_at (legacy, ข้อมูลทดสอบ) ไม่นับ
+    """
+    year, created = row.get("year"), row.get("created_at")
+    if not year or not created:
+        return False
+    year_end = datetime(int(year) + 1, 1, 1, tzinfo=timezone.utc)
+    if datetime.now(timezone.utc) < year_end:
+        return False
+    try:
+        at = datetime.fromisoformat(str(created).replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if at.tzinfo is None:
+        at = at.replace(tzinfo=timezone.utc)
+    return at < year_end
+
+
+def drop_unfinished(rows: list[dict], strip: bool = False) -> list[dict]:
+    """ตัดแถวที่ computed_before_year_end ออก สำหรับ endpoint ที่อ่าน cache อย่างเดียว
+    (คำนวณใหม่เองไม่ได้ จึงถือเหมือนยังไม่มีค่า) · strip=True ตัด created_at ออกจาก
+    แถวที่เหลือด้วย เมื่อ endpoint ส่งแถวออกไปตรง ๆ"""
+    kept = [r for r in rows if not computed_before_year_end(r)]
+    if strip:
+        kept = [{k: v for k, v in r.items() if k != "created_at"} for r in kept]
+    return kept
 
 
 def resolve_year(year: int | None) -> int:

@@ -9,7 +9,8 @@ from datetime import datetime, timezone
 import ee
 
 from canopy import build_canopy, canopy_area_bands
-from dependencies import NDVI_ANNUAL_CACHE_VERSION, WHO_STANDARD_M2, MONTH_NAMES
+from dependencies import (NDVI_ANNUAL_CACHE_VERSION, WHO_STANDARD_M2, MONTH_NAMES,
+                          computed_before_year_end)
 from gee_utils import (S2_CLOUD_FILTER_FALLBACK_PCT,  # noqa: F401  re-exported for tests
                        S2_CLOUD_FILTER_PCT, s2_clean_collection)
 
@@ -30,6 +31,8 @@ def _is_stale(row: dict, require_validation: bool = False) -> bool:
     ฟังก์ชันนี้ใช้ร่วมกับ path อำเภอที่ไม่ได้คำนวณ field นี้ ถ้าเช็คตรง ๆ โดยไม่มี
     flag row ของอำเภอจะ stale ตลอดกาล = recompute ทุกครั้งที่เปิด (GEE quota ไหม้)
     """
+    if computed_before_year_end(row):
+        return True
     # ใช้ .get default = 1 สำหรับ row จาก legacy schema ที่ยังไม่มี column
     if row.get("cache_version", 1) < NDVI_ANNUAL_CACHE_VERSION:
         return True

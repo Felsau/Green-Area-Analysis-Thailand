@@ -13,7 +13,7 @@ import main
 class _Jan5_2027(real_datetime):
     @classmethod
     def now(cls, tz=None):
-        return cls(2027, 1, 5, 9, 0, 0)
+        return cls(2027, 1, 5, 9, 0, 0, tzinfo=tz)
 
 
 def test_default_year_is_previous_calendar_year(monkeypatch):

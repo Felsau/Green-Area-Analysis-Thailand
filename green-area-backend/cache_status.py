@@ -16,7 +16,7 @@ row for this place and year.
 """
 from urllib.parse import quote, urlencode
 
-from dependencies import CURRENT_CACHE_VERSION, RECOMMEND_CACHE_VERSION
+from dependencies import CURRENT_CACHE_VERSION, RECOMMEND_CACHE_VERSION, computed_before_year_end
 from routers.ndvi.compute import _is_stale
 
 
@@ -87,7 +87,9 @@ def _warm_path(template: str, province: str, district: str | None, year: int) ->
 def dataset_status(ds: dict, level: int, row: dict | None) -> str:
     if row is None:
         return "missing"
-    return "ready" if ds["fresh"][level](row) else "stale"
+    # access_300m uses fixed WorldCover/WorldPop epochs, not the year's imagery
+    unfinished = ds["key"] != "access_300m" and computed_before_year_end(row)
+    return "ready" if ds["fresh"][level](row) and not unfinished else "stale"
 
 
 def cache_status(read_row, province: str, year: int, district: str | None = None) -> list[dict]:

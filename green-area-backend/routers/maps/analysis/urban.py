@@ -11,7 +11,7 @@ from fastapi import APIRouter, HTTPException
 
 from dependencies import (supa_call, internal_error, worldpop_unavailable_error,
                           get_province_geom, get_district_geom, resolve_year,
-                          CURRENT_CACHE_VERSION,
+                          CURRENT_CACHE_VERSION, computed_before_year_end,
                           WORLDPOP_YEAR, OptionalYearParam)
 from canopy import WORLDCOVER_NATIVE_SCALE_M, fractional_cover
 from gee_utils import s2_clean_collection, worldpop_pop_collection
@@ -174,7 +174,7 @@ def get_urban_subset(province_name: str, year: OptionalYearParam = None,
             cached = supa_call(_cache_q)
             if cached.data:
                 row = cached.data[0]
-                if row.get("cache_version", 1) >= CURRENT_CACHE_VERSION:
+                if row.get("cache_version", 1) >= CURRENT_CACHE_VERSION and not computed_before_year_end(row):
                     logger.info("✅ Urban cache hit: %s/%d", scope, year)
                     # ตัด DB internals ให้ response shape ตรงกับ path คำนวณสด (cache miss)
                     public = {k: v for k, v in row.items()

@@ -13,7 +13,7 @@ import math
 from fastapi import APIRouter
 
 from dependencies import (supa_call, ensure_province, resolve_year,
-                          OptionalYearParam, DISTRICT_GEOMETRIES)
+                          OptionalYearParam, DISTRICT_GEOMETRIES, drop_unfinished)
 from stats_utils import linregress
 
 router = APIRouter()
@@ -87,12 +87,12 @@ def get_cooling_analysis(province_name: str, year: OptionalYearParam = None):
     ensure_province(province_name)
 
     # ดึงทุกปีของจังหวัดเดียวในครั้งเดียว (≤ 50 อำเภอ × ไม่กี่ปี) เพื่อหาปีล่าสุดที่ข้อมูลพอ
-    ndvi_rows = supa_call(lambda s: s.table("district_ndvi_annual")
-        .select("district,year,ndvi_mean")
-        .eq("province", province_name).execute()).data
-    lst_rows = supa_call(lambda s: s.table("district_lst_annual")
-        .select("district,year,lst_mean")
-        .eq("province", province_name).execute()).data
+    ndvi_rows = drop_unfinished(supa_call(lambda s: s.table("district_ndvi_annual")
+        .select("district,year,ndvi_mean,created_at")
+        .eq("province", province_name).execute()).data)
+    lst_rows = drop_unfinished(supa_call(lambda s: s.table("district_lst_annual")
+        .select("district,year,lst_mean,created_at")
+        .eq("province", province_name).execute()).data)
 
     by_year = _points_by_year(ndvi_rows, lst_rows)
     total = _province_district_count(province_name)

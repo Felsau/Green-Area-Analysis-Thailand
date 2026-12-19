@@ -175,7 +175,7 @@ def env(monkeypatch):
 
 
 def _seed(env, table, row):
-    env.store.setdefault(table, []).append({"id": 1, "created_at": "2025-01-01T00:00:00Z", **row})
+    env.store.setdefault(table, []).append({"id": 1, "created_at": "2026-01-01T00:00:00Z", **row})
 
 
 def _inserts(env, table):
@@ -370,6 +370,18 @@ class TestLstCacheVersion:
                              ids=[c[1] for c in PROVINCE_CASES])
     def test_province_stale_deleted_then_recomputed(self, env, url, table, row):
         self._check_stale(env, url, table, row)
+
+    @pytest.mark.parametrize("url,table,row", PROVINCE_CASES,
+                             ids=[c[1] for c in PROVINCE_CASES])
+    def test_province_row_from_unfinished_year_recomputed(self, env, url, table, row):
+        # current version, but computed in June of its own year: partial imagery
+        env.store.setdefault(table, []).append(
+            {"id": 1, "created_at": f"{YEAR}-06-01T00:00:00+00:00",
+             **row, "cache_version": CURRENT_CACHE_VERSION})
+        r = env.client.get(url)
+        assert r.status_code == 200
+        assert r.json()["from_cache"] is False, f"{table}: ค่าจากปีที่ยังไม่จบต้องคำนวณใหม่"
+        assert _deletes(env, table)
 
     @pytest.mark.parametrize("url,table,row", PROVINCE_CASES,
                              ids=[c[1] for c in PROVINCE_CASES])

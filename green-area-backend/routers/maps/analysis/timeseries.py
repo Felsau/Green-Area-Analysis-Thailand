@@ -2,7 +2,7 @@
 from fastapi import APIRouter, HTTPException
 
 from dependencies import (supa_call, gather, ensure_province, ensure_district,
-                          resolve_year, OptionalYearParam)
+                          resolve_year, OptionalYearParam, drop_unfinished)
 from stats_utils import forecast_linear, mann_kendall
 
 router = APIRouter()
@@ -47,13 +47,13 @@ def get_timeseries(province_name: str,
             if district_name:
                 q = q.eq("district", district_name)
             return q.execute()
-        return supa_call(go).data
+        return drop_unfinished(supa_call(go).data, strip=True)
 
     # NDVI + LST เป็น query คนละตารางที่ไม่พึ่งกัน → ยิงขนาน ลด latency
     ndvi_rows, lst_rows = gather(
         lambda: _q(ndvi_table,
-                   "year,ndvi_mean,ndvi_min,ndvi_max,green_area_pct,green_area_km2,green_area_m2_per_person"),
-        lambda: _q(lst_table, "year,lst_mean,lst_min,lst_max"),
+                   "year,ndvi_mean,ndvi_min,ndvi_max,green_area_pct,green_area_km2,green_area_m2_per_person,created_at"),
+        lambda: _q(lst_table, "year,lst_mean,lst_min,lst_max,created_at"),
     )
 
     n_by_y = {r["year"]: r for r in ndvi_rows}

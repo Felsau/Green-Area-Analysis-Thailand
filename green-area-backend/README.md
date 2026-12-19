@@ -112,6 +112,10 @@ Threshold) — ฤดูใช้นิยามกรมอุตุนิย�
 - Stale check ใน `routers/ndvi/compute.py::_is_stale` — invalidate row ที่คำนวณก่อนยุค water mask
   และ row ที่ยังไม่มี `data_quality` (ก่อน migration 014) หรือ `canopy` (ก่อน migration 015)
   → recompute เองเมื่อมีคนเปิดจังหวัด/อำเภอนั้น · **ต้องรัน migration ก่อน deploy**
+- ค่าเริ่มต้นของปีคือปีล่าสุดที่ครบปี (`dependencies.latest_full_year`) · แถวของปี Y ที่คำนวณตอนปี Y
+  ยังไม่จบ (ภาพไม่ครบปี) ถือว่าเก่าทันทีที่ปีนั้นจบ (`computed_before_year_end`) — endpoint ที่คำนวณได้จะคำนวณใหม่
+  ส่วน endpoint ที่อ่าน cache อย่างเดียว (อันดับ, แนวโน้ม, ความชันความเย็น, สีแผนที่, 3-30-300) ข้ามแถวนั้นไป
+  ยกเว้น `access_300m` ที่ใช้ WorldCover/WorldPop รุ่นคงที่ · ต้นเดือนมกราคมจึงต้องอุ่น cache ของปีที่เพิ่งจบใหม่
   ไม่งั้น row เดิมจะถูกลบทิ้งแล้ว insert ใหม่ไม่ผ่านเพราะยังไม่มีคอลัมน์
 - AI Recommend + raster overlay tile URL หมดอายุพร้อม GEE session — มี in-process TTL
   cache 30 นาที (thread-safe `ttl_cache.py::TTLCache` ใช้ร่วมกันทั้ง
@@ -136,7 +140,7 @@ Threshold) — ฤดูใช้นิยามกรมอุตุนิย�
 | `tests/test_ttl_cache.py` | `TTLCache` (shared tile-URL cache) — hit/miss, TTL expiry, size-bounded eviction, thread-safe concurrent `set()` |
 | `tests/test_validation.py` | NFR-08 — ความคลาดเคลื่อนของ `green_area_pct` เทียบ ESA WorldCover, เกณฑ์ ±10 จุด%, การแยกสาเหตุรายคลาส และ **การกระทบยอด** `error_pp = net_pp + reference_scale_delta_pp` |
 
-ไฟล์เทสต์อื่น: `test_admin_users.py` (จัดการบทบาท + กันแอดมินคนสุดท้าย) · `test_cache_version.py` (cache เก่าถูกคำนวณใหม่) · `test_canopy.py` (เรือนยอด 30%) · `test_gee_utils.py` · `test_geodata_assets.py` (ไฟล์ขอบเขตอยู่ครบทั้งสองที่ + จำนวนรูป) · `test_shared_account.py` (ล็อกบัญชีทดสอบร่วม) · `test_species_data.py` (บัญชีพันธุ์ไม้) · `test_sufficiency.py` (`/analysis/sufficiency`)
+ไฟล์เทสต์อื่น: `test_admin_users.py` (จัดการบทบาท + กันแอดมินคนสุดท้าย) · `test_cache_version.py` (cache เก่าถูกคำนวณใหม่) · `test_default_year.py` + `test_year_end_stale.py` (ปีเริ่มต้น และค่าจากปีที่ยังไม่จบ) · `test_canopy.py` (เรือนยอด 30%) · `test_gee_utils.py` · `test_geodata_assets.py` (ไฟล์ขอบเขตอยู่ครบทั้งสองที่ + จำนวนรูป) · `test_shared_account.py` (ล็อกบัญชีทดสอบร่วม) · `test_species_data.py` (บัญชีพันธุ์ไม้) · `test_sufficiency.py` (`/analysis/sufficiency`)
 
 Pure helpers ทดสอบได้โดยไม่ต้องมี credential · endpoint tests mock ทุก call ไป
 Supabase/GEE จึงไม่แตะ external service จริง

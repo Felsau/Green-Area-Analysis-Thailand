@@ -18,7 +18,8 @@ import logging
 from fastapi import APIRouter
 
 from canopy import CANOPY_TARGET_PCT, WORLDCOVER_EPOCH_YEAR
-from dependencies import supa_call, resolve_year, CURRENT_CACHE_VERSION, OptionalYearParam
+from dependencies import (supa_call, resolve_year, CURRENT_CACHE_VERSION, OptionalYearParam,
+                          drop_unfinished)
 from .access import ACCESS_DISTANCE_M
 
 router = APIRouter()
@@ -43,9 +44,10 @@ def _latest_access(rows: list[dict]) -> dict[str, dict]:
 def get_sufficiency(year: OptionalYearParam = None):
     year = resolve_year(year)
     canopy_rows = supa_call(lambda s: s.table("ndvi_annual")
-                            .select("province,canopy")
+                            .select("province,year,canopy,created_at")
                             .eq("year", year)
                             .execute()).data or []
+    canopy_rows = drop_unfinished(canopy_rows)
     try:
         access_rows = supa_call(lambda s: s.table("access_300m")
                                 .select("province,district,year,pct_within,cache_version")

@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field
 from dependencies import (supa_call, internal_error, RECOMMEND_CACHE_VERSION,
                           PROVINCE_GEOMETRIES, get_province_geom, get_district_geom,
                           resolve_year, YEAR_MIN, YEAR_MAX, OptionalYearParam, WeightParam,
-                          WORLDPOP_YEAR)
+                          WORLDPOP_YEAR, computed_before_year_end)
 from impact import estimate_impact
 from landuse import build_summary
 from polygon_utils import validate_drawn_polygon
@@ -176,7 +176,8 @@ def _run_recommendation_inner(province_name: str, district_name: str | None,
         # row ที่ cache_version < ปัจจุบัน = คำนวณก่อนยุค plantability mask → stale,
         # ลบทิ้งแล้วตกไปคำนวณใหม่ด้านล่าง (ลบก่อน ไม่งั้น insert รอบใหม่ชน
         # UNIQUE(province,district,year)) — pattern เดียวกับ ndvi/urban cache
-        if row and row.get("cache_version", 0) < RECOMMEND_CACHE_VERSION:
+        if row and (row.get("cache_version", 0) < RECOMMEND_CACHE_VERSION
+                    or computed_before_year_end(row)):
             logger.info("♻️ Recommend stale cache: %s/%d — recomputing", label, year)
             supa_call(lambda s: s.table("planting_recommendations")
                       .delete().eq("id", row["id"]).execute())

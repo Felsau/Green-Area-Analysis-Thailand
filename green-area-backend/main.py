@@ -25,7 +25,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 from dependencies import (supa_call, require_admin, require_user, ensure_province,
-                          PROVINCE_GEOMETRIES, latest_full_year, resolve_year,
+                          PROVINCE_GEOMETRIES, latest_full_year, resolve_year, drop_unfinished,
                           YearParam, OptionalYearParam, WHO_STANDARD_M2)
 from routers import ndvi, lst, recommend, maps, saved, account, admin
 from schemas import RankingResponse, TimelapseResponse
@@ -197,13 +197,13 @@ def get_latest_ndvi_cache():
     มาจากภาพไม่ครบปี (หน้าเว็บเปิดที่ปีนั้นเป็นค่าเริ่มต้นด้วย แผนที่จึงตรงกับแผง)
     """
     result = supa_call(lambda s: s.table("ndvi_annual")
-                       .select("province,year,ndvi_mean")
+                       .select("province,year,ndvi_mean,created_at")
                        .not_.is_("ndvi_mean", "null")
                        .lte("year", latest_full_year())
                        .order("year", desc=True)
                        .execute())
     data: dict[str, float] = {}
-    for row in result.data:
+    for row in drop_unfinished(result.data):
         data.setdefault(row["province"], row["ndvi_mean"])
     return {"count": len(data), "data": data}
 
@@ -333,11 +333,11 @@ def get_ranking(year: OptionalYearParam = None):
     result = supa_call(lambda s: s.table("urban_ndvi_annual")
                        .select("province,ndvi_mean_urban,green_share_in_urban_pct,"
                                "green_in_urban_km2,urban_area_km2,population_urban,"
-                               "m2_per_person_urban")
+                               "m2_per_person_urban,year,created_at")
                        .eq("year", year)
                        .is_("district", "null")
                        .execute())
-    data = result.data
+    data = drop_unfinished(result.data, strip=True)
     rankable = [r for r in data if r.get("m2_per_person_urban") is not None]
     ranked = sorted(rankable, key=lambda x: x["m2_per_person_urban"])
     for i, row in enumerate(ranked):
