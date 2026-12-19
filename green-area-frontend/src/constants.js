@@ -121,9 +121,11 @@ export const AVAILABLE_YEARS = Array.from({ length: 6 }, (_, i) => CURRENT_YEAR 
 export const DATA_START_YEAR = 2015;
 export const DATA_YEAR_SPAN = CURRENT_YEAR - DATA_START_YEAR + 1;
 
-// จำนวนอำเภอ/เขตทั้งประเทศ — ตรงกับ thailand_districts.json ที่ backend โหลด
-// (dependencies._load_district_geometries · log "โหลดขอบเขต 928 อำเภอ")
-export const TOTAL_DISTRICTS = 928;
+// จำนวนอำเภอ/เขตที่ผู้ใช้เลือกดูได้จริง = รูปใน thailand_districts.json ไม่นับทะเลสาบสงขลา
+// (GADM ใส่ทะเลสาบเป็นรูป 2 รูปของพัทลุงกับสงขลา) · ทางการมี 928 แต่ GADM รวมไว้ 2 คู่:
+// บางไทร อยู่ในบางซ้าย (อยุธยา) และกัลยาณิวัฒนา อยู่ในแม่แจ่ม (เชียงใหม่) จึงเหลือ 926
+// แยกอำเภอเพิ่มเมื่อไหร่ เลขนี้ต้องขยับตาม (constants.test.js นับจากไฟล์จริง)
+export const TOTAL_DISTRICTS = 926;
 
 // แหล่งข้อมูลการใช้ที่ดิน — ตรงกับ LANDUSE_SOURCES ฝั่ง backend (schema ผลลัพธ์เดียวกัน)
 //   dynamic_world = ดาวเทียมจำแนกอัตโนมัติ รายปี ทั้งประเทศ
