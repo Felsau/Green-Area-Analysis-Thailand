@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { API_BASE, CURRENT_YEAR } from '../constants';
+import { API_BASE, LATEST_FULL_YEAR } from '../constants';
 import { pushError } from '../utils/toast';
 import { pushApiError } from '../utils/apiErrors';
 import { fetchWithRetry } from '../utils/fetchRetry';
@@ -67,7 +67,7 @@ export function useDistrictData() {
   };
 
   // year: the app-wide selected year — see the same note in useProvinceData.
-  const fetchDistrictNDVI = async (provinceName, districtName, year = CURRENT_YEAR) => {
+  const fetchDistrictNDVI = async (provinceName, districtName, year = LATEST_FULL_YEAR) => {
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -99,7 +99,7 @@ export function useDistrictData() {
       // districtCache is the newest-year value per district (loadDistrictCache
       // reduces /cache/districts the same way) and colours the district layer —
       // keep older years out of it so the map never mixes years.
-      if (statsRes.ok && stats.ndvi_mean != null && year === CURRENT_YEAR) {
+      if (statsRes.ok && stats.ndvi_mean != null && year === LATEST_FULL_YEAR) {
         const key = `${provinceName}::${districtName}`;
         setDistrictCache(prev => ({ ...prev, [key]: stats.ndvi_mean }));
       }

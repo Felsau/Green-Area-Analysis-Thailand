@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-import { API_BASE, API_COMPUTE_TIMEOUT_MS, CURRENT_YEAR, DATA_START_YEAR, PROVINCE_TH } from '../../constants';
+import { API_BASE, API_COMPUTE_TIMEOUT_MS, CURRENT_YEAR, DATA_START_YEAR, PROVINCE_TH, LATEST_FULL_YEAR, yearLabel } from '../../constants';
 import { fetchWithRetry } from '../../utils/fetchRetry';
 
 // Data readiness before other people use the site (e.g. a user test).
@@ -33,7 +33,7 @@ const YEARS = Array.from({ length: CURRENT_YEAR - DATA_START_YEAR + 1 }, (_, i) 
 export default function CacheStatusSection() {
   const [province, setProvince] = useState('');
   const [district, setDistrict] = useState('');
-  const [year, setYear] = useState(CURRENT_YEAR - 1);
+  const [year, setYear] = useState(LATEST_FULL_YEAR);
   const [result, setResult] = useState(null);       // response of /admin/cache-status
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -118,7 +118,7 @@ export default function CacheStatusSection() {
           className="admin__role-select" aria-label="ปี" value={year}
           onChange={(e) => { const y = Number(e.target.value); setYear(y); check(province, district, y); }}
         >
-          {YEARS.map((y) => <option key={y} value={y}>{y}</option>)}
+          {YEARS.map((y) => <option key={y} value={y}>{yearLabel(y)}</option>)}
         </select>
       </div>
 

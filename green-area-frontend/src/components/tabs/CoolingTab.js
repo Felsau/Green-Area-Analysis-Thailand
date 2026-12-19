@@ -3,7 +3,7 @@ import {
   ScatterChart, Scatter, XAxis, YAxis, Tooltip,
   ResponsiveContainer, ReferenceLine, CartesianGrid,
 } from 'recharts';
-import { AVAILABLE_YEARS } from '../../constants';
+import { AVAILABLE_YEARS, yearLabel } from '../../constants';
 
 export default function CoolingTab({ data, handlers }) {
   const {
@@ -60,7 +60,7 @@ export default function CoolingTab({ data, handlers }) {
             onChange={e => setCoolingYear(e.target.value === '' ? null : Number(e.target.value))}
           >
             <option value="">ปีล่าสุดที่ข้อมูลพอ</option>
-            {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{y}</option>)}
+            {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{yearLabel(y)}</option>)}
           </select>
           <button
             className="btn btn--primary" style={{ flex: 1 }}

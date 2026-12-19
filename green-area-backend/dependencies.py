@@ -104,24 +104,34 @@ YearParam = Annotated[int, Query(
     description=f"ปี ค.ศ. ระหว่าง {YEAR_MIN}–{YEAR_MAX}",
 )]
 
-# Query param ปีที่ "ไม่ระบุ = ปีปัจจุบัน" — ต่างจาก YearParam ตรงที่ endpoint ต้อง
+# Query param ปีที่ "ไม่ระบุ = ปีล่าสุดที่ครบปี" — ต่างจาก YearParam ตรงที่ endpoint ต้อง
 # เรียก resolve_year(year) เองในตัว function แทนการพึ่ง default ค่าคงที่ (ดู
 # resolve_year ด้านล่างว่าทำไม `= CURRENT_YEAR` ตรงๆ ถึงมีปัญหา)
 OptionalYearParam = Annotated[int | None, Query(
     ge=YEAR_MIN, le=YEAR_MAX,
-    description=f"ปี ค.ศ. ระหว่าง {YEAR_MIN}–{YEAR_MAX} (ไม่ระบุ = ปีปัจจุบัน)",
+    description=f"ปี ค.ศ. ระหว่าง {YEAR_MIN}–{YEAR_MAX} (ไม่ระบุ = ปีล่าสุดที่ครบปี)",
 )]
 
 
+def latest_full_year() -> int:
+    """ปีล่าสุดที่มีภาพดาวเทียมครบ 12 เดือน = ปีปฏิทินก่อนหน้า ณ เวลาที่เรียก.
+
+    ปีปัจจุบันยังไม่จบ composite รายปีจึงมาจากภาพเท่าที่ถ่ายได้ถึงวันนี้ ต้นเดือนมกราคม
+    มีแค่ไม่กี่วัน (ทดสอบผู้ใช้ 5-7 ม.ค. 2027 จะเจอปี 2027 ที่แทบไม่มีภาพ) ค่าเริ่มต้น
+    ทุกที่จึงใช้ปีนี้ ส่วนปีปัจจุบันยังขอได้ถ้าส่ง year มาเอง
+    """
+    return datetime.now().year - 1
+
+
 def resolve_year(year: int | None) -> int:
-    """คืน year ถ้าถูกส่งมา ไม่งั้นคืนปีปัจจุบันจริง ณ เวลาที่เรียก.
+    """คืน year ถ้าถูกส่งมา ไม่งั้นคืนปีล่าสุดที่ครบปี (latest_full_year) ณ เวลาที่เรียก.
 
     ใช้คู่กับ OptionalYearParam แทนการปล่อยให้ `year: YearParam = CURRENT_YEAR`
     เป็น default ตรงๆ — CURRENT_YEAR ถูกคำนวณครั้งเดียวตอน import module (ตรึงไว้
     ตลอดอายุ process) ถ้า deploy รันข้ามคืน 31 ธ.ค. โดยไม่ restart endpoint ที่ผู้ใช้
     ไม่ได้ส่ง year มาเองจะยังคำนวณ/คืนข้อมูลของปีเก่าต่อไปเรื่อยๆ จนกว่าจะ deploy ใหม่
     """
-    return year if year is not None else datetime.now().year
+    return year if year is not None else latest_full_year()
 
 
 # น้ำหนัก priority (NDVI/LST/pop) — บังคับ 0–1 ตั้งแต่ชั้น validation กัน

@@ -18,7 +18,7 @@ def get_timeseries(province_name: str,
     เฉพาะปีที่มี cached row เท่านั้น — ไม่ trigger GEE compute ใหม่ เพื่อให้ response ไว.
     ถ้า district_name ระบุ → ดึง district_*_annual แทน
 
-    start_year/end_year ไม่ระบุ = ปีปัจจุบัน−4 / ปีปัจจุบัน (คำนวณสดตอนเรียก ไม่ใช่ค่า
+    start_year/end_year ไม่ระบุ = ปีล่าสุดที่ครบปี−4 / ปีล่าสุดที่ครบปี (คำนวณสดตอนเรียก ไม่ใช่ค่า
     ที่ตรึงไว้ตอน import — ดู resolve_year) ทั้งสองอิสระต่อกัน ไม่ได้ผูกกับอีกฝั่ง
     """
     now_year = resolve_year(None)

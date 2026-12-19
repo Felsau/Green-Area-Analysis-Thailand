@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { API_BASE, CURRENT_YEAR, API_COMPUTE_TIMEOUT_MS } from '../constants';
+import { API_BASE, API_COMPUTE_TIMEOUT_MS, LATEST_FULL_YEAR } from '../constants';
 import { pushApiError } from '../utils/apiErrors';
 import { fetchWithRetry } from '../utils/fetchRetry';
 
@@ -32,7 +32,7 @@ export function useProvinceData({ setNdviCache }) {
   // endpoints takes ?year= and falls back to the current year server-side —
   // omitting it was why the panel always showed the newest year no matter what
   // the year selector said.
-  const fetchNDVI = async (provinceName, year = CURRENT_YEAR) => {
+  const fetchNDVI = async (provinceName, year = LATEST_FULL_YEAR) => {
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -94,8 +94,8 @@ export function useProvinceData({ setNdviCache }) {
       // province, reduced to the newest year (/cache/ndvi-latest). Writing an
       // older year's value into it would leave the map mixing years — one
       // province drawn on 2021 while the rest sit on the latest. Only the
-      // current year may refresh it.
-      if (statsRes.ok && stats.ndvi_mean != null && year === CURRENT_YEAR) {
+      // default year (latest full year, the one /cache/ndvi-latest serves) may refresh it.
+      if (statsRes.ok && stats.ndvi_mean != null && year === LATEST_FULL_YEAR) {
         setNdviCache(prev => ({ ...prev, [provinceName]: stats.ndvi_mean }));
       }
     } catch (err) {

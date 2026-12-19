@@ -1,4 +1,4 @@
-import { PROVINCE_TH, AVAILABLE_YEARS } from '../../constants';
+import { PROVINCE_TH, AVAILABLE_YEARS, yearLabel } from '../../constants';
 import { WHO_CAVEAT_SHORT } from '../../utils/greenMetric';
 import { exportRankingCsv } from '../../utils/exportUtils';
 import ExportBar from '../ui/ExportBar';
@@ -55,7 +55,7 @@ export default function OverviewPanel({ data, handlers }) {
             value={selectedYear}
             onChange={e => setSelectedYear(Number(e.target.value))}
           >
-            {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{y}</option>)}
+            {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{yearLabel(y)}</option>)}
           </select>
           <button
             className="btn btn--primary"

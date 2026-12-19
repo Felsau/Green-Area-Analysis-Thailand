@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
-import { API_BASE, CURRENT_YEAR, API_COMPUTE_TIMEOUT_MS } from '../constants';
+import { API_BASE, API_COMPUTE_TIMEOUT_MS, LATEST_FULL_YEAR } from '../constants';
 import { pushError } from '../utils/toast';
 import { fetchWithRetry } from '../utils/fetchRetry';
 
@@ -11,7 +11,7 @@ export function useRecommendData() {
   const [recommendLoading, setRecommendLoading] = useState(false);
   const [recommendVisible, setRecommendVisible] = useState(true);
   const [recommendScope, setRecommendScope]     = useState(null); // {province, district?, year}
-  const [recommendYear, setRecommendYear]       = useState(CURRENT_YEAR);
+  const [recommendYear, setRecommendYear]       = useState(LATEST_FULL_YEAR);
   const [recommendWeights, setRecommendWeights] = useState(DEFAULT_WEIGHTS);
 
   // เก็บ AbortController ของ request ล่าสุด — ยิงใหม่ = ยกเลิกตัวเก่า
@@ -58,7 +58,7 @@ export function useRecommendData() {
       // กัน race ซ้อน: เช็คอีกครั้งหลัง await ว่ายังเป็น request ปัจจุบันอยู่หรือไม่
       if (controller.signal.aborted) return;
       setRecommendData(json);
-      setRecommendScope({ province: provinceEN, district: districtEN, year: year || CURRENT_YEAR });
+      setRecommendScope({ province: provinceEN, district: districtEN, year: year || LATEST_FULL_YEAR });
       setRecommendVisible(true);
     } catch (err) {
       if (err?.name === 'AbortError') return;  // ถูก cancel ไม่ต้อง toast

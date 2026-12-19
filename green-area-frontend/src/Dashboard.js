@@ -13,7 +13,7 @@ import Map from 'react-map-gl/maplibre';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 import * as turf from '@turf/turf';
-import { MAP_STYLE, MAP_STYLE_DARK, MAP_STYLE_SATELLITE, INITIAL_VIEW_STATE, PROVINCE_TH, CURRENT_YEAR } from './constants';
+import { MAP_STYLE, MAP_STYLE_DARK, MAP_STYLE_SATELLITE, INITIAL_VIEW_STATE, PROVINCE_TH, LATEST_FULL_YEAR } from './constants';
 import { useNdviCache }    from './hooks/useNdviCache';
 import { useProvinceData } from './hooks/useProvinceData';
 import { useDistrictData } from './hooks/useDistrictData';
@@ -62,7 +62,7 @@ export default function Dashboard({
   // panels, the NDVI/LST raster overlay and the draw tool. The analysis tabs
   // (trend, compare, cooling, land use, recommend) keep their own year — they
   // answer questions *about* years, so pinning them here would break them.
-  const [selectedYear, setSelectedYear] = useState(CURRENT_YEAR);
+  const [selectedYear, setSelectedYear] = useState(LATEST_FULL_YEAR);
 
   // This component only mounts once signed in (see App.js), so the data hooks
   // never need to defer on an auth check of their own.
@@ -196,7 +196,7 @@ export default function Dashboard({
       if (district.selectedDistrictEN) params.set('d', district.selectedDistrictEN);
     }
     if (sidebarTab !== 'stats') params.set('tab', sidebarTab);
-    if (selectedYear !== CURRENT_YEAR) params.set('year', selectedYear);
+    if (selectedYear !== LATEST_FULL_YEAR) params.set('year', selectedYear);
     const qs = params.toString();
     window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname);
   }, [urlReady, province.selectedProvinceEN, district.selectedDistrictEN,

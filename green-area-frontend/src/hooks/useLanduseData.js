@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { API_BASE, CURRENT_YEAR, API_COMPUTE_TIMEOUT_MS } from '../constants';
+import { API_BASE, API_COMPUTE_TIMEOUT_MS, LATEST_FULL_YEAR } from '../constants';
 import { pushError } from '../utils/toast';
 import { fetchWithRetry } from '../utils/fetchRetry';
 
@@ -10,7 +10,7 @@ import { fetchWithRetry } from '../utils/fetchRetry';
 export function useLanduseData() {
   const [landuseData, setLanduseData]       = useState(null);
   const [landuseLoading, setLanduseLoading] = useState(false);
-  const [landuseYear, setLanduseYear]       = useState(CURRENT_YEAR);
+  const [landuseYear, setLanduseYear]       = useState(LATEST_FULL_YEAR);
   const [landuseSource, setLanduseSourceRaw] = useState('dynamic_world');
   const abortRef = useRef(null);
 

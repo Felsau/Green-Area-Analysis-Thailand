@@ -1,4 +1,4 @@
-import { AVAILABLE_YEARS } from '../../constants';
+import { AVAILABLE_YEARS, yearLabel } from '../../constants';
 import { DEFAULT_WEIGHTS } from '../../hooks/useRecommendData';
 import { exportRecommendCsv } from '../../utils/exportUtils';
 import ExportBar from '../ui/ExportBar';
@@ -73,7 +73,7 @@ export default function RecommendTab({ data, handlers }) {
 
       <div style={{ display: 'flex', gap: 8 }}>
         <select className="field" style={{ width: 100 }} value={recommendYear} onChange={e => setRecommendYear(Number(e.target.value))} disabled={recommendLoading}>
-          {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{y}</option>)}
+          {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{yearLabel(y)}</option>)}
         </select>
         <button
           className="btn btn--primary"

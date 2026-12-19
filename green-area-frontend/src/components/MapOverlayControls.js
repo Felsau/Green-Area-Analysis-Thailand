@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { AVAILABLE_YEARS } from '../constants';
+import { AVAILABLE_YEARS, yearLabel } from '../constants';
 
 // Map-canvas layer UI: one panel for everything that changes what the map shows —
 // แผนที่ฐาน (vector/ภาพถ่ายดาวเทียม) ที่เลือกได้เสมอ แล้วต่อด้วยชั้นข้อมูล raster
@@ -95,12 +95,12 @@ export default function MapOverlayControls({
               <div className="swipe-years">
                 <label>ซ้าย
                   <select value={swipe.yearA} onChange={(e) => swipe.setYearA(Number(e.target.value))}>
-                    {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{y}</option>)}
+                    {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{yearLabel(y)}</option>)}
                   </select>
                 </label>
                 <label>ขวา
                   <select value={swipe.yearB} onChange={(e) => swipe.setYearB(Number(e.target.value))}>
-                    {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{y}</option>)}
+                    {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{yearLabel(y)}</option>)}
                   </select>
                 </label>
               </div>

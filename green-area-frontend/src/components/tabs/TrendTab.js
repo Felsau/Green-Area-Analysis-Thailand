@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { ComposedChart, Area, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
-import { AVAILABLE_YEARS } from '../../constants';
+import { AVAILABLE_YEARS, yearLabel } from '../../constants';
 import { exportTrendCsv } from '../../utils/exportUtils';
 import Pill from '../ui/Pill';
 import ExportBar from '../ui/ExportBar';
@@ -46,7 +46,7 @@ export default function TrendTab({ data, handlers }) {
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
           {AVAILABLE_YEARS.map(y => (
-            <Pill key={y} active={trendYears.includes(y)} onClick={() => onToggleTrendYear(y)}>{y}</Pill>
+            <Pill key={y} active={trendYears.includes(y)} onClick={() => onToggleTrendYear(y)}>{yearLabel(y)}</Pill>
           ))}
         </div>
       </section>

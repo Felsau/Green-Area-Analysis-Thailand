@@ -283,7 +283,7 @@ class CustomAreaRecommendRequest(BaseModel):
     """Body ของ POST /recommend/custom-area"""
     geometry: dict = Field(..., description="GeoJSON Polygon geometry")
     year: int | None = Field(default=None, ge=YEAR_MIN, le=YEAR_MAX,
-                      description=f"ปี ค.ศ. ระหว่าง {YEAR_MIN}–{YEAR_MAX} (ไม่ระบุ = ปีปัจจุบัน)")
+                      description=f"ปี ค.ศ. ระหว่าง {YEAR_MIN}–{YEAR_MAX} (ไม่ระบุ = ปีล่าสุดที่ครบปี)")
     # ใบ้จังหวัด (centroid ตกในจังหวัดไหน) — ใช้เลือกพันธุ์ไม้ตามภาคเท่านั้น
     province: str | None = Field(default=None, description="ชื่อจังหวัด (อังกฤษ) สำหรับเลือกพันธุ์ไม้")
     w_ndvi: float = Field(default=W_NDVI, ge=0, le=1)

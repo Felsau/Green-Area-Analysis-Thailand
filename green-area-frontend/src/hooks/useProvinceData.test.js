@@ -1,6 +1,6 @@
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { useProvinceData } from './useProvinceData';
-import { CURRENT_YEAR } from '../constants';
+import { LATEST_FULL_YEAR } from '../constants';
 import { fetchWithRetry } from '../utils/fetchRetry';
 import { pushError } from '../utils/toast';
 
@@ -192,14 +192,14 @@ describe('urbanStatus', () => {
   });
 });
 
-test('fetchNDVI defaults to the current year when none is passed', async () => {
+test('fetchNDVI defaults to the latest full year when none is passed', async () => {
   fetchWithRetry.mockResolvedValue(okJson({ ndvi_mean: 0.5, monthly: [], lst_mean: 30 }));
   const { result } = renderHook(() => useProvinceData({ setNdviCache: vi.fn() }));
 
   await act(async () => { await result.current.fetchNDVI('Chiang Mai'); });
 
   fetchWithRetry.mock.calls.forEach(([url]) =>
-    expect(url).toContain(`year=${CURRENT_YEAR}`));
+    expect(url).toContain(`year=${LATEST_FULL_YEAR}`));
 });
 
 test('an older year never writes into the choropleth cache', async () => {

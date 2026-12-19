@@ -6,7 +6,7 @@ import RecommendTab from './tabs/RecommendTab';
 import CoolingTab   from './tabs/CoolingTab';
 import ProvinceSearch from './ProvinceSearch';
 import ErrorBoundary from './ErrorBoundary';
-import { AVAILABLE_YEARS } from '../constants';
+import { AVAILABLE_YEARS, yearLabel } from '../constants';
 
 const TABS = [
   { id: 'stats',     label: 'ข้อมูล' },
@@ -84,7 +84,7 @@ export default function Sidebar({ data, handlers }) {
                   onChange={e => setSelectedYear(Number(e.target.value))}
                   aria-label="ปีของข้อมูลที่แสดง"
                 >
-                  {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{y}</option>)}
+                  {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{yearLabel(y)}</option>)}
                 </select>
               </label>
             </div>

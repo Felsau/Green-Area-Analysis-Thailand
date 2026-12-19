@@ -1,10 +1,10 @@
 import { useCallback, useState } from 'react';
-import { API_BASE, CURRENT_YEAR } from '../constants';
+import { API_BASE, LATEST_FULL_YEAR } from '../constants';
 import { pushError } from '../utils/toast';
 import { fetchWithRetry } from '../utils/fetchRetry';
 
 export function useTrendData() {
-  const [trendYears, setTrendYears]     = useState([CURRENT_YEAR - 2, CURRENT_YEAR - 1, CURRENT_YEAR]);
+  const [trendYears, setTrendYears]     = useState([LATEST_FULL_YEAR - 2, LATEST_FULL_YEAR - 1, LATEST_FULL_YEAR]);
   const [trendData, setTrendData]       = useState([]);
   const [trendLoading, setTrendLoading] = useState(false);
   const [trendProgress, setTrendProgress] = useState('');

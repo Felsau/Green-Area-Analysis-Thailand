@@ -114,6 +114,12 @@ export const INITIAL_VIEW_STATE = {
 };
 
 export const CURRENT_YEAR = new Date().getFullYear();
+// ปีที่หน้าจอเปิดมาเจอเป็นค่าเริ่มต้น = ปีล่าสุดที่มีภาพครบ 12 เดือน ไม่ใช่ปีปฏิทิน
+// ต้นมกราคมปีปัจจุบันมีภาพแค่ไม่กี่วัน (ทดสอบผู้ใช้ 5-7 ม.ค. 2027 จะเปิดมาเจอปี 2027
+// ที่ยังไม่มีอันดับเลย) · ปีปัจจุบันยังเลือกได้ แต่ติดป้ายว่ายังไม่ครบปี
+// ตรงกับ latest_full_year() ฝั่ง backend
+export const LATEST_FULL_YEAR = CURRENT_YEAR - 1;
+export const yearLabel = (y) => (y === CURRENT_YEAR ? `${y} (ยังไม่ครบปี)` : String(y));
 export const AVAILABLE_YEARS = Array.from({ length: 6 }, (_, i) => CURRENT_YEAR - 5 + i);
 
 // ปีแรกที่มีภาพ Sentinel-2 ใช้ได้ — จุดเริ่มของ time-lapse (FR-10) และฐานของ

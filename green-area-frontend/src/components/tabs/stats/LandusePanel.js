@@ -1,5 +1,5 @@
 import Accordion from '../../ui/Accordion';
-import { AVAILABLE_YEARS, LANDUSE_SOURCES, LDD_PROVINCES } from '../../../constants';
+import { AVAILABLE_YEARS, LANDUSE_SOURCES, LDD_PROVINCES, yearLabel } from '../../../constants';
 
 // สัดส่วนการใช้ที่ดิน 5 ประเภทหลัก (ชุมชน/เกษตร/ป่า/น้ำ/เบ็ดเตล็ด — จัดกลุ่มตาม
 // นิยามกรมพัฒนาที่ดิน) เป็น stacked bar + แถวต่อประเภท · fetch-on-demand เพราะเป็น
@@ -64,7 +64,7 @@ export default function LandusePanel({
             onChange={e => setLanduseYear(Number(e.target.value))}
             aria-label="ปีที่วิเคราะห์การใช้ที่ดิน"
           >
-            {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{y}</option>)}
+            {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{yearLabel(y)}</option>)}
           </select>
         )}
         <button

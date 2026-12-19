@@ -1,5 +1,5 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { PROVINCE_TH, AVAILABLE_YEARS } from '../../constants';
+import { PROVINCE_TH, AVAILABLE_YEARS, yearLabel } from '../../constants';
 import { getNdviColor } from '../../colorUtils';
 import { exportCompareCsv } from '../../utils/exportUtils';
 import Pill from '../ui/Pill';
@@ -56,7 +56,7 @@ export default function CompareTab({ data, handlers }) {
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
           <select className="field" style={{ width: 100 }} value={compareYear} onChange={e => setCompareYear(Number(e.target.value))}>
-            {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{y}</option>)}
+            {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{yearLabel(y)}</option>)}
           </select>
           <div style={{ display: 'flex', gap: 4, flex: 1 }}>
             <Pill active={compareMetric === 'ndvi_mean'}      onClick={() => setCompareMetric('ndvi_mean')}>NDVI</Pill>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { API_BASE, CURRENT_YEAR, PROVINCE_TH, TOTAL_DISTRICTS, DATA_YEAR_SPAN } from '../constants';
+import { API_BASE, PROVINCE_TH, TOTAL_DISTRICTS, DATA_YEAR_SPAN, LATEST_FULL_YEAR } from '../constants';
 import { fetchWithRetry } from '../utils/fetchRetry';
 import { WHO_REFERENCE_M2 } from '../utils/greenMetric';
 import { meanUrbanNdvi, splitIndexRows } from '../utils/rankingRows';
@@ -101,7 +101,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
         // ผ่าน fetchWithRetry เพื่อให้มี timeout และถูกนับเข้าป้าย "กำลังปลุกเซิร์ฟเวอร์"
         // คำขอนี้คือคำขอแรกสุดที่ผู้ใช้ยิงไป backend (หน้าปกโหลดก่อนล็อกอิน) จึงเป็น
         // ตัวที่รับแรง cold start เต็ม ๆ — ป้ายที่ขึ้นตรงนี้ช่วยได้มากที่สุด
-        const res = await fetchWithRetry(`${API_BASE}/analysis/ranking?year=${CURRENT_YEAR}`, { signal: ctrl.signal });
+        const res = await fetchWithRetry(`${API_BASE}/analysis/ranking?year=${LATEST_FULL_YEAR}`, { signal: ctrl.signal });
         if (!res.ok) return;
         const json = await res.json();
         if (Array.isArray(json.data) && json.data.length) setRanking(json);
@@ -409,7 +409,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
                 <button className="consent-link" onClick={() => onOpenPolicy('privacy')}>ความเป็นส่วนตัว</button>
                 <button className="consent-link" onClick={() => onOpenPolicy('terms')}>ข้อกำหนด</button>
               </span>
-              <span>ข้อมูลล่าสุด {CURRENT_YEAR}</span>
+              <span>ข้อมูลล่าสุด {LATEST_FULL_YEAR}</span>
             </div>
           </div>
         </footer>

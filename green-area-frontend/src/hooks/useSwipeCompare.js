@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
-import { AVAILABLE_YEARS, CURRENT_YEAR } from '../constants';
+import { AVAILABLE_YEARS, LATEST_FULL_YEAR } from '../constants';
 import { pushError } from '../utils/toast';
 import { fetchTileInfo, fetchDiffTile } from '../utils/fetchTiles';
 
@@ -12,7 +12,7 @@ export function useSwipeCompare() {
   const [mode, setMode]     = useState('split'); // 'split' | 'diff'
   const [metric, setMetric] = useState('ndvi');  // 'ndvi' | 'lst'
   const [yearA, setYearA]   = useState(AVAILABLE_YEARS[0]);
-  const [yearB, setYearB]   = useState(CURRENT_YEAR);
+  const [yearB, setYearB]   = useState(LATEST_FULL_YEAR);
   const [split, setSplit]   = useState(0.5);
   const [tileA, setTileA]   = useState(null);
   const [tileB, setTileB]   = useState(null);

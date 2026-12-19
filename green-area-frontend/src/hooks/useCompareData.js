@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react';
-import { API_BASE, CURRENT_YEAR } from '../constants';
+import { API_BASE, LATEST_FULL_YEAR } from '../constants';
 import { pushError } from '../utils/toast';
 import { fetchWithRetry } from '../utils/fetchRetry';
 
 export function useCompareData() {
   const [compareList, setCompareList]       = useState([]);
-  const [compareYear, setCompareYear]       = useState(CURRENT_YEAR);
+  const [compareYear, setCompareYear]       = useState(LATEST_FULL_YEAR);
   const [compareData, setCompareData]       = useState([]);
   const [compareLoading, setCompareLoading] = useState(false);
   const [compareMetric, setCompareMetric]   = useState('ndvi_mean');

@@ -30,7 +30,7 @@ class CustomAreaRequest(BaseModel):
     """Body ของ POST /analysis/custom-area"""
     geometry: dict = Field(..., description="GeoJSON Polygon geometry")
     year: int | None = Field(default=None, ge=YEAR_MIN, le=YEAR_MAX,
-                      description=f"ปี ค.ศ. ระหว่าง {YEAR_MIN}–{YEAR_MAX} (ไม่ระบุ = ปีปัจจุบัน)")
+                      description=f"ปี ค.ศ. ระหว่าง {YEAR_MIN}–{YEAR_MAX} (ไม่ระบุ = ปีล่าสุดที่ครบปี)")
 
 
 def _population_in_geom(geom: ee.Geometry) -> int:

@@ -25,7 +25,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 from dependencies import (supa_call, require_admin, require_user, ensure_province,
-                          PROVINCE_GEOMETRIES, resolve_year,
+                          PROVINCE_GEOMETRIES, latest_full_year, resolve_year,
                           YearParam, OptionalYearParam, WHO_STANDARD_M2)
 from routers import ndvi, lst, recommend, maps, saved, account, admin
 from schemas import RankingResponse, TimelapseResponse
@@ -193,11 +193,13 @@ def get_latest_ndvi_cache():
 
     order by year desc → แถวแรกที่เจอของแต่ละจังหวัดคือปีล่าสุด (ตรรกะเดียวกับที่
     frontend เคยทำเอง) · กรอง ndvi_mean IS NULL ที่ฝั่ง DB เพื่อไม่ให้แถวที่ยัง
-    compute ไม่เสร็จมาบังปีเก่าที่มีค่าจริง
+    compute ไม่เสร็จมาบังปีเก่าที่มีค่าจริง · ไม่เกินปีล่าสุดที่ครบปี เพราะค่าปีปัจจุบัน
+    มาจากภาพไม่ครบปี (หน้าเว็บเปิดที่ปีนั้นเป็นค่าเริ่มต้นด้วย แผนที่จึงตรงกับแผง)
     """
     result = supa_call(lambda s: s.table("ndvi_annual")
                        .select("province,year,ndvi_mean")
                        .not_.is_("ndvi_mean", "null")
+                       .lte("year", latest_full_year())
                        .order("year", desc=True)
                        .execute())
     data: dict[str, float] = {}
