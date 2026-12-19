@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PROVINCE_TH } from '../../../constants';
 import { sortFilterRanking } from '../../../utils/rankingRows';
 
@@ -8,6 +8,13 @@ import { sortFilterRanking } from '../../../utils/rankingRows';
 // อันดับใช้เลขเดียวกับรายการห้าจังหวัดด้านบน (1 = พื้นที่สีเขียวต่อคนน้อยที่สุด)
 // ไม่มีคอลัมน์เทียบ 10 m²/คน: ตัวชี้วัดนี้นับพืชพรรณทุกชนิดในเขตเมือง ทุกจังหวัดจึงสูงกว่า 10
 // คอลัมน์นั้นจะขึ้นค่าเดียวกันทุกแถวและอ่านเหมือนคำตัดสินว่าถึงเป้าแล้ว
+
+// จำสถานะไว้ในหน่วยความจำของหน้าเว็บ: กดชื่อจังหวัดแล้วกด "← ดูภาพรวมประเทศ"
+// แผงภาพรวมถูกถอดแล้วสร้างใหม่ ถ้าเก็บใน useState ตารางจะหุบและคำค้นหาย
+// ไม่ใช้ localStorage/sessionStorage (ต้องแก้นโยบายคุกกี้) รีเฟรชหน้าแล้วเริ่มใหม่
+const INITIAL = { open: false, query: '', sort: { key: 'rank', dir: 'asc' } };
+let remembered = INITIAL;
+export const resetFullRankingMemory = () => { remembered = INITIAL; };
 
 const nameOf = (p) => PROVINCE_TH[p] || p;
 const fmt = (v, digits) => (typeof v === 'number' ? v.toFixed(digits) : '—');
@@ -23,9 +30,11 @@ const COLUMNS = [
 ];
 
 export default function FullRankingTable({ rankingData, year, totalProvinces, onSelectProvince }) {
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState('');
-  const [sort, setSort] = useState({ key: 'rank', dir: 'asc' });
+  const [open, setOpen] = useState(remembered.open);
+  const [query, setQuery] = useState(remembered.query);
+  const [sort, setSort] = useState(remembered.sort);
+
+  useEffect(() => { remembered = { open, query, sort }; }, [open, query, sort]);
 
   const rows = useMemo(
     () => sortFilterRanking(rankingData, { ...sort, query }, nameOf),

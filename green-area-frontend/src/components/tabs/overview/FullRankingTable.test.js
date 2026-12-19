@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { vi } from 'vitest';
-import FullRankingTable from './FullRankingTable';
+import FullRankingTable, { resetFullRankingMemory } from './FullRankingTable';
 import { sortFilterRanking } from '../../../utils/rankingRows';
 
 const data = [
@@ -8,6 +8,8 @@ const data = [
   { province: 'Nonthaburi', rank: 2, m2_per_person_urban: 12.5, green_share_in_urban_pct: null, ndvi_mean_urban: 0.35, population_urban: 900000 },
   { province: 'Mae Hong Son', rank: 3, m2_per_person_urban: 412.7, green_share_in_urban_pct: 61.0, ndvi_mean_urban: 0.62, population_urban: 20000 },
 ];
+
+beforeEach(() => resetFullRankingMemory());
 
 const bodyRows = () => screen.getAllByRole('row').slice(1);
 const renderTable = (props = {}) => render(
@@ -68,4 +70,18 @@ test('clicking a province name opens that province', () => {
   fireEvent.click(screen.getByRole('button', { name: /ดูอันดับทั้งหมด/ }));
   fireEvent.click(screen.getByRole('button', { name: 'นนทบุรี' }));
   expect(onSelectProvince).toHaveBeenCalledWith('Nonthaburi');
+});
+
+test('remembers open, search and sort after the panel is unmounted and shown again', () => {
+  // opening a province unmounts the overview; "← ดูภาพรวมประเทศ" mounts it again
+  const first = renderTable();
+  fireEvent.click(screen.getByRole('button', { name: /ดูอันดับทั้งหมด/ }));
+  fireEvent.click(screen.getByRole('button', { name: /m²\/คน/ }));
+  fireEvent.click(screen.getByRole('button', { name: /m²\/คน/ }));
+  fireEvent.change(screen.getByLabelText('ค้นชื่อจังหวัด'), { target: { value: 'n' } });
+  first.unmount();
+  renderTable();
+  expect(screen.getByRole('table')).toBeInTheDocument();
+  expect(screen.getByLabelText('ค้นชื่อจังหวัด')).toHaveValue('n');
+  expect(screen.getByRole('columnheader', { name: /m²\/คน/ })).toHaveAttribute('aria-sort', 'descending');
 });
