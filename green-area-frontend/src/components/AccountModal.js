@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { isSharedAccount } from '../utils/sharedAccount';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -53,6 +54,7 @@ export default function AccountModal({ open, onClose, auth }) {
   if (!open) return null;
 
   const isAdmin = auth.profile?.role === 'admin';
+  const shared = isSharedAccount(auth.user?.email);
   const displayName = auth.profile?.display_name || auth.user?.email || '';
   const monogram = displayName.trim().charAt(0).toUpperCase() || '?';
 
@@ -127,6 +129,14 @@ export default function AccountModal({ open, onClose, auth }) {
             </div>
           </div>
 
+          {shared ? (
+            <div className="account__section" style={{ marginBottom: 0 }}>
+              <div className="auth-note">
+                บัญชีนี้เป็นบัญชีทดสอบที่ใช้ร่วมกันหลายคน จึงแก้ชื่อ เปลี่ยนอีเมล เปลี่ยนรหัสผ่าน หรือลบบัญชีไม่ได้
+              </div>
+            </div>
+          ) : (
+            <>
           <div className="account__section">
             <div className="account__section-head">ข้อมูลส่วนตัว</div>
             <div className="account__grid-2">
@@ -215,6 +225,8 @@ export default function AccountModal({ open, onClose, auth }) {
               </div>
             )}
           </div>
+            </>
+          )}
         </div>
       </div>
     </div>

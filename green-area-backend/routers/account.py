@@ -8,6 +8,7 @@ Supabase Auth (GoTrue) — backend ไม่แตะ ยกเว้น 2 อ�
   2) ลบบัญชี (auth.admin.delete_user) — ต้องใช้ service-role key เท่านั้น
 """
 import logging
+import os
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -18,6 +19,22 @@ router = APIRouter(prefix="/account", tags=["account"])
 logger = logging.getLogger(__name__)
 
 MAX_NAME_LEN = 100
+
+# บัญชีทดสอบที่ผู้ทดสอบหลายคนใช้ร่วมกัน (คั่นด้วยจุลภาค) ห้ามแก้ชื่อหรือลบบัญชี
+# เพราะคนเดียวลบหรือแก้ แล้วทุกคนที่กำลังทดสอบเสียหายตามไปด้วย
+# หน้าเว็บซ่อนปุ่มเปลี่ยนรหัสผ่านและอีเมลด้วย VITE_SHARED_ACCOUNT_EMAILS ที่มีค่าเดียวกัน
+# อ่านทุกคำขอ ไม่ cache ตอน import เพื่อให้เทสต์และการเปลี่ยน env มีผลทันที
+SHARED_ACCOUNT_LOCKED = "บัญชีนี้เป็นบัญชีทดสอบที่ใช้ร่วมกัน แก้ไขหรือลบไม่ได้"
+
+
+def is_shared_account(email: str | None) -> bool:
+    shared = {e.strip().lower() for e in os.getenv("SHARED_ACCOUNT_EMAILS", "").split(",") if e.strip()}
+    return bool(email) and email.strip().lower() in shared
+
+
+def _reject_shared(user: dict) -> None:
+    if is_shared_account(user.get("email")):
+        raise HTTPException(status_code=403, detail=SHARED_ACCOUNT_LOCKED)
 
 
 class ProfileOut(BaseModel):
@@ -56,6 +73,7 @@ def get_me(user: dict = Depends(require_user)):
 
 @router.patch("/me", response_model=ProfileOut)
 def update_me(body: ProfileUpdate, user: dict = Depends(require_user)):
+    _reject_shared(user)
     name = body.display_name.strip()
     if not name:
         raise HTTPException(status_code=400, detail="กรอกชื่อ-นามสกุล")
@@ -69,6 +87,7 @@ def update_me(body: ProfileUpdate, user: dict = Depends(require_user)):
 def delete_me(user: dict = Depends(require_user)):
     """ลบบัญชีถาวร — auth.users ถูกลบ (profiles + saved_areas ที่ผูก user_id
     ตามไปด้วยจาก ON DELETE CASCADE — ดู migrations 010, 013)"""
+    _reject_shared(user)
     try:
         get_supabase().auth.admin.delete_user(user["id"])
     except Exception:
