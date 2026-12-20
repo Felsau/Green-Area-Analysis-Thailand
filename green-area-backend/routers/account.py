@@ -88,6 +88,16 @@ def delete_me(user: dict = Depends(require_user)):
     """ลบบัญชีถาวร — auth.users ถูกลบ (profiles + saved_areas ที่ผูก user_id
     ตามไปด้วยจาก ON DELETE CASCADE — ดู migrations 010, 013)"""
     _reject_shared(user)
+    # กฎเดียวกับหน้าจัดการผู้ใช้: ต้องเหลือผู้ดูแลระบบอย่างน้อย 1 คน · ไม่งั้นแอดมินคนสุดท้าย
+    # ลบบัญชีตัวเองแล้วเว็บไม่มีใครตั้งแอดมินใหม่ได้ (ต้องไปแก้ใน SQL)
+    me = supa_call(lambda s: s.table("profiles").select("role")
+                   .eq("id", user["id"]).limit(1).execute()).data
+    if me and me[0].get("role") == "admin":
+        admins = supa_call(lambda s: s.table("profiles").select("id")
+                           .eq("role", "admin").execute()).data
+        if len(admins) <= 1:
+            raise HTTPException(status_code=400, detail=(
+                "คุณเป็นผู้ดูแลระบบคนสุดท้าย — ตั้งผู้ดูแลระบบคนใหม่ก่อนจึงจะลบบัญชีนี้ได้"))
     try:
         get_supabase().auth.admin.delete_user(user["id"])
     except Exception:

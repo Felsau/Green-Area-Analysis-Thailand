@@ -10,8 +10,10 @@ describe('splitIndexRows', () => {
     const data = make(77);
     const { top, low } = splitIndexRows(data, 4);
     expect(top.map((t) => t.d)).toEqual([data[76], data[75], data[74], data[73]]);
-    expect(top.map((t) => t.rank)).toEqual([1, 2, 3, 4]);
-    expect(low.map((l) => l.rank)).toEqual([74, 75, 76, 77]);
+    // same direction as the dashboard and the API: 1 = least green
+    expect(top.map((t) => t.rank)).toEqual([77, 76, 75, 74]);
+    expect(low.map((l) => l.rank)).toEqual([4, 3, 2, 1]);
+    expect(low.map((l) => l.rank)).toEqual(low.map((l) => l.d.rank));
     expect(low[0].d).toBe(data[3]);
     expect(low[3].d).toBe(data[0]);
   });
@@ -20,7 +22,7 @@ describe('splitIndexRows', () => {
     const data = make(6);
     const { top, low } = splitIndexRows(data, 4);
     expect(top).toHaveLength(4);
-    expect(low.map((l) => l.rank)).toEqual([5, 6]);
+    expect(low.map((l) => l.rank)).toEqual([2, 1]);
     expect(low[low.length - 1].d).toBe(data[0]);
     const tp = new Set(top.map((t) => t.d.province));
     low.forEach((l) => expect(tp.has(l.d.province)).toBe(false));

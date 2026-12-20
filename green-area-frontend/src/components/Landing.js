@@ -285,7 +285,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
                     <div className="c__kicker">ดัชนีจังหวัด · Provincial index</div>
                     <h2 className="c__h2" id="indexHeading">เปิดดูได้ทุกจังหวัด <em>— green per capita</em></h2>
                   </div>
-                  <p className="c__sec-note">เรียงตามพื้นที่สีเขียวต่อประชากร · แท่งคือ NDVI โดยประมาณ</p>
+                  <p className="c__sec-note">เรียงตามพื้นที่สีเขียวต่อประชากร · อันดับ 1 = น้อยที่สุด เหมือนในแดชบอร์ด · แท่งคือ NDVI โดยประมาณ</p>
                 </div>
 
                 <div className="c__index" role="table" aria-label="ดัชนีพื้นที่สีเขียวรายจังหวัด">
@@ -294,9 +294,12 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
                   </div>
                   <div role="rowgroup">
                     {topRows.map((r, i) => <IndexRow key={r.en} r={r} i={i} onEnter={onEnter} />)}
-                    <div className="c__index-sep" aria-hidden="true">
-                      <span>{`··· จังหวัดอันดับ 5–${Math.max(5, total - 4)} ···`}</span>
-                    </div>
+                    {/* ช่องว่างตรงกลางมีจริงเมื่อจังหวัดมากกว่าที่โชว์ (ต้นปีอาจมีแค่ไม่กี่จังหวัด) */}
+                    {total > topRows.length + lowRows.length && (
+                      <div className="c__index-sep" aria-hidden="true">
+                        <span>{`··· จังหวัดอันดับ ${total - topRows.length}–${lowRows.length + 1} ···`}</span>
+                      </div>
+                    )}
                     {lowRows.map((r, i) => <IndexRow key={r.en} r={r} i={topRows.length + i} onEnter={onEnter} />)}
                   </div>
                 </div>

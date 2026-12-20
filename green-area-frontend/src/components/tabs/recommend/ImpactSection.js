@@ -40,7 +40,8 @@ export default function ImpactSection({ impact }) {
           <div className="impact__num">{impact.annual_co2_tonnes.toLocaleString()} <span style={{ fontSize: 12, color: 'var(--ink-3)' }}>ตัน</span></div>
           <div className="impact__hint">
             {impact.annual_co2_tonnes_low != null && impact.annual_co2_tonnes_high != null
-              ? `ช่วงจริง (รวมอัตรารอด) ~${impact.annual_co2_tonnes_low.toLocaleString()}–${impact.annual_co2_tonnes_high.toLocaleString()} ตัน · เทียบเท่ารถ ~${impact.equivalent_cars_off_road.toLocaleString()} คัน`
+              // รถเทียบเท่าคู่กับช่วงที่คิดอัตรารอดแล้ว ต้องใช้ค่าที่คิดอัตรารอดด้วย (cache เก่าไม่มี field นี้)
+              ? `ช่วงจริง (รวมอัตรารอด) ~${impact.annual_co2_tonnes_low.toLocaleString()}–${impact.annual_co2_tonnes_high.toLocaleString()} ตัน · เทียบเท่ารถ ~${(impact.equivalent_cars_expected ?? impact.equivalent_cars_off_road).toLocaleString()} คัน`
               : `เทียบเท่ารถยนต์ ~${impact.equivalent_cars_off_road.toLocaleString()} คัน`}
           </div>
         </div>

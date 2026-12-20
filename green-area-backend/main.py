@@ -56,7 +56,10 @@ elif _admin_token == _DEFAULT_ADMIN_TOKEN or len(_admin_token) < 16:
 if not IS_PRODUCTION:
     logger.warning("⚠️  ALLOWED_ORIGINS = localhost · production ต้องเปลี่ยนเป็น URL ของ frontend")
 
-app = FastAPI()
+# เว็บจริงไม่เปิด /docs /redoc /openapi.json ให้คนนอกเห็นรายชื่อ route ทั้งหมด (รวม /admin/*)
+# เครื่อง dev (ALLOWED_ORIGINS = localhost) ยังเปิดได้ตามเดิม
+_docs = {} if not IS_PRODUCTION else {"docs_url": None, "redoc_url": None, "openapi_url": None}
+app = FastAPI(**_docs)
 # CORS — จำกัดเฉพาะ method/header ที่ API ใช้จริง (least privilege)
 # ไม่เปิด allow_credentials เพราะ API ใช้ token header ไม่ใช่ cookie
 # POST ใช้สำหรับ /analysis/custom-area (ส่ง GeoJSON polygon ใน body)
@@ -281,13 +284,14 @@ def _timelapse_provinces(table: str, value_col: str,
             detail="start_year ต้องน้อยกว่าหรือเท่ากับ end_year")
 
     result = supa_call(lambda s: s.table(table)
-                       .select(f"province,year,{value_col}")
+                       .select(f"province,year,created_at,{value_col}")
                        .gte("year", start_year)
                        .lte("year", end_year)
                        .execute())
     data: dict[str, dict[str, float]] = {}
     years_set: set[int] = set()
-    for row in result.data:
+    # แถวที่คำนวณก่อนปีนั้นจบ = ภาพไม่ครบปี ไม่ใส่เป็นเฟรมของปีนั้น (กฎเดียวกับ ranking)
+    for row in drop_unfinished(result.data):
         if row.get(value_col) is None:
             continue
         p, y = row["province"], row["year"]

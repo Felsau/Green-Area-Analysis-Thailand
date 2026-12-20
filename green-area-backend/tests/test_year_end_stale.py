@@ -143,3 +143,14 @@ def test_pdf_rank_uses_the_same_rows_as_the_ranking(jan_2027, monkeypatch):
     out = context.get_context("Bangkok Metropolis", 2026)
     assert out["provinces_in_cache"] == 0
     assert out["ranked_top"] == []
+
+
+def test_timelapse_frames_leave_out_unfinished_rows(jan_2027, monkeypatch):
+    tables = {"ndvi_annual": [
+        {"province": "Nan", "year": 2025, "ndvi_mean": 0.6, "created_at": "2026-03-01T00:00:00Z"},
+        {"province": "Nan", "year": 2026, "ndvi_mean": 0.5, "created_at": "2026-12-01T00:00:00Z"},
+    ]}
+    monkeypatch.setattr(main, "supa_call", _fake_tables(tables))
+    out = main._timelapse_provinces("ndvi_annual", "ndvi_mean", 2025, 2026)
+    assert out["years"] == [2025]
+    assert out["data"] == {"Nan": {"2025": 0.6}}

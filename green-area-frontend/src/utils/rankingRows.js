@@ -5,8 +5,9 @@
 
 /**
  * หัวตาราง (เขียวที่สุด) กับท้ายตาราง (น้อยที่สุด) ของดัชนีจังหวัด
- * top: มากที่สุดก่อน ได้อันดับ 1..k · low: เรียงต่อจากอันดับ total-k+1 ลงไปจนถึง total
- * ท้ายสุดของ low คือจังหวัดที่น้อยที่สุดจริง (อันดับ = total)
+ * อันดับใช้ทางเดียวกับ backend และแดชบอร์ด: 1 = น้อยที่สุด, total = มากที่สุด
+ * (เดิมหน้าแรกนับกลับให้ 1 = มากที่สุด จังหวัดเดียวกันจึงได้คนละอันดับกับแดชบอร์ด)
+ * top: มากที่สุดก่อน อันดับ total, total-1, ... · low: ต่อลงไปจนจบที่อันดับ 1 (น้อยที่สุดจริง)
  * ถ้ามีข้อมูลไม่ถึง 2k จังหวัด low จะไม่ซ้ำกับ top
  */
 export function splitIndexRows(data, k = 4) {
@@ -14,9 +15,9 @@ export function splitIndexRows(data, k = 4) {
   const topCount = Math.min(k, n);
   const lowCount = Math.min(k, n - topCount);
   const top = data.slice(n - topCount).reverse()
-    .map((d, i) => ({ d, rank: i + 1 }));
+    .map((d, i) => ({ d, rank: n - i }));
   const low = data.slice(0, lowCount).reverse()
-    .map((d, i) => ({ d, rank: n - lowCount + 1 + i }));
+    .map((d, i) => ({ d, rank: lowCount - i }));
   return { top, low };
 }
 

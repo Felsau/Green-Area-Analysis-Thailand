@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { API_BASE, CURRENT_YEAR, DATA_START_YEAR, API_COMPUTE_TIMEOUT_MS } from '../constants';
+import { API_BASE, LATEST_FULL_YEAR, DATA_START_YEAR, API_COMPUTE_TIMEOUT_MS } from '../constants';
 import { pushError } from '../utils/toast';
 import { fetchWithRetry } from '../utils/fetchRetry';
 
@@ -34,7 +34,8 @@ export function useTimelapseData() {
     setLoading(true);
     setLoadError(false);
     try {
-      const url = `${API_BASE}/timelapse/${metric}/provinces?start_year=${DEFAULT_START}&end_year=${CURRENT_YEAR}`;
+      // จบที่ปีล่าสุดที่ครบปี ปีปัจจุบันมีภาพแค่บางเดือน จะดูเหมือนเฟรมที่ครบปี
+      const url = `${API_BASE}/timelapse/${metric}/provinces?start_year=${DEFAULT_START}&end_year=${LATEST_FULL_YEAR}`;
       const r = await fetchWithRetry(url, { signal: controller.signal }, { timeoutMs: API_COMPUTE_TIMEOUT_MS });
       if (controller.signal.aborted) return;
       if (!r.ok) throw new Error(`HTTP ${r.status}`);

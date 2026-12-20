@@ -72,3 +72,8 @@ test('converts the plantable area from hectares to rai (1 ha = 6.25 rai)', () =>
   // 100 ha = 625 ไร่ (ก่อนแก้เคยพิมพ์ "100 ไร่")
   expect(screen.getByText(/1 km² \(625 ไร่\)/)).toBeInTheDocument();
 });
+
+test('pairs the survival-adjusted CO2 range with the survival-adjusted car count', () => {
+  render(<ImpactSection impact={{ ...IMPACT, equivalent_cars_expected: 156 }} />);
+  expect(screen.getByText(/เทียบเท่ารถ ~156 คัน/)).toBeInTheDocument();
+});
