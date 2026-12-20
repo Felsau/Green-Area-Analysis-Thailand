@@ -1,7 +1,8 @@
 """National & regional context — ค่าเฉลี่ย + อันดับสำหรับเทียบกับจังหวัดที่เลือก."""
 from fastapi import APIRouter
 
-from dependencies import supa_call, ensure_province, resolve_year, OptionalYearParam
+from dependencies import (supa_call, ensure_province, resolve_year, OptionalYearParam,
+                          drop_unfinished)
 
 router = APIRouter()
 
@@ -16,9 +17,12 @@ def get_context(province_name: str, year: OptionalYearParam = None):
     year = resolve_year(year)
     ensure_province(province_name)
 
-    rows = supa_call(lambda s: s.table("ndvi_annual")
-                     .select("province,ndvi_mean,green_area_pct,green_area_km2,green_area_m2_per_person")
-                     .eq("year", year).execute()).data
+    # แถวที่คำนวณก่อนปีนั้นจบไม่นับ เหมือน /analysis/ranking ไม่งั้นช่วงต้นปีที่อันดับบน
+    # หน้าเว็บยังว่าง PDF จะพิมพ์อันดับและค่าเฉลี่ยจากภาพที่ยังไม่ครบปี
+    rows = drop_unfinished(supa_call(lambda s: s.table("ndvi_annual")
+                     .select("province,year,created_at,ndvi_mean,green_area_pct,green_area_km2,"
+                             "green_area_m2_per_person")
+                     .eq("year", year).execute()).data)
 
     if not rows:
         return {"year": year, "provinces_in_cache": 0,
@@ -35,9 +39,9 @@ def get_context(province_name: str, year: OptionalYearParam = None):
     target = next((r for r in rows if r["province"] == province_name), None)
 
     # district IS NULL — urban_ndvi_annual เก็บทั้งแถวระดับจังหวัดและอำเภอปนกัน
-    urban_rows = supa_call(lambda s: s.table("urban_ndvi_annual")
-                           .select("province,m2_per_person_urban")
-                           .eq("year", year).is_("district", "null").execute()).data
+    urban_rows = drop_unfinished(supa_call(lambda s: s.table("urban_ndvi_annual")
+                           .select("province,year,created_at,m2_per_person_urban")
+                           .eq("year", year).is_("district", "null").execute()).data)
     # ascending — rank 1 = ต่ำสุด (ให้ตรงกับ convention เดียวกับ /analysis/ranking)
     sorted_by_urban = sorted(
         [r for r in urban_rows if r.get("m2_per_person_urban") is not None],

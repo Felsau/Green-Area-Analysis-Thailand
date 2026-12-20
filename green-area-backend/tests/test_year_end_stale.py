@@ -87,3 +87,59 @@ def test_ranking_leaves_out_unfinished_rows(jan_2027, monkeypatch):
     assert out["total_cached"] == 1
     assert [r["province"] for r in out["data"]] == ["Tak"]
     assert "created_at" not in out["data"][0]
+
+
+def _fake_tables(tables):
+    """supa_call stand-in: every query returns the rows of the table it names."""
+    class Q:
+        def __init__(self):
+            self.name = None
+
+        def table(self, name):
+            self.name = name
+            return self
+
+        def __getattr__(self, _name):
+            return lambda *a, **k: self
+
+        def execute(self):
+            return type("R", (), {"data": [dict(r) for r in tables.get(self.name, [])]})()
+
+    return lambda fn, **kw: fn(Q())
+
+
+def test_pdf_district_table_leaves_out_rows_computed_before_the_year_ended(jan_2027, monkeypatch):
+    from routers.maps.analysis import districts
+    ndvi_ok = {"cache_version": 99, "green_area_pct": 1, "total_area_km2": 1,
+               "data_quality": {}, "canopy": {}, "year": 2026}
+    tables = {
+        "district_ndvi_annual": [
+            {**ndvi_ok, "district": "Old", "ndvi_mean": 0.5, "created_at": "2026-11-01T00:00:00Z"},
+            {**ndvi_ok, "district": "New", "ndvi_mean": 0.4, "created_at": "2027-01-02T00:00:00Z"},
+        ],
+        "district_lst_annual": [
+            {"district": "Old", "lst_mean": 35, "year": 2026, "cache_version": 99,
+             "created_at": "2026-11-01T00:00:00Z"},
+            {"district": "New", "lst_mean": 34, "year": 2026, "cache_version": 99,
+             "created_at": "2027-01-02T00:00:00Z"},
+        ],
+    }
+    monkeypatch.setattr(districts, "supa_call", _fake_tables(tables))
+    out = districts.get_district_summary("Bangkok Metropolis", 2026)
+    assert [r["district"] for r in out["data"]] == ["New"]
+    assert out["data"][0]["lst_mean"] == 34
+
+
+def test_pdf_rank_uses_the_same_rows_as_the_ranking(jan_2027, monkeypatch):
+    from routers.maps.analysis import context
+    partial = "2026-12-01T00:00:00Z"
+    tables = {
+        "ndvi_annual": [{"province": "Bangkok Metropolis", "ndvi_mean": 0.3, "year": 2026,
+                         "created_at": partial}],
+        "urban_ndvi_annual": [{"province": "Bangkok Metropolis", "m2_per_person_urban": 30.0,
+                               "year": 2026, "created_at": partial}],
+    }
+    monkeypatch.setattr(context, "supa_call", _fake_tables(tables))
+    out = context.get_context("Bangkok Metropolis", 2026)
+    assert out["provinces_in_cache"] == 0
+    assert out["ranked_top"] == []

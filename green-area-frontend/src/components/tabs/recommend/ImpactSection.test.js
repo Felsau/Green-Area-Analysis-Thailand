@@ -66,3 +66,9 @@ test('impact without plantable_landuse (cache before v8) renders no breakdown', 
   render(<ImpactSection impact={IMPACT} />);
   expect(screen.queryByText(/แยกตามการใช้ที่ดิน/)).not.toBeInTheDocument();
 });
+
+test('converts the plantable area from hectares to rai (1 ha = 6.25 rai)', () => {
+  render(<ImpactSection impact={IMPACT} />);
+  // 100 ha = 625 ไร่ (ก่อนแก้เคยพิมพ์ "100 ไร่")
+  expect(screen.getByText(/1 km² \(625 ไร่\)/)).toBeInTheDocument();
+});

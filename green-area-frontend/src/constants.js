@@ -120,7 +120,9 @@ export const CURRENT_YEAR = new Date().getFullYear();
 // ตรงกับ latest_full_year() ฝั่ง backend
 export const LATEST_FULL_YEAR = CURRENT_YEAR - 1;
 export const yearLabel = (y) => (y === CURRENT_YEAR ? `${y} (ยังไม่ครบปี)` : String(y));
-export const AVAILABLE_YEARS = Array.from({ length: 6 }, (_, i) => CURRENT_YEAR - 5 + i);
+// ปีครบ 6 ปีล่าสุด + ปีปัจจุบัน · นับจากปีล่าสุดที่ครบปี ไม่ใช่ปีปฏิทิน ไม่งั้นพอขึ้นปีใหม่
+// ปีเก่าสุดหลุดจากรายการทันที (ม.ค. 2027 จะเหลือ 2022-2027 แต่โจทย์ทดสอบผู้ใช้ใช้ 2021)
+export const AVAILABLE_YEARS = Array.from({ length: 7 }, (_, i) => LATEST_FULL_YEAR - 5 + i);
 
 // ปีแรกที่มีภาพ Sentinel-2 ใช้ได้ — จุดเริ่มของ time-lapse (FR-10) และฐานของ
 // "ชุดข้อมูลรายปี" ที่โฆษณาบนหน้าแรก · ตัวเลขเดียวกันสองที่ ต้องไม่ hardcode แยก

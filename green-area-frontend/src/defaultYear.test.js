@@ -24,4 +24,9 @@ describe('default year during the user test', () => {
     expect(c.yearLabel(2027)).toBe('2027 (ยังไม่ครบปี)');
     expect(c.yearLabel(2025)).toBe('2025');
   });
+
+  it('still offers 2021, which the user-test tasks compare with 2025', async () => {
+    const c = await loadConstantsOn('2027-01-05T09:00:00+07:00');
+    expect(c.AVAILABLE_YEARS).toEqual([2021, 2022, 2023, 2024, 2025, 2026, 2027]);
+  });
 });

@@ -18,6 +18,7 @@ Ownership ผูกกับบัญชีผู้ใช้อย่างเ�
 ที่สองในการระบุเจ้าของ — ตัดออกใน migration 019 เพราะทั้งแอปบังคับล็อกอินหมดแล้ว
 จึงไม่มีแถวที่ไม่มี user_id เกิดขึ้นได้อีก
 """
+import json
 import logging
 import secrets
 
@@ -33,6 +34,11 @@ router = APIRouter()
 logger = logging.getLogger(__name__)
 
 MAX_LABEL_LEN = 120
+# analysis + recommendation มาจาก client ตรง ๆ ไม่มี schema · เพดานกันคนส่งก้อนใหญ่จน
+# Render (RAM 512 MB) ล่มหรือ Supabase ฟรี 500 MB เต็ม · ผลจริงของพื้นที่วาดเองเล็กกว่านี้มาก
+MAX_RESULTS_BYTES = 1_000_000
+# ตรงกับ limit ของ GET /saved-areas · เกินนี้ผู้ใช้ก็มองไม่เห็นในรายการอยู่แล้ว
+MAX_AREAS_PER_USER = 200
 _SAVED_AREA_LIST_COLUMNS = "id,label,year,area_km2,province,geometry,user_id,created_at"
 
 
@@ -70,6 +76,14 @@ def create_saved_area(req: SavedAreaCreate, user: dict = Depends(require_user)):
         area_km2 = validate_drawn_polygon(req.geometry)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+    size = len(json.dumps([req.analysis, req.recommendation], ensure_ascii=False).encode())
+    if size > MAX_RESULTS_BYTES:
+        raise HTTPException(status_code=413, detail="ผลวิเคราะห์ที่ส่งมาใหญ่เกินกว่าจะบันทึกได้")
+    owned = supa_call(lambda s: s.table("saved_areas").select("id", count="exact")
+                      .eq("user_id", user["id"]).limit(1).execute())
+    if (owned.count or 0) >= MAX_AREAS_PER_USER:
+        raise HTTPException(status_code=409, detail=(
+            f"บันทึกได้สูงสุด {MAX_AREAS_PER_USER} พื้นที่ต่อบัญชี ลบพื้นที่เก่าก่อนแล้วลองใหม่"))
     province = req.province if req.province in PROVINCE_GEOMETRIES else None
     label = (req.label or "").strip()[:MAX_LABEL_LEN] or None
     row = {

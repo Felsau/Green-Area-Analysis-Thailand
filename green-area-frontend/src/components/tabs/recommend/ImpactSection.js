@@ -8,6 +8,9 @@ function fmtBaht(v) {
   return `${Math.round(v).toLocaleString('th-TH')} บาท`;
 }
 
+// backend ส่งพื้นที่ปลูกมาเป็นเฮกตาร์ (plantable_area_ha) · 1 เฮกตาร์ = 6.25 ไร่
+export const haToRai = (ha) => Math.round(ha * 6.25);
+
 export default function ImpactSection({ impact }) {
   if (!(impact && impact.trees_total > 0)) return null;
 
@@ -29,7 +32,7 @@ export default function ImpactSection({ impact }) {
           <div className="impact__label">ต้นไม้รวม</div>
           <div className="impact__num">{impact.trees_total.toLocaleString()}</div>
           <div className="impact__hint">
-            ใน {impact.plantable_area_km2} km² ({impact.plantable_area_ha.toLocaleString()} ไร่)
+            ใน {impact.plantable_area_km2} km² ({haToRai(impact.plantable_area_ha).toLocaleString()} ไร่)
           </div>
         </div>
         <div className="impact__cell">

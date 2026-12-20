@@ -2,7 +2,7 @@
 from fastapi import APIRouter
 
 from dependencies import (supa_call, gather, ensure_province, DISTRICT_GEOMETRIES,
-                          resolve_year, OptionalYearParam)
+                          resolve_year, OptionalYearParam, drop_unfinished)
 
 router = APIRouter()
 
@@ -19,12 +19,20 @@ def get_district_summary(province_name: str, year: OptionalYearParam = None):
     # NDVI + LST รายอำเภอเป็น query คนละตารางที่ไม่พึ่งกัน → ยิงขนาน ลด latency
     ndvi_rows, lst_rows = gather(
         lambda: supa_call(lambda s: s.table("district_ndvi_annual")
-            .select("district,ndvi_mean,green_area_pct,green_area_km2,total_area_km2,canopy")
+            .select("district,year,created_at,ndvi_mean,green_area_pct,green_area_km2,"
+                    "total_area_km2,canopy")
             .eq("province", province_name).eq("year", year).execute()).data,
         lambda: supa_call(lambda s: s.table("district_lst_annual")
-            .select("district,lst_mean,lst_min,lst_max")
+            .select("district,year,created_at,lst_mean,lst_min,lst_max")
             .eq("province", province_name).eq("year", year).execute()).data,
     )
+
+    # แถวที่คำนวณก่อนปีนั้นจบ (ภาพไม่ครบปี) ไม่ลง PDF ถือเหมือนอำเภอนั้นยังไม่มีใน cache
+    # ส่วน cache_version ไม่กรอง ตั้งใจ: 20 ธ.ค. 2026 แถวอำเภอปี 2025 ของ 76 จังหวัด
+    # (878 แถว) ยังเป็นรุ่นเก่า กรองแล้วตารางอำเภอใน PDF ของจังหวัดเหล่านั้นจะว่างทั้งตาราง
+    # ค่าจึงอาจต่างจากหน้าอำเภอเล็กน้อยจนกว่าจะคำนวณใหม่
+    ndvi_rows = drop_unfinished(ndvi_rows)
+    lst_rows = drop_unfinished(lst_rows)
 
     lst_by_dist = {r["district"]: r for r in lst_rows}
     merged = []

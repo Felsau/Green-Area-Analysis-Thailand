@@ -612,6 +612,21 @@ class TestSavedAreas:
         r = c.post("/saved-areas", json=self._body(huge))
         assert r.status_code == 400
 
+    def test_create_oversized_results_returns_413(self, client, monkeypatch):
+        # analysis มาจาก client ไม่มี schema — ก้อนใหญ่ต้องโดนตีกลับก่อนแตะ DB
+        c, _ = client
+        monkeypatch.setattr("routers.saved.supa_call",
+            lambda fn, **kw: pytest.fail("must not reach the database"))
+        r = c.post("/saved-areas", json=self._body(self._SQUARE, analysis={"x": "a" * 1_000_001}))
+        assert r.status_code == 413
+
+    def test_create_over_per_user_cap_returns_409(self, client, monkeypatch):
+        c, _ = client
+        monkeypatch.setattr("routers.saved.supa_call",
+            lambda fn, **kw: _fake_response([{"id": 1}], count=200))
+        r = c.post("/saved-areas", json=self._body(self._SQUARE))
+        assert r.status_code == 409
+
     # create + list (mock DB)
     def test_create_returns_row_without_user_id(self, client, monkeypatch):
         c, _ = client
