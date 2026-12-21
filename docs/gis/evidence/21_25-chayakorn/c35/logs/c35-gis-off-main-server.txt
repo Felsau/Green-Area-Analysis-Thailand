@@ -1,0 +1,1496 @@
+
+  [32m[1mVITE[22m v6.4.3[39m  [2mready in [0m[1m588[22m[2m[0m ms[22m
+
+  [32mโ[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m3000[22m/[39m
+21:20:53 [WARNING] main: \u26a0\ufe0f  ADMIN_TOKEN ไม่ได้ตั้ง — DELETE /cache จะถูก reject ทุก request
+21:20:53 [WARNING] main: \u26a0\ufe0f  ALLOWED_ORIGINS = localhost \xb7 production ต้องเปลี่ยนเป็น URL ของ frontend
+21:20:53 [WARNING] main: \u26a0\ufe0f  ไม่พบ GEE_PROJECT ใน .env — endpoint ที่ต้องใช้ GEE จะใช้งานไม่ได้
+21:21:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/profiles?select=display_name%2Crole%2Ccreated_at%2Cupdated_at%2Caccepted_terms_at%2Corganization&id=eq.6ca305e2-235c-493f-834b-da2752a62049&limit=1 "HTTP/1.1 200 OK"
+21:21:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=province%2Cyear%2Cndvi_mean%2Ccreated_at&ndvi_mean=not.is.null&year=lte.2025&order=year.desc "HTTP/1.1 200 OK"
+21:21:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/profiles?select=display_name%2Crole%2Ccreated_at%2Cupdated_at%2Caccepted_terms_at%2Corganization&id=eq.6ca305e2-235c-493f-834b-da2752a62049&limit=1 "HTTP/1.1 200 OK"
+21:21:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=province%2Cyear%2Cndvi_mean%2Ccreated_at&ndvi_mean=not.is.null&year=lte.2025&order=year.desc "HTTP/1.1 200 OK"
+21:21:20 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:20 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/profiles?select=display_name%2Crole%2Ccreated_at%2Cupdated_at%2Caccepted_terms_at%2Corganization&id=eq.6ca305e2-235c-493f-834b-da2752a62049&limit=1 "HTTP/1.1 200 OK"
+21:21:20 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:20 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/profiles?select=display_name%2Crole%2Ccreated_at%2Cupdated_at%2Caccepted_terms_at%2Corganization&id=eq.6ca305e2-235c-493f-834b-da2752a62049&limit=1 "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=province%2Cyear%2Cndvi_mean%2Ccreated_at&ndvi_mean=not.is.null&year=lte.2025&order=year.desc "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:21 [INFO] routers.maps.analysis.urban: \u23f3 Computing urban subset: Bangkok Metropolis/2025
+21:21:21 [ERROR] routers.maps.analysis.urban: \u274c Urban subset error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\maps\analysis\urban.py", line 203, in get_urban_subset
+    return _compute_urban_subset(ee.Geometry(raw_geom), province_name,
+                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:21 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025/monthly
+21:21:21 [ERROR] routers.ndvi.endpoints: \u274c Error monthly [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 182, in get_ndvi_monthly
+    results = _compute_ndvi_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:21 [INFO] routers.lst: \u23f3 Computing LST monthly: Bangkok Metropolis/2025
+21:21:21 [ERROR] routers.lst: \u274c LST monthly error
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 192, in get_lst_monthly
+    results = _compute_lst_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=province%2Cyear%2Cndvi_mean%2Ccreated_at&ndvi_mean=not.is.null&year=lte.2025&order=year.desc "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/district_ndvi_annual?select=province%2Cdistrict%2Cyear%2Cndvi_mean%2Cgreen_area_pct%2Ccreated_at&limit=2000&province=eq.Bangkok+Metropolis "HTTP/1.1 200 OK"
+21:21:21 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:21 [INFO] routers.lst: \u23f3 Computing LST annual: Bangkok Metropolis/2025
+21:21:21 [ERROR] routers.lst: \u274c LST error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 234, in get_lst
+    geom = ee.Geometry(raw_geom)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:21:21 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/provinces?select=worldcover_green_pct&name_en=eq.Bangkok+Metropolis&limit=1 "HTTP/1.1 200 OK"
+21:21:21 [ERROR] routers.ndvi.endpoints: \u274c Error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 311, in get_ndvi
+    ee.Geometry(raw_geom), year, scale=500,
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:22 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025/monthly
+21:21:22 [ERROR] routers.ndvi.endpoints: \u274c Error monthly [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 182, in get_ndvi_monthly
+    results = _compute_ndvi_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:22 [INFO] routers.maps.analysis.urban: \u23f3 Computing urban subset: Bangkok Metropolis/2025
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:22 [ERROR] routers.maps.analysis.urban: \u274c Urban subset error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\maps\analysis\urban.py", line 203, in get_urban_subset
+    return _compute_urban_subset(ee.Geometry(raw_geom), province_name,
+                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:21:22 [INFO] routers.lst: \u23f3 Computing LST annual: Bangkok Metropolis/2025
+21:21:22 [ERROR] routers.lst: \u274c LST error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 234, in get_lst
+    geom = ee.Geometry(raw_geom)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:22 [INFO] routers.lst: \u23f3 Computing LST monthly: Bangkok Metropolis/2025
+21:21:22 [ERROR] routers.lst: \u274c LST monthly error
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 192, in get_lst_monthly
+    results = _compute_lst_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:22 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025
+21:21:22 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/provinces?select=worldcover_green_pct&name_en=eq.Bangkok+Metropolis&limit=1 "HTTP/1.1 200 OK"
+21:21:22 [ERROR] routers.ndvi.endpoints: \u274c Error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 311, in get_ndvi
+    ee.Geometry(raw_geom), year, scale=500,
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:25 [INFO] routers.maps.analysis.urban: \u23f3 Computing urban subset: Bangkok Metropolis/2025
+21:21:25 [ERROR] routers.maps.analysis.urban: \u274c Urban subset error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\maps\analysis\urban.py", line 203, in get_urban_subset
+    return _compute_urban_subset(ee.Geometry(raw_geom), province_name,
+                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:21:25 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025/monthly
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:25 [ERROR] routers.ndvi.endpoints: \u274c Error monthly [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 182, in get_ndvi_monthly
+    results = _compute_ndvi_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:25 [INFO] routers.lst: \u23f3 Computing LST annual: Bangkok Metropolis/2025
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:25 [ERROR] routers.lst: \u274c LST error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 234, in get_lst
+    geom = ee.Geometry(raw_geom)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:21:25 [INFO] routers.lst: \u23f3 Computing LST monthly: Bangkok Metropolis/2025
+21:21:25 [ERROR] routers.lst: \u274c LST monthly error
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 192, in get_lst_monthly
+    results = _compute_lst_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:21:25 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025
+21:21:25 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/provinces?select=worldcover_green_pct&name_en=eq.Bangkok+Metropolis&limit=1 "HTTP/1.1 200 OK"
+21:21:25 [ERROR] routers.ndvi.endpoints: \u274c Error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 311, in get_ndvi
+    ee.Geometry(raw_geom), year, scale=500,
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:21:40 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:21:40 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/profiles?select=display_name%2Crole%2Ccreated_at%2Cupdated_at%2Caccepted_terms_at%2Corganization&id=eq.6ca305e2-235c-493f-834b-da2752a62049&limit=1 "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/profiles?select=display_name%2Crole%2Ccreated_at%2Cupdated_at%2Caccepted_terms_at%2Corganization&id=eq.6ca305e2-235c-493f-834b-da2752a62049&limit=1 "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/profiles?select=display_name%2Crole%2Ccreated_at%2Cupdated_at%2Caccepted_terms_at%2Corganization&id=eq.6ca305e2-235c-493f-834b-da2752a62049&limit=1 "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:22:02 [INFO] routers.maps.analysis.urban: \u23f3 Computing urban subset: Bangkok Metropolis/2025
+21:22:02 [ERROR] routers.maps.analysis.urban: \u274c Urban subset error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\maps\analysis\urban.py", line 203, in get_urban_subset
+    return _compute_urban_subset(ee.Geometry(raw_geom), province_name,
+                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=province%2Cyear%2Cndvi_mean%2Ccreated_at&ndvi_mean=not.is.null&year=lte.2025&order=year.desc "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:02 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025/monthly
+21:22:02 [ERROR] routers.ndvi.endpoints: \u274c Error monthly [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 182, in get_ndvi_monthly
+    results = _compute_ndvi_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:02 [INFO] routers.lst: \u23f3 Computing LST annual: Bangkok Metropolis/2025
+21:22:02 [ERROR] routers.lst: \u274c LST error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 234, in get_lst
+    geom = ee.Geometry(raw_geom)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:02 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/provinces?select=worldcover_green_pct&name_en=eq.Bangkok+Metropolis&limit=1 "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:02 [ERROR] routers.ndvi.endpoints: \u274c Error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 311, in get_ndvi
+    ee.Geometry(raw_geom), year, scale=500,
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:02 [INFO] routers.lst: \u23f3 Computing LST monthly: Bangkok Metropolis/2025
+21:22:02 [ERROR] routers.lst: \u274c LST monthly error
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 192, in get_lst_monthly
+    results = _compute_lst_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/district_ndvi_annual?select=province%2Cdistrict%2Cyear%2Cndvi_mean%2Cgreen_area_pct%2Ccreated_at&limit=2000&province=eq.Bangkok+Metropolis "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:02 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=province%2Cyear%2Cndvi_mean%2Ccreated_at&ndvi_mean=not.is.null&year=lte.2025&order=year.desc "HTTP/1.1 200 OK"
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:03 [INFO] routers.lst: \u23f3 Computing LST monthly: Bangkok Metropolis/2025
+21:22:03 [ERROR] routers.lst: \u274c LST monthly error
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 192, in get_lst_monthly
+    results = _compute_lst_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:03 [INFO] routers.maps.analysis.urban: \u23f3 Computing urban subset: Bangkok Metropolis/2025
+21:22:03 [ERROR] routers.maps.analysis.urban: \u274c Urban subset error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\maps\analysis\urban.py", line 203, in get_urban_subset
+    return _compute_urban_subset(ee.Geometry(raw_geom), province_name,
+                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:03 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:03 [INFO] routers.lst: \u23f3 Computing LST annual: Bangkok Metropolis/2025
+21:22:03 [ERROR] routers.lst: \u274c LST error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 234, in get_lst
+    geom = ee.Geometry(raw_geom)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:03 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025/monthly
+21:22:03 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/provinces?select=worldcover_green_pct&name_en=eq.Bangkok+Metropolis&limit=1 "HTTP/1.1 200 OK"
+21:22:03 [ERROR] routers.ndvi.endpoints: \u274c Error monthly [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 182, in get_ndvi_monthly
+    results = _compute_ndvi_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:03 [ERROR] routers.ndvi.endpoints: \u274c Error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 311, in get_ndvi
+    ee.Geometry(raw_geom), year, scale=500,
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:05 [INFO] routers.lst: \u23f3 Computing LST monthly: Bangkok Metropolis/2025
+21:22:05 [ERROR] routers.lst: \u274c LST monthly error
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 192, in get_lst_monthly
+    results = _compute_lst_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:22:05 [INFO] routers.maps.analysis.urban: \u23f3 Computing urban subset: Bangkok Metropolis/2025
+21:22:05 [ERROR] routers.maps.analysis.urban: \u274c Urban subset error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\maps\analysis\urban.py", line 203, in get_urban_subset
+    return _compute_urban_subset(ee.Geometry(raw_geom), province_name,
+                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:05 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025/monthly
+21:22:05 [ERROR] routers.ndvi.endpoints: \u274c Error monthly [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 182, in get_ndvi_monthly
+    results = _compute_ndvi_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:05 [INFO] routers.lst: \u23f3 Computing LST annual: Bangkok Metropolis/2025
+21:22:05 [ERROR] routers.lst: \u274c LST error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 234, in get_lst
+    geom = ee.Geometry(raw_geom)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:05 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025
+21:22:05 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/provinces?select=worldcover_green_pct&name_en=eq.Bangkok+Metropolis&limit=1 "HTTP/1.1 200 OK"
+21:22:05 [ERROR] routers.ndvi.endpoints: \u274c Error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 311, in get_ndvi
+    ee.Geometry(raw_geom), year, scale=500,
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/profiles?select=display_name%2Crole%2Ccreated_at%2Cupdated_at%2Caccepted_terms_at%2Corganization&id=eq.6ca305e2-235c-493f-834b-da2752a62049&limit=1 "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/profiles?select=display_name%2Crole%2Ccreated_at%2Cupdated_at%2Caccepted_terms_at%2Corganization&id=eq.6ca305e2-235c-493f-834b-da2752a62049&limit=1 "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=province%2Cyear%2Cndvi_mean%2Ccreated_at&ndvi_mean=not.is.null&year=lte.2025&order=year.desc "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:09 [INFO] routers.lst: \u23f3 Computing LST annual: Bangkok Metropolis/2025
+21:22:09 [ERROR] routers.lst: \u274c LST error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 234, in get_lst
+    geom = ee.Geometry(raw_geom)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:09 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025/monthly
+21:22:09 [ERROR] routers.ndvi.endpoints: \u274c Error monthly [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 182, in get_ndvi_monthly
+    results = _compute_ndvi_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:09 [INFO] routers.maps.analysis.urban: \u23f3 Computing urban subset: Bangkok Metropolis/2025
+21:22:09 [ERROR] routers.maps.analysis.urban: \u274c Urban subset error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\maps\analysis\urban.py", line 203, in get_urban_subset
+    return _compute_urban_subset(ee.Geometry(raw_geom), province_name,
+                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:09 [INFO] routers.lst: \u23f3 Computing LST monthly: Bangkok Metropolis/2025
+21:22:09 [ERROR] routers.lst: \u274c LST monthly error
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 192, in get_lst_monthly
+    results = _compute_lst_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:09 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025
+21:22:09 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/provinces?select=worldcover_green_pct&name_en=eq.Bangkok+Metropolis&limit=1 "HTTP/1.1 200 OK"
+21:22:09 [ERROR] routers.ndvi.endpoints: \u274c Error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 311, in get_ndvi
+    ee.Geometry(raw_geom), year, scale=500,
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:10 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:10 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:10 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=province%2Cyear%2Cndvi_mean%2Ccreated_at&ndvi_mean=not.is.null&year=lte.2025&order=year.desc "HTTP/1.1 200 OK"
+21:22:10 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/district_ndvi_annual?select=province%2Cdistrict%2Cyear%2Cndvi_mean%2Cgreen_area_pct%2Ccreated_at&limit=2000&province=eq.Bangkok+Metropolis "HTTP/1.1 200 OK"
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:11 [INFO] routers.lst: \u23f3 Computing LST annual: Bangkok Metropolis/2025
+21:22:11 [ERROR] routers.lst: \u274c LST error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 234, in get_lst
+    geom = ee.Geometry(raw_geom)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:11 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025/monthly
+21:22:11 [ERROR] routers.ndvi.endpoints: \u274c Error monthly [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 182, in get_ndvi_monthly
+    results = _compute_ndvi_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:11 [INFO] routers.maps.analysis.urban: \u23f3 Computing urban subset: Bangkok Metropolis/2025
+21:22:11 [ERROR] routers.maps.analysis.urban: \u274c Urban subset error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\maps\analysis\urban.py", line 203, in get_urban_subset
+    return _compute_urban_subset(ee.Geometry(raw_geom), province_name,
+                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:11 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025
+21:22:11 [INFO] routers.lst: \u23f3 Computing LST monthly: Bangkok Metropolis/2025
+21:22:11 [ERROR] routers.lst: \u274c LST monthly error
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 192, in get_lst_monthly
+    results = _compute_lst_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:11 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/provinces?select=worldcover_green_pct&name_en=eq.Bangkok+Metropolis&limit=1 "HTTP/1.1 200 OK"
+21:22:11 [ERROR] routers.ndvi.endpoints: \u274c Error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 311, in get_ndvi
+    ee.Geometry(raw_geom), year, scale=500,
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:13 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025/monthly
+21:22:13 [ERROR] routers.ndvi.endpoints: \u274c Error monthly [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 182, in get_ndvi_monthly
+    results = _compute_ndvi_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:13 [INFO] routers.lst: \u23f3 Computing LST annual: Bangkok Metropolis/2025
+21:22:13 [ERROR] routers.lst: \u274c LST error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 234, in get_lst
+    geom = ee.Geometry(raw_geom)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/province_lst_monthly?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:13 [INFO] routers.lst: \u23f3 Computing LST monthly: Bangkok Metropolis/2025
+21:22:13 [ERROR] routers.lst: \u274c LST monthly error
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\lst.py", line 192, in get_lst_monthly
+    results = _compute_lst_monthly(ee.Geometry(raw_geom), year, scale=500)
+                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025 "HTTP/1.1 200 OK"
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/urban_ndvi_annual?select=%2A&province=eq.Bangkok+Metropolis&year=eq.2025&district=is.null "HTTP/1.1 200 OK"
+21:22:13 [INFO] routers.ndvi.endpoints: \u23f3 Computing: Bangkok Metropolis/2025
+21:22:13 [INFO] routers.maps.analysis.urban: \u23f3 Computing urban subset: Bangkok Metropolis/2025
+21:22:13 [ERROR] routers.maps.analysis.urban: \u274c Urban subset error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\maps\analysis\urban.py", line 203, in get_urban_subset
+    return _compute_urban_subset(ee.Geometry(raw_geom), province_name,
+                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.
+21:22:13 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/provinces?select=worldcover_green_pct&name_en=eq.Bangkok+Metropolis&limit=1 "HTTP/1.1 200 OK"
+21:22:13 [ERROR] routers.ndvi.endpoints: \u274c Error [Bangkok Metropolis/2025]
+Traceback (most recent call last):
+  File "<gis-w8-work>\wt-main\green-area-backend\routers\ndvi\endpoints.py", line 311, in get_ndvi
+    ee.Geometry(raw_geom), year, scale=500,
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\computedobject.py", line 29, in __call__
+    return type.__call__(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 73, in __init__
+    self.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\geometry.py", line 170, in initialize
+    apifunction.ApiFunction.importApi(cls, cls.name(), cls.name())
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 199, in importApi
+    cls.initialize()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\apifunction.py", line 163, in initialize
+    signatures = data.getAlgorithms()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 1438, in getAlgorithms
+    _get_cloud_projects()
+  File "<gis-w8-work>\venv312\Lib\site-packages\ee\data.py", line 292, in _get_cloud_projects
+    raise ee_exception.EEException(_NOT_INITIALIZED_MESSAGE)
+ee.ee_exception.EEException: Earth Engine client library not initialized. See http://goo.gle/ee-auth.

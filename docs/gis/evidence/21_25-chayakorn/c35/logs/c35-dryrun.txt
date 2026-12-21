@@ -1,0 +1,32 @@
+C35 item 3: merge without touching files, 2026-12-21, git 2.50.0.windows.1
+$ git merge-tree --write-tree --name-only origin/main origin/07_11-chayakorn-c25
+origin/main 6fda73c, origin/07_11-chayakorn-c25 a33612f, exit 1 (1 = there are conflicts)
+Compared with the worksheet table (pages 8-10): 8 of 8 files match, none extra, none missing.
+69a499416e4caf0c0decf4e3f077ea267009e307
+green-area-backend/.env.example
+green-area-backend/main.py
+green-area-frontend/.env.example
+green-area-frontend/src/Dashboard.js
+green-area-frontend/src/components/Sidebar.js
+green-area-frontend/src/components/tabs/stats/LandusePanel.js
+green-area-frontend/src/hooks/useLanduseData.js
+green-area-frontend/src/utils/mapLayers/districtLayers.js
+
+Auto-merging green-area-backend/.env.example
+CONFLICT (content): Merge conflict in green-area-backend/.env.example
+Auto-merging green-area-backend/main.py
+CONFLICT (content): Merge conflict in green-area-backend/main.py
+Auto-merging green-area-backend/routers/ndvi/endpoints.py
+Auto-merging green-area-frontend/.env.example
+CONFLICT (content): Merge conflict in green-area-frontend/.env.example
+Auto-merging green-area-frontend/src/Dashboard.js
+CONFLICT (content): Merge conflict in green-area-frontend/src/Dashboard.js
+Auto-merging green-area-frontend/src/components/MapTooltip.js
+Auto-merging green-area-frontend/src/components/Sidebar.js
+CONFLICT (content): Merge conflict in green-area-frontend/src/components/Sidebar.js
+Auto-merging green-area-frontend/src/components/tabs/stats/LandusePanel.js
+CONFLICT (content): Merge conflict in green-area-frontend/src/components/tabs/stats/LandusePanel.js
+Auto-merging green-area-frontend/src/hooks/useLanduseData.js
+CONFLICT (content): Merge conflict in green-area-frontend/src/hooks/useLanduseData.js
+Auto-merging green-area-frontend/src/utils/mapLayers/districtLayers.js
+CONFLICT (content): Merge conflict in green-area-frontend/src/utils/mapLayers/districtLayers.js

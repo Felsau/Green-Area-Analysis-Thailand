@@ -1,0 +1,47 @@
+main   pytest rows {'PASSED': 708} | ============================= 708 passed in 5.93s =============================
+c25    pytest rows {'PASSED': 2322, 'SKIPPED': 81, 'FAILED': 2} | ===== 2 failed, 2322 passed, 81 skipped, 92 warnings in 178.90s (0:02:58) =====
+    FAILED tests/test_source_integrity.py::test_v2_binding_ignores_comments_docstrings_and_unrelated_code[gee_utils.py-<lambda>2]
+    FAILED tests/test_source_integrity.py::test_v2_binding_ignores_comments_docstrings_and_unrelated_code[routers/lst.py-<lambda>1]
+merge  pytest rows {'PASSED': 2358, 'SKIPPED': 81, 'FAILED': 2} | ===== 2 failed, 2358 passed, 81 skipped, 92 warnings in 178.76s (0:02:58) =====
+    FAILED tests/test_source_integrity.py::test_v2_binding_ignores_comments_docstrings_and_unrelated_code[gee_utils.py-<lambda>2]
+    FAILED tests/test_source_integrity.py::test_v2_binding_ignores_comments_docstrings_and_unrelated_code[routers/lst.py-<lambda>1]
+
+== pytest, passed only: names main 708, c25 2322, merge 2358
+on main but not on c25 (added by main after the split): 36
+needed on merge = c25 + added = 2358; merge has 2358 (+0)
+on main but missing on merge: 0
+on c25 but missing on merge: 1
+   - tests/test_gis_api_unit.py::test_body_authority_and_unknown_fields_rejected[actor_id-5dce6339-5435-465c-92c2-9a43409dafda]
+only on merge: 1
+   + tests/test_gis_api_unit.py::test_body_authority_and_unknown_fields_rejected[actor_id-47fd3462-0a9b-44e2-9471-0d338e1c31d4]
+
+== pytest, all collected: names main 708, c25 2405, merge 2441
+on main but not on c25 (added by main after the split): 36
+needed on merge = c25 + added = 2441; merge has 2441 (+0)
+on main but missing on merge: 0
+on c25 but missing on merge: 1
+   - tests/test_gis_api_unit.py::test_body_authority_and_unknown_fields_rejected[actor_id-5dce6339-5435-465c-92c2-9a43409dafda]
+only on merge: 1
+   + tests/test_gis_api_unit.py::test_body_authority_and_unknown_fields_rejected[actor_id-47fd3462-0a9b-44e2-9471-0d338e1c31d4]
+
+main   vitest ['Test Files  45 passed (45)', 'Tests  298 passed (298)']
+
+c25    vitest ['Test Files  61 passed (61)', 'Tests  500 passed (500)']
+
+merge  vitest ['Test Files  68 passed (68)', 'Tests  526 passed (526)']
+
+== vitest: names main 298, c25 500, merge 526
+on main but not on c25 (added by main after the split): 25
+needed on merge = c25 + added = 525; merge has 526 (+1)
+on main but missing on merge: 0
+on c25 but missing on merge: 4
+   - src/hooks/useProvinceData.test.js > fetchNDVI defaults to the current year when none is passed
+   - src/utils/mapLayers/districtLayers.test.js > no persistent district label layer at zoom 12
+   - src/utils/mapLayers/districtLayers.test.js > no persistent district label layer at zoom 18
+   - src/utils/mapLayers/districtLayers.test.js > no persistent district label layer at zoom 6
+only on merge: 5
+   + src/utils/mapLayers/districtLayers.test.js > district name labels at zoom 12: true
+   + src/utils/mapLayers/districtLayers.test.js > district name labels at zoom 18: true
+   + src/utils/mapLayers/districtLayers.test.js > district name labels at zoom 6: false
+   + src/utils/mapLayers/districtLayers.test.js > district name labels at zoom 7: true
+   + src/utils/mapLayers/districtLayers.test.js > overlapping district labels are hidden and the selected district keeps its label

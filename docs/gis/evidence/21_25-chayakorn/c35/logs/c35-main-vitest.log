@@ -1,0 +1,162 @@
+# command : npx vitest run
+# run as  : npx vitest run
+# cwd     : wt-main/green-area-frontend
+# HEAD    : 6fda73cd74221ecc3348615540c5c275e8dd1f0a (main)
+# tree    : clean
+# python  : Python 3.12.10 (CI 3.12) - ruff 0.17.8
+# node    : v22.17.0 (CI 20)
+# system  : Windows, no .env, no GIS_*/VITE_* set, GIS_NATIVE_RUNTIME not set
+# started : 2026-12-21T16:00:40+07:00 minus 96 s
+# exit    : 0
+
+
+ RUN  v2.1.9 <gis-w8-work>/wt-main/green-area-frontend
+
+ ✓ src/utils/consent.test.js (19 tests) 44ms
+ ✓ src/utils/export/csv.test.js (7 tests) 32ms
+ ✓ src/utils/fetchRetry.test.js (21 tests) 50ms
+stderr | src/hooks/useProvinceData.test.js > a failing urban-subset lookup still leaves the rest of the panel filled
+ดึงข้อมูลเขตเมืองไม่สำเร็จ: Error: GEE timeout
+    at Proxy.<anonymous> (<gis-w8-work>\wt-main\green-area-frontend\src\hooks\useProvinceData.test.js:88:24)
+    at Proxy.mockCall (file:///<gis-w8-work>/wt-main/green-area-frontend/node_modules/@vitest/spy/dist/index.js:61:17)
+    at Proxy.spy (file:///<gis-w8-work>/wt-main/green-area-frontend/node_modules/tinyspy/dist/index.js:45:80)
+    at Object.fetchNDVI (<gis-w8-work>\wt-main\green-area-frontend\src\hooks\useProvinceData.js:62:7)
+    at <gis-w8-work>\wt-main\green-area-frontend\src\hooks\useProvinceData.test.js:93:48
+    at <gis-w8-work>\wt-main\green-area-frontend\node_modules\@testing-library\react\dist\act-compat.js:47:24
+    at process.env.NODE_ENV.exports.act (<gis-w8-work>\wt-main\green-area-frontend\node_modules\react\cjs\react.development.js:814:22)
+    at Proxy.<anonymous> (<gis-w8-work>\wt-main\green-area-frontend\node_modules\@testing-library\react\dist\act-compat.js:46:25)
+    at <gis-w8-work>\wt-main\green-area-frontend\src\hooks\useProvinceData.test.js:93:9
+    at file:///<gis-w8-work>/wt-main/green-area-frontend/node_modules/@vitest/runner/dist/index.js:146:14
+
+stderr | src/hooks/useProvinceData.test.js > urbanStatus > คำขอ reject → error ไม่ค้างที่ loading
+ดึงข้อมูลเขตเมืองไม่สำเร็จ: Error: GEE timeout
+    at Proxy.<anonymous> (<gis-w8-work>\wt-main\green-area-frontend\src\hooks\useProvinceData.test.js:126:26)
+    at Proxy.mockCall (file:///<gis-w8-work>/wt-main/green-area-frontend/node_modules/@vitest/spy/dist/index.js:61:17)
+    at Proxy.spy (file:///<gis-w8-work>/wt-main/green-area-frontend/node_modules/tinyspy/dist/index.js:45:80)
+    at Object.fetchNDVI (<gis-w8-work>\wt-main\green-area-frontend\src\hooks\useProvinceData.js:62:7)
+    at <gis-w8-work>\wt-main\green-area-frontend\src\hooks\useProvinceData.test.js:131:50
+    at <gis-w8-work>\wt-main\green-area-frontend\node_modules\@testing-library\react\dist\act-compat.js:47:24
+    at process.env.NODE_ENV.exports.act (<gis-w8-work>\wt-main\green-area-frontend\node_modules\react\cjs\react.development.js:814:22)
+    at Proxy.<anonymous> (<gis-w8-work>\wt-main\green-area-frontend\node_modules\@testing-library\react\dist\act-compat.js:46:25)
+    at <gis-w8-work>\wt-main\green-area-frontend\src\hooks\useProvinceData.test.js:131:11
+    at file:///<gis-w8-work>/wt-main/green-area-frontend/node_modules/@vitest/runner/dist/index.js:146:14
+
+ ✓ src/hooks/useProvinceData.test.js (13 tests) 350ms
+ ✓ src/components/BackendWakingBanner.test.js (8 tests) 314ms
+ ✓ src/components/tabs/stats/ValidationNote.test.js (11 tests) 310ms
+ ✓ src/components/CookieConsent.test.js (14 tests) 1236ms
+ ✓ src/components/tabs/overview/FullRankingTable.test.js (7 tests) 1019ms
+   ✓ collapsed by default, opens to every province with its values 376ms
+ ✓ src/components/AdminModal.test.js (6 tests) 1343ms
+   ✓ AdminModal — หน้าจัดการระบบ > เปลี่ยนบทบาทสำเร็จ → ยิง PATCH และขึ้นข้อความยืนยัน 391ms
+   ✓ AdminModal — หน้าจัดการระบบ > backend ปฏิเสธ → แสดงเหตุผลจาก backend ตรง ๆ ไม่กลืนเป็นข้อความทั่วไป 301ms
+   ✓ AdminModal — หน้าจัดการระบบ > ล้างแคชต้องกดยืนยันก่อน — กดปุ่มแรกยังไม่ยิง DELETE 348ms
+stderr | src/components/tabs/OverviewPanel.test.js > export while loading > after the ranking has loaded, CSV export works
+An update to ExportBar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/tabs/OverviewPanel.test.js (4 tests) 528ms
+stderr | src/components/tabs/StatsTab.test.js > export while loading > โหลดเสร็จ → กด CSV ส่งออกได้ตามเดิม
+An update to ExportBar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/tabs/StatsTab.test.js > ปุ่ม CSV ส่ง urbanStats ที่จอแสดงไปให้ exportStatsCsv
+An update to ExportBar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/tabs/StatsTab.test.js (12 tests) 573ms
+   ✓ export while loading > ระหว่างโหลด → ปุ่มส่งออกกดไม่ได้ และกด CSV ไม่ส่งออก 398ms
+ ✓ src/utils/sufficiency.test.js (9 tests) 29ms
+ ✓ src/utils/apiErrors.test.js (9 tests) 34ms
+ ✓ src/utils/apiClient.test.js (9 tests) 66ms
+ ✓ src/components/tabs/stats/DataTrustSection.test.js (11 tests) 174ms
+ ✓ src/components/admin/CacheStatusSection.test.js (4 tests) 1641ms
+   ✓ CacheStatusSection — ความพร้อมของข้อมูล > asks the admin endpoint for the chosen place and year and shows each status as a fact 599ms
+   ✓ CacheStatusSection — ความพร้อมของข้อมูล > lists the province districts after the first check and re-checks with the district 399ms
+   ✓ CacheStatusSection — ความพร้อมของข้อมูล > "คำนวณตอนนี้" calls the same endpoint a user would, then checks again 390ms
+ ✓ src/components/tabs/recommend/ImpactSection.test.js (7 tests) 367ms
+ ✓ src/components/tabs/recommend/SpeciesSection.test.js (6 tests) 322ms
+ ✓ src/components/Toast.test.js (5 tests) 307ms
+ ✓ src/components/tabs/CoolingTab.test.js (5 tests) 385ms
+ ✓ src/components/tabs/stats/CanopyNote.test.js (9 tests) 231ms
+ ✓ src/hooks/useTheme.test.js (7 tests) 90ms
+ ✓ src/utils/rankingRows.test.js (10 tests) 21ms
+ ✓ src/hooks/useDistrictData.test.js (3 tests) 79ms
+ ✓ src/utils/reportPdf/recommend.test.js (3 tests) 63ms
+ ✓ src/components/tabs/stats/DataQualityNote.test.js (5 tests) 174ms
+ ✓ src/components/ui/ExportBar.test.js (2 tests) 603ms
+   ✓ disabled → every export button is disabled and clicking exports nothing 308ms
+ ✓ src/components/AccountModal.test.js (3 tests) 379ms
+ ✓ src/utils/export/shared.test.js (7 tests) 10ms
+ ✓ src/App.test.js (3 tests) 731ms
+   ✓ shows the landing page first 459ms
+ ✓ src/colorUtils.test.js (17 tests) 13ms
+ ✓ src/utils/reportPdf/helpers.test.js (17 tests) 52ms
+ ✓ src/Dashboard.test.js (2 tests) 506ms
+   ✓ mounts the map canvas and the sidebar 434ms
+ ✓ src/utils/mapLayers/provinceLayer.test.js (3 tests) 25ms
+ ✓ src/components/Sidebar.test.js (1 test) 209ms
+ ✓ src/components/draw/DrawResultCard.test.js (2 tests) 246ms
+ ✓ src/defaultYear.test.js (3 tests) 30ms
+ ✓ src/hooks/useRecommendData.test.js (1 test) 40ms
+ ✓ src/components/AboutModal.test.js (1 test) 95ms
+ ✓ src/components/Landing.test.js (1 test) 141ms
+stderr | src/components/tabs/CompareTab.test.js > after the comparison has loaded, CSV export works
+An update to ExportBar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/tabs/CompareTab.test.js (2 tests) 299ms
+ ✓ src/utils/formatArea.test.js (5 tests) 42ms
+ ✓ src/hooks/useAuth.test.js (1 test) 112ms
+stderr | src/components/tabs/TrendTab.test.js > after the trend has loaded, CSV export works
+An update to ExportBar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/tabs/TrendTab.test.js (2 tests) 292ms
+ ✓ src/constants.test.js (1 test) 53ms
+
+ Test Files  45 passed (45)
+      Tests  298 passed (298)
+   Start at  15:59:26
+   Duration  73.17s (transform 21.58s, setup 86.67s, collect 151.41s, tests 13.66s, environment 441.08s, prepare 44.18s)
+

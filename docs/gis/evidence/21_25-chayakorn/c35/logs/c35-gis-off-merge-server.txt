@@ -1,0 +1,9 @@
+
+  [32m[1mVITE[22m v6.4.3[39m  [2mready in [0m[1m470[22m[2m[0m ms[22m
+
+  [32mโ[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m3000[22m/[39m
+21:25:49 [WARNING] main: \u26a0\ufe0f  ADMIN_TOKEN ไม่ได้ตั้ง — DELETE /cache จะถูก reject ทุก request
+21:25:49 [WARNING] main: \u26a0\ufe0f  ALLOWED_ORIGINS = localhost \xb7 production ต้องเปลี่ยนเป็น URL ของ frontend
+21:25:50 [WARNING] main: \u26a0\ufe0f  ไม่พบ GEE_PROJECT ใน .env — endpoint ที่ต้องใช้ GEE จะใช้งานไม่ได้
+21:25:51 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/auth/v1/user "HTTP/1.1 200 OK"
+21:25:51 [INFO] httpx: HTTP Request: GET http://127.0.0.1:55421/rest/v1/ndvi_annual?select=province%2Cyear%2Cndvi_mean%2Ccreated_at&ndvi_mean=not.is.null&year=lte.2025&order=year.desc "HTTP/1.1 200 OK"

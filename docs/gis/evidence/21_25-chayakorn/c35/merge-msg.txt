@@ -1,0 +1,21 @@
+Merge 07_11-chayakorn-c25 (GIS) into main, level 1: GIS stays off
+
+The GIS code is in main but does nothing unless GIS_TARGET (backend) and
+VITE_GIS_ENABLED (frontend) are set. With both unset the site keeps the
+behaviour of main.
+
+Conflicts:
+- .env.example (backend, frontend): main's file, then the GIS block, all
+  commented out.
+- main.py: FastAPI(**_docs) from main, then the GIS runtime and mount_gis.
+- Dashboard.js: main's flat map and default year. The tooltip reset on
+  mouse leave from the GIS side now runs only when GIS is configured.
+- Sidebar.js, LandusePanel.js: main's year options with yearLabel, plus
+  the published LDD parts.
+- useLanduseData.js: LATEST_FULL_YEAR from main; the source still starts
+  at dynamic_world.
+- districtLayers.js: main's file, so district name labels stay.
+
+districtLayers.test.js asserted that no label layer exists. It now checks
+main's behaviour: labels from zoom 7, none below it, overlapping labels
+hidden and the selected district kept.

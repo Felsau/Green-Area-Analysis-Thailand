@@ -1,0 +1,9 @@
+# command : python tools/gis_off_import.py
+# cwd     : wt-merge/green-area-backend
+# HEAD    : 98379847dc25cfedcea8606950b365c8b819cc45 (merge)
+# python  : 3.12
+
+runtime None
+GIS off, native packages blocked, no token, empty body
+59 routes -> 503 GIS_NOT_READY
+routes outside /gis or answering below 400: []

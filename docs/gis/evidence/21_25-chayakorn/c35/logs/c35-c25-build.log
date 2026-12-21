@@ -1,0 +1,39 @@
+# command : npm run build
+# run as  : npm run build
+# cwd     : wt-c25/green-area-frontend
+# HEAD    : a33612f97f3ef9368ddcb9f2a35b58d2e3a64110 (c25)
+# tree    : clean
+# python  : Python 3.12.10 (CI 3.12) - ruff 0.17.8
+# node    : v22.17.0 (CI 20)
+# system  : Windows, no .env, no GIS_*/VITE_* set, GIS_NATIVE_RUNTIME not set
+# started : 2026-12-21T15:55:53+07:00 minus 24 s
+# exit    : 0
+
+
+> green-area-frontend@0.1.0 build
+> vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 2841 modules transformed.
+rendering chunks...
+computing gzip size...
+build/index.html                              3.39 kB │ gzip:   1.40 kB
+build/assets/GisManagement-BnzUexAd.css       7.11 kB │ gzip:   1.97 kB
+build/assets/index-DKC9fuK7.css              55.47 kB │ gzip:  11.02 kB
+build/assets/Dashboard-BHz4wWri.css          64.68 kB │ gzip:   9.41 kB
+build/assets/image-ZZGBCy06.js                2.19 kB │ gzip:   1.07 kB
+build/assets/purify.es-DP5U8-sc.js           29.17 kB │ gzip:  10.99 kB
+build/assets/index-C6IxLdnJ.js               78.95 kB │ gzip:  22.36 kB
+build/assets/GisManagement-CzWNwQ1p.js      117.91 kB │ gzip:  26.89 kB
+build/assets/index.es-CxK5BUKM.js           159.43 kB │ gzip:  53.45 kB
+build/assets/index-BVLiY73h.js              495.34 kB │ gzip: 140.67 kB
+build/assets/html2canvas.esm-D0Gp_WEL.js    593.26 kB │ gzip: 176.63 kB
+build/assets/maplibre-gl-CqJrCpwJ.js        763.38 kB │ gzip: 208.47 kB
+build/assets/Dashboard-Cu0Z8FO1.js        1,419.37 kB │ gzip: 408.34 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 22.64s

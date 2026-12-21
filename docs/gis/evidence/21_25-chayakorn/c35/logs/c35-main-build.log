@@ -1,0 +1,37 @@
+# command : npm run build
+# run as  : npm run build
+# cwd     : wt-main/green-area-frontend
+# HEAD    : 6fda73cd74221ecc3348615540c5c275e8dd1f0a (main)
+# tree    : clean
+# python  : Python 3.12.10 (CI 3.12) - ruff 0.17.8
+# node    : v22.17.0 (CI 20)
+# system  : Windows, no .env, no GIS_*/VITE_* set, GIS_NATIVE_RUNTIME not set
+# started : 2026-12-21T15:55:53+07:00 minus 24 s
+# exit    : 0
+
+
+> green-area-frontend@0.1.0 build
+> vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 2826 modules transformed.
+rendering chunks...
+computing gzip size...
+build/index.html                              3.39 kB │ gzip:   1.40 kB
+build/assets/index-BlyN4bxJ.css              56.52 kB │ gzip:  11.24 kB
+build/assets/Dashboard-Cb6oojC1.css          63.73 kB │ gzip:   9.06 kB
+build/assets/image-BaRiG6v9.js                2.19 kB │ gzip:   1.07 kB
+build/assets/purify.es-DP5U8-sc.js           29.17 kB │ gzip:  10.99 kB
+build/assets/index-CtzG61wh.js               78.95 kB │ gzip:  22.36 kB
+build/assets/index.es-DVkrWRpA.js           159.43 kB │ gzip:  53.45 kB
+build/assets/index-CtxMW6Mt.js              486.66 kB │ gzip: 137.54 kB
+build/assets/html2canvas.esm-BwuLmY6V.js    593.26 kB │ gzip: 176.63 kB
+build/assets/maplibre-gl-DmGqCGGi.js        763.38 kB │ gzip: 208.47 kB
+build/assets/Dashboard-ptGPS_R6.js        1,404.47 kB │ gzip: 403.46 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 22.46s

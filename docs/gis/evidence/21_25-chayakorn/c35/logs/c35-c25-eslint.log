@@ -1,0 +1,11 @@
+# command : npx eslint src --max-warnings 0
+# run as  : npx eslint src --max-warnings 0
+# cwd     : wt-c25/green-area-frontend
+# HEAD    : a33612f97f3ef9368ddcb9f2a35b58d2e3a64110 (c25)
+# tree    : clean
+# python  : Python 3.12.10 (CI 3.12) - ruff 0.17.8
+# node    : v22.17.0 (CI 20)
+# system  : Windows, no .env, no GIS_*/VITE_* set, GIS_NATIVE_RUNTIME not set
+# started : 2026-12-21T15:55:39+07:00 minus 12 s
+# exit    : 0
+

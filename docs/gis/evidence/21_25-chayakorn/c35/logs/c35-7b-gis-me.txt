@@ -1,0 +1,7 @@
+# GET /gis/me, GIS off, real main:app, commit 9837984
+HTTP/1.1 503 Service Unavailable
+content-length: 90
+content-type: application/json
+x-process-time-ms: 6
+
+{"detail":{"code":"GIS_NOT_READY","message":"GIS local sandbox is not ready","fields":[]}}

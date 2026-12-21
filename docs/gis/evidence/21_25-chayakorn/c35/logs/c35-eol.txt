@@ -1,0 +1,47 @@
+$ git diff --check   (before staging)
+
+exit 0
+
+$ git ls-files --eol <8 conflict files + districtLayers.test.js>
+i/lf    w/crlf  attr/                 	green-area-backend/.env.example
+i/lf    w/crlf  attr/                 	green-area-backend/main.py
+i/lf    w/crlf  attr/                 	green-area-frontend/.env.example
+i/lf    w/crlf  attr/                 	green-area-frontend/src/Dashboard.js
+i/lf    w/crlf  attr/                 	green-area-frontend/src/components/Sidebar.js
+i/lf    w/crlf  attr/                 	green-area-frontend/src/components/tabs/stats/LandusePanel.js
+i/lf    w/crlf  attr/                 	green-area-frontend/src/hooks/useLanduseData.js
+i/lf    w/crlf  attr/                 	green-area-frontend/src/utils/mapLayers/districtLayers.js
+i/lf    w/crlf  attr/                 	green-area-frontend/src/utils/mapLayers/districtLayers.test.js
+
+$ git diff --check   (after staging)
+
+exit 0
+
+$ git diff --cached --check origin/main -- <conflict files>
+
+exit 0
+
+$ git diff --cached --numstat origin/main -- <conflict files>
+23	0	green-area-backend/.env.example
+24	3	green-area-backend/main.py
+18	0	green-area-frontend/.env.example
+62	23	green-area-frontend/src/Dashboard.js
+28	16	green-area-frontend/src/components/Sidebar.js
+22	3	green-area-frontend/src/components/tabs/stats/LandusePanel.js
+94	10	green-area-frontend/src/hooks/useLanduseData.js
+77	0	green-area-frontend/src/utils/mapLayers/districtLayers.test.js
+
+files modified vs origin/main where >=80% of main's lines were removed (whole-file change): 0
+
+i/crlf or i/mixed anywhere in the index (3 dev/gis_local files are -text in .gitattributes; the other 7 have the same blob on origin/main, so the merge did not cause them):
+i/crlf  w/crlf  attr/-text            	dev/gis_local/gee-runtime-image.lock.json
+i/crlf  w/crlf  attr/-text            	dev/gis_local/gee_safety_boundaries.py
+i/crlf  w/crlf  attr/-text            	dev/gis_local/gee_safety_checks.py
+i/crlf  w/crlf  attr/                 	green-area-backend/routers/maps/analysis/sufficiency.py
+i/crlf  w/crlf  attr/                 	green-area-backend/tests/test_sufficiency.py
+i/crlf  w/crlf  attr/                 	green-area-frontend/src/components/tabs/overview/PopulationHeatScatter.js
+i/crlf  w/crlf  attr/                 	green-area-frontend/src/components/tabs/overview/SufficiencySection.js
+i/crlf  w/crlf  attr/                 	green-area-frontend/src/hooks/useSufficiencyData.js
+i/crlf  w/crlf  attr/                 	green-area-frontend/src/utils/sufficiency.js
+i/crlf  w/crlf  attr/                 	green-area-frontend/src/utils/sufficiency.test.js
+count 10

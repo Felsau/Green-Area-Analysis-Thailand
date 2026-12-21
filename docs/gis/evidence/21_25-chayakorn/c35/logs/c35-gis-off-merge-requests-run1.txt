@@ -1,0 +1,49 @@
+# real main:app, GIS off, T0 read-only, no GEE key
+# label merge HEAD 98379847dc25cfedcea8606950b365c8b819cc45
+# started 2026-12-21 21:17:47
+GET /gis/me 503
+OPTIONS /gis/me 200
+GET /gis/me 503
+GET /account/me 200
+GET /account/me 200
+GET /account/me 200
+GET /cache/ndvi-latest 200
+GET /cache/ndvi-latest 200
+GET /account/me 200
+GET /account/me 200
+GET /cache/ndvi-latest 200
+GET /cache/ndvi-latest 200
+GET /account/me 200
+GET /account/me 200
+GET /cache/ndvi-latest 200
+GET /cache/ndvi-latest 200
+GET /account/me 200
+GET /account/me 200
+GET /cache/ndvi-latest 200
+GET /cache/ndvi-latest 200
+GET /account/me 200
+GET /account/me 200
+OPTIONS /analysis/urban-subset/Bangkok Metropolis 200
+OPTIONS /ndvi/Bangkok Metropolis 200
+OPTIONS /ndvi/Bangkok Metropolis/monthly 200
+OPTIONS /lst/Bangkok Metropolis 200
+OPTIONS /lst/Bangkok Metropolis/monthly 200
+OPTIONS /cache/districts 200
+GET /cache/ndvi-latest 200
+GET /analysis/urban-subset/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis/monthly 500
+GET /lst/Bangkok Metropolis 500
+GET /lst/Bangkok Metropolis/monthly 500
+GET /cache/districts 200
+GET /cache/ndvi-latest 200
+GET /analysis/urban-subset/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis 500
+GET /lst/Bangkok Metropolis/monthly 500
+GET /lst/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis/monthly 500
+GET /analysis/urban-subset/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis 500
+GET /lst/Bangkok Metropolis/monthly 500
+GET /ndvi/Bangkok Metropolis/monthly 500
+GET /lst/Bangkok Metropolis 500

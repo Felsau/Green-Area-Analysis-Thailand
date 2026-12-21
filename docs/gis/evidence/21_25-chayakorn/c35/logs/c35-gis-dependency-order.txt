@@ -1,0 +1,9 @@
+routes by dependency order: {('actor first', 'service'): 55, ('actor first', 'no service dep'): 4}
+routes without require_gis_user: []
+service object present when GIS is off: True
+GIS off as deployed : {(503, 'GIS_NOT_READY'): 59}
+auth step skipped, service present : GET /gis/me -> 503 GIS_NOT_READY
+auth step skipped, service removed : GET /gis/me -> 503 GIS_DISABLED
+normal order, service removed      : GET /gis/me -> 503 GIS_NOT_READY
+order swapped, GIS off as deployed : 503 GIS_NOT_READY
+order swapped, service removed     : 503 GIS_DISABLED

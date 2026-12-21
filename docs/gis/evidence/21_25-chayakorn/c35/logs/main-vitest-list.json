@@ -1,0 +1,1194 @@
+[
+  {
+    "name": "shows the landing page first",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/App.test.js"
+  },
+  {
+    "name": "enters the sign-in screen from the landing CTA",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/App.test.js"
+  },
+  {
+    "name": "deep-link params skip the landing page but still require sign-in",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/App.test.js"
+  },
+  {
+    "name": "getNdviColor > null → light fallback",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "getNdviColor > dense band (≥0.6)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "getNdviColor > boundary 0.6 counts as dense",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "getNdviColor > mid band (0.45–0.6)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "getNdviColor > low-mid band (0.3–0.45)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "getNdviColor > below 0.3 → sparse",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "getLstColor > null → grey",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "getLstColor > cool (<28)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "getLstColor > boundary 28 → warm (not cool)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "getLstColor > hot band (≥38)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "labels > ndvi null → dash",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "labels > ndvi dense label",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "labels > lst hot label",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "labels > lst cool label",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "getNdviRgba > null → translucent fallback",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "getNdviRgba > dense uses the alpha argument",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "getNdviRgba > default alpha is 200",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/colorUtils.test.js"
+  },
+  {
+    "name": "TOTAL_DISTRICTS equals the selectable districts in thailand_districts.json",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/constants.test.js"
+  },
+  {
+    "name": "mounts the map canvas and the sidebar",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/Dashboard.test.js"
+  },
+  {
+    "name": "round-trips the ?tab= deep link through state and back into the URL",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/Dashboard.test.js"
+  },
+  {
+    "name": "default year during the user test > opens on the last full year, not the unfinished calendar year",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/defaultYear.test.js"
+  },
+  {
+    "name": "default year during the user test > keeps the current year selectable but says it is incomplete",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/defaultYear.test.js"
+  },
+  {
+    "name": "default year during the user test > still offers 2021, which the user-test tasks compare with 2025",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/defaultYear.test.js"
+  },
+  {
+    "name": "สูตรแนะนำจุดปลูกตรงกับ backend และไม่มีคำว่า AI",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/AboutModal.test.js"
+  },
+  {
+    "name": "shared test account: no rename, email, password or delete controls",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/AccountModal.test.js"
+  },
+  {
+    "name": "normal account keeps every control",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/AccountModal.test.js"
+  },
+  {
+    "name": "parse and match are case- and space-insensitive; empty env locks nobody",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/AccountModal.test.js"
+  },
+  {
+    "name": "AdminModal — หน้าจัดการระบบ > ปิดอยู่ = ไม่เรียก API และไม่เรนเดอร์อะไร",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/AdminModal.test.js"
+  },
+  {
+    "name": "AdminModal — หน้าจัดการระบบ > เปิดแล้วโหลดรายชื่อผู้ใช้มาแสดง พร้อมป้าย \"คุณ\" ที่แถวของตัวเอง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/AdminModal.test.js"
+  },
+  {
+    "name": "AdminModal — หน้าจัดการระบบ > เปลี่ยนบทบาทสำเร็จ → ยิง PATCH และขึ้นข้อความยืนยัน",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/AdminModal.test.js"
+  },
+  {
+    "name": "AdminModal — หน้าจัดการระบบ > backend ปฏิเสธ → แสดงเหตุผลจาก backend ตรง ๆ ไม่กลืนเป็นข้อความทั่วไป",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/AdminModal.test.js"
+  },
+  {
+    "name": "AdminModal — หน้าจัดการระบบ > ล้างแคชต้องกดยืนยันก่อน — กดปุ่มแรกยังไม่ยิง DELETE",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/AdminModal.test.js"
+  },
+  {
+    "name": "AdminModal — หน้าจัดการระบบ > โหลดรายชื่อไม่สำเร็จ → แสดงข้อความผิดพลาด ไม่ค้างหน้าเปล่า",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/AdminModal.test.js"
+  },
+  {
+    "name": "BackendWakingBanner > ไม่ขึ้นอะไรเลยตอนไม่มีคำขอค้าง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/BackendWakingBanner.test.js"
+  },
+  {
+    "name": "BackendWakingBanner > คำขอที่จบเร็วกว่าเกณฑ์ ไม่ขึ้นป้ายรบกวนผู้ใช้",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/BackendWakingBanner.test.js"
+  },
+  {
+    "name": "BackendWakingBanner > ยังไม่เคยได้ response → ขึ้นข้อความปลุกเซิร์ฟเวอร์",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/BackendWakingBanner.test.js"
+  },
+  {
+    "name": "BackendWakingBanner > เครื่องตื่นอยู่แล้วแต่งานช้า → ต้องบอกว่ากำลังประมวลผล ไม่ใช่กำลังปลุก",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/BackendWakingBanner.test.js"
+  },
+  {
+    "name": "BackendWakingBanner > ป้ายเปลี่ยนข้อความเองเมื่อพิสูจน์ได้ว่าเครื่องตื่นระหว่างที่ยังรออยู่",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/BackendWakingBanner.test.js"
+  },
+  {
+    "name": "BackendWakingBanner > เมื่อคำขอจบ ป้ายต้องหาย ไม่ค้าง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/BackendWakingBanner.test.js"
+  },
+  {
+    "name": "BackendWakingBanner > หลายคำขอซ้อนกัน ป้ายหายเมื่อตัวสุดท้ายจบเท่านั้น",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/BackendWakingBanner.test.js"
+  },
+  {
+    "name": "BackendWakingBanner > เลิก subscribe ตอน unmount — ไม่ setState หลัง unmount",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/BackendWakingBanner.test.js"
+  },
+  {
+    "name": "แบนเนอร์ขึ้นเมื่อยังไม่เคยตัดสินใจ",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/CookieConsent.test.js"
+  },
+  {
+    "name": "ตัดสินใจแล้วแบนเนอร์ไม่ขึ้นอีก",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/CookieConsent.test.js"
+  },
+  {
+    "name": "ปุ่มยอมรับและปฏิเสธมีน้ำหนักเท่ากัน (ไม่ใช่ dark pattern)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/CookieConsent.test.js"
+  },
+  {
+    "name": "ไม่มีปุ่มปิดแบนเนอร์ทิ้ง — \"ไม่ตอบ\" ต้องไม่ถูกนับว่ายินยอม",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/CookieConsent.test.js"
+  },
+  {
+    "name": "กดยอมรับทั้งหมดแล้วหมวดที่เลือกได้ถูกเปิด",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/CookieConsent.test.js"
+  },
+  {
+    "name": "กดใช้เฉพาะที่จำเป็นแล้วหมวดที่เลือกได้ยังปิด",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/CookieConsent.test.js"
+  },
+  {
+    "name": "แบนเนอร์บอกตรง ๆ ว่าไม่มีคุกกี้ติดตาม",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/CookieConsent.test.js"
+  },
+  {
+    "name": "เปิดหน้าตั้งค่าจากแบนเนอร์ได้",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/CookieConsent.test.js"
+  },
+  {
+    "name": "สวิตช์เริ่มที่ปิดเสมอเมื่อยังไม่เคยเลือก (opt-in)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/CookieConsent.test.js"
+  },
+  {
+    "name": "หมวดจำเป็นอย่างยิ่งปิดไม่ได้",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/CookieConsent.test.js"
+  },
+  {
+    "name": "แสดงชื่อคีย์ วัตถุประสงค์ และระยะเวลาของทุกรายการที่เก็บ",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/CookieConsent.test.js"
+  },
+  {
+    "name": "เปิดสวิตช์แล้วกดบันทึกจึงมีผล",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/CookieConsent.test.js"
+  },
+  {
+    "name": "สวิตช์สะท้อนตัวเลือกเดิมเมื่อเปิดหน้าตั้งค่าซ้ำ",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/CookieConsent.test.js"
+  },
+  {
+    "name": "ถอนความยินยอมจากหน้าตั้งค่าได้ในคลิกเดียว",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/CookieConsent.test.js"
+  },
+  {
+    "name": "การ์ดฟีเจอร์แนะนำจุดปลูกไม่มีคำว่า AI",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/Landing.test.js"
+  },
+  {
+    "name": "แท็บแนะนำจุดปลูกไม่มีคำว่า AI",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/Sidebar.test.js"
+  },
+  {
+    "name": "Toast — การยุบข้อความซ้ำ > ข้อความเดียวกันเด้งซ้ำ ต้องเห็นอันเดียว",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/Toast.test.js"
+  },
+  {
+    "name": "Toast — การยุบข้อความซ้ำ > คำขอหลายตัวล้มด้วยสาเหตุเดียวกัน (key ร่วม) ยุบเหลือข้อความเดียว",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/Toast.test.js"
+  },
+  {
+    "name": "Toast — การยุบข้อความซ้ำ > ข้อความคนละเรื่องยังแสดงครบ",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/Toast.test.js"
+  },
+  {
+    "name": "Toast — การยุบข้อความซ้ำ > เด้งซ้ำแล้วต้องนับเวลาถอยหลังใหม่ ไม่หายตามตัวเดิม",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/Toast.test.js"
+  },
+  {
+    "name": "Toast — การยุบข้อความซ้ำ > error กับ info ที่ข้อความเหมือนกัน ไม่ยุบรวมกัน",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/Toast.test.js"
+  },
+  {
+    "name": "signOut ends only the local session",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useAuth.test.js"
+  },
+  {
+    "name": "fetchDistrictNDVI: a newer district fetch supersedes an older one",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useDistrictData.test.js"
+  },
+  {
+    "name": "fetchDistrictNDVI asks every endpoint for the year it was given",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useDistrictData.test.js"
+  },
+  {
+    "name": "an older year never writes into the district colour cache",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useDistrictData.test.js"
+  },
+  {
+    "name": "fetchNDVI populates stats and updates the ndvi cache",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useProvinceData.test.js"
+  },
+  {
+    "name": "a newer fetch supersedes an older one (last-click-wins)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useProvinceData.test.js"
+  },
+  {
+    "name": "fetchNDVI asks every endpoint for the year it was given",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useProvinceData.test.js"
+  },
+  {
+    "name": "a failing urban-subset lookup still leaves the rest of the panel filled",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useProvinceData.test.js"
+  },
+  {
+    "name": "urbanStatus > เริ่มที่ idle ก่อนมีคำขอ",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useProvinceData.test.js"
+  },
+  {
+    "name": "urbanStatus > สำเร็จ → ready พร้อมข้อมูล",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useProvinceData.test.js"
+  },
+  {
+    "name": "urbanStatus > คำขอ reject → error ไม่ค้างที่ loading",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useProvinceData.test.js"
+  },
+  {
+    "name": "urbanStatus > ตอบกลับไม่ ok (404/422) → error ไม่ค้างที่ loading",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useProvinceData.test.js"
+  },
+  {
+    "name": "urbanStatus > resetProvince คืนสถานะเป็น idle",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useProvinceData.test.js"
+  },
+  {
+    "name": "urbanStatus > ผลของจังหวัดที่ถูกแทนที่แล้วไม่มาทับสถานะของจังหวัดใหม่",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useProvinceData.test.js"
+  },
+  {
+    "name": "fetchNDVI defaults to the latest full year when none is passed",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useProvinceData.test.js"
+  },
+  {
+    "name": "an older year never writes into the choropleth cache",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useProvinceData.test.js"
+  },
+  {
+    "name": "an HTTP error surfaces a toast and leaves stats null",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useProvinceData.test.js"
+  },
+  {
+    "name": "fetchRecommendation ล้มด้วย network error → toast ไม่มีคำว่า AI",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useRecommendData.test.js"
+  },
+  {
+    "name": "ยังไม่ตัดสินใจ: สลับธีมได้ แต่ไม่บันทึกลงเบราว์เซอร์",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useTheme.test.js"
+  },
+  {
+    "name": "ปฏิเสธ: ยังไม่บันทึก",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useTheme.test.js"
+  },
+  {
+    "name": "ยินยอมแล้ว: บันทึกธีมที่เลือก",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useTheme.test.js"
+  },
+  {
+    "name": "ยินยอมระหว่างใช้งาน: ธีมที่สลับไว้ก่อนหน้าถูกบันทึกทันที ไม่ต้องสลับซ้ำ",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useTheme.test.js"
+  },
+  {
+    "name": "ยังไม่ยินยอม: ไม่อ่านค่าเก่าที่ค้างอยู่ในเบราว์เซอร์",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useTheme.test.js"
+  },
+  {
+    "name": "ยินยอมแล้ว: อ่านค่าเดิมกลับมาใช้",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useTheme.test.js"
+  },
+  {
+    "name": "ถอนความยินยอม: คีย์ธีมถูกลบและไม่ถูกเขียนกลับ",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/hooks/useTheme.test.js"
+  },
+  {
+    "name": "apiFetch — แนบ access token เฉพาะ request ไปแบ็กเอนด์ของเราเอง (API_BASE) > ไม่มี token → ไม่แนบ Authorization",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiClient.test.js"
+  },
+  {
+    "name": "apiFetch — แนบ access token เฉพาะ request ไปแบ็กเอนด์ของเราเอง (API_BASE) > มี token + URL เป็น API_BASE → แนบ Authorization",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiClient.test.js"
+  },
+  {
+    "name": "apiFetch — แนบ access token เฉพาะ request ไปแบ็กเอนด์ของเราเอง (API_BASE) > มี token แต่ URL เป็นโดเมนอื่น → ไม่แนบ Authorization (กัน token หลุดไปที่อื่น)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiClient.test.js"
+  },
+  {
+    "name": "apiFetch — แนบ access token เฉพาะ request ไปแบ็กเอนด์ของเราเอง (API_BASE) > เก็บ headers ที่ส่งมาเดิมไว้ครบ ไม่ทับของเดิม",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiClient.test.js"
+  },
+  {
+    "name": "apiFetch — แนบ access token เฉพาะ request ไปแบ็กเอนด์ของเราเอง (API_BASE) > sign out (token = null) → หยุดแนบ Authorization ต่อจากนี้",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiClient.test.js"
+  },
+  {
+    "name": "apiFetch — เทียบ origin ของ URL กับ API_BASE > โดเมนหน้าตาคล้าย (API_BASE + \".evil.com\") → ไม่แนบ Authorization",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiClient.test.js"
+  },
+  {
+    "name": "apiFetch — เทียบ origin ของ URL กับ API_BASE > API_BASE + \"@evil.com\" (origin จริงคือ evil.com) → ไม่แนบ Authorization",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiClient.test.js"
+  },
+  {
+    "name": "apiFetch — เทียบ origin ของ URL กับ API_BASE > URL ที่แปลงไม่ได้ → ไม่แนบ Authorization",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiClient.test.js"
+  },
+  {
+    "name": "apiFetch — เทียบ origin ของ URL กับ API_BASE > origin เดียวกับ API_BASE → แนบ Authorization",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiClient.test.js"
+  },
+  {
+    "name": "การจำแนก error > ApiError ถูกจำแนกได้ และ AbortError ไม่ใช่ ApiError",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiErrors.test.js"
+  },
+  {
+    "name": "ข้อความภาษาไทยตามชนิดของปัญหา > timeout บอกว่าเซิร์ฟเวอร์อาจกำลังตื่น ไม่ใช่บอกว่าพัง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiErrors.test.js"
+  },
+  {
+    "name": "ข้อความภาษาไทยตามชนิดของปัญหา > network บอกให้เช็คอินเทอร์เน็ต",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiErrors.test.js"
+  },
+  {
+    "name": "ข้อความภาษาไทยตามชนิดของปัญหา > 5xx ระบุ subject และ status",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiErrors.test.js"
+  },
+  {
+    "name": "ข้อความภาษาไทยตามชนิดของปัญหา > error ที่ไม่รู้จักยังได้ข้อความที่อ่านรู้เรื่อง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiErrors.test.js"
+  },
+  {
+    "name": "การยุบข้อความซ้ำ > timeout กับ network ของทุกคำขอใช้กุญแจร่วมกัน (สาเหตุเดียวกัน)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiErrors.test.js"
+  },
+  {
+    "name": "การยุบข้อความซ้ำ > 4xx/5xx แยกกุญแจตาม subject — คนละคำขอคนละเรื่อง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiErrors.test.js"
+  },
+  {
+    "name": "pushApiError > ส่ง toast พร้อมกุญแจที่ถูกต้อง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiErrors.test.js"
+  },
+  {
+    "name": "pushApiError > AbortError ต้องเงียบสนิท — ผู้ใช้เปลี่ยนใจ ไม่ใช่ความผิดพลาด",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/apiErrors.test.js"
+  },
+  {
+    "name": "ค่าเริ่มต้นก่อนผู้ใช้ตัดสินใจ > ยังไม่เคยเลือก = ยังไม่ยินยอม (ไม่ใช่ยินยอมโดยปริยาย)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "ค่าเริ่มต้นก่อนผู้ใช้ตัดสินใจ > หมวดจำเป็นอย่างยิ่งใช้ได้เสมอ ไม่ต้องรอความยินยอม",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "ค่าเริ่มต้นก่อนผู้ใช้ตัดสินใจ > ไม่มีหมวด analytics/marketing — ระบบไม่มีจริง จะโชว์ให้ติ๊กไม่ได้",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "บันทึกตัวเลือก > ยอมรับทั้งหมดเปิดหมวดที่เลือกได้",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "บันทึกตัวเลือก > ใช้เฉพาะที่จำเป็นปิดหมวดที่เลือกได้",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "บันทึกตัวเลือก > หมวดที่ไม่ได้ระบุถือว่าไม่ยินยอม — ไม่ใช่ opt-out",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "บันทึกตัวเลือก > บันทึกลง localStorage เพื่อไม่ถามซ้ำทุกครั้งที่เปิดเว็บ",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "ถอนความยินยอมต้องลบของที่เก็บไว้จริง > ปฏิเสธแล้วคีย์ในหมวดนั้นถูกลบทันที ไม่ใช่แค่หยุดเขียนเพิ่ม",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "ถอนความยินยอมต้องลบของที่เก็บไว้จริง > ถอนหลังเคยยอมรับก็ลบเช่นกัน",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "ถอนความยินยอมต้องลบของที่เก็บไว้จริง > ไม่แตะคีย์ของหมวดจำเป็นอย่างยิ่ง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "ถอนความยินยอมต้องลบของที่เก็บไว้จริง > ยอมรับแล้วไม่ลบอะไร",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "เวอร์ชันของความยินยอม > เวอร์ชันเก่า = ยังไม่เคยยินยอมในขอบเขตปัจจุบัน จึงต้องถามใหม่",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "เวอร์ชันของความยินยอม > ค่าที่เสียหายไม่ทำให้พัง และถือว่ายังไม่ยินยอม",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "localStorage ถูกบล็อก > อ่านไม่ได้ = ถือว่ายังไม่ยินยอม ไม่ throw",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "localStorage ถูกบล็อก > เขียนไม่ได้ ตัวเลือกยังมีผลใน session นี้",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "แจ้งผู้ที่ subscribe > ทุกที่ที่ผูกไว้รู้ทันทีที่ตัวเลือกเปลี่ยน",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "รายการที่ประกาศไว้ตรงกับที่โค้ดใช้จริง > ทุกรายการมีข้อมูลครบตามที่ต้องแจ้ง (ชื่อคีย์ วัตถุประสงค์ ระยะเวลา)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "รายการที่ประกาศไว้ตรงกับที่โค้ดใช้จริง > คีย์ที่ useTheme เขียนจริง ถูกประกาศไว้ในหมวดที่เลือกได้",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "รายการที่ประกาศไว้ตรงกับที่โค้ดใช้จริง > ไม่ประกาศ green-area-owner แล้ว — ตัดทิ้งพร้อม migration 019",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/consent.test.js"
+  },
+  {
+    "name": "fetchWithRetry — เส้นทางปกติ > คืน response เมื่อสำเร็จ และยิงครั้งเดียว",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — เส้นทางปกติ > แนบ signal ของตัวเองเข้าไปเสมอ (ไว้บังคับ timeout)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — แยกชนิดความล้มเหลว > 4xx: คืน response ให้ caller อ่านเอง ไม่ retry",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — แยกชนิดความล้มเหลว > 5xx: retry ครบ 3 ครั้งแล้วโยน ApiError kind=server พร้อม status",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — แยกชนิดความล้มเหลว > network error: โยน ApiError kind=network และเก็บต้นเหตุไว้ใน cause",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — แยกชนิดความล้มเหลว > timeout: ยกเลิกคำขอที่ค้างเมื่อครบเวลา แล้วโยน kind=timeout",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — เพดานเวลาและการไม่ retry เมื่อ timeout > timeout แล้วต้องไม่ยิงซ้ำ — งานมันนานจริง ยิงซ้ำได้ผลเดิมแต่ผู้ใช้รอสองเท่า",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — เพดานเวลาและการไม่ retry เมื่อ timeout > timeoutMs ที่ call site ส่งมาต้องถูกใช้จริง (งานคำนวณหนักจาก GEE)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — เพดานเวลาและการไม่ retry เมื่อ timeout > งบรวมต้องขยายตาม timeoutMs ไม่ใช่ค่าคงที่ที่ตัดงานยาวทิ้ง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — เพดานเวลาและการไม่ retry เมื่อ timeout > retryOnError: false → ยิงครั้งเดียวจบ (คำขอที่ยิงซ้ำไม่ได้)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — การยกเลิกโดยผู้เรียก > signal ที่ abort มาแล้ว: โยน AbortError โดยไม่ยิงเลย",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — การยกเลิกโดยผู้เรียก > abort ระหว่างคำขอค้าง: เป็น AbortError ไม่ใช่ timeout และไม่ retry",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — การยกเลิกโดยผู้เรียก > abort ระหว่างหน่วงรอ retry: เลิกทันที ไม่นอนจนครบ",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — สถานะ \"กำลังปลุกเซิร์ฟเวอร์\" > ขึ้นป้ายเมื่อค้างเกินเกณฑ์ และลบทิ้งเมื่อสำเร็จ",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — สถานะ \"กำลังปลุกเซิร์ฟเวอร์\" > คำขอที่จบเร็วกว่าเกณฑ์ ไม่ขึ้นป้ายเลย",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — สถานะ \"กำลังปลุกเซิร์ฟเวอร์\" > ล้มเหลวก็ต้องลบป้าย ไม่ค้าง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — สถานะ \"กำลังปลุกเซิร์ฟเวอร์\" > ช้าเพราะกำลังคำนวณ (เคยได้ response มาแล้ว) → ต้องเป็น working ไม่ใช่ waking",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — สถานะ \"กำลังปลุกเซิร์ฟเวอร์\" > ช้าโดยไม่เคยได้ response เลย → เป็น waking ตามเดิม",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — สถานะ \"กำลังปลุกเซิร์ฟเวอร์\" > หลักฐานว่าเครื่องตื่นหมดอายุตามเวลา → กลับไปเป็น waking",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — สถานะ \"กำลังปลุกเซิร์ฟเวอร์\" > response ที่เป็น 4xx/5xx ก็นับว่าเครื่องตื่น — เครื่องที่หลับตอบอะไรไม่ได้เลย",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fetchWithRetry — สถานะ \"กำลังปลุกเซิร์ฟเวอร์\" > หลายคำขอพร้อมกัน: ป้ายขึ้นครั้งเดียว และหายเมื่อตัวสุดท้ายจบ",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/fetchRetry.test.js"
+  },
+  {
+    "name": "fmtArea > คืน — เมื่อ null/undefined/NaN",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/formatArea.test.js"
+  },
+  {
+    "name": "fmtArea > < 1 km² → ทศนิยม 2 ตำแหน่ง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/formatArea.test.js"
+  },
+  {
+    "name": "fmtArea > 1–99 km² → ทศนิยม 1 ตำแหน่ง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/formatArea.test.js"
+  },
+  {
+    "name": "fmtArea > >= 100 km² → จำนวนเต็ม + คั่นหลักพัน",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/formatArea.test.js"
+  },
+  {
+    "name": "fmtArea > รับ string ตัวเลขได้",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/formatArea.test.js"
+  },
+  {
+    "name": "splitIndexRows > 77 rows: top 4 highest first, low 4 ending with true lowest",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/rankingRows.test.js"
+  },
+  {
+    "name": "splitIndexRows > 6 rows: no overlap",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/rankingRows.test.js"
+  },
+  {
+    "name": "splitIndexRows > 3 rows: top 3, low empty",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/rankingRows.test.js"
+  },
+  {
+    "name": "splitIndexRows > 0 rows",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/rankingRows.test.js"
+  },
+  {
+    "name": "meanUrbanNdvi > averages values and ignores null/undefined",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/rankingRows.test.js"
+  },
+  {
+    "name": "meanUrbanNdvi > null for empty or all-null",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/rankingRows.test.js"
+  },
+  {
+    "name": "meanUrbanNdvi > ignores old ndvi_mean field",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/rankingRows.test.js"
+  },
+  {
+    "name": "splitLeastMost > 77 rows",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/rankingRows.test.js"
+  },
+  {
+    "name": "splitLeastMost > 2 rows: most is empty (no repeat of least)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/rankingRows.test.js"
+  },
+  {
+    "name": "splitLeastMost > 7 rows: no province in both",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/rankingRows.test.js"
+  },
+  {
+    "name": "3-30-300 sufficiency levels > has one level per possible number of legs met",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/sufficiency.test.js"
+  },
+  {
+    "name": "3-30-300 sufficiency levels > counts a leg as met at exactly its target and ignores missing values",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/sufficiency.test.js"
+  },
+  {
+    "name": "3-30-300 sufficiency levels > maps legs met to a level, and no data to null",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/sufficiency.test.js"
+  },
+  {
+    "name": "3-30-300 sufficiency levels > counts provinces per level and reports partial and missing data separately",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/sufficiency.test.js"
+  },
+  {
+    "name": "3-30-300 sufficiency levels > uses the level colour on the map and grey when there is no data",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/sufficiency.test.js"
+  },
+  {
+    "name": "3-30-300 sufficiency levels > summarises the measured range of each leg next to the pass count",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/sufficiency.test.js"
+  },
+  {
+    "name": "correlation > pearson is 1 / -1 for perfect lines and null for too few or constant values",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/sufficiency.test.js"
+  },
+  {
+    "name": "correlation > spearman uses ranks, so a monotonic curve is 1 and ties are averaged",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/sufficiency.test.js"
+  },
+  {
+    "name": "joinPopulationLst > joins on province and year, computes density, and drops incomplete rows",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/sufficiency.test.js"
+  },
+  {
+    "name": "ปุ่มแนะนำจุดปลูกไม่มีคำว่า AI",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/draw/DrawResultCard.test.js"
+  },
+  {
+    "name": "หัวข้อผลแนะนำจุดปลูกไม่มีคำว่า AI",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/draw/DrawResultCard.test.js"
+  },
+  {
+    "name": "disabled → every export button is disabled and clicking exports nothing",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/ui/ExportBar.test.js"
+  },
+  {
+    "name": "not disabled → buttons are enabled and each one runs its export",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/ui/ExportBar.test.js"
+  },
+  {
+    "name": "CacheStatusSection — ความพร้อมของข้อมูล > asks the admin endpoint for the chosen place and year and shows each status as a fact",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/admin/CacheStatusSection.test.js"
+  },
+  {
+    "name": "CacheStatusSection — ความพร้อมของข้อมูล > lists the province districts after the first check and re-checks with the district",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/admin/CacheStatusSection.test.js"
+  },
+  {
+    "name": "CacheStatusSection — ความพร้อมของข้อมูล > \"คำนวณตอนนี้\" calls the same endpoint a user would, then checks again",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/admin/CacheStatusSection.test.js"
+  },
+  {
+    "name": "CacheStatusSection — ความพร้อมของข้อมูล > shows the backend message when a computation fails",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/admin/CacheStatusSection.test.js"
+  },
+  {
+    "name": "while the comparison is loading, export is disabled and CSV exports nothing",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/CompareTab.test.js"
+  },
+  {
+    "name": "after the comparison has loaded, CSV export works",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/CompareTab.test.js"
+  },
+  {
+    "name": "hides the slope when too few districts have data",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/CoolingTab.test.js"
+  },
+  {
+    "name": "offers the latest year that has enough data",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/CoolingTab.test.js"
+  },
+  {
+    "name": "no year button when no year has enough data",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/CoolingTab.test.js"
+  },
+  {
+    "name": "shows slope and R² once the backend returns a regression",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/CoolingTab.test.js"
+  },
+  {
+    "name": "year selector defaults to \"latest year with enough data\"",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/CoolingTab.test.js"
+  },
+  {
+    "name": "vegetation-per-capita summary carries the reference-line caveat and avoids a pass verdict",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/OverviewPanel.test.js"
+  },
+  {
+    "name": "ranking states its scope is built-up area only, not the whole province",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/OverviewPanel.test.js"
+  },
+  {
+    "name": "export while loading > while the ranking is loading, export is disabled and CSV exports nothing",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/OverviewPanel.test.js"
+  },
+  {
+    "name": "export while loading > after the ranking has loaded, CSV export works",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/OverviewPanel.test.js"
+  },
+  {
+    "name": "urbanFallbackHint > กำลังโหลด → บอกว่ากำลังดึง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/StatsTab.test.js"
+  },
+  {
+    "name": "urbanFallbackHint > โหลดไม่สำเร็จ → บอกว่าไม่สำเร็จ + กำกับว่าค่าที่เห็นคือทั้งจังหวัด",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/StatsTab.test.js"
+  },
+  {
+    "name": "urbanFallbackHint > สำเร็จแต่หารไม่ได้ (ประชากรเขตเมือง 0) → อธิบายเหตุ ไม่ใช่ข้อความโหลด",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/StatsTab.test.js"
+  },
+  {
+    "name": "urbanFallbackHint > ยังไม่เริ่มคำขอ → ไม่มีข้อความ",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/StatsTab.test.js"
+  },
+  {
+    "name": "urbanFallbackHint > สำเร็จและมีค่าแล้ว → ไม่มีข้อความ (แถวนี้ไม่ถูกใช้อยู่แล้ว)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/StatsTab.test.js"
+  },
+  {
+    "name": "urbanFallbackHint > ไม่มีสถานะไหนนอกจาก loading ที่ให้ข้อความ \"กำลังดึง\"",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/StatsTab.test.js"
+  },
+  {
+    "name": "degC > มีค่า → ต่อท้ายด้วยหน่วย",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/StatsTab.test.js"
+  },
+  {
+    "name": "degC > 0 °C เป็นค่าที่วัดได้จริง ไม่ใช่ค่าว่าง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/StatsTab.test.js"
+  },
+  {
+    "name": "degC > null/undefined → ขีด ไม่ใช่ \"null°C\"",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/StatsTab.test.js"
+  },
+  {
+    "name": "export while loading > ระหว่างโหลด → ปุ่มส่งออกกดไม่ได้ และกด CSV ไม่ส่งออก",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/StatsTab.test.js"
+  },
+  {
+    "name": "export while loading > โหลดเสร็จ → กด CSV ส่งออกได้ตามเดิม",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/StatsTab.test.js"
+  },
+  {
+    "name": "ปุ่ม CSV ส่ง urbanStats ที่จอแสดงไปให้ exportStatsCsv",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/StatsTab.test.js"
+  },
+  {
+    "name": "while the trend is loading, export is disabled and CSV exports nothing",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/TrendTab.test.js"
+  },
+  {
+    "name": "after the trend has loaded, CSV export works",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/TrendTab.test.js"
+  },
+  {
+    "name": "exportRankingCsv > map ชื่อจังหวัด EN → TH + ใส่ rank stats + ตั้งชื่อไฟล์ตามปี",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/export/csv.test.js"
+  },
+  {
+    "name": "exportCompareCsv > จังหวัดที่ไม่มีใน PROVINCE_TH ใช้ชื่อเดิมเป็น fallback",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/export/csv.test.js"
+  },
+  {
+    "name": "exportRecommendCsv > ไม่ทำอะไรถ้าไม่มี recommendData",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/export/csv.test.js"
+  },
+  {
+    "name": "exportRecommendCsv > ใส่ top_locations + พันธุ์ไม้ลง CSV",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/export/csv.test.js"
+  },
+  {
+    "name": "exportRecommendCsv > หัวไฟล์เป็น \"Planting recommendation\" ไม่มีคำว่า AI",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/export/csv.test.js"
+  },
+  {
+    "name": "exportStatsCsv — m²/คน ตรงกับหน้าจอ > เขียนทั้งค่าเขตเมืองและทั้งจังหวัด ทศนิยม 2 ตำแหน่ง ปัดแล้วเท่ากับที่จอแสดง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/export/csv.test.js"
+  },
+  {
+    "name": "exportStatsCsv — m²/คน ตรงกับหน้าจอ > ไม่มีค่าเขตเมือง → ไม่มีแถวเขตเมือง แต่ยังมีค่าทั้งจังหวัด (เหมือนจอที่ถอยไปใช้ทั้งจังหวัด)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/export/csv.test.js"
+  },
+  {
+    "name": "rowsToCsv — formula-injection guard > prefix ' ให้ cell ที่ขึ้นต้นด้วย = + @ (กัน CSV injection)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/export/shared.test.js"
+  },
+  {
+    "name": "rowsToCsv — formula-injection guard > ไม่ escape string ที่เป็นตัวเลขจริง (เช่น -1.5) — กันข้อมูลจริงเพี้ยน",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/export/shared.test.js"
+  },
+  {
+    "name": "rowsToCsv — formula-injection guard > number type ผ่านตรงๆ ไม่ถือเป็น formula",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/export/shared.test.js"
+  },
+  {
+    "name": "rowsToCsv — formula-injection guard > null/undefined → cell ว่าง",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/export/shared.test.js"
+  },
+  {
+    "name": "rowsToCsv — quoting > ครอบ quote เมื่อมี comma / newline และ double quote ภายใน",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/export/shared.test.js"
+  },
+  {
+    "name": "rowsToCsv — quoting > join row ด้วย comma และ join หลายแถวด้วย CRLF",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/export/shared.test.js"
+  },
+  {
+    "name": "ts > คืนรูปแบบ YYYYMMDD_HHMM",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/export/shared.test.js"
+  },
+  {
+    "name": "provinceLayers > draws a flat map (no 3D columns)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/mapLayers/provinceLayer.test.js"
+  },
+  {
+    "name": "provinceLayers > puts the 3-30-300 level in the tooltip when the map is coloured by it",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/mapLayers/provinceLayer.test.js"
+  },
+  {
+    "name": "provinceLayers > leaves the level out when the map is coloured by NDVI",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/mapLayers/provinceLayer.test.js"
+  },
+  {
+    "name": "fmt > null → dash",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "fmt > NaN → dash",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "fmt > rounds to given digits",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "fmt > defaults to 2 digits",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "fmtInt > null → dash",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "fmtInt > groups thousands",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "esc (HTML escaping — XSS defense in the PDF report) > escapes angle brackets",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "esc (HTML escaping — XSS defense in the PDF report) > escapes ampersand and quote",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "esc (HTML escaping — XSS defense in the PDF report) > null → empty string",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "esc (HTML escaping — XSS defense in the PDF report) > plain Thai text unchanged",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "formatEnName > splits camelCase district names",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "formatEnName > leaves single word alone",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "formatEnName > passes through null",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "arrow > null inputs → empty",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "arrow > within epsilon → equal",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "arrow > increase",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "arrow > decrease",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/helpers.test.js"
+  },
+  {
+    "name": "buildRecommendReport — PDF page header labels > the top-locations page header reads \"Top Locations\"",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/recommend.test.js"
+  },
+  {
+    "name": "buildRecommendReport — PDF page header labels > every section label is printable ASCII (safe for the jsPDF header font)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/recommend.test.js"
+  },
+  {
+    "name": "buildRecommendReport — ไม่มีคำว่า AI > ชื่อเอกสารและหัวปกเป็น Planting recommendation",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/utils/reportPdf/recommend.test.js"
+  },
+  {
+    "name": "collapsed by default, opens to every province with its values",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/overview/FullRankingTable.test.js"
+  },
+  {
+    "name": "no verdict column: no pass/fail or above/below words",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/overview/FullRankingTable.test.js"
+  },
+  {
+    "name": "search filters by Thai or English name",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/overview/FullRankingTable.test.js"
+  },
+  {
+    "name": "clicking a header sorts, clicking again reverses",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/overview/FullRankingTable.test.js"
+  },
+  {
+    "name": "sortFilterRanking keeps nulls last in both directions",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/overview/FullRankingTable.test.js"
+  },
+  {
+    "name": "clicking a province name opens that province",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/overview/FullRankingTable.test.js"
+  },
+  {
+    "name": "remembers open, search and sort after the panel is unmounted and shown again",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/overview/FullRankingTable.test.js"
+  },
+  {
+    "name": "renders nothing when there are no trees",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/recommend/ImpactSection.test.js"
+  },
+  {
+    "name": "shows the i-Tree ecosystem-service value block",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/recommend/ImpactSection.test.js"
+  },
+  {
+    "name": "degrades gracefully for cached impact without ecosystem_services",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/recommend/ImpactSection.test.js"
+  },
+  {
+    "name": "shows plantable-area land use breakdown, skipping zero-share classes",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/recommend/ImpactSection.test.js"
+  },
+  {
+    "name": "impact without plantable_landuse (cache before v8) renders no breakdown",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/recommend/ImpactSection.test.js"
+  },
+  {
+    "name": "converts the plantable area from hectares to rai (1 ha = 6.25 rai)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/recommend/ImpactSection.test.js"
+  },
+  {
+    "name": "pairs the survival-adjusted CO2 range with the survival-adjusted car count",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/recommend/ImpactSection.test.js"
+  },
+  {
+    "name": "renders nothing without species",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/recommend/SpeciesSection.test.js"
+  },
+  {
+    "name": "shows origin and a link back to the source record",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/recommend/SpeciesSection.test.js"
+  },
+  {
+    "name": "names the native range for a non-native species",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/recommend/SpeciesSection.test.js"
+  },
+  {
+    "name": "states that zero records means nothing was recorded yet",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/recommend/SpeciesSection.test.js"
+  },
+  {
+    "name": "shows the record count when the species has been recorded",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/recommend/SpeciesSection.test.js"
+  },
+  {
+    "name": "renders the card without a source line for older cached responses",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/recommend/SpeciesSection.test.js"
+  },
+  {
+    "name": "renders nothing for cached rows without canopy",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/CanopyNote.test.js"
+  },
+  {
+    "name": "renders nothing when WorldCover had no data",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/CanopyNote.test.js"
+  },
+  {
+    "name": "shows the gap against the 30% rule in both points and km²",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/CanopyNote.test.js"
+  },
+  {
+    "name": "derives the area from canopy_km2 when the caller has none",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/CanopyNote.test.js"
+  },
+  {
+    "name": "passing areas are not styled as warnings",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/CanopyNote.test.js"
+  },
+  {
+    "name": "a large shortfall is escalated above a small one",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/CanopyNote.test.js"
+  },
+  {
+    "name": "always states the data epoch — the headline number is not the selected year",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/CanopyNote.test.js"
+  },
+  {
+    "name": "trend is shown with its direction and the caveat about Dynamic World",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/CanopyNote.test.js"
+  },
+  {
+    "name": "compact mode keeps the headline only",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/CanopyNote.test.js"
+  },
+  {
+    "name": "renders nothing for cached rows without data_quality",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataQualityNote.test.js"
+  },
+  {
+    "name": "shows the GCOS level with the measured uncertainty",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataQualityNote.test.js"
+  },
+  {
+    "name": "passing levels are not styled as warnings",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataQualityNote.test.js"
+  },
+  {
+    "name": "below-threshold is flagged and names the missing season",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataQualityNote.test.js"
+  },
+  {
+    "name": "compact mode keeps the headline only (ใช้ในการ์ดพื้นที่ที่วาดเอง)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataQualityNote.test.js"
+  },
+  {
+    "name": "trustLevel > ไม่มีทั้ง dataQuality และ validation = unknown (ไม่ใช่ ok)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataTrustSection.test.js"
+  },
+  {
+    "name": "trustLevel > level none = crit",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataTrustSection.test.js"
+  },
+  {
+    "name": "trustLevel > level below = warn",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataTrustSection.test.js"
+  },
+  {
+    "name": "trustLevel > validation ที่ไม่เข้าเป้า = warn",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataTrustSection.test.js"
+  },
+  {
+    "name": "trustLevel > มีหลักฐานและผ่านทั้งหมด = ok",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataTrustSection.test.js"
+  },
+  {
+    "name": "trustLevel > crit ชนะ warn เมื่อเกิดพร้อมกัน (เอาระดับแย่สุด)",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataTrustSection.test.js"
+  },
+  {
+    "name": "DataTrustSection > ไม่ render อะไรเลยเมื่อไม่มีหลักฐาน แม้จะมี children ที่ truthy",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataTrustSection.test.js"
+  },
+  {
+    "name": "DataTrustSection > มี stats แล้วแต่ยังไม่มีผลตรวจคุณภาพ = ป้าย \"ยังไม่มีข้อมูล\" ไม่ใช่ \"เชื่อถือได้\"",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataTrustSection.test.js"
+  },
+  {
+    "name": "DataTrustSection > ขึ้นหัวข้อจาก dataQuality ได้เองแม้ caller ไม่ส่ง hasEvidence",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataTrustSection.test.js"
+  },
+  {
+    "name": "DataTrustSection > ขึ้นหัวข้อจาก validation ได้เองแม้ caller ไม่ส่ง hasEvidence",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataTrustSection.test.js"
+  },
+  {
+    "name": "DataTrustSection > แสดงป้ายตามระดับที่แย่สุดพร้อมหัวข้อ default",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/DataTrustSection.test.js"
+  },
+  {
+    "name": "renders nothing for cached rows without validation",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/ValidationNote.test.js"
+  },
+  {
+    "name": "renders nothing when the province has no backfilled reference yet",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/ValidationNote.test.js"
+  },
+  {
+    "name": "shows both numbers being compared",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/ValidationNote.test.js"
+  },
+  {
+    "name": "reports the gap as a magnitude",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/ValidationNote.test.js"
+  },
+  {
+    "name": "names the dominant cause and its direction",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/ValidationNote.test.js"
+  },
+  {
+    "name": "flips the direction wording for the urban case",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/ValidationNote.test.js"
+  },
+  {
+    "name": "never labels a province as failing — the difference is definitional",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/ValidationNote.test.js"
+  },
+  {
+    "name": "marks a within-target province as in range",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/ValidationNote.test.js"
+  },
+  {
+    "name": "lists the per-class breakdown with signed contributions",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/ValidationNote.test.js"
+  },
+  {
+    "name": "compact mode drops the breakdown list and the explainer",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/ValidationNote.test.js"
+  },
+  {
+    "name": "flags when the reference year differs from the selected year",
+    "file": "<gis-w8-work>/wt-main/green-area-frontend/src/components/tabs/stats/ValidationNote.test.js"
+  }
+]

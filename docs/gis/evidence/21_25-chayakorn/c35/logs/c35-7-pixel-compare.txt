@@ -1,0 +1,4 @@
+c35-main-map vs c35-7a-gis-off-map: size (690, 597) (690, 597), differing pixels 0, bbox None, max channel diff 0
+c35-main-map-menu vs c35-7a2-gis-off-map-menu: size (849, 466) (849, 466), differing pixels 0, bbox None, max channel diff 0
+c35-main-bangkok vs c35-7a3-gis-off-bangkok: size (690, 597) (690, 597), differing pixels 5642, bbox (296, 40, 690, 597), max channel diff 11
+c35-main-bangkok vs c35-7a3-gis-off-bangkok-first-load: size (690, 597) (690, 597), differing pixels 43844, bbox (296, 88, 690, 472), max channel diff 230

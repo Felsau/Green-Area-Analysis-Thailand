@@ -1,0 +1,69 @@
+# real main:app, GIS off, T0 read-only, no GEE key
+# label main HEAD 6fda73cd74221ecc3348615540c5c275e8dd1f0a
+# started 2026-12-21 21:20:45
+GET /gis/me 404
+GET /account/me 200
+GET /cache/ndvi-latest 200
+GET /account/me 200
+GET /cache/ndvi-latest 200
+GET /account/me 200
+GET /account/me 200
+GET /cache/ndvi-latest 200
+GET /analysis/urban-subset/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis/monthly 500
+GET /lst/Bangkok Metropolis/monthly 500
+GET /cache/ndvi-latest 200
+GET /cache/districts 200
+GET /lst/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis/monthly 500
+GET /analysis/urban-subset/Bangkok Metropolis 500
+GET /lst/Bangkok Metropolis 500
+GET /lst/Bangkok Metropolis/monthly 500
+GET /ndvi/Bangkok Metropolis 500
+GET /analysis/urban-subset/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis/monthly 500
+GET /lst/Bangkok Metropolis 500
+GET /lst/Bangkok Metropolis/monthly 500
+GET /ndvi/Bangkok Metropolis 500
+GET /account/me 200
+GET /account/me 200
+GET /account/me 200
+GET /analysis/urban-subset/Bangkok Metropolis 500
+GET /cache/ndvi-latest 200
+GET /ndvi/Bangkok Metropolis/monthly 500
+GET /lst/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis 500
+GET /lst/Bangkok Metropolis/monthly 500
+GET /cache/districts 200
+GET /cache/ndvi-latest 200
+GET /lst/Bangkok Metropolis/monthly 500
+GET /analysis/urban-subset/Bangkok Metropolis 500
+GET /lst/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis/monthly 500
+GET /ndvi/Bangkok Metropolis 500
+GET /lst/Bangkok Metropolis/monthly 500
+GET /analysis/urban-subset/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis/monthly 500
+GET /lst/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis 500
+GET /account/me 200
+GET /account/me 200
+GET /cache/ndvi-latest 200
+GET /lst/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis/monthly 500
+GET /analysis/urban-subset/Bangkok Metropolis 500
+GET /lst/Bangkok Metropolis/monthly 500
+GET /ndvi/Bangkok Metropolis 500
+GET /cache/ndvi-latest 200
+GET /cache/districts 200
+GET /lst/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis/monthly 500
+GET /analysis/urban-subset/Bangkok Metropolis 500
+GET /lst/Bangkok Metropolis/monthly 500
+GET /ndvi/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis/monthly 500
+GET /lst/Bangkok Metropolis 500
+GET /lst/Bangkok Metropolis/monthly 500
+GET /analysis/urban-subset/Bangkok Metropolis 500
+GET /ndvi/Bangkok Metropolis 500

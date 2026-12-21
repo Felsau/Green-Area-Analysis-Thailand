@@ -1,0 +1,78 @@
+C35 items 1-2: numbers re-measured on 2026-12-21 after "git fetch origin" (git 2.50.0.windows.1)
+07_11-chayakorn-c25 local a33612f = origin a33612f; unpushed commits 0; behind 0.
+
+row                              | leader 20 Dec                       | measured 21 Dec                     | same?
+origin/main tip                  | 6fda73c                             | 6fda73c                             | yes
+origin/gis-unlock tip            | 44b7f82 = origin/gis-plan-a-merge   | 44b7f82 = origin/gis-plan-a-merge   | yes
+c25 vs gis-unlock                | ahead 34, behind 0                  | ahead 34, behind 0                  | yes
+gis-unlock commits not in c25    | (0 expected)                        | 0                                   | yes
+split point                      | a2d9dbb (5 Dec)                     | a2d9dbb (5 Dec)                     | yes
+main commits since the split     | 18 (16 up to 7d333d5, plus 2)       | 18 (16 up to 7d333d5, plus 2)       | yes
+gis-unlock size                  | 97 commits, 487 files, 28 migrations (027-054) | 97, 487, 28 (027-054)    | yes
+c25 size                         | 131 commits, 507 files, 31 migrations (027-057) | 131, 507, 31 (027-057)  | yes
+last migration on main           | 026                                 | 026                                 | yes
+number 058                       | free on main, gis-unlock, c25, ldd-recommend | free on all four           | yes
+conflict files                   | 8                                   | 8, same names (c35-dryrun.txt)      | yes
+
+Rows that differ: none.
+
+--- commands and raw output ---
+$ git log --oneline -1 origin/main
+6fda73c fix: second batch of review findings
+
+$ git log --oneline -1 origin/gis-unlock
+44b7f82 test(frontend): give async queries 4 s before timing out
+
+$ git rev-parse --short origin/gis-plan-a-merge
+44b7f82
+
+$ git rev-list --left-right --count origin/gis-unlock...origin/07_11-chayakorn-c25
+0	34
+
+$ git rev-list --count origin/07_11-chayakorn-c25..origin/gis-unlock
+0
+
+$ git merge-base origin/main origin/07_11-chayakorn-c25
+a2d9dbb66023dda12cf98d98309b8a32ef49c0ff
+
+$ git log -1 --format=%h %cd %s --date=short a2d9dbb66023dda12cf98d98309b8a32ef49c0ff
+a2d9dbb 2026-12-05 fix(reference): compare m2 per person with the Green Bangkok 2030 target of 10
+
+$ git rev-list --count a2d9dbb66023dda12cf98d98309b8a32ef49c0ff..origin/main
+18
+
+$ git rev-list --count a2d9dbb66023dda12cf98d98309b8a32ef49c0ff..7d333d5
+16
+
+$ git rev-list --count a2d9dbb66023dda12cf98d98309b8a32ef49c0ff..origin/gis-unlock
+97
+
+$ git rev-list --count a2d9dbb66023dda12cf98d98309b8a32ef49c0ff..origin/07_11-chayakorn-c25
+131
+
+$ git log --oneline a2d9dbb66023dda12cf98d98309b8a32ef49c0ff..origin/main
+6fda73c fix: second batch of review findings
+ea48277 fix: review findings before the January user test
+7d333d5 feat(cache): recompute a year's results once that year has ended
+eb8c729 feat: open every screen on the latest full year, not the calendar year
+97ca327 feat(scripts): time the live API per dataset, cold and cached
+1965d36 feat(admin): show which cached results are ready for a place and year
+5f50ff1 fix(landing): drop the subdistrict level from the GADM credit
+48cfb89 docs: document features, endpoints and env added since July
+2636fba docs: correct README claims that no longer match the code
+a5f31cb fix(landing): show the 926 districts users can open, not 928
+e5b655b feat(overview): keep the full ranking table open after visiting a province
+3d37863 chore: restore LF line endings in seven files
+46af7d5 feat(account): lock the shared user-test account
+64bc365 feat(overview): collapsible table of every ranked province
+ff6a041 fix(auth): sign out only this browser, not every device on the account
+e158fce D9: แก้ข้อความเกณฑ์ 300 ม. ให้บอกว่าระบบใช้ระยะถึงต้นไม้แทนระยะถึงพื้นที่สีเขียวสาธารณะตามต้นฉบับ
+8499e98 D8: เปลี่ยนข้อความสำรองใต้ภาพหน้าแรกเป็นข้อความที่ไม่มีตัวเลข (stats.jpg ยังค้าง)
+2f96884 feat(map): drop the 3D province columns and show the 3-30-300 level on hover
+
+$ git diff --name-only a2d9dbb origin/gis-unlock  -> 487 files; new migrations -> 28: 027_gis_foundation.sql .. 054_gis_processing_manifest_legacy_v2.sql
+$ git diff --name-only a2d9dbb origin/07_11-chayakorn-c25  -> 507 files; new migrations -> 31: 027_gis_foundation.sql .. 057_gis_ldd_outside_set.sql
+$ git ls-tree --name-only origin/main green-area-backend/migrations/ -> last: 026_lst_cache_version_backfill.sql; 058 count: 0
+$ git ls-tree --name-only origin/gis-unlock green-area-backend/migrations/ -> last: 054_gis_processing_manifest_legacy_v2.sql; 058 count: 0
+$ git ls-tree --name-only origin/07_11-chayakorn-c25 green-area-backend/migrations/ -> last: 057_gis_ldd_outside_set.sql; 058 count: 0
+$ git ls-tree --name-only origin/ldd-recommend green-area-backend/migrations/ -> last: 026_lst_cache_version_backfill.sql; 058 count: 0
