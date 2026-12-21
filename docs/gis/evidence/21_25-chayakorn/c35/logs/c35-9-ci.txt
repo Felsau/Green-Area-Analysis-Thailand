@@ -1,0 +1,39 @@
+CI run 50828632256 (pull_request, PR 30)
+success
+98379847dc25cfedcea8606950b365c8b819cc45
+pull_request
+2026-12-21T15:00:46Z
+2026-12-21T15:02:57Z
+Backend tests (pytest) success 2026-12-21T15:00:52Z 2026-12-21T15:02:56Z
+   Set up job success
+   Run actions/checkout@v6 success
+   Run actions/setup-python@v6 success
+   Install dependencies success
+   Install the GIS native stack success
+   Lint (ruff) success
+   Run tests success
+   Verify the pinned native runtime success
+   Audit dependencies (pip-audit) success
+   Post Run actions/setup-python@v6 success
+   Post Run actions/checkout@v6 success
+   Complete job success
+Frontend tests (Vitest) success 2026-12-21T15:00:53Z 2026-12-21T15:02:02Z
+   Set up job success
+   Run actions/checkout@v6 success
+   Run actions/setup-node@v6 success
+   Install dependencies success
+   Lint (eslint) success
+   Run tests success
+   Build (vite) success
+   Audit dependencies (npm audit) success
+   Post Run actions/setup-node@v6 success
+   Post Run actions/checkout@v6 success
+   Complete job success
+
+pytest: 2431 passed, 10 skipped
+pinned native runtime: 218 passed
+vitest: 526 passed in 68 files
+
+Dependency audits (continue-on-error, exit code 1), compared with main run 50572501284:
+pip-audit 107 findings in 11 packages on both, same list
+npm audit --omit=dev 15 findings on both, same advisories

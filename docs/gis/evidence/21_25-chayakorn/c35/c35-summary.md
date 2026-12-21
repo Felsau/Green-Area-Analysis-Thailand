@@ -225,10 +225,21 @@
 | `c35-live-map.png` | เว็บจริง: หน้าแผนที่หลังล็อกอิน ตอนที่ backend จริงไม่ตอบ |
 | `c35-8-1-gis-on-map-menu.png` | merge, GIS เปิด: หน้าแผนที่ที่มีปุ่ม "จัดการข้อมูล GIS" |
 | `c35-8-2-gis-on-upload-step1.png` | merge, GIS เปิด: ขั้นที่ 1 เลือกจังหวัดและปีของข้อมูล |
+| `c35-9-ci.png` | ผล CI ของ Draft PR: ทั้งสองงานผ่าน |
 
 ## 9. ข้อ 9: Draft PR, CI และ tag
 
-รอผล: จะเติมลิงก์ PR และภาพ CI หลัง CI รันเสร็จ
+- **Draft PR**: https://github.com/Felsau/Green-Area-Analysis-Thailand/pull/30 (base `main`, head `21_25-chayakorn-merge` ที่ `9837984`) · ยังเป็น Draft รอหัวหน้าตรวจ
+- **CI ผ่านทั้งสองงาน**: https://github.com/Felsau/Green-Area-Analysis-Thailand/actions/runs/50828632256 (ภาพ `c35-9-ci.png`, รายละเอียด `logs/c35-9-ci.txt`)
+
+| CI | ผล |
+|---|---|
+| Backend | ruff ผ่าน · pytest 2,431 ผ่าน ข้าม 10 · ชุด native runtime ที่ตรึงรุ่น 218 ผ่าน |
+| Frontend | eslint ผ่าน · vitest 526 ผ่าน (68 ไฟล์) · build ผ่าน |
+
+- **"1 error" ในภาพ**: มาจากขั้น `pip-audit` (และ `npm audit` ในงาน frontend) ที่พบช่องโหว่ของ dependency แล้วจบด้วย exit code 1 · CI ตั้ง `continue-on-error` ไว้จึงไม่ทำให้ล้ม · รายการตรงกับ CI ล่าสุดของ main ทุกตัว (pip 107 รายการ, npm 15 รายการ) งานนี้ไม่ได้เพิ่ม แต่ยังไม่มีใครแก้
+- **Vercel**: push บรานช์แล้ว Vercel สร้าง Preview เองตามที่ repo ผูกไว้ ไม่ใช่ Production · บันทึก deployment ของ GitHub แสดงว่า commit บน main ขึ้น Production เอง การกด merge จึงน่าจะทำให้หน้าเว็บจริงเปลี่ยนทันที
+- **tag `C35`**: ติดหลัง commit หลักฐานนี้ ที่ปลายบรานช์ merge (`9837984`) ถ้า main ยังเป็น `6fda73c`
 
 ## เรื่องที่รอหัวหน้าตัดสิน
 
@@ -270,6 +281,6 @@
 - สาเหตุที่ backend จริงตอบ 429
 - ชั้น NDVI/LST บนแผนที่ และแผงการใช้ที่ดินที่มีข้อมูล ตอน GIS ปิด
 - ป้ายอำเภอเมื่อฟอนต์ยังไม่อยู่ใน cache บน main
-- ขั้น "Verify the pinned native runtime" (Docker) ของ CI
+- หน้าเว็บ Preview ที่ Vercel สร้างจากบรานช์ merge
 - ผลของการแก้ `ndvi/endpoints.py` กับฐานข้อมูลจริง
-- การตั้งค่าบน Render และ Vercel รวมถึงว่า push เข้า main แล้ว deploy อัตโนมัติหรือไม่
+- การตั้งค่าบน Render และ Vercel รวมถึงว่า Render deploy อัตโนมัติเมื่อ main เปลี่ยนหรือไม่
