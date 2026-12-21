@@ -1,0 +1,10 @@
+{
+  "independent_review": true,
+  "unresolved_high_critical": 0,
+  "reviewer": "a1_security_review",
+  "review_type": "independent_exact_sql_security_review",
+  "scope": "Migration 037, attested local sandbox only; not production or publication approval",
+  "files": {
+    "037_gis_publication_foundation.sql": "bacd6937efb07d54fb37bef3d2be83a07c2ebff43ff97879d5220096532fcde6"
+  }
+}

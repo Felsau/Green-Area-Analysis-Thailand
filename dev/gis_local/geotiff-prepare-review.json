@@ -1,0 +1,10 @@
+{
+  "independent_review": true,
+  "unresolved_high_critical": 0,
+  "reviewer": "local_integration_security_review",
+  "review_type": "exact_a4_1_sql_before_local_application",
+  "scope": "GeoTIFF prepare and verified Local preview only; no publication readiness or activation",
+  "files": {
+    "041_gis_geotiff_prepare.sql": "57dc2baee7cf205f76167aacfffd0c9f9db55c63588c2fde280e4482975bfd95"
+  }
+}

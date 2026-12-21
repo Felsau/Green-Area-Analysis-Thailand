@@ -45,9 +45,17 @@ export default function StatsTab({ data, handlers }) {
     lstStats, lstMonthly, lstLoading,
     districtNdviStats, districtNdviMonthly, districtNdviLoading,
     districtLstStats, districtLstMonthly, districtLstLoading,
-    landuseData, landuseLoading, landuseYear, landuseSource,
+    landuseData, landuseLoading, landuseYear, landuseSource, landuseError,
   } = data;
   const { onClearDistrict, onFetchLanduse, setLanduseYear, setLanduseSource } = handlers;
+
+  if(landuseSource==='published')return <div id="export-stats">
+    {selectedDistrict&&<p role="status">Published LDD ไม่รองรับอำเภอ <button onClick={onClearDistrict}>ล้างอำเภอ</button></p>}
+    <LandusePanel scopeLabel={selectedProvince} provinceEN={selectedProvinceEN} districtEN={selectedDistrictEN}
+      landuseData={landuseData} landuseLoading={landuseLoading} landuseYear={landuseYear} landuseSource={landuseSource} landuseError={landuseError}
+      setLanduseYear={setLanduseYear} setLanduseSource={setLanduseSource}
+      onAnalyze={()=>onFetchLanduse(selectedProvinceEN,selectedDistrictEN,landuseYear,landuseSource)}/>
+  </div>;
 
   return (
     <div id="export-stats" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -269,10 +277,12 @@ export default function StatsTab({ data, handlers }) {
         scopeLabel={selectedDistrict ? `อำเภอ${selectedDistrict}`
                     : selectedProvince ? `จังหวัด${selectedProvince}` : 'พื้นที่'}
         provinceEN={selectedProvinceEN}
+        districtEN={selectedDistrictEN}
         landuseData={landuseData}
         landuseLoading={landuseLoading}
         landuseYear={landuseYear}
         landuseSource={landuseSource}
+        landuseError={landuseError}
         setLanduseYear={setLanduseYear}
         setLanduseSource={setLanduseSource}
         onAnalyze={onFetchLanduse}

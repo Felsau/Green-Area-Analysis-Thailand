@@ -1,0 +1,10 @@
+{
+  "independent_review": true,
+  "unresolved_high_critical": 0,
+  "review_type": "independent_static_sql_security_review",
+  "reviewer": "t2_review",
+  "scope": "exact SQL bytes through attested local runner only",
+  "files": {
+    "030_gis_api_reads.sql": "6e7cc972d648fe717539c63131f752440c79446a5ffcbe8608b232cd63a4914f"
+  }
+}
