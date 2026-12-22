@@ -1,0 +1,6 @@
+synced 27 files
+{"sha256": "412370a7bfad2d098a929d55d3b12c8e60d65caddb251810bcbe1f86ea420611", "lifecycle_sha256": "d967c01f518bfa58d0388314c3888580ca26760d3a1817e81186e5c3e7be5da4", "rollback_sha256": "b50bef5919dde8a37f80c5e788c6bfa502ce7a509a9ea91d223f8f13fb617131", "databases": {"postgres": {"result": "rolled_back_lifecycle", "before": {"role_user": 35, "ledger_top": 57, "role_admin": 10, "officers_rows": 9, "role_gis_officer": 0, "officers_rows_with_role_user": 9}, "after": {"role_user": 35, "ledger_top": 57, "role_admin": 10, "officers_rows": 9, "role_gis_officer": 0, "officers_rows_with_role_user": 9}}, "gis_t1_upgrade": {"result": "rolled_back_lifecycle", "before": {"role_user": 4, "ledger_top": 57, "role_admin": 2, "officers_rows": 2, "role_gis_officer": 0, "officers_rows_with_role_user": 2}, "after": {"role_user": 4, "ledger_top": 57, "role_admin": 2, "officers_rows": 2, "role_gis_officer": 0, "officers_rows_with_role_user": 2}}}}
+
+real	0m37.275s
+user	0m0.076s
+sys	0m0.046s

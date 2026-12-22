@@ -1,0 +1,62 @@
+[
+ {
+  "check": "user: /gis/me has no rights",
+  "ok": true
+ },
+ {
+  "check": "user: reading datasets is 403",
+  "ok": true
+ },
+ {
+  "check": "user: creating a dataset is 403",
+  "ok": true
+ },
+ {
+  "check": "user: changing a role is 401",
+  "ok": true
+ },
+ {
+  "check": "admin: user -> gis_officer is 200 with the right label",
+  "ok": true
+ },
+ {
+  "check": "same token now has enqueue_validation",
+  "ok": true
+ },
+ {
+  "check": "same token now reads datasets (200)",
+  "ok": true
+ },
+ {
+  "check": "admin: gis_officer -> user is 200",
+  "ok": true
+ },
+ {
+  "check": "rights are gone at once (403)",
+  "ok": true
+ },
+ {
+  "check": "admin cannot make themself user (400)",
+  "ok": true
+ },
+ {
+  "check": "admin cannot make themself gis_officer (400)",
+  "ok": true
+ },
+ {
+  "check": "admin still admin, without grant_officer",
+  "ok": true
+ },
+ {
+  "check": "GET and POST /gis/officers are 404",
+  "ok": true
+ },
+ {
+  "check": "POST /gis/officers/{id}/revocation is 404",
+  "ok": true
+ },
+ {
+  "check": "officer granted by role reads datasets (200)",
+  "ok": true
+ }
+]

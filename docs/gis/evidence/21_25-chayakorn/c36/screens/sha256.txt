@@ -1,0 +1,4 @@
+1026bc73d178f1588aac3867e2a6578e0cd95cf85f3333e9f8d7ee20d7f3b9de *01-admin-three-roles.png
+47080b7a48bc53b44718b990864b94283f6e07d7e031663a783db2d7f5793e5a *02-admin-confirm-change.png
+b0f95ca686a24ccb5dcd74edd3ab6d07608e85ee88479e2441d3a47b16ddf7b2 *03-gis-page-without-officer-tab.png
+dfe46275d6a8602c86fa1848cec5d727b104f8ee5a5ce2cf7db8db4466e86318 *04-migrated-officer-sees-gis-menu.png

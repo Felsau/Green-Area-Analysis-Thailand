@@ -1,0 +1,34 @@
+== pytest (LF): C35 2441, C36 2455, removed 1, added 15
+  - tests/test_gis_api_unit.py::test_body_authority_and_unknown_fields_rejected[actor_id-d7d79028-01ab-49fa-8257-59aae3c0aa3c]
+  + tests/test_admin_users.py::TestListUsers::test_gis_officer_has_its_own_label
+  + tests/test_admin_users.py::TestSetUserRole::test_admin_cannot_remove_own_rights[gis_officer]
+  + tests/test_admin_users.py::TestSetUserRole::test_admin_cannot_remove_own_rights[user]
+  + tests/test_admin_users.py::TestSetUserRole::test_gis_officer_role_can_be_given_and_taken[gis_officer-admin]
+  + tests/test_admin_users.py::TestSetUserRole::test_gis_officer_role_can_be_given_and_taken[gis_officer-user]
+  + tests/test_admin_users.py::TestSetUserRole::test_gis_officer_role_can_be_given_and_taken[user-gis_officer]
+  + tests/test_admin_users.py::TestSetUserRole::test_last_admin_cannot_become_gis_officer
+  + tests/test_admin_users.py::TestSetUserRole::test_role_refused_by_the_database_is_an_error_not_a_success
+  + tests/test_gis_api_unit.py::test_body_authority_and_unknown_fields_rejected[actor_id-5a54047b-7ea7-4b87-8d9b-7695e3739dcc]
+  + tests/test_gis_officer_role.py::test_058_accepts_exactly_the_roles_the_admin_page_offers
+  + tests/test_gis_officer_role.py::test_058_never_ends_the_transaction_or_drops_the_way_back
+  + tests/test_gis_officer_role.py::test_058_requires_the_exact_057_file
+  + tests/test_gis_officer_role.py::test_officers_are_moved_before_the_rule_changes_and_nobody_else_is
+  + tests/test_gis_officer_role.py::test_rights_are_read_from_the_role_and_never_from_the_officers_table
+  + tests/test_gis_runtime_unit.py::test_the_uuid_officer_endpoints_are_gone
+  result changed for a kept test: none
+== vitest: C35 526, C36 538, removed 1, added 13
+  - components/GisManagement.test.js > officer grant/revoke are admin-only, reasoned and confirmed
+  + components/AdminModal.test.js > AdminModal — หน้าจัดการระบบ > ปิด GIS อยู่ → ไม่เสนอ "เจ้าหน้าที่ GIS" แต่คนที่เป็นอยู่แล้วยังแสดงถูกต้อง
+  + components/AdminModal.test.js > AdminModal — หน้าจัดการระบบ > มีบทบาทให้เลือก 3 ค่า และ user คือ "ผู้ใช้ทั่วไป" ไม่ใช่เจ้าหน้าที่ GIS
+  + components/AdminModal.test.js > AdminModal — หน้าจัดการระบบ > เปลี่ยนไม่สำเร็จ → ช่องเลือกกลับเป็นบทบาทเดิม ไม่ค้างค่าที่ยังไม่ได้บันทึก
+  + components/AdminModal.test.js > AdminModal — หน้าจัดการระบบ > เลือกบทบาทแล้วยังไม่ยิง API จนกว่าจะกดยืนยัน · ยกเลิกแล้วค่าเดิมกลับมา
+  + components/GisManagement.test.js > C36 the UUID officer section is gone, also for an admin and also with the old capabilities
+  + components/RoleTag.test.js > role admin > account window shows ADMIN
+  + components/RoleTag.test.js > role admin > user menu shows ADMIN
+  + components/RoleTag.test.js > role gis_officer > account window shows GIS
+  + components/RoleTag.test.js > role gis_officer > user menu shows GIS
+  + components/RoleTag.test.js > role user > account window shows USER
+  + components/RoleTag.test.js > role user > user menu shows USER
+  + utils/gisClient.test.js > rejects non-allowlisted paths before session/network /officers
+  + utils/gisClient.test.js > rejects non-allowlisted paths before session/network /officers/11111111-1111-4111-8111-111111111111/revocation
+  result changed for a kept test: none

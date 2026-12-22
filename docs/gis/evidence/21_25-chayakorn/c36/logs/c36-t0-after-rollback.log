@@ -1,0 +1,4 @@
+postgres {"officers": 13, "profiles": {"user": 47, "admin": 13}, "busy_jobs": 0, "ledger_top": 57, "officers_by_role": {"user": 13}}
+  checks ["profiles_role_check CHECK ((role = ANY (ARRAY['user'::text, 'admin'::text])))"] owner postgres
+gis_t1_upgrade {"officers": 2, "profiles": {"user": 4, "admin": 2}, "busy_jobs": 0, "ledger_top": 57, "officers_by_role": {"user": 2}}
+  checks ["profiles_role_check CHECK ((role = ANY (ARRAY['user'::text, 'admin'::text])))"] owner postgres
