@@ -46,7 +46,7 @@ jobs:
   ping:
     name: Ping /health
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20    # 8 ครั้ง ห่างกัน 60 วิ + เผื่อปลุกช้า
     steps:
       - name: Ping backend health endpoint
         env:
@@ -64,19 +64,40 @@ jobs:
           fi
 
           echo "ยิงไปที่ ${HEALTH_URL}"
-          start=$(date +%s)
+          headers=$(mktemp)
+          other_failures=0
+          code=000
 
-          # -m 180  เผื่อกรณีเครื่องหลับสนิท (วัดจริงได้ 47 วินาที เคยเกิน 180)
-          # --retry 2 --retry-all-errors  ปลุกครั้งแรกอาจโดน 502 ระหว่าง Render
-          #                               กำลังยกเครื่องขึ้น ลองซ้ำได้
-          code=$(curl -sS -o /dev/null -w '%{http_code}' \
-                   -m 180 --retry 2 --retry-delay 5 --retry-all-errors \
-                   "${HEALTH_URL}")
+          # 429 ตอนเครื่องหลับมาจาก "ตัว Render เอง" ไม่ใช่ slowapi ในโค้ดเรา — ดูได้จาก
+          # header x-render-routing: hibernate-rate-limited (พบ 22 ธ.ค. 2569) คำขอไปไม่ถึง
+          # เครื่องเลย ยิงซ้ำถี่ ๆ จึงไม่ช่วย ต้องเว้น 60 วินาที ลองได้รวม 8 ครั้ง
+          # ส่วน 5xx/ต่อไม่ติด/timeout ลองได้รวม 3 ครั้งเท่าเดิม
+          for attempt in 1 2 3 4 5 6 7 8; do
+            : > "${headers}"
+            start=$(date +%s)
+            # -m 180  เผื่อกรณีเครื่องหลับสนิท (วัดจริงได้ 47 วินาที เคยเกิน 180)
+            code=$(curl -sS -o /dev/null -D "${headers}" -w '%{http_code}' \
+                     -m 180 "${HEALTH_URL}") || true
+            elapsed=$(( $(date +%s) - start ))
+            routing=$(tr -d '\r' < "${headers}" | sed -n 's/^x-render-routing: *//Ip' | tail -n 1)
+            echo "ครั้งที่ ${attempt}: HTTP ${code} ใช้เวลา ${elapsed} วินาที ${routing}"
 
-          elapsed=$(( $(date +%s) - start ))
-          echo "HTTP ${code} ใช้เวลา ${elapsed} วินาที"
+            if [ "${code}" = "200" ]; then
+              break
+            elif [ "${code}" = "429" ]; then
+              delay=60
+            else
+              other_failures=$(( other_failures + 1 ))
+              if [ "${other_failures}" -ge 3 ]; then break; fi
+              delay=5
+            fi
+            if [ "${attempt}" -lt 8 ]; then sleep "${delay}"; fi
+          done
 
-          if [ "${code}" != "200" ]; then
+          if [ "${code}" = "429" ]; then
+            echo "::error::ยังได้ HTTP 429 หลังลองครบ ${attempt} ครั้ง (${routing:-ไม่มี x-render-routing}) — ถ้าเป็น hibernate-rate-limited คือ Render ไม่ยอมปลุกเครื่อง ไม่ใช่โค้ดล่ม"
+            exit 1
+          elif [ "${code}" != "200" ]; then
             echo "::error::/health ตอบ HTTP ${code} — เซิร์ฟเวอร์อาจล่มจริง ไม่ใช่แค่หลับ"
             exit 1
           fi
@@ -87,4 +108,4 @@ jobs:
             echo "::warning::ใช้เวลา ${elapsed} วินาที — เครื่องหลับไปก่อนหน้านี้ แปลว่า cron มาไม่ทัน"
           fi
 
-          echo "### Backend warm ✓ (HTTP ${code}, ${elapsed}s)" >> "${GITHUB_STEP_SUMMARY}"
+          echo "### Backend warm ✓ (HTTP ${code}, ${elapsed}s, ครั้งที่ ${attempt})" >> "${GITHUB_STEP_SUMMARY}"
