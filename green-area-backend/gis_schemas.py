@@ -153,15 +153,6 @@ class Withdrawal(GisInput):
     reason: Reason
 
 
-class OfficerGrant(GisInput):
-    user_id: UUID
-    reason: Reason
-
-
-class OfficerRevoke(GisInput):
-    reason: Reason
-
-
 class PageCursor(GisInput):
     created_at: datetime
     id: UUID

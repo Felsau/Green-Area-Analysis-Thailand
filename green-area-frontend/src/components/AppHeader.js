@@ -46,6 +46,7 @@ export default function AppHeader({
           displayName={profile?.display_name}
           email={user.email}
           isAdmin={profile?.role === 'admin'}
+          isGisOfficer={profile?.role === 'gis_officer'}
           onAccount={onShowAccount}
           onSavedAreas={onSavedAreas}
           onAdmin={onShowAdmin}

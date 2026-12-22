@@ -8,7 +8,7 @@ const ds = { id: '10000000-0000-4000-8000-000000000001', title: 'ทดสอบ
 const ed = { id: '20000000-0000-4000-8000-000000000002', dataset_id: ds.id, state: 'draft', input_revision: 4, input_hash: 'a'.repeat(64), manifest: { schema_version: 2, provider: 'synthetic', fixture_id: 'test-fixture', sha256: 'b'.repeat(64), data_kind: 'polygon' } };
 const job = { id: '30000000-0000-4000-8000-000000000003', edition_id: ed.id, state: 'failed', input_revision: 4, input_hash: ed.input_hash, attempt_count: 3, progress: 0, parent_job_id: null, error_code: 'transient' };
 const officer = { admin: false, officer: true, activation_enabled: false, capabilities: ['read_catalog','create_dataset','edit_draft','clone_edition','enqueue_validation','eligible_retry'] };
-const admin = { ...officer, admin: true, capabilities: [...officer.capabilities, 'grant_officer','revoke_officer','sandbox_activate','sandbox_rollback','sandbox_withdraw'] };
+const admin = { ...officer, admin: true, capabilities: [...officer.capabilities, 'sandbox_activate','sandbox_rollback','sandbox_withdraw'] };
 const page = data => ({ data, next_cursor: null, has_more: false });
 const access = me => ({ me, allowed: !!me?.capabilities?.includes('read_catalog'), refresh: vi.fn(), loading: false });
 function respond(path, options = {}) {
@@ -402,13 +402,13 @@ test('retry reads current edition and uses hash/revision, reports safe attempt f
   await waitFor(() => expect(writes()).toHaveLength(1)); expect(writes()[0][1].body).toEqual({ expected_revision: ed.input_revision, input_hash: ed.input_hash, reason: 'ทดสอบ Retry' });
   expect(screen.queryByText('DO_NOT_RENDER')).not.toBeInTheDocument(); expect(screen.queryByText(/secret:/)).not.toBeInTheDocument(); expect(screen.getByText('ระบบขาดการติดต่อระหว่างตรวจ กรุณาลองใหม่')).toBeInTheDocument();
 });
-test('officer grant/revoke are admin-only, reasoned and confirmed', async () => {
-  gisRequest.mockImplementation((path, options) => path === '/officers' && !options?.method ? Promise.resolve(page([{ user_id: ed.id }])) : respond(path, options));
-  show(admin); switchTab('เจ้าหน้าที่ GIS'); fireEvent.click(await screen.findByText('เพิ่มเจ้าหน้าที่')); fireEvent.change(await screen.findByLabelText('UUID ผู้ใช้ในระบบ'), { target: { value: ed.id } });
-  fireEvent.change(await screen.findByLabelText('เหตุผล'), { target: { value: 'ทดสอบสิทธิ์' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); expect(writes()).toHaveLength(0); await confirm();
-  await waitFor(() => expect(writes()).toHaveLength(1)); expect(writes()[0][1].body).toEqual({ user_id: ed.id, reason: 'ทดสอบสิทธิ์' });
-  fireEvent.click(await screen.findByText('ถอนสิทธิ์')); fireEvent.change(await screen.findByLabelText('เหตุผล'), { target: { value: 'ถอนสิทธิ์ทดสอบ' } }); fireEvent.click(screen.getByText('ตรวจทานคำสั่ง')); await confirm();
-  await waitFor(() => expect(writes()).toHaveLength(2)); expect(writes()[1][0]).toBe(`/officers/${ed.id}/revocation`);
+test('C36 the UUID officer section is gone, also for an admin and also with the old capabilities', async () => {
+  // An API whose database has not run 058 still sends the two old capabilities: they must not bring the tab back.
+  show({ ...admin, processing_enabled: true, capabilities: [...admin.capabilities, 'grant_officer', 'revoke_officer'] });
+  await screen.findByRole('button', { name: ds.title });
+  expect(screen.getAllByRole('tab').map(t => t.textContent)).toEqual(['ชุดข้อมูล', 'งานและรายงาน', 'ประมวลผล NDVI/LST']);
+  expect(document.getElementById('gis-panel-officers')).toBeNull(); expect(document.body.textContent).not.toMatch(/UUID|เจ้าหน้าที่ GIS|ถอนสิทธิ์/);
+  expect(gisRequest.mock.calls.some(([path]) => path.startsWith('/officers'))).toBe(false);
 });
 test('unmount cancels pending reads without polling', async () => {
   gisRequest.mockImplementation(() => new Promise(() => {})); const view = show(); const signals = gisRequest.mock.calls.map(([, o]) => o.signal); view.unmount(); expect(signals.every(s => s.aborted)).toBe(true);

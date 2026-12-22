@@ -254,6 +254,16 @@
 
 .admin__role-select:disabled { opacity: 0.55; cursor: progress; }
 
+/* ข้อความยืนยันก่อนเปลี่ยนบทบาท — อยู่ใต้ช่องเลือกของคนนั้น จะได้เห็นชัดว่ากำลังเปลี่ยนใคร */
+.admin__confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+  max-width: 260px;
+}
+.admin__confirm p { flex-basis: 100%; margin: 0; line-height: 1.5; }
+
 /* admin: data readiness form (province / district / year) */
 .admin__cache-form {
   display: flex;

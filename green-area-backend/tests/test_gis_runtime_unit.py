@@ -207,6 +207,19 @@ def test_a_transport_error_proves_the_target_again_before_the_retry():
     assert len(proofs) == 2
 
 
+def test_the_uuid_officer_endpoints_are_gone():
+    # C36: GIS rights come from profiles.role, changed on the admin page. 404, not 410.
+    instance, service, _ = counting_runtime()
+    headers = {'Authorization': 'Bearer ' + token(), 'Idempotency-Key': str(uuid4())}
+    body = {'user_id': str(uuid4()), 'reason': 'unit test only'}
+    with TestClient(create_app(instance, rate_limit='10000/minute')) as client:
+        assert client.get('/gis/officers', headers=headers).status_code == 404
+        assert client.post('/gis/officers', headers=headers, json=body).status_code == 404
+        assert client.post(f'/gis/officers/{uuid4()}/revocation', headers=headers, json={'reason': 'unit'}).status_code == 404
+        assert not [path for path in client.app.openapi()['paths'] if 'officer' in path]
+    assert 'gis_command' not in service.calls and 'gis_read' not in service.calls
+
+
 def test_gis_app_proves_once_per_get_and_before_every_call_otherwise():
     instance, service, proofs = counting_runtime()
     headers = {'Authorization': 'Bearer ' + token()}
@@ -217,6 +230,7 @@ def test_gis_app_proves_once_per_get_and_before_every_call_otherwise():
         assert client.get('/gis/me', headers=headers).status_code == 200
         assert len(proofs) == 2
         before = len(proofs)
-        client.post('/gis/officers', headers={**headers, 'Idempotency-Key': str(uuid4())},
-            json={'user_id': str(uuid4()), 'reason': 'unit test only'})
+        client.post('/gis/datasets', headers={**headers, 'Idempotency-Key': str(uuid4())},
+            json={'province': 'Bangkok Metropolis', 'data_year': 2024, 'month': 0, 'kind': 'ldd_shapefile',
+                'purpose': 'landuse', 'title': 'unit test only'})
         assert 'gis_command' in service.calls and len(proofs) - before >= 2   # Auth and the SQL command each prove

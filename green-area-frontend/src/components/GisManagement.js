@@ -218,7 +218,6 @@ function FormDialog({ form, prepare, close, provinces }) {
         else {
           body = { ...form.body, reason: values.reason.trim() };
           if (!body.reason) throw new Error('กรุณาระบุเหตุผล');
-          if (form.type === 'grant') { if (!uuid.test(values.user_id)) throw new Error('กรุณาระบุ UUID ของบัญชีในระบบที่มีอยู่แล้ว'); body.user_id = values.user_id; }
           if (form.type === 'withdraw') body.replacement_edition_id = values.replacement || null;
         }
         prepare({ title: form.title, path: form.path, method: form.method || 'POST', body });
@@ -247,11 +246,10 @@ function FormDialog({ form, prepare, close, provinces }) {
       {form.type === 'upload' && <LddUploadFields dataset={dataset} />}
       {form.type === 'edition' && <><p>ยังไม่มี API สำหรับเลือก Fixture อัตโนมัติ ให้วาง Manifest ที่ลงทะเบียนไว้เท่านั้น Backend จะตรวจสอบอีกครั้ง ไม่มีการอัปโหลดไฟล์จริง</p>
         <ManifestField value={form.edition ? JSON.stringify(form.edition.manifest, null, 2) : ''} /></>}
-      {form.type === 'grant' && <Field label="UUID ผู้ใช้ในระบบ" name="user_id" required maxLength={36} />}
       {form.type === 'withdraw' && <Field label="ฉบับแทนที่ (เฉพาะเมื่อถอนฉบับที่ใช้งาน)"><select name="replacement" disabled={dataset.active_edition_id !== form.edition.id}>
         <option value="">ไม่ใช้ฉบับใดแทน</option>{form.replacements.map(e => <option key={e.id} value={e.id}>{e.id}</option>)}
       </select></Field>}
-      {['reason', 'withdraw', 'grant'].includes(form.type) && <Field label="เหตุผล"><textarea name="reason" required maxLength={500} rows={3} /></Field>}
+      {['reason', 'withdraw'].includes(form.type) && <Field label="เหตุผล"><textarea name="reason" required maxLength={500} rows={3} /></Field>}
       <ErrorNote error={error} /><div className="gis-actions"><button type="submit">ตรวจทานคำสั่ง</button><button type="button" onClick={close}>ยกเลิก</button></div>
     </form>
   </Modal>;
@@ -610,16 +608,6 @@ function ProcessingPanel({ version, form, pending, provinces }) {
   </section>;
 }
 
-function Officers({ version, form, pending }) {
-  const page = usePage('/officers', {}, version);
-  return <section className="gis-card"><h2>เจ้าหน้าที่ GIS</h2><p>ใช้ UUID ของบัญชีในระบบที่มีอยู่แล้ว ระบบจะไม่สร้างบัญชีใหม่หรือยกระดับเป็นผู้ดูแลระบบ</p>
-    <button disabled={pending} onClick={() => form({ type: 'grant', title: 'เพิ่มสิทธิ์เจ้าหน้าที่ GIS', path: '/officers' })}>เพิ่มเจ้าหน้าที่</button>
-    <PageState page={page} />
-    <ul>{page.data.map(o => <li key={o.user_id}>{o.user_id} <button disabled={pending} onClick={() => form({ type: 'reason', title: 'ถอนสิทธิ์เจ้าหน้าที่ GIS', path: `/officers/${o.user_id}/revocation`, body: {} })}>ถอนสิทธิ์</button></li>)}</ul>
-    <PageControls page={page} />
-  </section>;
-}
-
 function Workspace({ access, pendingCommand, setPendingCommand }) {
   const [view, setView] = useState('datasets');
   const navigation = useRef(null);
@@ -709,7 +697,7 @@ function Workspace({ access, pendingCommand, setPendingCommand }) {
       const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
       event.preventDefault(); tabs[next]?.focus(); tabs[next]?.click();
     }}>
-      {[['datasets','ชุดข้อมูล'],['jobs','งานและรายงาน'],...(access.me.processing_enabled ? [['processing','ประมวลผล NDVI/LST']] : []),...(access.me.capabilities.includes('grant_officer') ? [['officers','เจ้าหน้าที่ GIS']] : [])].map(([key,title]) =>
+      {[['datasets','ชุดข้อมูล'],['jobs','งานและรายงาน'],...(access.me.processing_enabled ? [['processing','ประมวลผล NDVI/LST']] : [])].map(([key,title]) =>
         <button key={key} id={`gis-tab-${key}`} role="tab" tabIndex={view === key ? 0 : -1} aria-selected={view === key} aria-controls={`gis-panel-${key}`} onClick={() => setView(key)}>{title}</button>)}
     </nav>
     <details className="gis-overview"><summary>จำนวนรายการที่โหลด</summary><p>นับเฉพาะหน้ารายการชุดข้อมูลและงานตรวจสอบปัจจุบัน หน้าละไม่เกิน 20 รายการ ไม่ใช่ยอดรวมทั้งระบบ</p>
@@ -761,7 +749,6 @@ function Workspace({ access, pendingCommand, setPendingCommand }) {
     }} />}
     </div>
     {access.me.processing_enabled && <div role="tabpanel" id="gis-panel-processing" aria-labelledby="gis-tab-processing" hidden={view !== 'processing'}>{view === 'processing' && <ProcessingPanel version={version} form={setForm} pending={busy || uncertain} provinces={provinces} />}</div>}
-    {access.me.capabilities.includes('grant_officer') && <div role="tabpanel" id="gis-panel-officers" aria-labelledby="gis-tab-officers" hidden={view !== 'officers'}>{view === 'officers' && <Officers version={version} form={setForm} pending={busy || uncertain} />}</div>}
     {form && <FormDialog key={`${form.path}:${form.type}`} form={form} prepare={prepare} close={() => setForm(null)} provinces={provinces} />}
     {command && showConfirmation && <Modal title="ยืนยันคำสั่ง" onClose={() => { setShowConfirmation(false); if (!uncertain) setCommand(null); }} locked={busy}>
       <p>{command.title}</p><p>คำสั่งนี้ใช้ทดสอบในเครื่องเท่านั้น ระบบหลังบ้านจะตรวจสิทธิ์และสถานะล่าสุดอีกครั้ง</p>
@@ -770,7 +757,7 @@ function Workspace({ access, pendingCommand, setPendingCommand }) {
       <p>ชุดข้อมูล: {command.body.title || datasetInfo?.title || 'ตามขอบเขตที่ตรวจทาน'}</p>
       <details className="gis-technical"><summary>รายละเอียดทางเทคนิค</summary>{command.body instanceof Blob && <p>ครั้งที่แก้ไขของชุดข้อมูล: {command.query?.expected_revision}</p>}<p>ใช้ Idempotency-Key เดิมเมื่อลองคำสั่งเดิม</p><p>เป้าหมาย: {command.path.split('/').filter(part => uuid.test(part)).join(' / ') || 'รายการใหม่'}</p>
       <dl>{Object.entries({ ชื่อ: command.body.title, จังหวัด: command.body.province, ปี: command.body.data_year, เดือน: command.body.month,
-        ประเภท: command.body.kind, วัตถุประสงค์: command.body.purpose, ผู้ใช้: command.body.user_id,
+        ประเภท: command.body.kind, วัตถุประสงค์: command.body.purpose,
         ดัชนี: command.body.metric, อำเภอ: command.body.district, โหมด: command.body.mode, ชุดทดสอบ: command.body.scenario,
         ฉบับ: command.body.edition_id, Revision: command.body.expected_revision, DatasetRevision: command.body.expected_dataset_revision,
         ฉบับใช้งานที่คาดไว้: command.body.expected_active_edition_id, ฉบับแทนที่: command.body.replacement_edition_id,

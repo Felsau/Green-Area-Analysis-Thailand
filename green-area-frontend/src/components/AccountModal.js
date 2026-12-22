@@ -53,7 +53,7 @@ export default function AccountModal({ open, onClose, auth }) {
 
   if (!open) return null;
 
-  const isAdmin = auth.profile?.role === 'admin';
+  const roleTag = { admin: 'ADMIN', gis_officer: 'GIS' }[auth.profile?.role] || 'USER';
   const shared = isSharedAccount(auth.user?.email);
   const displayName = auth.profile?.display_name || auth.user?.email || '';
   const monogram = displayName.trim().charAt(0).toUpperCase() || '?';
@@ -119,7 +119,7 @@ export default function AccountModal({ open, onClose, auth }) {
             <div className="account-id__info">
               <div className="account-id__name">
                 {auth.profile?.display_name || '—'}
-                <span className="account__role-tag">{isAdmin ? 'ADMIN' : 'USER'}</span>
+                <span className="account__role-tag">{roleTag}</span>
               </div>
               <div className="account-id__meta">
                 <span className="account-id__email">{auth.user?.email}</span>

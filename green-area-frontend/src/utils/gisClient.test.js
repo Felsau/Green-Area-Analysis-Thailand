@@ -68,7 +68,7 @@ test.each([
   [env, location, 'https://example.invalid'],
   [{ ...env, VITE_GIS_ENABLED: 'false' }, location, 'http://127.0.0.1:55421'],
 ])('rejects unknown host/API/Auth/flag (%#)', (e, l, a) => expect(gisConfigured(e, l, a)).toBe(false));
-test.each(['/../account', 'https://example.invalid/gis/me', '//example.invalid', '/jobs?next=https://example.invalid'])('rejects non-allowlisted paths before session/network %s', async path => {
+test.each(['/../account', 'https://example.invalid/gis/me', '//example.invalid', '/jobs?next=https://example.invalid', '/officers', '/officers/11111111-1111-4111-8111-111111111111/revocation'])('rejects non-allowlisted paths before session/network %s', async path => {
   const fetcher = vi.fn(); const session = vi.fn();
   await expect(client({ fetcher, getSession: session })(path)).rejects.toBeInstanceOf(GisError);
   expect(fetcher).not.toHaveBeenCalled(); expect(session).not.toHaveBeenCalled();

@@ -1,12 +1,20 @@
 import { useEffect, useState } from 'react';
 
 import { useAdmin } from '../hooks/useAdmin';
+import { gisConfigured } from '../utils/gisClient';
 import CacheStatusSection from './admin/CacheStatusSection';
 
 const ROLE_OPTIONS = [
-  { value: 'user',  label: 'เจ้าหน้าที่ GIS' },
-  { value: 'admin', label: 'ผู้ดูแลระบบ' },
+  { value: 'user',        label: 'ผู้ใช้ทั่วไป' },
+  { value: 'gis_officer', label: 'เจ้าหน้าที่ GIS' },
+  { value: 'admin',       label: 'ผู้ดูแลระบบ' },
 ];
+const roleLabel = (role) => ROLE_OPTIONS.find((o) => o.value === role)?.label || role;
+
+// ปิด GIS อยู่ = ไม่เสนอบทบาท "เจ้าหน้าที่ GIS" (ยังไม่มีหน้าให้ใช้ และฐานอาจยังไม่ได้รัน migration 058)
+// แต่คนที่เป็นอยู่แล้วต้องเห็นบทบาทของตัวเองถูกต้อง ไม่อย่างนั้นช่องจะแสดงค่าอื่นแทน
+const optionsFor = (role) => ROLE_OPTIONS.filter(
+  (o) => o.value !== 'gis_officer' || role === 'gis_officer' || gisConfigured());
 
 const fmtDate = (iso) => {
   if (!iso) return '—';
@@ -26,12 +34,14 @@ export default function AdminModal({ open, onClose }) {
 
   const [busyId, setBusyId] = useState(null);
   const [note, setNote] = useState(null);          // { ok, text }
+  const [pending, setPending] = useState(null);    // { user, role } รอผู้ดูแลระบบยืนยัน
   const [confirmClear, setConfirmClear] = useState(false);
   const [clearing, setClearing] = useState(false);
 
   useEffect(() => {
     if (open) {
       setNote(null);
+      setPending(null);
       setConfirmClear(false);
       loadUsers();
     }
@@ -39,12 +49,22 @@ export default function AdminModal({ open, onClose }) {
 
   if (!open) return null;
 
-  const onChangeRole = async (user, role) => {
+  const nameOf = (user) => user.display_name || user.email || user.id;
+
+  // เลือกในช่องยังไม่เปลี่ยนจริง — ต้องกดยืนยันก่อน · เลือกค่าเดิมกลับ = ยกเลิก
+  const onPickRole = (user, role) => {
+    setNote(null);
+    setPending(role === user.role ? null : { user, role });
+  };
+
+  const onConfirmRole = async () => {
+    const { user, role } = pending;
     setBusyId(user.id);
     setNote(null);
     const res = await setRole(user.id, role);
     setBusyId(null);
-    const name = user.display_name || user.email || user.id;
+    setPending(null);
+    const name = nameOf(user);
     setNote(res.ok
       ? { ok: true, text: `เปลี่ยนบทบาทของ ${name} แล้ว` }
       : { ok: false, text: res.error });
@@ -78,8 +98,9 @@ export default function AdminModal({ open, onClose }) {
           <section className="account__section">
             <h3 className="account__section-head">ผู้ใช้งานและบทบาท</h3>
             <p className="admin__hint">
-              เจ้าหน้าที่ GIS ใช้งานระบบวิเคราะห์ได้ทั้งหมด ส่วนผู้ดูแลระบบเพิ่มสิทธิ์
-              จัดการผู้ใช้และล้างข้อมูลที่จัดเก็บชั่วคราว
+              ผู้ใช้ทั่วไปดูแผนที่และใช้ระบบวิเคราะห์ได้
+              {gisConfigured() && ' เจ้าหน้าที่ GIS อัปโหลดและประมวลผลข้อมูล GIS ได้ด้วย'}
+              {' '}ส่วนผู้ดูแลระบบเพิ่มสิทธิ์จัดการผู้ใช้และล้างข้อมูลที่จัดเก็บชั่วคราว
             </p>
 
             {loading && <p className="admin__hint">กำลังโหลด…</p>}
@@ -111,15 +132,28 @@ export default function AdminModal({ open, onClose }) {
                         <td>
                           <select
                             className="admin__role-select"
-                            value={u.role}
-                            disabled={busyId === u.id}
-                            aria-label={`บทบาทของ ${u.display_name || u.email || u.id}`}
-                            onChange={(e) => onChangeRole(u, e.target.value)}
+                            value={pending?.user.id === u.id ? pending.role : u.role}
+                            disabled={busyId !== null}
+                            aria-label={`บทบาทของ ${nameOf(u)}`}
+                            onChange={(e) => onPickRole(u, e.target.value)}
                           >
-                            {ROLE_OPTIONS.map((o) => (
+                            {optionsFor(u.role).map((o) => (
                               <option key={o.value} value={o.value}>{o.label}</option>
                             ))}
                           </select>
+                          {pending?.user.id === u.id && (
+                            <div className="admin__confirm" role="group" aria-label="ยืนยันการเปลี่ยนบทบาท">
+                              <p role="alert">
+                                เปลี่ยน {nameOf(u)} เป็น {roleLabel(pending.role)}? ผลจะมีทันทีเมื่อเขาโหลดหน้าใหม่
+                              </p>
+                              <button className="account__btn" onClick={onConfirmRole} disabled={busyId !== null}>
+                                {busyId === u.id ? 'กำลังเปลี่ยน…' : 'ยืนยันเปลี่ยนบทบาท'}
+                              </button>
+                              <button className="account__btn" onClick={() => setPending(null)} disabled={busyId !== null}>
+                                ยกเลิก
+                              </button>
+                            </div>
+                          )}
                         </td>
                       </tr>
                     ))}

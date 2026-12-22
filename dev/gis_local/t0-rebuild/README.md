@@ -219,6 +219,17 @@ probe ของ 044 ต้องมีแถวใน `gis.officers` ทุก�
 - `upload-057-approval.json`: อนุมัติตามเอกสารตรวจงานของหัวหน้าลงวันที่ 2 ธ.ค. 2569 (C25) · ใช้กับ T0 ในเครื่องเท่านั้น · ข้อความนี้อยู่ใน README เพราะตัวรันรับไฟล์อนุมัติที่มีแค่ 2 คีย์ตรงตัว
 - C28 (ใบงานหัวหน้าลงวันที่ 6 ธ.ค. 2569): migration ของเรา 053/054/055 เปลี่ยนเลขเป็น 055/056/057 ต่อจาก 053/054 ของหัวหน้า · sha เปลี่ยนเพราะ guard ต้องอ้าง migration ก่อนหน้าตัวใหม่และชื่อฟังก์ชัน `uNNN_previous_*` เปลี่ยนตามเลข · T0 ที่ลงเลขเดิมไว้ต้องสร้างใหม่
 
+### 12c. 058 (C36: สิทธิ์เจ้าหน้าที่ GIS มาจาก `profiles.role`) — หลัง 057 เท่านั้น
+```powershell
+# $rollback = ไฟล์ 058-rollback.sql ในหลักฐาน C36 (c36/ บนบรานช์หลักฐาน) · ไม่ใช่ migration จึงไม่อยู่ในโฟลเดอร์ migrations
+& $py -I -B dev\gis_local\upload_058_local.py probe --runtime-dir $rt --rollback-sql $rollback
+& $py -I -B dev\gis_local\upload_058_local.py migrate --runtime-dir $rt --approval dev\gis_local\t0-rebuild\upload-058-approval.json
+# ย้อนกลับไป 057: ต้องมีไฟล์อนุมัติแยก {"approval": "local_rollback_058", "rollback_sha256": "<sha ของไฟล์ rollback>"}
+& $py -I -B dev\gis_local\upload_058_local.py rollback --runtime-dir $rt --rollback-sql $rollback --approval <ไฟล์อนุมัติ>
+```
+- probe ลอง 058 เทสต์สิทธิ์ และทางย้อนกลับในธุรกรรมเดียวที่ ROLLBACK เสมอ แล้วเทียบว่าฟังก์ชัน สิทธิ์ constraint trigger และบทบาทของทุกบัญชีเหมือนก่อน 058
+- หลัง 058 ตาราง `gis.officers` อ่านได้อย่างเดียว สคริปต์ตรวจรุ่นเก่าที่ INSERT ลงตารางนี้หรือเรียก `/gis/officers` (`gee_*_checks.py`, `publication_checks.py`, `t2_integration.py`, `t3_integration.py`, `t1_cases.py`, `phase2`–`phase4_checks.py`, `final_readiness.py`, `remediation_e2e.py`) จึงใช้ได้กับฐานที่ยังอยู่ที่ 057 หรือต่ำกว่าเท่านั้น
+
 ผลที่ควรเห็น (probe `rolled_back_lifecycle` ทั้งสองฐาน · migrate `applied` ทั้งสองฐาน):
 
 | migration | sha256 |
@@ -231,6 +242,7 @@ probe ของ 044 ต้องมีแถวใน `gis.officers` ทุก�
 | 055 | `dfd4d64fb0a0e409a43fa48713891b64726d8212c592fa9846ff33af717417a5` |
 | 056 | `51b05b3c6d4d941d36d501accec8658d0e408c7b3bcf1b40928777d4ef5e592e` |
 | 057 | `c0e34d2480b238ae3fee18287a69f7b28e63238b3a51d794d875b4594979474e` |
+| 058 | `412370a7bfad2d098a929d55d3b12c8e60d65caddb251810bcbe1f86ea420611` |
 
 > **C25-2 (8 ธ.ค. 2569):** แก้ 057 ในไฟล์เดิม (ไม่มี 058) ตามเอกสารอนุมัติของหัวหน้าลงวันที่ 6 ธ.ค. 2569 sha ของ 057 จึงเปลี่ยนจาก `e1154efb…` เป็นค่าด้านบน (`d897027e…` เป็นค่ากลางทางก่อนแก้ `ldd_outside_policy` ให้เป็น SECURITY DEFINER หลัง probe บน T0 ครั้งแรก) และ `upload-057-approval.json` ใช้ค่าใหม่แล้ว · T0 ที่ลง 057 ฉบับเดิมแล้วต้องสร้างใหม่ตาม README นี้ตั้งแต่ต้น
 

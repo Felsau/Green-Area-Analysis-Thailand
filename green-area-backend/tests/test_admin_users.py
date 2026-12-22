@@ -87,6 +87,10 @@ class TestListUsers:
 
     def test_adds_thai_role_label(self, supa):
         supa([_profile("u-2")])
+        assert list_users(admin=ADMIN)[0].role_label == "ผู้ใช้ทั่วไป"
+
+    def test_gis_officer_has_its_own_label(self, supa):
+        supa([_profile("u-3", "gis_officer")])
         assert list_users(admin=ADMIN)[0].role_label == "เจ้าหน้าที่ GIS"
 
     def test_no_row_is_me_when_called_with_admin_token(self, supa):
@@ -101,6 +105,27 @@ class TestSetUserRole:
         out = set_user_role("u-2", RoleUpdate(role="admin"), admin=ADMIN)
         assert out.role == "admin"
         assert fake.updates == [("u-2", {"role": "admin"})]
+
+    @pytest.mark.parametrize("before,after", [("user", "gis_officer"), ("gis_officer", "user"),
+                                              ("gis_officer", "admin")])
+    def test_gis_officer_role_can_be_given_and_taken(self, supa, before, after):
+        fake = supa([_profile("admin-1", "admin"), _profile("u-2", before)])
+        out = set_user_role("u-2", RoleUpdate(role=after), admin=ADMIN)
+        assert (out.role, out.role_label) == (after, admin.ROLE_LABELS[after])
+        assert fake.updates == [("u-2", {"role": after})]
+
+    def test_role_refused_by_the_database_is_an_error_not_a_success(self, supa, monkeypatch):
+        """ฐานที่ยังไม่ได้รัน 058: CHECK เดิมปฏิเสธ gis_officer → ต้องตอบ error และบทบาทไม่เปลี่ยน"""
+        fake = supa([_profile("admin-1", "admin"), _profile("u-2")])
+
+        def old_check(payload):
+            raise RuntimeError('violates check constraint "profiles_role_check"')
+        monkeypatch.setattr(fake, "update", old_check)
+        with pytest.raises(HTTPException) as exc:
+            set_user_role("u-2", RoleUpdate(role="gis_officer"), admin=ADMIN)
+        assert exc.value.status_code == 500
+        assert "profiles_role_check" not in str(exc.value.detail)
+        assert fake.profiles["u-2"]["role"] == "user"
 
     def test_rejects_unknown_role(self, supa):
         supa([_profile("u-2")])
@@ -126,6 +151,23 @@ class TestSetUserRole:
             set_user_role("admin-1", RoleUpdate(role="user"), admin=ADMIN)
         assert exc.value.status_code == 400
         assert "ตัวเอง" in exc.value.detail
+        assert fake.updates == []
+
+    @pytest.mark.parametrize("role", ["user", "gis_officer"])
+    def test_admin_cannot_remove_own_rights(self, supa, role):
+        """gis_officer ก็เป็นการลดสิทธิ์ตัวเองเหมือนกัน แม้มีผู้ดูแลระบบคนอื่นอยู่"""
+        fake = supa([_profile("admin-1", "admin"), _profile("admin-2", "admin")])
+        with pytest.raises(HTTPException) as exc:
+            set_user_role("admin-1", RoleUpdate(role=role), admin=ADMIN)
+        assert exc.value.status_code == 400
+        assert "ตัวเอง" in exc.value.detail
+        assert fake.updates == [] and fake.profiles["admin-1"]["role"] == "admin"
+
+    def test_last_admin_cannot_become_gis_officer(self, supa):
+        fake = supa([_profile("admin-1", "admin")])
+        with pytest.raises(HTTPException) as exc:
+            set_user_role("admin-1", RoleUpdate(role="gis_officer"), admin=None)
+        assert exc.value.status_code == 400
         assert fake.updates == []
 
     def test_cannot_demote_the_last_admin(self, supa):

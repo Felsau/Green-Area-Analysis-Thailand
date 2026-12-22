@@ -118,14 +118,12 @@ class Demo:
         self.env=env
 
     def grant_officer(self):
-        import httpx
-        admin=self.users['admin']
-        session=self.local.client(self.anon).auth.sign_in_with_password({'email':admin['email'],'password':admin['password']}).session
-        with httpx.Client(trust_env=False,follow_redirects=False,timeout=60) as client:
-            response=client.post('http://127.0.0.1:55422/gis/officers',
-                headers={'Authorization':'Bearer '+session.access_token,'Idempotency-Key':str(uuid4())},
-                json={'user_id':self.users['officer']['id'],'reason':'New local demo account only'})
-            if response.status_code!=200:raise RuntimeError('DEMO_OFFICER_BOOTSTRAP_FAILED')
+        # Migration 058: officer rights are profiles.role. Same rule as the admin account above: only the ID just
+        # returned by local Auth is changed. A database still at 057 refuses the value, so the demo stops there.
+        officer=m.t2.t1.literal(self.users['officer']['id'])
+        self.local.sql("UPDATE public.profiles SET role='gis_officer' WHERE id="+officer+"::uuid AND role='user'",role='postgres')
+        if self.local.sql("SELECT to_jsonb(role) FROM public.profiles WHERE id="+officer+"::uuid",role='postgres',read_only=True)!='gis_officer':
+            raise RuntimeError('DEMO_OFFICER_BOOTSTRAP_FAILED')
 
     def smoke(self,node_modules):
         # No staging/production fixtures. Existing reviewed files are reused.

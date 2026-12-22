@@ -112,7 +112,7 @@ capabilities (possibly empty). No actual endpoints are added by T0.
 | `GET /gis/editions/{id}/history` | Validation/state/audit cursor history |
 | `POST /gis/datasets/{id}/activation`, `/rollback` | Admin + sandbox gate + expected pointer/revision + reason |
 | `POST /gis/editions/{id}/withdrawal` | Admin + sandbox gate + reason, expected revision and pointer/replacement |
-| `GET/POST /gis/officers`, `POST /gis/officers/{id}/revocation` | Admin-only grants by user UUID, not a public user directory |
+| `GET/POST /gis/officers`, `POST /gis/officers/{id}/revocation` | Removed in C36 (404). GIS officer is `profiles.role='gis_officer'` (migration 058), changed with `PATCH /admin/users/{id}/role` |
 
 - UUID identifiers; UTC ISO timestamps. Pagination default20/max100, stable
   `(created_at,id)` cursor; response `{data,next_cursor,has_more}`.

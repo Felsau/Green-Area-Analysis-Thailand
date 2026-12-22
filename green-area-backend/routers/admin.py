@@ -4,9 +4,11 @@
 เขียนไว้ ทำให้หน่วยงานที่รับระบบไปใช้ต้องพึ่งผู้พัฒนาทุกครั้งที่มีเจ้าหน้าที่เข้า/ออก
 router นี้ย้ายงานนั้นมาไว้บนหน้าเว็บให้ผู้ดูแลระบบกดเองได้
 
-บทบาทในระบบมี 2 ค่า ตรงกับ CHECK constraint ของ profiles (migration 010):
-    'user'   → เจ้าหน้าที่ GIS   (ผู้ใช้งานหลัก)
-    'admin'  → ผู้ดูแลระบบ       (สืบทอดทุกอย่างของเจ้าหน้าที่ GIS + งานดูแลระบบ)
+บทบาทในระบบมี 3 ค่า ตรงกับ CHECK constraint ของ profiles (migration 010 แก้ด้วย 058):
+    'user'         → ผู้ใช้ทั่วไป      (ค่าเริ่มต้นของทุกคนที่สมัครเอง · ไม่มีสิทธิ์จัดการข้อมูล GIS)
+    'gis_officer'  → เจ้าหน้าที่ GIS   (อัปโหลดและประมวลผลข้อมูล GIS ได้)
+    'admin'        → ผู้ดูแลระบบ       (สืบทอดทุกอย่างของเจ้าหน้าที่ GIS + งานดูแลระบบ)
+ฐานที่ยังไม่ได้รัน 058 จะปฏิเสธค่า 'gis_officer' ที่ CHECK เดิม บทบาทของผู้ใช้จึงไม่เปลี่ยน
 
 กันล็อกตัวเองออกจากระบบไว้ 2 ชั้น เพราะถ้าไม่เหลือแอดมินเลยจะกลับมาแก้ทางหน้าเว็บ
 ไม่ได้อีก ต้องไปรัน SQL ซึ่งเป็นปัญหาที่ router นี้ตั้งใจกำจัด:
@@ -26,9 +28,9 @@ from dependencies import (DISTRICT_GEOMETRIES, OptionalYearParam, current_admin,
 router = APIRouter(prefix="/admin", tags=["admin"])
 logger = logging.getLogger(__name__)
 
-# ตรงกับ CHECK constraint ใน migration 010 — เพิ่มค่าใหม่ต้องแก้ migration ด้วย
-ROLES = ("user", "admin")
-ROLE_LABELS = {"user": "เจ้าหน้าที่ GIS", "admin": "ผู้ดูแลระบบ"}
+# ตรงกับ CHECK constraint ใน migration 058 — เพิ่มค่าใหม่ต้องมี migration ใหม่ด้วย
+ROLES = ("user", "gis_officer", "admin")
+ROLE_LABELS = {"user": "ผู้ใช้ทั่วไป", "gis_officer": "เจ้าหน้าที่ GIS", "admin": "ผู้ดูแลระบบ"}
 
 _PROFILE_COLUMNS = "id,display_name,organization,role,created_at"
 
@@ -45,7 +47,7 @@ class AdminUser(BaseModel):
 
 
 class RoleUpdate(BaseModel):
-    role: str = Field(..., description="'user' (เจ้าหน้าที่ GIS) หรือ 'admin'")
+    role: str = Field(..., description="'user' (ผู้ใช้ทั่วไป), 'gis_officer' (เจ้าหน้าที่ GIS) หรือ 'admin'")
 
 
 def _emails_by_id() -> dict[str, str]:

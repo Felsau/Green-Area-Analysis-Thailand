@@ -48,6 +48,8 @@
 /green-area-backend/migrations/055_*.sql -text
 /green-area-backend/migrations/056_*.sql -text
 /green-area-backend/migrations/057_*.sql -text
+# 058 (GIS officer role) is checksum-bound the same way.
+/green-area-backend/migrations/058_*.sql -text
 # Hash-pinned validator assets (ldd_provider pins them; migration 051 pins the boundary one). A line-ending
 # conversion on a Windows checkout would change their bytes and make every LDD validation fail.
 /green-area-backend/gis_worker/ldd_codes.json -text

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 // User avatar + dropdown in the topbar — account settings, saved areas, sign out.
-export default function UserMenu({ displayName, email, isAdmin, onAccount, onSavedAreas, onAdmin, onSignOut, onOpenGis }) {
+export default function UserMenu({ displayName, email, isAdmin, isGisOfficer, onAccount, onSavedAreas, onAdmin, onSignOut, onOpenGis }) {
   const [open, setOpen] = useState(false);
   const initial = (displayName || email || '?').trim().charAt(0).toUpperCase();
 
@@ -24,7 +24,7 @@ export default function UserMenu({ displayName, email, isAdmin, onAccount, onSav
               <div className="usermenu__panel-email">{email}</div>
               <div className="usermenu__panel-role">
                 <span className="usermenu__role-label">บทบาท</span>
-                <span className="account__role-tag">{isAdmin ? 'ADMIN' : 'USER'}</span>
+                <span className="account__role-tag">{isAdmin ? 'ADMIN' : isGisOfficer ? 'GIS' : 'USER'}</span>
               </div>
             </div>
             <div className="usermenu__panel-items">

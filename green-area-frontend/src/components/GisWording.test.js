@@ -27,7 +27,7 @@ const prepared = { status: 'verified_for_local_review', ready_for_publication: t
   job: { id: job.id, progress: 100, state: 'succeeded' }, attempts: [{}], geometry: { features: [] },
   summary: { feature_count: 2, total_area_m2: 6400, area_by_code_m2: { A101: 6400 }, metadata: { source_sha256: 'b'.repeat(64) } } };
 const admin = { admin: true, officer: true, activation_enabled: false, processing_enabled: true, ldd_upload_enabled: true, ldd_prepare_enabled: true, ldd_publication_enabled: true,
-  capabilities: ['read_catalog','create_dataset','edit_draft','clone_edition','enqueue_validation','eligible_retry','grant_officer','revoke_officer'] };
+  capabilities: ['read_catalog','create_dataset','edit_draft','clone_edition','enqueue_validation','eligible_retry'] };
 const page = data => ({ data, next_cursor: null, has_more: false });
 function respond(path, options = {}) {
   if (options.method) return Promise.resolve({ id: 'new-item' });
@@ -49,11 +49,10 @@ const OLD_WARNINGS = ['ไม่ได้เปิดใช้อัตโนม
   'ตรวจผ่านไม่ได้เปิดใช้ข้อมูลอัตโนมัติ', 'ยังไม่ได้เปิดใช้ฉบับนี้', 'ยังไม่เปิดใช้บน Dashboard', 'ไม่มีการเปิดใช้ Edition อัตโนมัติ'];
 const WARNING = 'ตรวจผ่านแล้วแต่ยังไม่ได้เปิดใช้';
 
-// Text a user can read without opening a technical box: drop technical boxes, hidden panels and the GIS officer section.
+// Text a user can read without opening a technical box: drop technical boxes and hidden panels.
 function visibleText() {
   const copy = document.body.cloneNode(true);
   copy.querySelectorAll('details.gis-technical, [hidden]').forEach(node => node.remove());
-  copy.querySelectorAll('h2').forEach(h => { if (h.textContent === 'เจ้าหน้าที่ GIS') h.closest('section')?.remove(); });
   return copy.textContent;
 }
 // Status texts: status pills, the report outcome and prepare status lines, and the set table status cells.
@@ -318,8 +317,8 @@ test('C32-3 the page shows the four numbered steps in order, and each step label
 
   fireEvent.click(screen.getByRole('tab', { name: 'งานและรายงาน' }));
   expect(within(screen.getByRole('tabpanel', { name: 'งานและรายงาน' })).getByText(`ขั้นที่ 3 · ${STEPS[2]}`)).toBeInTheDocument();
-  // GIS officer and NDVI/LST processing stay separate tabs after the dataset and report steps.
-  expect(screen.getAllByRole('tab').map(t => t.textContent)).toEqual(['ชุดข้อมูล', 'งานและรายงาน', 'ประมวลผล NDVI/LST', 'เจ้าหน้าที่ GIS']);
+  // NDVI/LST processing stays a separate tab after the dataset and report steps. C36: no GIS officer tab.
+  expect(screen.getAllByRole('tab').map(t => t.textContent)).toEqual(['ชุดข้อมูล', 'งานและรายงาน', 'ประมวลผล NDVI/LST']);
 });
 
 test('C32-3 (d) the create-dataset form hides the month for the yearly LDD profile and keeps it for GeoTIFF', async () => {

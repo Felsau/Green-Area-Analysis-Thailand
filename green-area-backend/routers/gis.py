@@ -12,7 +12,7 @@ from starlette.responses import JSONResponse
 from gis_runtime import require_gis_user
 from gis_schemas import (
     Activation, DatasetCreate, DatasetQuery, DatasetUpdate, EditionCreate, EditionQuery,
-    EditionUpdate, ExpectedRevision, JobQuery, JobRetry, OfficerGrant, OfficerRevoke,
+    EditionUpdate, ExpectedRevision, JobQuery, JobRetry,
     PageQuery, Withdrawal, LddUploadQuery, GeoTiffUploadQuery, ProcessingCreate, ProcessingQuery, ProcessingOptions,
 )
 from gis_service import GisService, decode_cursor, gis_error
@@ -185,21 +185,6 @@ def result(job_id: UUID, actor: Actor, service: Service):
 @router.post("/jobs/{job_id}/retry", status_code=202)
 def retry(job_id: UUID, body: JobRetry, actor: Actor, service: Service, key: Key):
     return service.command(actor, key, "retry", {"job_id": str(job_id), **body.model_dump(mode="json")})
-
-
-@router.get("/officers")
-def officers(actor: Actor, service: Service, query: Annotated[PageQuery, Query()]):
-    return service.read(actor, "officers", page_payload(query))
-
-
-@router.post("/officers")
-def grant_officer(body: OfficerGrant, actor: Actor, service: Service, key: Key):
-    return service.command(actor, key, "grant_officer", body.model_dump(mode="json"))
-
-
-@router.post("/officers/{user_id}/revocation")
-def revoke_officer(user_id: UUID, body: OfficerRevoke, actor: Actor, service: Service, key: Key):
-    return service.command(actor, key, "revoke_officer", {"user_id": str(user_id), **body.model_dump(mode="json")})
 
 
 @router.post('/datasets/{dataset_id}/ldd-uploads', status_code=201)
