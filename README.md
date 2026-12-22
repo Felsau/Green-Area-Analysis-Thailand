@@ -240,7 +240,7 @@ green-area-frontend/
     thailand_districts.json # ขอบเขตอำเภอ — generate ด้วย generate_districts.py
 ```
 
-Backend บน Render free tier หลับเมื่อไม่มีคนเรียก 15 นาที — `.github/workflows/keep-backend-warm.yml` ยิง `/health` ทุก 10 นาที ช่วง 07:00–23:00 น. (0–15 UTC) ให้เครื่องตื่นไว้ (ดูโควตา 750 ชม./เดือนด้วย)
+Backend บน Render free tier หลับเมื่อไม่มีคนเรียก 15 นาที — ตั้ง cron-job.org ให้ยิง `/health` ทุก 10 นาที ช่วง 07:00–22:50 น. ให้เครื่องตื่นไว้ (วิธีตั้งและโควตา 750 ชม./เดือนอยู่ใน [docs/keep-backend-warm.md](docs/keep-backend-warm.md))
 
 รายการ endpoint ทั้งหมดดู [green-area-backend/README.md](green-area-backend/README.md#endpoints-สรุป) หรือ Swagger ที่ `/docs`
 
