@@ -1,0 +1,566 @@
+# command : npx vitest run
+# commit  : 10a4cc7dcff614d3eb5efc2ca3e2e8ba80befbb0
+# tree    : 9da5e5a7e817eb9e44d52dd20db2e0ae3ec3b8a4
+# checkout: clean before and after
+# node    : v22.17.0
+# ended   : 2026-12-22T12:28:21+07:00, took 37 s
+# exit    : 0
+
+
+ RUN  v2.1.9 <green-area-c17>/green-area-frontend
+
+ ✓ src/utils/consent.test.js (19 tests) 22ms
+ ✓ src/utils/export/csv.test.js (7 tests) 13ms
+ ✓ src/utils/fetchRetry.test.js (21 tests) 45ms
+stderr | src/hooks/useProvinceData.test.js > a failing urban-subset lookup still leaves the rest of the panel filled
+ดึงข้อมูลเขตเมืองไม่สำเร็จ: Error: GEE timeout
+    at Proxy.<anonymous> (<green-area-c17>\green-area-frontend\src\hooks\useProvinceData.test.js:88:24)
+    at Proxy.mockCall (file:///<main-checkout>/green-area-frontend/node_modules/@vitest/spy/dist/index.js:61:17)
+    at Proxy.spy (file:///<main-checkout>/green-area-frontend/node_modules/tinyspy/dist/index.js:45:80)
+    at Object.fetchNDVI (<green-area-c17>\green-area-frontend\src\hooks\useProvinceData.js:62:7)
+    at <green-area-c17>\green-area-frontend\src\hooks\useProvinceData.test.js:93:48
+    at <main-checkout>\green-area-frontend\node_modules\@testing-library\react\dist\act-compat.js:47:24
+    at process.env.NODE_ENV.exports.act (<main-checkout>\green-area-frontend\node_modules\react\cjs\react.development.js:814:22)
+    at Proxy.<anonymous> (<main-checkout>\green-area-frontend\node_modules\@testing-library\react\dist\act-compat.js:46:25)
+    at <green-area-c17>\green-area-frontend\src\hooks\useProvinceData.test.js:93:9
+    at file:///<main-checkout>/green-area-frontend/node_modules/@vitest/runner/dist/index.js:146:14
+
+stderr | src/hooks/useProvinceData.test.js > urbanStatus > คำขอ reject → error ไม่ค้างที่ loading
+ดึงข้อมูลเขตเมืองไม่สำเร็จ: Error: GEE timeout
+    at Proxy.<anonymous> (<green-area-c17>\green-area-frontend\src\hooks\useProvinceData.test.js:126:26)
+    at Proxy.mockCall (file:///<main-checkout>/green-area-frontend/node_modules/@vitest/spy/dist/index.js:61:17)
+    at Proxy.spy (file:///<main-checkout>/green-area-frontend/node_modules/tinyspy/dist/index.js:45:80)
+    at Object.fetchNDVI (<green-area-c17>\green-area-frontend\src\hooks\useProvinceData.js:62:7)
+    at <green-area-c17>\green-area-frontend\src\hooks\useProvinceData.test.js:131:50
+    at <main-checkout>\green-area-frontend\node_modules\@testing-library\react\dist\act-compat.js:47:24
+    at process.env.NODE_ENV.exports.act (<main-checkout>\green-area-frontend\node_modules\react\cjs\react.development.js:814:22)
+    at Proxy.<anonymous> (<main-checkout>\green-area-frontend\node_modules\@testing-library\react\dist\act-compat.js:46:25)
+    at <green-area-c17>\green-area-frontend\src\hooks\useProvinceData.test.js:131:11
+    at file:///<main-checkout>/green-area-frontend/node_modules/@vitest/runner/dist/index.js:146:14
+
+ ✓ src/hooks/useProvinceData.test.js (13 tests) 174ms
+ ✓ src/utils/gisClient.test.js (40 tests) 111ms
+ ✓ src/hooks/useLanduseData.test.js (15 tests) 521ms
+ ✓ src/components/CookieConsent.test.js (14 tests) 834ms
+stderr | src/components/GisManagement.test.js > GeoTIFF band report shows the computed area and partial coverage
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/GisDevTools.test.js > C32-4 by default the processing form offers no synthetic source and cannot send a synthetic job
+An update to ProcessingFields inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/GisManagement.test.js > LDD report separates accepted, warnings, review and rejected (0)
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/GisDevTools.test.js (5 tests) 1233ms
+   ✓ C32-4 by default the dataset page has no manifest, fixture or V1/V2 tools 417ms
+stderr | src/components/GisManagement.test.js > LDD report separates accepted, warnings, review and rejected (1)
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/GisManagement.test.js > LDD report separates accepted, warnings, review and rejected (2)
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/GisManagement.test.js > LDD report separates accepted, warnings, review and rejected (3)
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/GisManagement.test.js > a plus-separated composite code is shown as a warning, not hidden and not a failure
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/GisManagement.test.js > an ANSI 874 .cpg and a .prj with a vertical system are explained as warnings
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/GisManagement.test.js > GeoTIFF report separates file validation from analysis and activation
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/tabs/StatsTab.test.js > export while loading > โหลดเสร็จ → กด CSV ส่งออกได้ตามเดิม
+An update to ExportBar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/tabs/StatsTab.test.js > ปุ่ม CSV ส่ง urbanStats ที่จอแสดงไปให้ exportStatsCsv
+An update to ExportBar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/tabs/StatsTab.test.js (12 tests) 352ms
+ ✓ src/components/GisWording.test.js (8 tests) 3913ms
+   ✓ C32-5/6 (c) home, dataset detail, upload form, confirmation, failed report and jobs show no developer words 1354ms
+   ✓ C32-5/6 (c) the NDVI/LST processing tab shows no developer words for GEE and synthetic jobs 346ms
+   ✓ C32-5/6 (c) GeoTIFF upload form, prepared preview, publication panel and report show no developer words 562ms
+   ✓ C32-7 (b) the not-yet-activated warning shows once, beside the activation button 329ms
+   ✓ C32-8 (e) a failed report still shows every reason outside the technical boxes 340ms
+   ✓ C32-3 the page shows the four numbered steps in order, and each step labels its part of the page 388ms
+   ✓ C32-3 (d) the create-dataset form hides the month for the yearly LDD profile and keeps it for GeoTIFF 387ms
+ ✓ src/components/tabs/stats/ValidationNote.test.js (11 tests) 183ms
+ ✓ src/components/LddPublicationActions.test.js (3 tests) 240ms
+ ✓ src/components/GisJobSetChanged.test.js (2 tests) 606ms
+   ✓ C25-3 job status line shows "มีส่วนของชุดถูกเพิ่ม แก้ หรือถอนระหว่างที่ระบบเตรียมข้อมูล กรุณากดขอลองใหม่" when the latest attempt reports it 438ms
+ ✓ src/components/tabs/overview/FullRankingTable.test.js (7 tests) 641ms
+ ✓ src/components/AdminModal.test.js (6 tests) 1050ms
+   ✓ AdminModal — หน้าจัดการระบบ > เปลี่ยนบทบาทสำเร็จ → ยิง PATCH และขึ้นข้อความยืนยัน 321ms
+ ✓ src/components/BackendWakingBanner.test.js (8 tests) 208ms
+stderr | src/components/GisManagement.test.js > LDD report shows audit details and that a Review Required edition cannot be used yet
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/GisManagement.test.js > LDD report without audit keeps rendering for results stored earlier
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/Sidebar.published.test.js (8 tests) 548ms
+ ✓ src/utils/mapLayers/districtLayers.test.js (8 tests) 173ms
+stderr | src/Dashboard.published.test.js > Legacy mode keeps the original map path and enables existing saved/draw controls
+An update to Dashboard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Dashboard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Dashboard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Dashboard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Dashboard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/utils/publishedAnalysis.test.js (22 tests) 18ms
+ ✓ src/Dashboard.published.test.js (7 tests) 1412ms
+   ✓ selected Published mode with missing snapshot never falls through to Legacy map or legend 458ms
+stderr | src/components/GisManagement.test.js > retry reads current edition and uses hash/revision, reports safe attempt fields
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to JobDetail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/LddPreparedPreview.test.js (5 tests) 360ms
+ ✓ src/components/admin/CacheStatusSection.test.js (4 tests) 951ms
+   ✓ CacheStatusSection — ความพร้อมของข้อมูล > asks the admin endpoint for the chosen place and year and shows each status as a fact 364ms
+ ✓ src/components/LddSetStatusReloadProbe.test.js (1 test) 769ms
+   ✓ C27-2 set panel reloads by itself after an upload succeeds 767ms
+ ✓ src/utils/sufficiency.test.js (9 tests) 13ms
+ ✓ src/components/tabs/stats/DataTrustSection.test.js (11 tests) 118ms
+stderr | src/components/tabs/OverviewPanel.test.js > export while loading > after the ranking has loaded, CSV export works
+An update to ExportBar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/tabs/OverviewPanel.test.js (4 tests) 382ms
+stderr | src/components/GisManagement.test.js > section tabs support keyboard navigation and never expose admin controls to officers
+An update to Workspace inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Workspace inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Workspace inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ProcessingPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/utils/apiErrors.test.js (9 tests) 14ms
+ ✓ src/components/tabs/recommend/ImpactSection.test.js (7 tests) 237ms
+ ✓ src/utils/gisTarget.test.js (20 tests) 14ms
+ ✓ src/components/GeoTiffPreparedPreview.test.js (4 tests) 326ms
+stderr | src/components/GisManagement.test.js > C37 with a dataset selected, step 2 is the only current step, and closing it goes back to step 1
+An update to Workspace inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/GisManagement.test.js (58 tests) 14125ms
+   ✓ GeoTIFF upload requires confirmation and retains binary profile/revision 722ms
+   ✓ offline processing requires backend readiness and confirmation; district/month body is explicit 590ms
+   ✓ GEE source appears only when the backend offers it and sends the gee_dashboard body 382ms
+   ✓ LDD upload sends crs=auto by default and keeps encoding auto 363ms
+   ✓ LDD upload sends the explicit CRS when the officer chooses one 428ms
+   ✓ sending an edition whose earlier job failed says no new job was created 341ms
+   ✓ ambiguous server failure retains same command and key; double click blocked 582ms
+   ✓ rejected mutation 403 stays failed and reports actual error 321ms
+   ✓ rejected mutation 409 stays failed and reports actual error 339ms
+   ✓ admin actions require both gates; rejection never updates active pointer 416ms
+   ✓ retry reads current edition and uses hash/revision, reports safe attempt fields 324ms
+   ✓ officer grant/revoke are admin-only, reasoned and confirmed 375ms
+   ✓ admin ขอย้อนกลับฉบับ sends revision/pointer and defers rejection to backend 367ms
+   ✓ admin ถอนฉบับ sends revision/pointer and defers rejection to backend 371ms
+   ✓ edition JSON is validated before review and preserves V2 metadata exactly 361ms
+   ✓ transient access recheck cannot discard an uncertain command or permit a new key 386ms
+   ✓ edition action scopes jobs to its selected dataset and edition 319ms
+   ✓ single LDD upload sends query without set_part 340ms
+   ✓ set LDD upload sends set_part and blocks submit with invalid name 448ms
+ ✓ src/utils/apiClient.test.js (9 tests) 18ms
+ ✓ src/components/tabs/recommend/SpeciesSection.test.js (6 tests) 236ms
+ ✓ src/components/Toast.test.js (5 tests) 265ms
+ ✓ src/components/tabs/stats/CanopyNote.test.js (9 tests) 185ms
+ ✓ src/components/tabs/CoolingTab.test.js (5 tests) 322ms
+ ✓ src/components/PublishedLddSummary.test.js (4 tests) 292ms
+ ✓ src/components/LddSetStatusParts.test.js (1 test) 520ms
+   ✓ C27-2 set panel counts parts that are not withdrawn and shows the withdrawn count apart 518ms
+ ✓ src/hooks/useTheme.test.js (7 tests) 66ms
+ ✓ src/hooks/useDistrictData.test.js (3 tests) 58ms
+ ✓ src/utils/rankingRows.test.js (10 tests) 15ms
+ ✓ src/components/PublishedGeoTiffPanel.test.js (4 tests) 408ms
+ ✓ src/components/tabs/stats/DataQualityNote.test.js (5 tests) 133ms
+ ✓ src/components/GeoTiffPublicationActions.test.js (3 tests) 316ms
+ ✓ src/components/ui/ExportBar.test.js (2 tests) 405ms
+ ✓ src/hooks/usePublishedGeoTiff.test.js (4 tests) 127ms
+ ✓ src/Dashboard.test.js (2 tests) 405ms
+   ✓ mounts the map canvas and the sidebar 353ms
+ ✓ src/hooks/useGisAccess.test.js (3 tests) 221ms
+ ✓ src/utils/reportPdf/recommend.test.js (3 tests) 40ms
+ ✓ src/components/AccountModal.test.js (3 tests) 327ms
+ ✓ src/utils/export/shared.test.js (7 tests) 9ms
+ ✓ src/colorUtils.test.js (17 tests) 13ms
+ ✓ src/App.test.js (3 tests) 497ms
+ ✓ src/GisRouting.test.js (3 tests) 648ms
+   ✓ navigation preserves map deep-link parameters and supports browser Back 490ms
+ ✓ src/utils/reportPdf/helpers.test.js (17 tests) 48ms
+ ✓ src/components/PublishedAnalysisAvailability.test.js (2 tests) 195ms
+ ✓ src/components/Sidebar.test.js (1 test) 188ms
+ ✓ src/components/draw/DrawResultCard.test.js (2 tests) 190ms
+ ✓ src/utils/mapLayers/provinceLayer.test.js (3 tests) 14ms
+ ✓ src/defaultYear.test.js (3 tests) 20ms
+ ✓ src/hooks/useRecommendData.test.js (1 test) 37ms
+ ✓ src/components/AboutModal.test.js (1 test) 68ms
+ ✓ src/hooks/useAuth.test.js (1 test) 104ms
+ ✓ src/components/Landing.test.js (1 test) 118ms
+stderr | src/components/tabs/CompareTab.test.js > after the comparison has loaded, CSV export works
+An update to ExportBar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/tabs/CompareTab.test.js (2 tests) 182ms
+ ✓ src/utils/formatArea.test.js (5 tests) 23ms
+stderr | src/components/tabs/TrendTab.test.js > after the trend has loaded, CSV export works
+An update to ExportBar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/tabs/TrendTab.test.js (2 tests) 168ms
+ ✓ src/constants.test.js (1 test) 42ms
+
+ Test Files  68 passed (68)
+      Tests  528 passed (528)
+   Start at  12:27:46
+   Duration  34.21s (transform 4.88s, setup 73.55s, collect 32.34s, tests 36.53s, environment 178.71s, prepare 17.52s)
+

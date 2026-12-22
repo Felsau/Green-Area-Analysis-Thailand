@@ -85,6 +85,8 @@ commit โค้ด `7b52917031ea2c4de4fedcedd9eed8417c8cb458` (28 ไฟล์)
 | `npx vitest run` | 538 ผ่าน (C35 = 526) |
 | `npm run build` | ผ่าน |
 
+- log รันบน tree `8f64335a` ก่อนมี commit · tree ของ commit `7b52917` คือ `8d9f6b10` · ต่างกันแค่ `dev/gis_local/upload_058_lifecycle.sql` และ `dev/gis_local/t0-rebuild/upload-058-approval.json` ซึ่ง 5 คำสั่งนี้ไม่ได้ใช้ (มีแค่ docstring ของ `test_gis_officer_role.py` ที่เอ่ยชื่อไฟล์แรก)
+
 ## เทสต์
 
 - **ลบ 1:** `officer grant/revoke are admin-only, reasoned and confirmed` → แทนด้วย `C36 the UUID officer section is gone…` และ `test_the_uuid_officer_endpoints_are_gone`

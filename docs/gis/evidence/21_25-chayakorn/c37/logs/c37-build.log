@@ -1,0 +1,36 @@
+# command : npm run build
+# commit  : 10a4cc7dcff614d3eb5efc2ca3e2e8ba80befbb0
+# tree    : 9da5e5a7e817eb9e44d52dd20db2e0ae3ec3b8a4
+# checkout: clean before and after
+# node    : v22.17.0
+# ended   : 2026-12-22T12:25:38+07:00, took 25 s
+# exit    : 0
+
+
+> green-area-frontend@0.1.0 build
+> vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 2844 modules transformed.
+rendering chunks...
+computing gzip size...
+build/index.html                              3.39 kB │ gzip:   1.40 kB
+build/assets/GisManagement-DQzD2fmz.css       7.30 kB │ gzip:   2.01 kB
+build/assets/index-BlyN4bxJ.css              56.52 kB │ gzip:  11.24 kB
+build/assets/Dashboard-BHz4wWri.css          64.68 kB │ gzip:   9.41 kB
+build/assets/image-BhSL59_-.js                2.19 kB │ gzip:   1.07 kB
+build/assets/purify.es-DP5U8-sc.js           29.17 kB │ gzip:  10.99 kB
+build/assets/index-DWV2njCl.js               78.95 kB │ gzip:  22.36 kB
+build/assets/GisManagement-De2AWJVN.js      117.97 kB │ gzip:  26.91 kB
+build/assets/index.es-Dddu3VsD.js           159.43 kB │ gzip:  53.45 kB
+build/assets/index-xOe7huJC.js              495.97 kB │ gzip: 140.93 kB
+build/assets/html2canvas.esm-Dfu35VEt.js    593.26 kB │ gzip: 176.63 kB
+build/assets/maplibre-gl-CPeTQjYu.js        763.38 kB │ gzip: 208.47 kB
+build/assets/Dashboard-D3e4_ze5.js        1,431.78 kB │ gzip: 411.97 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 17.70s

@@ -1,0 +1,7 @@
+$ git merge-tree --write-tree --messages C36 21_25-chayakorn-c37
+ad9a54e5ba8babff2ac71b77026c3010ce15f1e7
+
+Auto-merging green-area-frontend/src/components/GisManagement.js
+Auto-merging green-area-frontend/src/components/GisManagement.test.js
+exit 0
+C36 = 7b52917031ea2c4de4fedcedd9eed8417c8cb458 · 21_25-chayakorn-c37 = 10a4cc7dcff614d3eb5efc2ca3e2e8ba80befbb0
