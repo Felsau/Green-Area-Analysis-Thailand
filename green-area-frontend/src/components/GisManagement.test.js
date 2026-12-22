@@ -23,6 +23,12 @@ function respond(path, options = {}) {
   return Promise.resolve(page([]));
 }
 function switchTab(name) { fireEvent.click(screen.getByRole('tab', { name, exact: true })); }
+// The button stays disabled until /provinces resolves; a click before that is lost.
+async function openProcessingForm() {
+  const button = await screen.findByRole('button', { name: 'สร้างงานประมวลผล NDVI/LST' });
+  await waitFor(() => expect(button).toBeEnabled());
+  fireEvent.click(button);
+}
 async function openJob() { switchTab('งานและรายงาน'); fireEvent.click(await screen.findByRole('button', { name: 'ดูงานตรวจสอบ 1' })); }
 function show(me = officer) { return render(<GisManagement access={access(me)} userId="user" onBack={vi.fn()} />); }
 async function openDataset() { fireEvent.click(await screen.findByRole('button', { name: ds.title })); await screen.findByText('ฉบับข้อมูล (หน้านี้)'); }
@@ -121,7 +127,7 @@ test('offline processing requires backend readiness and confirmation; district/m
   gisRequest.mockImplementation((path, options) => path === '/processing-options'
     ? Promise.resolve({ districts: [{ name_en: 'BangRak', name_th: 'บางรัก' }], live_enabled: false }) : respond(path, options));
   show({ ...officer, processing_enabled: true }); switchTab('ประมวลผล NDVI/LST');
-  fireEvent.click(await screen.findByRole('button', { name: 'สร้างงานประมวลผล NDVI/LST' }));
+  await openProcessingForm();
   // The form renders its note only after /processing-options resolves, so this
   // has to wait for it. getByRole is synchronous and won the race on a fast
   // machine while losing it on a loaded CI runner.
@@ -145,7 +151,7 @@ test('GEE source appears only when the backend offers it and sends the gee_dashb
   gisRequest.mockImplementation((path, options) => path === '/processing-options'
     ? Promise.resolve({ districts: [], live_enabled: false, modes: ['offline_synthetic', 'gee_dashboard'] }) : respond(path, options));
   show({ ...officer, processing_enabled: true }); switchTab('ประมวลผล NDVI/LST');
-  fireEvent.click(await screen.findByRole('button', { name: 'สร้างงานประมวลผล NDVI/LST' }));
+  await openProcessingForm();
   fireEvent.change(await screen.findByLabelText('แหล่งข้อมูล'), { target: { value: 'gee_dashboard' } });
   expect(screen.getByRole('note')).toHaveTextContent('ภาพดาวเทียมจริงใน Google Earth Engine');
   expect(screen.queryByLabelText('ชุดข้อมูลจำลอง')).not.toBeInTheDocument();
@@ -163,7 +169,7 @@ test('without backend GEE readiness there is no source selector and the body sta
   gisRequest.mockImplementation((path, options) => path === '/processing-options'
     ? Promise.resolve({ districts: [], live_enabled: false }) : respond(path, options));
   show({ ...officer, processing_enabled: true }); switchTab('ประมวลผล NDVI/LST');
-  fireEvent.click(await screen.findByRole('button', { name: 'สร้างงานประมวลผล NDVI/LST' }));
+  await openProcessingForm();
   expect(screen.queryByLabelText('แหล่งข้อมูล')).not.toBeInTheDocument();
   expect(await screen.findByLabelText('ชุดข้อมูลจำลอง')).toBeInTheDocument();
 });

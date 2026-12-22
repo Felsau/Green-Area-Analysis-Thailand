@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import GisManagement from './GisManagement';
 import { gisConfigured, gisRequest } from '../utils/gisClient';
 
@@ -31,7 +31,10 @@ async function openDataset() {
 }
 async function openProcessingForm() {
   fireEvent.click(screen.getByRole('tab', { name: 'ประมวลผล NDVI/LST' }));
-  fireEvent.click(await screen.findByRole('button', { name: 'สร้างงานประมวลผล NDVI/LST' }));
+  // The button stays disabled until /provinces resolves; a click before that is lost.
+  const button = await screen.findByRole('button', { name: 'สร้างงานประมวลผล NDVI/LST' });
+  await waitFor(() => expect(button).toBeEnabled());
+  fireEvent.click(button);
   return screen.findByRole('dialog');
 }
 beforeEach(() => { vi.clearAllMocks(); gisConfigured.mockReturnValue(true); });
