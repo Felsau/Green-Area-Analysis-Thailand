@@ -1,0 +1,12 @@
+# round   : 2 (C35-2)
+# command : npx eslint src --max-warnings 0
+# run as  : npx eslint src --max-warnings 0
+# cwd     : wt-merge/green-area-frontend
+# HEAD    : 79d48ab84a7e68d78a5a6e769ef6525070cb1079 (merge)
+# tree    : clean
+# python  : Python 3.12.10 (CI 3.12) - ruff 0.17.8
+# node    : v22.17.0 (CI 20)
+# system  : Windows, no .env, no GIS_*/VITE_* set, GIS_NATIVE_RUNTIME not set
+# started : 2026-12-22T20:11:06+07:00 minus 16 s
+# exit    : 0
+

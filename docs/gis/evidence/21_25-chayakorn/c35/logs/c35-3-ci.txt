@@ -1,0 +1,32 @@
+CI run 51069132364 (pull_request, PR 30)
+success 3c488745939579d0aadd0dbd003bd0d4e9aa865f 2026-12-22T13:26:24Z 2026-12-22T13:29:09Z
+Frontend tests (Vitest) success 2026-12-22T13:26:31Z 2026-12-22T13:27:39Z
+   Set up job success
+   Run actions/checkout@v6 success
+   Run actions/setup-node@v6 success
+   Install dependencies success
+   Lint (eslint) success
+   Run tests success
+   Build (vite) success
+   Audit dependencies (npm audit) success
+   Post Run actions/setup-node@v6 success
+   Post Run actions/checkout@v6 success
+   Complete job success
+Backend tests (pytest) success 2026-12-22T13:26:31Z 2026-12-22T13:29:09Z
+   Set up job success
+   Run actions/checkout@v6 success
+   Run actions/setup-python@v6 success
+   Install dependencies success
+   Install the GIS native stack success
+   Lint (ruff) success
+   Run tests success
+   Verify the pinned native runtime success
+   Audit dependencies (pip-audit) success
+   Post Run actions/setup-python@v6 success
+   Post Run actions/checkout@v6 success
+   Complete job success
+
+pytest: 2431 passed, 10 skipped
+pinned native runtime: 218 passed
+vitest: 526 passed in 68 files
+npm audit --omit=dev step: 15 vulnerabilities (continue-on-error)

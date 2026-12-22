@@ -1,0 +1,21 @@
+# /provinces answers after 100 ms; old = 79d48ab84a7e68d78a5a6e769ef6525070cb1079, new = 3c488745939579d0aadd0dbd003bd0d4e9aa865f; vitest exit 1
+ ✓ src/components/ZzNewGisDevTools.test.js (5 tests | 2 skipped) 641ms
+   ✓ C32-4 by default the processing form offers no synthetic source and cannot send a synthetic job 303ms
+ ✓ src/components/ZzNewGisManagement.test.js (56 tests | 53 skipped) 910ms
+   ✓ offline processing requires backend readiness and confirmation; district/month body is explicit 434ms
+ ❯ src/components/ZzOldGisDevTools.test.js (5 tests | 3 failed | 2 skipped) 12303ms
+   × C32-4 by default the processing form offers no synthetic source and cannot send a synthetic job 4191ms
+     → Unable to find role="dialog"
+   × C32-4 by default a backend that offers GEE leaves only the GEE source 4058ms
+     → Unable to find role="dialog"
+   × C32-4 with VITE_GIS_DEV_TOOLS=true the processing form offers the synthetic source and test data 4053ms
+     → Unable to find role="dialog"
+ ❯ src/components/ZzOldGisManagement.test.js (56 tests | 3 failed | 53 skipped) 12312ms
+   × offline processing requires backend readiness and confirmation; district/month body is explicit 4196ms
+     → Unable to find role="note"
+   × GEE source appears only when the backend offers it and sends the gee_dashboard body 4058ms
+     → Unable to find a label with the text of: แหล่งข้อมูล
+   × without backend GEE readiness there is no source selector and the body stays offline 4056ms
+     → Unable to find a label with the text of: ชุดข้อมูลจำลอง
+ Test Files  2 failed | 2 passed (4)
+      Tests  6 failed | 6 passed | 110 skipped (122)

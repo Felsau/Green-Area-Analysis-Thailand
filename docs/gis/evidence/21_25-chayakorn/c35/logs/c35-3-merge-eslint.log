@@ -1,0 +1,10 @@
+# round   : 3 (C35-2, test fix)
+# command : npx eslint src --max-warnings 0
+# cwd     : wt-merge/green-area-frontend
+# HEAD    : 3c488745939579d0aadd0dbd003bd0d4e9aa865f (merge)
+# tree    : clean
+# node    : v22.17.0 (CI 20)
+# system  : Windows, no .env, no GIS_*/VITE_* set
+# started : 2026-12-22T20:23:59+07:00 minus 7 s
+# exit    : 0
+

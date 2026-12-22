@@ -1,0 +1,16 @@
+# GisManagement.test.js and GisWording.test.js at 3c48874 with /provinces answering after 100 ms (temporary copies)
+# These tests click the create-dataset button, which is also disabled until the provinces load (GisManagement.js:733). Not fixed.
+   × C32-3 (d) the create-dataset form hides the month for the yearly LDD profile and keeps it for GeoTIFF 4065ms
+     → Unable to find role="dialog"
+   × create dataset requires review and confirmation and uses actual contract 130ms
+     → Unable to find an accessible element with the role "dialog"
+   × creating a dataset opens the actual server-confirmed dataset 4032ms
+     → Unable to find a label with the text of: ชื่อชุดข้อมูล
+ FAIL  src/components/ZzGisManagement.test.js > create dataset requires review and confirmation and uses actual contract
+ ❯ src/components/ZzGisManagement.test.js:332:23
+ FAIL  src/components/ZzGisManagement.test.js > creating a dataset opens the actual server-confirmed dataset
+ ❯ src/components/ZzGisManagement.test.js:493:33
+ FAIL  src/components/ZzGisWording.test.js > C32-3 (d) the create-dataset form hides the month for the yearly LDD profile and keeps it for GeoTIFF
+ ❯ src/components/ZzGisWording.test.js:329:29
+ Test Files  2 failed (2)
+      Tests  3 failed | 61 passed (64)

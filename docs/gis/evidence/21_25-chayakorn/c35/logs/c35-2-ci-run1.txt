@@ -1,0 +1,17 @@
+CI run 51066672800 (pull_request, PR 30), attempt 1
+failure
+79d48ab84a7e68d78a5a6e769ef6525070cb1079
+2026-12-22T13:14:34Z
+2026-12-22T13:16:42Z
+Backend tests (pytest) success (ruff, pytest, pinned native runtime, pip-audit steps all success)
+Frontend tests (Vitest) failure (eslint success, vitest failure, build and npm audit skipped)
+
+→ Unable to find role="dialog"
+FAIL  src/components/GisDevTools.test.js > C32-4 by default the processing form offers no synthetic source and cannot send a synthetic job
+TestingLibraryElementError: Unable to find role="dialog"
+❯ openProcessingForm src/components/GisDevTools.test.js:35:17
+❯ src/components/GisDevTools.test.js:67:18
+Test Files  1 failed | 67 passed (68)
+Tests  1 failed | 525 passed (526)
+Duration  39.78s (transform 2.70s, setup 19.07s, collect 9.98s, tests 28.92s, environment 40.87s, prepare 6.70s)
+##[error]TestingLibraryElementError: Unable to find role="dialog"

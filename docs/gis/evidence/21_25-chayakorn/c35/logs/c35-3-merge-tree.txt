@@ -1,0 +1,13 @@
+# git merge-tree --write-tree <branch> 3c488745939579d0aadd0dbd003bd0d4e9aa865f  (nothing was merged)
+
+== 21_25-chayakorn-c36 7b52917031ea2c4de4fedcedd9eed8417c8cb458
+924a5cbe457e092ae3067863ccb87d463ea5aa03
+
+Auto-merging green-area-frontend/src/components/GisManagement.test.js
+exit 0
+
+== 21_25-chayakorn-c37 10a4cc7dcff614d3eb5efc2ca3e2e8ba80befbb0
+95fdbc64719ab2c29952a24f5592bba5c95a3624
+
+Auto-merging green-area-frontend/src/components/GisManagement.test.js
+exit 0
