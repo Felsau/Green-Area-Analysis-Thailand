@@ -718,8 +718,9 @@ function Workspace({ access, pendingCommand, setPendingCommand }) {
       <p>ดูจำนวนฉบับเฉพาะหน้ารายการของชุดข้อมูลที่เลือกด้านล่าง</p>
     </details>
     <div role="tabpanel" id="gis-panel-datasets" aria-labelledby="gis-tab-datasets" hidden={view !== 'datasets'}>
+    {/* Two states only: a dataset can hold several editions in different states, so steps 3 and 4 are never "current". */}
     <ol className="gis-workflow" aria-label="ขั้นตอนจัดการชุดข้อมูล">
-      <li><strong>ขั้นที่ 1</strong> เลือกจังหวัดและปีของข้อมูล</li><li><strong>ขั้นที่ 2</strong> อัปโหลดไฟล์ เดี่ยวหรือเป็นส่วนของชุด</li>
+      <li aria-current={selectedDataset ? undefined : 'step'}><strong>ขั้นที่ 1</strong> เลือกจังหวัดและปีของข้อมูล</li><li aria-current={selectedDataset ? 'step' : undefined}><strong>ขั้นที่ 2</strong> อัปโหลดไฟล์ เดี่ยวหรือเป็นส่วนของชุด</li>
       <li><strong>ขั้นที่ 3</strong> ดูรายงานผลตรวจ</li><li><strong>ขั้นที่ 4</strong> เปิดใช้ฉบับที่ตรวจผ่าน</li>
     </ol>
     <div className={`gis-master-detail${selectedDataset ? ' has-selection' : ''}`}>
