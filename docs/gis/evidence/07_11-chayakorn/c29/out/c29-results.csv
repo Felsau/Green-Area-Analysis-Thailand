@@ -1,43 +1,55 @@
-province,source,min_ha,parks_count,parks_area_ha,population_total,population_within,pct_within,u601_filter,label
-BangkokMetropolis,LDD,0.0,129,1648.4535,10858405.76,767114.96,7.1,none,ยังไม่กรอง U601
-BangkokMetropolis,LDD,0.5,126,1647.3713,10858405.76,759094.33,7.0,none,ยังไม่กรอง U601
-BangkokMetropolis,LDD,1.0,122,1644.2663,10858405.76,747461.8,6.9,none,ยังไม่กรอง U601
-BangkokMetropolis,OSM,0.0,1978,1872.7879,10858405.76,3122940.45,28.8,not_applicable,
-BangkokMetropolis,OSM,0.5,387,1662.5197,10858405.76,1528701.55,14.1,not_applicable,
-BangkokMetropolis,OSM,1.0,204,1536.8801,10858405.76,1063250.15,9.8,not_applicable,
-BangkokMetropolis,LDD+OSM,0.0,2060,3028.9871,10858405.76,3510841.77,32.3,none,ยังไม่กรอง U601
-BangkokMetropolis,LDD+OSM,0.5,482,2819.4758,10858405.76,2033592.58,18.7,none,ยังไม่กรอง U601
-BangkokMetropolis,LDD+OSM,1.0,296,2691.6622,10858405.76,1593363.66,14.7,none,ยังไม่กรอง U601
-NakhonRatchasima,LDD,0.0,464,3792.1292,2470925.26,80022.71,3.2,none,ยังไม่กรอง U601
-NakhonRatchasima,LDD,0.5,435,3781.6217,2470925.26,78045.55,3.2,none,ยังไม่กรอง U601
-NakhonRatchasima,LDD,1.0,368,3730.6912,2470925.26,70884.5,2.9,none,ยังไม่กรอง U601
-NakhonRatchasima,OSM,0.0,87,774.6965,2470925.26,68524.04,2.8,not_applicable,
-NakhonRatchasima,OSM,0.5,49,768.8541,2470925.26,49457.88,2.0,not_applicable,
-NakhonRatchasima,OSM,1.0,41,763.453,2470925.26,39433.16,1.6,not_applicable,
-NakhonRatchasima,LDD+OSM,0.0,545,4516.1777,2470925.26,144766.92,5.9,none,ยังไม่กรอง U601
-NakhonRatchasima,LDD+OSM,0.5,478,4499.8277,2470925.26,124389.49,5.0,none,ยังไม่กรอง U601
-NakhonRatchasima,LDD+OSM,1.0,403,4443.4962,2470925.26,107204.99,4.3,none,ยังไม่กรอง U601
-ChiangMai,LDD,0.0,341,1925.7754,2011343.68,106722.42,5.3,none,ยังไม่กรอง U601
-ChiangMai,LDD,0.5,308,1913.7223,2011343.68,103582.91,5.1,none,ยังไม่กรอง U601
-ChiangMai,LDD,1.0,250,1870.3912,2011343.68,95336.26,4.7,none,ยังไม่กรอง U601
-ChiangMai,OSM,0.0,356,482.3603,2011343.68,140915.3,7.0,not_applicable,
-ChiangMai,OSM,0.5,79,441.4406,2011343.68,63951.5,3.2,not_applicable,
-ChiangMai,OSM,1.0,47,418.764,2011343.68,41432.6,2.1,not_applicable,
-ChiangMai,LDD+OSM,0.0,682,2315.8645,2011343.68,228470.65,11.4,none,ยังไม่กรอง U601
-ChiangMai,LDD+OSM,0.5,374,2263.0852,2011343.68,152291.55,7.6,none,ยังไม่กรอง U601
-ChiangMai,LDD+OSM,1.0,284,2197.0775,2011343.68,123796.07,6.2,none,ยังไม่กรอง U601
-Ranong,LDD,0.0,14,132.8544,379525.02,10214.59,2.7,none,ยังไม่กรอง U601
-Ranong,LDD,0.5,13,132.5884,379525.02,10151.74,2.7,none,ยังไม่กรอง U601
-Ranong,LDD,1.0,12,131.7792,379525.02,10011.3,2.6,none,ยังไม่กรอง U601
-Ranong,OSM,0.0,12,9.2161,379525.02,11731.16,3.1,not_applicable,
-Ranong,OSM,0.5,6,8.3374,379525.02,7110.84,1.9,not_applicable,
-Ranong,OSM,1.0,4,7.0561,379525.02,6253.99,1.6,not_applicable,
-Ranong,LDD+OSM,0.0,25,141.2215,379525.02,21423.32,5.6,none,ยังไม่กรอง U601
-Ranong,LDD+OSM,0.5,18,140.0767,379525.02,16740.16,4.4,none,ยังไม่กรอง U601
-Ranong,LDD+OSM,1.0,15,137.9862,379525.02,15742.86,4.1,none,ยังไม่กรอง U601
-BangkokMetropolis,LDD,0.0,29,671.9331,10858405.76,224734.3,2.1,osm_overlap_10pct,U601 ต่ำกว่า 0.5 เฮกตาร์ยังไม่ได้กรอง
-BangkokMetropolis,LDD,0.5,26,670.851,10858405.76,214357.91,2.0,osm_overlap_10pct,
-BangkokMetropolis,LDD,1.0,25,670.1827,10858405.76,206446.4,1.9,osm_overlap_10pct,
-BangkokMetropolis,LDD+OSM,0.0,1974,2056.8273,10858405.76,3139034.01,28.9,osm_overlap_10pct,U601 ต่ำกว่า 0.5 เฮกตาร์ยังไม่ได้กรอง
-BangkokMetropolis,LDD+OSM,0.5,384,1846.1183,10858405.76,1558816.38,14.4,osm_overlap_10pct,
-BangkokMetropolis,LDD+OSM,1.0,201,1720.7414,10858405.76,1091231.83,10.0,osm_overlap_10pct,
+province,source,min_ha,parks_count,parks_area_ha,population_total,population_within,pct_within,u601_filter,label,distance_method,points_below_straight_line
+BangkokMetropolis,LDD,0.0,129,1648.4535,10858405.76,767114.96,7.1,none,ยังไม่กรอง U601,straight_line,
+BangkokMetropolis,LDD,0.5,126,1647.3713,10858405.76,759094.33,7.0,none,ยังไม่กรอง U601,straight_line,
+BangkokMetropolis,LDD,1.0,122,1644.2663,10858405.76,747461.8,6.9,none,ยังไม่กรอง U601,straight_line,
+BangkokMetropolis,OSM,0.0,1978,1872.7879,10858405.76,3122940.45,28.8,not_applicable,,straight_line,
+BangkokMetropolis,OSM,0.5,387,1662.5197,10858405.76,1528701.55,14.1,not_applicable,,straight_line,
+BangkokMetropolis,OSM,1.0,204,1536.8801,10858405.76,1063250.15,9.8,not_applicable,,straight_line,
+BangkokMetropolis,LDD+OSM,0.0,2060,3028.9871,10858405.76,3510841.77,32.3,none,ยังไม่กรอง U601,straight_line,
+BangkokMetropolis,LDD+OSM,0.5,482,2819.4758,10858405.76,2033592.58,18.7,none,ยังไม่กรอง U601,straight_line,
+BangkokMetropolis,LDD+OSM,1.0,296,2691.6622,10858405.76,1593363.66,14.7,none,ยังไม่กรอง U601,straight_line,
+NakhonRatchasima,LDD,0.0,464,3792.1292,2470925.26,80022.71,3.2,none,ยังไม่กรอง U601,straight_line,
+NakhonRatchasima,LDD,0.5,435,3781.6217,2470925.26,78045.55,3.2,none,ยังไม่กรอง U601,straight_line,
+NakhonRatchasima,LDD,1.0,368,3730.6912,2470925.26,70884.5,2.9,none,ยังไม่กรอง U601,straight_line,
+NakhonRatchasima,OSM,0.0,87,774.6965,2470925.26,68524.04,2.8,not_applicable,,straight_line,
+NakhonRatchasima,OSM,0.5,49,768.8541,2470925.26,49457.88,2.0,not_applicable,,straight_line,
+NakhonRatchasima,OSM,1.0,41,763.453,2470925.26,39433.16,1.6,not_applicable,,straight_line,
+NakhonRatchasima,LDD+OSM,0.0,545,4516.1777,2470925.26,144766.92,5.9,none,ยังไม่กรอง U601,straight_line,
+NakhonRatchasima,LDD+OSM,0.5,478,4499.8277,2470925.26,124389.49,5.0,none,ยังไม่กรอง U601,straight_line,
+NakhonRatchasima,LDD+OSM,1.0,403,4443.4962,2470925.26,107204.99,4.3,none,ยังไม่กรอง U601,straight_line,
+ChiangMai,LDD,0.0,341,1925.7754,2011343.68,106722.42,5.3,none,ยังไม่กรอง U601,straight_line,
+ChiangMai,LDD,0.5,308,1913.7223,2011343.68,103582.91,5.1,none,ยังไม่กรอง U601,straight_line,
+ChiangMai,LDD,1.0,250,1870.3912,2011343.68,95336.26,4.7,none,ยังไม่กรอง U601,straight_line,
+ChiangMai,OSM,0.0,356,482.3603,2011343.68,140915.3,7.0,not_applicable,,straight_line,
+ChiangMai,OSM,0.5,79,441.4406,2011343.68,63951.5,3.2,not_applicable,,straight_line,
+ChiangMai,OSM,1.0,47,418.764,2011343.68,41432.6,2.1,not_applicable,,straight_line,
+ChiangMai,LDD+OSM,0.0,682,2315.8645,2011343.68,228470.65,11.4,none,ยังไม่กรอง U601,straight_line,
+ChiangMai,LDD+OSM,0.5,374,2263.0852,2011343.68,152291.55,7.6,none,ยังไม่กรอง U601,straight_line,
+ChiangMai,LDD+OSM,1.0,284,2197.0775,2011343.68,123796.07,6.2,none,ยังไม่กรอง U601,straight_line,
+Ranong,LDD,0.0,14,132.8544,379525.02,10214.59,2.7,none,ยังไม่กรอง U601,straight_line,
+Ranong,LDD,0.5,13,132.5884,379525.02,10151.74,2.7,none,ยังไม่กรอง U601,straight_line,
+Ranong,LDD,1.0,12,131.7792,379525.02,10011.3,2.6,none,ยังไม่กรอง U601,straight_line,
+Ranong,OSM,0.0,12,9.2161,379525.02,11731.16,3.1,not_applicable,,straight_line,
+Ranong,OSM,0.5,6,8.3374,379525.02,7110.84,1.9,not_applicable,,straight_line,
+Ranong,OSM,1.0,4,7.0561,379525.02,6253.99,1.6,not_applicable,,straight_line,
+Ranong,LDD+OSM,0.0,25,141.2215,379525.02,21423.32,5.6,none,ยังไม่กรอง U601,straight_line,
+Ranong,LDD+OSM,0.5,18,140.0767,379525.02,16740.16,4.4,none,ยังไม่กรอง U601,straight_line,
+Ranong,LDD+OSM,1.0,15,137.9862,379525.02,15742.86,4.1,none,ยังไม่กรอง U601,straight_line,
+BangkokMetropolis,LDD,0.0,29,671.9331,10858405.76,224734.3,2.1,osm_overlap_10pct,U601 ต่ำกว่า 0.5 เฮกตาร์ยังไม่ได้กรอง,straight_line,
+BangkokMetropolis,LDD,0.5,26,670.851,10858405.76,214357.91,2.0,osm_overlap_10pct,,straight_line,
+BangkokMetropolis,LDD,1.0,25,670.1827,10858405.76,206446.4,1.9,osm_overlap_10pct,,straight_line,
+BangkokMetropolis,LDD+OSM,0.0,1974,2056.8273,10858405.76,3139034.01,28.9,osm_overlap_10pct,U601 ต่ำกว่า 0.5 เฮกตาร์ยังไม่ได้กรอง,straight_line,
+BangkokMetropolis,LDD+OSM,0.5,384,1846.1183,10858405.76,1558816.38,14.4,osm_overlap_10pct,,straight_line,
+BangkokMetropolis,LDD+OSM,1.0,201,1720.7414,10858405.76,1091231.83,10.0,osm_overlap_10pct,,straight_line,
+BangkokMetropolis,LDD,0.0,29,671.9331,10858405.76,117940.05,1.1,osm_overlap_10pct,U601 ต่ำกว่า 0.5 เฮกตาร์ยังไม่ได้กรอง,road_network,1.0
+BangkokMetropolis,LDD,0.5,26,670.851,10858405.76,115225.9,1.1,osm_overlap_10pct,,road_network,0.9
+BangkokMetropolis,LDD,1.0,25,670.1827,10858405.76,111578.62,1.0,osm_overlap_10pct,,road_network,0.9
+BangkokMetropolis,LDD+OSM,0.0,1974,2056.8273,10858405.76,1474696.65,13.6,osm_overlap_10pct,U601 ต่ำกว่า 0.5 เฮกตาร์ยังไม่ได้กรอง,road_network,15.3
+BangkokMetropolis,LDD+OSM,0.5,384,1846.1183,10858405.76,678488.64,6.2,osm_overlap_10pct,,road_network,8.1
+BangkokMetropolis,LDD+OSM,1.0,201,1720.7414,10858405.76,503356.74,4.6,osm_overlap_10pct,,road_network,5.4
+BangkokMetropolis,LDD,0.0,29,671.9331,10858405.76,116529.06,1.1,osm_overlap_10pct,U601 ต่ำกว่า 0.5 เฮกตาร์ยังไม่ได้กรอง,road_network_snap_100m,1.0
+BangkokMetropolis,LDD,0.5,26,670.851,10858405.76,113814.91,1.0,osm_overlap_10pct,,road_network_snap_100m,0.9
+BangkokMetropolis,LDD,1.0,25,670.1827,10858405.76,110167.63,1.0,osm_overlap_10pct,,road_network_snap_100m,0.9
+BangkokMetropolis,LDD+OSM,0.0,1974,2056.8273,10858405.76,1453104.29,13.4,osm_overlap_10pct,U601 ต่ำกว่า 0.5 เฮกตาร์ยังไม่ได้กรอง,road_network_snap_100m,15.5
+BangkokMetropolis,LDD+OSM,0.5,384,1846.1183,10858405.76,666384.75,6.1,osm_overlap_10pct,,road_network_snap_100m,8.2
+BangkokMetropolis,LDD+OSM,1.0,201,1720.7414,10858405.76,494791.54,4.6,osm_overlap_10pct,,road_network_snap_100m,5.5

@@ -1,0 +1,5 @@
+distance_to,more_than_m,cells,cells_pct,cells_with_people,population,population_pct,population_within_300m_straight_line
+nearest road node (used by the method),100,27159,14.4,22714,504720.82,4.65,52270.98
+nearest road node (used by the method),300,3425,1.8,1732,15694.78,0.14,94.73
+nearest point of a road line,100,22929,12.2,18735,425914.07,3.92,45155.93
+nearest point of a road line,300,3175,1.7,1524,14807.21,0.14,94.73

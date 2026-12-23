@@ -1,0 +1,7 @@
+province,source,size,max_snap_m,pop_total,pop_within_network,pct_within_network,pop_within_straight,pct_within_straight,ratio_network_to_straight,parks,entry_nodes,graph_nodes,graph_edges,unsnapped_pixels,unsnapped_pop
+BangkokMetropolis,filtered-LDD,all,100.0,10858405.76,116529.06,1.07,224734.3,2.07,0.5185,29,10540,865478,930430,27159,504720.82
+BangkokMetropolis,filtered-LDD,0.5ha,100.0,10858405.76,113814.91,1.05,214357.91,1.97,0.531,26,10530,865478,930430,27159,504720.82
+BangkokMetropolis,filtered-LDD,1ha,100.0,10858405.76,110167.63,1.01,206446.4,1.9,0.5336,25,10512,865478,930430,27159,504720.82
+BangkokMetropolis,filtered-LDD+OSM,all,100.0,10858405.76,1453104.29,13.38,3139034.01,28.91,0.4629,1974,43793,865478,930430,27159,504720.82
+BangkokMetropolis,filtered-LDD+OSM,0.5ha,100.0,10858405.76,666384.75,6.14,1558816.38,14.36,0.4275,384,30002,865478,930430,27159,504720.82
+BangkokMetropolis,filtered-LDD+OSM,1ha,100.0,10858405.76,494791.54,4.56,1091231.83,10.05,0.4534,201,25784,865478,930430,27159,504720.82
