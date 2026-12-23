@@ -17,6 +17,7 @@ row for this place and year.
 from urllib.parse import quote, urlencode
 
 from dependencies import CURRENT_CACHE_VERSION, RECOMMEND_CACHE_VERSION, computed_before_year_end
+from ldd import ldd_checked, ldd_source_for
 from routers.ndvi.compute import _is_stale
 
 
@@ -84,9 +85,13 @@ def _warm_path(template: str, province: str, district: str | None, year: int) ->
     return f"{path}?{urlencode(params)}"
 
 
-def dataset_status(ds: dict, level: int, row: dict | None) -> str:
+def dataset_status(ds: dict, level: int, row: dict | None, province: str) -> str:
     if row is None:
         return "missing"
+    # recommendation points saved before this province had LDD are recomputed on the next visit
+    if ds["key"] == "recommend" and not ldd_checked(row.get("top_locations") or [],
+                                                       ldd_source_for(province)):
+        return "stale"
     # access_300m uses fixed WorldCover/WorldPop epochs, not the year's imagery
     unfinished = ds["key"] != "access_300m" and computed_before_year_end(row)
     return "ready" if ds["fresh"][level](row) and not unfinished else "stale"
@@ -107,7 +112,7 @@ def cache_status(read_row, province: str, year: int, district: str | None = None
             out.append({
                 "level": "district" if level else "province",
                 "key": ds["key"], "label": ds["label"], "table": ds["tables"][level],
-                "status": dataset_status(ds, level, row),
+                "status": dataset_status(ds, level, row, province),
                 "cache_version": row.get("cache_version") if row else None,
                 "cached_at": row.get("created_at") if row else None,
                 "warm_path": _warm_path(ds["paths"][level], province, dist, year),

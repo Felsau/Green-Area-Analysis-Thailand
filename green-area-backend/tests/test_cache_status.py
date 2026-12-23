@@ -132,3 +132,18 @@ def test_endpoint_rejects_unknown_places(monkeypatch):
 def test_route_is_admin_only():
     route = next(r for r in admin.router.routes if r.path.endswith("/cache-status"))
     assert any(d.dependency is admin.require_admin for d in route.dependencies)
+
+
+def test_recommend_points_saved_before_ldd_are_stale_like_in_the_endpoint(monkeypatch):
+    import cache_status as module
+    row = {"cache_version": RECOMMEND_CACHE_VERSION, "top_locations": [{"lng": 1, "lat": 2}]}
+    labelled = {**row, "top_locations": [{"lng": 1, "lat": 2, "ldd": {"code": None}}]}
+
+    def status(saved):
+        return _by(cache_status(_reader({("planting_recommendations", None): saved}), P, Y),
+                   "province", "recommend")["status"]
+
+    monkeypatch.setattr(module, "ldd_source_for", lambda province: {"asset": "a"} if province == P else None)
+    assert [status(row), status(labelled)] == ["stale", "ready"]
+    monkeypatch.setattr(module, "ldd_source_for", lambda province: None)
+    assert status(row) == "ready"
