@@ -1,5 +1,6 @@
 """Private Local Published provider. No legacy/GEE reads or cache mutations."""
 from copy import deepcopy
+from datetime import date
 import json
 from fastapi import HTTPException
 from gis_publication import SourceIdentity
@@ -7,6 +8,8 @@ from gis_service import gis_error,safe_output
 from ttl_cache import TTLCache
 
 VERSION='ldd-publication-bytes-v1'
+# ข้อมูล LDD ที่ทีมมีเป็นปี 2563-2568 · 10 ปีครอบคลุมทั้งหมดและจำกัดจำนวนคำถามต่อครั้ง
+LATEST_YEARS=10
 MAIN=[('U','ชุมชนและสิ่งปลูกสร้าง','e5534b'),('A','พื้นที่เกษตรกรรม','f2c94c'),
  ('F','พื้นที่ป่าไม้','1a9850'),('W','พื้นที่น้ำ','3d85c6'),('M','พื้นที่เบ็ดเตล็ด','9aa0a6')]
 
@@ -84,6 +87,21 @@ class LocalLddPublication:
                 'p_snapshot':info['snapshot_id'],'p_certificate':info['certificate_id']})
             raise gis_error(409,'GIS_LDD_PUBLISHED_UNAVAILABLE','ไฟล์ Published หายหรือเสียหาย ไม่มีการใช้ Legacy แทน') from None
         return args,info,files,identity,meta
+
+    def latest(self,service,actor,province,today=None):
+        """Newest year with a published edition. Reads the pointer only: files are checked when the bundle is read.
+
+        ไล่ถามทีละปีจากปีนี้ย้อนหลัง LATEST_YEARS ปี เพราะ gis_ldd_published_read รับปีเดียว จึงไม่ต้องมี migration ใหม่
+        ปีที่เปิดใช้แต่อ่านไม่ได้ (409) ต้องแจ้ง error ห้ามข้ามไปใช้ปีเก่ากว่าเงียบ ๆ
+        """
+        self.attest();newest=(today or date.today()).year
+        for year in range(newest,newest-LATEST_YEARS,-1):
+            try:info=service._rpc('gis_ldd_published_read',{'p_actor':actor,'p_province':province,'p_year':year,'p_expected':None})
+            except HTTPException as error:
+                if error.status_code==404 and error.detail.get('code')=='GIS_LDD_NOT_PUBLISHED':continue
+                raise
+            return {'province':province,'data_year':year,'snapshot_id':info['snapshot_id']}
+        return {'province':province,'data_year':None,'snapshot_id':None}
 
     def bundle(self,service,actor,province,year):
         args,info,files,identity,meta=self._published(service,actor,province,year)

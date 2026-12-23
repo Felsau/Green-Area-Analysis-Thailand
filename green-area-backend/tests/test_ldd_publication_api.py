@@ -1,5 +1,6 @@
 """A3 HTTP trust-boundary tests; actual SQL/files exercised by Local checks."""
 from contextlib import nullcontext
+from datetime import date
 from unittest.mock import Mock
 from uuid import uuid4
 import pytest
@@ -183,3 +184,38 @@ def test_unavailable_files_fail_closed_even_after_cached_read(failure):
     with pytest.raises(HTTPException) as error:provider.bundle(service,ACTOR,'Bangkok Metropolis',2026)
     assert error.value.status_code==409
     assert service._rpc.call_args[0][0]=='gis_ldd_published_unavailable'
+
+def _latest(outcomes):
+    """Provider ตัวจริงกับ rpc จำลอง: ปีที่ไม่อยู่ใน outcomes = ยังไม่เปิดใช้"""
+    asked=[]
+    def rpc(name,params):
+        assert name=='gis_ldd_published_read' and params['p_actor']==ACTOR and params['p_expected'] is None
+        asked.append(params['p_year']);value=outcomes.get(params['p_year'],HTTPException(404,{'code':'GIS_LDD_NOT_PUBLISHED'}))
+        if isinstance(value,Exception):raise value
+        return {'snapshot_id':value}
+    provider=LocalLddPublication.__new__(LocalLddPublication);provider.attest=Mock()
+    service=Mock();service._rpc=rpc
+    return (lambda:provider.latest(service,ACTOR,'Bangkok Metropolis',date(2026,12,23))),asked,provider
+
+def test_latest_returns_newest_published_year():
+    run,asked,provider=_latest({2025:'c'*64,2023:'d'*64})
+    assert run()=={'province':'Bangkok Metropolis','data_year':2025,'snapshot_id':'c'*64}
+    assert asked==[2026,2025];provider.attest.assert_called_once()
+
+def test_latest_says_none_after_a_bounded_search():
+    run,asked,_=_latest({})
+    assert run()['data_year'] is None and asked==list(range(2026,2016,-1))
+
+@pytest.mark.parametrize('status,code',[(409,'GIS_LDD_PUBLISHED_UNAVAILABLE'),(403,'GIS_FORBIDDEN'),(404,'GIS_NOT_FOUND'),(503,'GIS_NOT_READY')])
+def test_latest_never_skips_a_broken_edition_to_an_older_year(status,code):
+    run,asked,_=_latest({2025:HTTPException(status,{'code':code}),2023:'d'*64})
+    with pytest.raises(HTTPException) as caught:run()
+    assert caught.value.status_code==status and asked==[2026,2025]
+
+def test_latest_is_for_any_signed_in_user_and_only_by_province(api):
+    client,runtime,provider=api;runtime.admin=False
+    provider.latest.return_value={'province':'Bangkok Metropolis','data_year':2025,'snapshot_id':'c'*64}
+    result=client.get('/gis/published-ldd/latest',params={'province':'Bangkok Metropolis'})
+    assert result.status_code==200 and result.json()['data_year']==2025 and result.headers['cache-control']=='no-store'
+    assert client.get('/gis/published-ldd/latest',params={'province':'Bangkok Metropolis','data_year':2025}).status_code==422
+    client.headers.pop('Authorization');assert client.get('/gis/published-ldd/latest',params={'province':'Bangkok Metropolis'}).status_code==401

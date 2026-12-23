@@ -1,6 +1,7 @@
 import Accordion from '../../ui/Accordion';
 import { AVAILABLE_YEARS, LANDUSE_SOURCES, LDD_PROVINCES, yearLabel } from '../../../constants';
 import { gisConfigured } from '../../../utils/gisClient';
+import { editionLabel } from '../../../utils/activeLdd';
 import PublishedLddSummary from '../../PublishedLddSummary';
 import PublishedAnalysisAvailability from '../../PublishedAnalysisAvailability';
 
@@ -12,19 +13,23 @@ import PublishedAnalysisAvailability from '../../PublishedAnalysisAvailability';
 // แหล่ง LDD แนบ `detail` รหัสละเอียด 96 ประเภท → แสดงต่อท้าย 5 ประเภทหลัก
 export default function LandusePanel({
   scopeLabel, provinceEN, districtEN, landuseData, landuseLoading, landuseYear, landuseSource, landuseError,
-  setLanduseYear, setLanduseSource, onAnalyze,
+  setLanduseYear, setLanduseSource, onAnalyze, activeLdd = null, setPreferDynamicWorld,
 }) {
   const classes = landuseData?.classes || [];
   const shown = classes.filter(c => c.share_pct > 0);
   const detail = landuseData?.detail || [];
 
   const canUseLdd = LDD_PROVINCES.includes(provinceEN);
-  const isLdd = landuseSource === 'ldd';
   const published = landuseSource === 'published';
+  // จังหวัดที่มี LDD ฉบับที่เปิดใช้ → การ์ดใช้ LDD เอง ให้ตรงกับชั้น "ที่ดิน" บนแผนที่
+  const hasActive = !published && activeLdd?.status === 'active';
+  const usesActive = hasActive && activeLdd.inUse;
+  const isLdd = usesActive || landuseSource === 'ldd';
+  const editionText = usesActive ? editionLabel(activeLdd.year) : 'พ.ศ. 2566';
 
   return (
     <Accordion title="การใช้ที่ดิน · 5 ประเภทหลัก"
-               meta={published ? 'Published LDD / Local' : isLdd ? 'LDD 1:25,000' : 'Dynamic World / 10m'}
+               meta={published ? 'Published LDD / Local' : usesActive ? `LDD / ${editionText}` : isLdd ? 'LDD 1:25,000' : 'Dynamic World / 10m'}
                defaultOpen={published}>
       {gisConfigured() && <div className="gis-actions" role="group" aria-label="Legacy หรือ Published LDD">
         <button aria-pressed={!published} onClick={()=>setLanduseSource('dynamic_world')}>Legacy (ค่าเริ่มต้น)</button>
@@ -40,8 +45,21 @@ export default function LandusePanel({
         {!landuseLoading && landuseData?.source_identity?.namespace==='published' && <PublishedLddSummary bundle={landuseData} />}
         {!landuseData&&<PublishedAnalysisAvailability kind="landuse"/>}
       </> : <>
+      {hasActive && (
+        <div className="gis-actions" role="group" aria-label="แหล่งข้อมูลชั้นที่ดิน">
+          <button type="button" aria-pressed={usesActive} onClick={() => setPreferDynamicWorld(false)}>
+            LDD {editionLabel(activeLdd.year)}
+          </button>
+          <button type="button" aria-pressed={!usesActive} onClick={() => setPreferDynamicWorld(true)}>
+            Dynamic World
+          </button>
+        </div>
+      )}
+      {!published && activeLdd?.status === 'error' && (
+        <p className="helper" role="status">อ่านข้อมูล LDD ที่เปิดใช้ไม่ได้ตอนนี้ จึงแสดง Dynamic World แทน</p>
+      )}
       {/* Source toggle — โผล่เฉพาะจังหวัดที่มีข้อมูล LDD (ไม่งั้นคงไว้ที่ Dynamic World) */}
-      {canUseLdd && (
+      {canUseLdd && !hasActive && (
         <div role="group" aria-label="แหล่งข้อมูลการใช้ที่ดิน"
              style={{ display: 'flex', border: '1px solid var(--rule)', borderRadius: 6,
                       overflow: 'hidden', marginBottom: 8 }}>
@@ -69,11 +87,11 @@ export default function LandusePanel({
       <div style={{ display: 'flex', gap: 8, alignItems: 'stretch' }}>
         {isLdd ? (
           // LDD เป็น edition เดียว (พ.ศ. 2566) ไม่มีรายปี → แสดงป้ายปีคงที่แทน dropdown
-          <div className="field" title="ข้อมูล LDD ฉบับปี พ.ศ. 2566"
+          <div className="field" title={`ข้อมูล LDD ฉบับปี ${editionText}`}
                style={{ width: 100, display: 'flex', alignItems: 'center',
                         justifyContent: 'center', fontSize: 12.5, color: 'var(--ink-2)',
                         fontFamily: 'var(--mono)' }}>
-            พ.ศ. 2566
+            {editionText}
           </div>
         ) : (
           <select
@@ -88,21 +106,21 @@ export default function LandusePanel({
         <button
           className="btn btn--primary" style={{ flex: 1 }}
           onClick={onAnalyze}
-          disabled={landuseLoading}
+          disabled={landuseLoading || activeLdd?.status === 'checking'}
         >
           {landuseLoading ? 'กำลังวิเคราะห์…' : 'วิเคราะห์สัดส่วน'}
         </button>
       </div>
 
       {landuseLoading && (
-        <div className="helper">กำลังจำแนกการใช้ที่ดินจาก GEE… ครั้งแรกอาจใช้เวลาราวครึ่งนาที</div>
+        <div className="helper">{usesActive ? 'กำลังโหลดรูปแปลง LDD…' : 'กำลังจำแนกการใช้ที่ดินจาก GEE… ครั้งแรกอาจใช้เวลาราวครึ่งนาที'}</div>
       )}
 
       {!landuseLoading && !landuseData && (
         <div className="helper">
           สัดส่วนพื้นที่ชุมชน / เกษตร / ป่า / น้ำ / เบ็ดเตล็ด ของ{scopeLabel} ·
           จัดกลุ่มตามนิยามกรมพัฒนาที่ดิน (LDD)
-          {isLdd && ' · ข้อมูลราชการ 1:25,000 (มีรายละเอียด 96 ประเภท)'}
+          {isLdd && !usesActive && ' · ข้อมูลราชการ 1:25,000 (มีรายละเอียด 96 ประเภท)'}
         </div>
       )}
 
@@ -170,7 +188,7 @@ export default function LandusePanel({
           <div className="helper" style={{ marginTop: 8 }}>
             แหล่งข้อมูล: {landuseData.source_label} ·{' '}
             {isLdd
-              ? `ฉบับปี พ.ศ. ${landuseData.data_year} (ค.ศ. ${landuseData.data_year_ce}) · พื้นที่จาก polygon จริง`
+              ? `ฉบับปี พ.ศ. ${landuseData.data_year} (ค.ศ. ${landuseData.data_year_ce}) · ${usesActive ? 'พื้นที่จากรูปแปลงในไฟล์ที่เปิดใช้' : 'พื้นที่จาก polygon จริง'}`
               : `ปี ${landuseData.data_year} · จัดกลุ่ม 5 ประเภทหลักตามนิยาม LDD`}{' '}
             · พื้นที่รวม {landuseData.total_km2?.toLocaleString()} km²
           </div>

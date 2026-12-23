@@ -30,8 +30,10 @@ class LddPublicationInput(GisInput):
 class LddWithdrawalInput(LddPublicationInput):
     replacement_edition_id:UUID|None
 
-class PublishedQuery(GisInput):
+class ProvinceQuery(GisInput):
     province:Province
+
+class PublishedQuery(ProvinceQuery):
     data_year:Annotated[int,Field(ge=1980,le=2200)]
 
 class PublishedGeometryQuery(PublishedQuery):
@@ -82,6 +84,11 @@ def withdraw(dataset_id:UUID,body:LddWithdrawalInput,request:Request,actor:Actor
 def read_published(request:Request,actor:Actor,service:Service,query:Annotated[PublishedQuery,Query()]):
     bundle=publication(request).bundle(service,actor,query.province,query.data_year)
     return JSONResponse(bundle,headers={'Cache-Control':'no-store','Pragma':'no-cache'})
+
+@router.get('/published-ldd/latest')
+def read_latest_published(request:Request,actor:Actor,service:Service,query:Annotated[ProvinceQuery,Query()]):
+    """Which published year the main map should use for this province (data_year is null when there is none)."""
+    return JSONResponse(publication(request).latest(service,actor,query.province),headers={'Cache-Control':'no-store','Pragma':'no-cache'})
 
 @router.get('/published-ldd/geometry')
 def read_published_geometry(request:Request,actor:Actor,service:Service,query:Annotated[PublishedGeometryQuery,Query()]):

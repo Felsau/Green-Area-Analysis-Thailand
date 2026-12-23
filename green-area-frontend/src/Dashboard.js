@@ -37,6 +37,7 @@ import {publishedGeoTiffLayers} from './utils/mapLayers/publishedGeoTiffLayer';
 import {publishedLddLayers} from './utils/mapLayers/publishedLddLayer';
 import {publishedSnapshotMatches} from './utils/publishedAnalysis';
 import { gisConfigured } from './utils/gisClient';
+import { useActiveLdd } from './hooks/useActiveLdd';
 import Sidebar    from './components/Sidebar';
 import AppHeader  from './components/AppHeader';
 import MapTooltip from './components/MapTooltip';
@@ -109,6 +110,15 @@ export default function Dashboard({
       zoom:Math.min(17,Math.max(5,Math.log2(360/Math.max(b[2]-b[0],b[3]-b[1],.0001))-2)),pitch:0,bearing:0}));
   },[publishedGeo.bundle]);
   const swipe = useSwipeCompare();
+  // LDD ฉบับที่เปิดใช้แทน Dynamic World เฉพาะชั้น "ที่ดิน" กับการ์ดสัดส่วน เครื่องมืออื่นทำงานตามเดิม
+  const [landuseRequested, setLanduseRequested] = useState(false);
+  const selectedDistrictFeature = useMemo(() => (district.selectedDistrictEN && district.districtsData?.features.find(
+    f => f.properties.province === province.selectedProvinceEN && f.properties.name === district.selectedDistrictEN)) || null,
+  [district.districtsData, district.selectedDistrictEN, province.selectedProvinceEN]);
+  const landuseOnMap = !publishedMode && !swipe.active && raster.overlay === 'landuse';
+  const activeLdd = useActiveLdd(province.selectedProvinceEN, selectedDistrictFeature,
+    landuseOnMap || (landuseRequested && !publishedMode));
+  const mapLdd = landuseOnMap ? activeLdd.view : null;
   // วาดพื้นที่เอง + บันทึกพื้นที่ — orchestration อยู่ใน useAreaTools
   const {
     draw, savedAreas, savedPanelOpen, setSavedPanelOpen,
@@ -255,16 +265,19 @@ export default function Dashboard({
   // land use composition is scope-bound (province OR district) — clear on either change
   // so the card never shows the previous scope's proportions.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { if(lddSourceRef.current==='published')landuse.clearLanduseScope();else landuse.resetLanduse(); }, [province.selectedProvinceEN, district.selectedDistrictEN]);
+  useEffect(() => { setLanduseRequested(false); if(lddSourceRef.current==='published')landuse.clearLanduseScope();else landuse.resetLanduse(); }, [province.selectedProvinceEN, district.selectedDistrictEN]);
 
   // Raster overlay: (re)fetch NDVI/LST tiles when the overlay or scope changes.
   // fetchTiles is a stable useCallback; province/district/overlay drive the refetch.
   useEffect(() => {
     if (publishedMode || raster.overlay === 'none' || !province.selectedProvinceEN) return;
+    // ชั้นที่ดิน: รอรู้ก่อนว่ามี LDD ที่เปิดใช้ไหม ไม่เรียก GEE ทั้งที่จะไม่ได้ใช้ภาพ
+    if (raster.overlay === 'landuse' && (activeLdd.status === 'checking' || activeLdd.inUse)) { raster.clearTiles(); return; }
     raster.fetchTiles(raster.overlay, province.selectedProvinceEN,
                       district.selectedDistrictEN || null, selectedYear);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [publishedMode,raster.overlay, province.selectedProvinceEN, district.selectedDistrictEN, selectedYear]);
+  }, [publishedMode,raster.overlay, province.selectedProvinceEN, district.selectedDistrictEN, selectedYear,
+      activeLdd.status, activeLdd.inUse]);
 
   // Swipe compare: (re)fetch both years when active / scope / metric / years change.
   useEffect(() => {
@@ -380,6 +393,7 @@ export default function Dashboard({
     satelliteBase: basemap === 'satellite',
     selectedYear,
     publishedLdd,
+    activeLdd: mapLdd,
     sufficiencyByProvince,
   });
   const layers=useMemo(()=>geoMode?publishedGeoTiffLayers(publishedGeo.bundle):lddMode?publishedLddLayers(publishedLdd):legacyLayers,[geoMode,lddMode,publishedGeo.bundle,publishedLdd,legacyLayers]);
@@ -436,8 +450,10 @@ export default function Dashboard({
     coolingData:    cooling.coolingData,
     coolingLoading: cooling.coolingLoading,
     coolingYear:    cooling.coolingYear,
-    landuseData:    landuse.landuseSource==='published' ? publishedLdd : landuse.landuseData,
-    landuseLoading: landuse.landuseLoading,
+    landuseData:    landuse.landuseSource==='published' ? publishedLdd
+      : activeLdd.inUse ? (landuseRequested ? activeLdd.view?.summary ?? null : null) : landuse.landuseData,
+    landuseLoading: !lddMode && activeLdd.inUse ? landuseRequested && activeLdd.loading : landuse.landuseLoading,
+    activeLdd,
     landuseYear:    landuse.landuseYear,
     landuseSource:  landuse.landuseSource,
     landuseError:   landuse.landuseError,
@@ -468,9 +484,11 @@ export default function Dashboard({
     setRecommendWeights: recommend.setRecommendWeights,
     onFetchCooling:  cooling.fetchCooling,
     setCoolingYear:  cooling.setCoolingYear,
-    onFetchLanduse:  () => landuse.fetchLanduse(province.selectedProvinceEN,
+    onFetchLanduse:  () => !lddMode && activeLdd.inUse ? setLanduseRequested(true) : landuse.fetchLanduse(province.selectedProvinceEN,
                        district.selectedDistrictEN || null, landuse.landuseYear,
                        landuse.landuseSource),
+    // ปุ่มเขียนว่า Dynamic World จึงต้องเลิกแหล่ง LDD เดิม (GEE) ที่อาจเลือกค้างไว้ด้วย
+    setPreferDynamicWorld: value => { if (value) landuse.setLanduseSource('dynamic_world'); activeLdd.setPreferDynamicWorld(value); },
     setLanduseYear:  landuse.setLanduseYear,
     setLanduseSource: source => { if(source==='published') { timelapse.setPlaying(false);raster.clearOverlay();swipe.reset(); } landuse.setLanduseSource(source); },
     onComputeMissing: coverage.computeMissing,
@@ -518,6 +536,8 @@ export default function Dashboard({
         <PublishedGeoTiffPanel view={{...publishedGeo,otherPublished:lddMode,setSource:value=>{if(value==='published'){timelapse.setPlaying(false);landuse.setLanduseSource('dynamic_world');}publishedGeo.setSource(value);}}}/>
         {!geoMode && (!lddMode||publishedLdd) && <MapLegend
           published={publishedLdd}
+          activeLdd={mapLdd}
+          lddUnavailable={activeLdd.status === 'error'}
           overlay={swipe.active ? swipe.metric : raster.overlay}
           tileInfo={swipe.active
             ? (swipe.mode === 'diff' ? swipe.diffTile : swipe.tileA)
@@ -529,7 +549,7 @@ export default function Dashboard({
         {!publishedMode && <MapOverlayControls
           selectedProvinceEN={province.selectedProvinceEN}
           swipe={swipe}
-          raster={raster}
+          raster={landuseOnMap && (activeLdd.status === 'checking' || activeLdd.loading) ? { ...raster, loading: true } : raster}
           enableOverlay={enableOverlay}
           enableSwipe={enableSwipe}
           swipeTilesReady={swipeTilesReady}

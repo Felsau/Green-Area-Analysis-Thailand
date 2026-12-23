@@ -1,4 +1,5 @@
 import { SUFFICIENCY_LEVELS, SUFFICIENCY_LEGS, SUFFICIENCY_IS_DRAFT } from '../utils/sufficiency';
+import { editionLabel } from '../utils/activeLdd';
 
 // Color key for the province choropleth (NDVI greenness) drawn on the map.
 // Mirrors the buckets in colorUtils.js (getNdviRgba).
@@ -17,12 +18,30 @@ const LST_STOPS = [
   { color: '#60a5fa', label: 'เย็น',     range: '< 28°C' },
 ];
 
-export default function MapLegend({ overlay = 'none', tileInfo = null, choropleth = 'ndvi', published = null }) {
+export default function MapLegend({ overlay = 'none', tileInfo = null, choropleth = 'ndvi', published = null, activeLdd = null, lddUnavailable = false }) {
   if(published) return <div className="legend-card" aria-label="คำอธิบาย Published LDD" data-source-snapshot={published.snapshot_id}>
     <div className="legend-card__title">Published LDD · Local / ขอบเขตไฟล์</div>
     {published.legend.map(c=><div className="legend-card__row" key={c.code}><span className="legend-card__swatch" style={{background:`#${c.color}`}} />{c.name_th}</div>)}
     <div>Edition {published.source_identity.edition_id.slice(0,8)} · ปี {published.source_identity.data_year}</div>
   </div>;
+  // ชั้น "ที่ดิน" ที่วาดจากแปลง LDD ฉบับที่เปิดใช้ แทนภาพ Dynamic World
+  if (activeLdd) {
+    return (
+      <div className="legend-card" aria-label="คำอธิบายประเภทการใช้ที่ดิน">
+        <div className="legend-card__title">การใช้ที่ดิน · 5 ประเภทหลัก</div>
+        {activeLdd.legend.map(c => (
+          <div className="legend-card__row" key={c.code}>
+            <span className="legend-card__swatch" style={{ background: `#${c.color}` }} />
+            <span className="legend-card__label">{c.name_th}</span>
+            <span className="legend-card__range">{c.code}</span>
+          </div>
+        ))}
+        <div className="legend-card__row">
+          <span className="legend-card__range">กรมพัฒนาที่ดิน (LDD) · ฉบับปี {editionLabel(activeLdd.year)}</span>
+        </div>
+      </div>
+    );
+  }
   // Land use overlay is categorical (5 ประเภทหลักตามนิยาม LDD) — swatch rows per
   // category instead of a gradient. Checked before the gradient branch because
   // the landuse tile response also carries a palette.
@@ -42,6 +61,11 @@ export default function MapLegend({ overlay = 'none', tileInfo = null, choroplet
             จัดกลุ่มตามนิยาม LDD · {tileInfo.source_label || 'Dynamic World'} · {tileInfo.data_year}
           </span>
         </div>
+        {lddUnavailable && (
+          <div className="legend-card__row" role="status">
+            <span className="legend-card__range">อ่านข้อมูล LDD ที่เปิดใช้ไม่ได้ จึงแสดง Dynamic World แทน</span>
+          </div>
+        )}
       </div>
     );
   }

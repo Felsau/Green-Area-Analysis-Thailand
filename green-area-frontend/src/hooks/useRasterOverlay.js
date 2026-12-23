@@ -55,8 +55,16 @@ export function useRasterOverlay() {
     setTileInfo(null);
   }, []);
 
+  // ล้างภาพแต่คงชั้นที่เลือกไว้ — ใช้เมื่อชั้นนั้นวาดจากแหล่งอื่นแทนภาพจาก GEE
+  const clearTiles = useCallback(() => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setLoading(false);
+    setTileInfo(null);
+  }, []);
+
   // unmount → cancel pending request
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  return { overlay, setOverlay, tileInfo, loading, fetchTiles, clearOverlay };
+  return { overlay, setOverlay, tileInfo, loading, fetchTiles, clearTiles, clearOverlay };
 }

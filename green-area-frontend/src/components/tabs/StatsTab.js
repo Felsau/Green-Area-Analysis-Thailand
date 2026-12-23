@@ -45,9 +45,9 @@ export default function StatsTab({ data, handlers }) {
     lstStats, lstMonthly, lstLoading,
     districtNdviStats, districtNdviMonthly, districtNdviLoading,
     districtLstStats, districtLstMonthly, districtLstLoading,
-    landuseData, landuseLoading, landuseYear, landuseSource, landuseError,
+    landuseData, landuseLoading, landuseYear, landuseSource, landuseError, activeLdd,
   } = data;
-  const { onClearDistrict, onFetchLanduse, setLanduseYear, setLanduseSource } = handlers;
+  const { onClearDistrict, onFetchLanduse, setLanduseYear, setLanduseSource, setPreferDynamicWorld } = handlers;
 
   if(landuseSource==='published')return <div id="export-stats">
     {selectedDistrict&&<p role="status">Published LDD ไม่รองรับอำเภอ <button onClick={onClearDistrict}>ล้างอำเภอ</button></p>}
@@ -286,6 +286,8 @@ export default function StatsTab({ data, handlers }) {
         setLanduseYear={setLanduseYear}
         setLanduseSource={setLanduseSource}
         onAnalyze={onFetchLanduse}
+        activeLdd={activeLdd}
+        setPreferDynamicWorld={setPreferDynamicWorld}
       />
 
       {/* Province LST */}

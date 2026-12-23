@@ -18,6 +18,7 @@ export function useMapLayers({
   showingDistricts, viewState, setViewState, setTooltip, setSidebarTab,
   selectProvince, viewportBounds, onSwipeTileLoad, satelliteBase, selectedYear,
   publishedLdd,
+  activeLdd = null,
   sufficiencyByProvince = null,
 }) {
   const baseLayers = useMemo(() => buildMapLayers({
@@ -49,6 +50,8 @@ export function useMapLayers({
     recommendVisible: recommend.recommendVisible,
     rasterTileInfo:   raster.tileInfo,
     swipeActive:      swipe.active,
+    // แปลง LDD ที่วาดแทนภาพ Dynamic World ในชั้น "ที่ดิน" (null = ไม่ใช้)
+    activeLdd,
     // draw mode → ปิด picking ของ province/district เพื่อให้คลิกปักหมุดแทนการเลือก
     drawActive:       draw.drawActive,
     // แผนที่ฐานเป็นภาพถ่ายดาวเทียม → choropleth บางลง/แบนราบ (ดู utils/mapLayers/index.js)
@@ -64,7 +67,7 @@ export function useMapLayers({
     showingDistricts,
     viewState.zoom,
     recommend.recommendData, recommend.recommendVisible,
-    raster.tileInfo, swipe.active, draw.drawActive, satelliteBase, selectedYear,
+    raster.tileInfo, swipe.active, activeLdd, draw.drawActive, satelliteBase, selectedYear,
     sufficiencyByProvince,
   ]);
 
