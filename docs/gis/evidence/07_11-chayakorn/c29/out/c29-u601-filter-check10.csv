@@ -1,0 +1,11 @@
+k,row_index,observed,public_access,park_id,park_area_ha,osm_overlap_pct,decision
+1,10439,other,yes,P023,9.9983,0.0,cut
+2,10543,other,no,P006,62.4877,0.8,cut
+3,10485,other,yes,P096,2.0365,0.0,cut
+4,10428,public_park,yes,P052,4.9946,72.0,keep
+5,10419,institutional_green,no,P056,4.6106,0.0,cut
+6,10456,other,yes,P004,149.1758,76.9,keep
+7,10539,public_park,yes,P032,7.2475,98.5,keep
+8,10514,sports,yes,P045,5.6407,0.0,cut
+9,10500,other,yes,P066,3.7086,0.0,cut
+10,10424,sports,yes,P093,2.2331,0.0,cut
