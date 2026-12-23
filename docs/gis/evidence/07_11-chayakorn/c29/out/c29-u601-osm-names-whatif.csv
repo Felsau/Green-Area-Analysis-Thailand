@@ -1,0 +1,8 @@
+case,ldd_parks,ldd_area_ha,ldd_population_within,ldd_pct_within,ldd_osm_population_within,ldd_osm_pct_within
+0 the C29 rule (main figure),26,670.9,214357.91,2.0,1558816.38,14.4
+"1 remarks applied: parks marked NO removed, parks marked YES added",24,579.8,200175.87,1.8,1554971.8,14.3
+"2 = 1, and the Chatuchak market parcel removed from P004",24,559.2,193840.67,1.8,1550715.92,14.3
+"3 = 2, and 2 OSM parks inside Safari World removed",24,559.2,193840.67,1.8,1544713.46,14.2
+"4 = 3, and the kept unknown parks removed from LDD",20,546.7,175821.02,1.6,1537469.22,14.2
+"5 = 1, and the two public sports grounds P045 and P093 added",26,587.7,205242.91,1.9,1559852.99,14.4
+"6 = 1, and every cut unknown park added (upper end)",59,863.5,267802.46,2.5,1615854.41,14.9
