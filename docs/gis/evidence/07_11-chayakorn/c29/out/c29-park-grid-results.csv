@@ -1,0 +1,7 @@
+province,source,min_ha,u601_filter,parks,park_area_ha,park_cells,cells_area_ha,population_total,polygon_population,polygon_pct,grid_population,grid_pct,grid_minus_polygon_points,step_10m_pixels_points,step_max_to_cells_points,step_kernel_points,grid_pct_if_touched_pixels_count
+BangkokMetropolis,LDD,0.0,osm_overlap_10pct,29,671.9,1112,929.4,10858405.76,224734.3,2.1,266339.67,2.5,0.4,0.01,0.37,0.0,2.5
+BangkokMetropolis,LDD,0.5,osm_overlap_10pct,26,670.9,1102,921.1,10858405.76,214357.91,2.0,252785.61,2.3,0.4,0.01,0.34,0.0,2.4
+BangkokMetropolis,OSM,0.0,not_applicable,1978,1872.8,5995,5010.8,10858405.76,3122940.45,28.8,3551240.7,32.7,3.9,-0.07,4.01,0.0,33.4
+BangkokMetropolis,OSM,0.5,not_applicable,387,1662.5,3818,3191.2,10858405.76,1528701.55,14.1,1820280.89,16.8,2.7,0.07,2.61,0.0,17.1
+BangkokMetropolis,LDD+OSM,0.0,osm_overlap_10pct,1974,2056.8,6240,5215.6,10858405.76,3139034.01,28.9,3568158.11,32.9,4.0,-0.06,4.02,0.0,33.6
+BangkokMetropolis,LDD+OSM,0.5,osm_overlap_10pct,384,1846.1,4062,3395.1,10858405.76,1558816.38,14.4,1849470.9,17.0,2.7,0.08,2.6,0.0,17.4
