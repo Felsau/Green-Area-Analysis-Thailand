@@ -1,0 +1,13 @@
+# round   : combined C35-2 + C36 + C37, local test only
+# command : ruff check .
+# run as  : "<gis-w8-work>/venv312/Scripts/python.exe" -m ruff check .
+# cwd     : wt-combined/green-area-backend
+# HEAD    : fdafb4854829f9570a1c637fe6e3e6b6ad54e215 (tree 1122c44713ab0d025af36c6fbf4df5864e6ea502)
+# tree    : clean
+# python  : Python 3.12.10 (CI 3.12) - ruff 0.17.8
+# node    : v22.17.0 (CI 20)
+# system  : Windows, no .env, no GIS_*/VITE_* set, GIS_NATIVE_RUNTIME not set
+# started : 2026-12-23T19:23:58+07:00 minus 2 s
+# exit    : 0
+
+All checks passed!
