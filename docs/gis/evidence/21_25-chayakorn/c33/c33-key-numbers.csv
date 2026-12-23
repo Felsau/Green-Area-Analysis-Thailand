@@ -1,0 +1,26 @@
+﻿what,ai_judged,ai_plantable,ai_not_plantable,ai_unsure
+"neutral in both rules, random sample",59,21/59 (35.6%),22/59 (37.3%),16/59 (27.1%)
+"neutral in both rules, random sample, Phra Nakhon Si Ayutthaya",20,10/20 (50.0%),3/20 (15.0%),7/20 (35.0%)
+"neutral in both rules, random sample, Chon Buri",20,8/20 (40.0%),6/20 (30.0%),6/20 (30.0%)
+"neutral in both rules, random sample, Samut Prakan",19,3/19 (15.8%),13/19 (68.4%),3/19 (15.8%)
+"cut by backend, province level",21,5/21 (23.8%),14/21 (66.7%),2/21 (9.5%)
+"cut by backend, district level",77,33/77 (42.9%),39/77 (50.6%),5/77 (6.5%)
+"U502, Phra Nakhon Si Ayutthaya",19,6/19 (31.6%),10/19 (52.6%),3/19 (15.8%)
+"U502, Chon Buri",17,7/17 (41.2%),9/17 (52.9%),1/17 (5.9%)
+"U502, Samut Prakan",14,2/14 (14.3%),12/14 (85.7%),0/14 (0.0%)
+"U501, Phra Nakhon Si Ayutthaya",10,6/10 (60.0%),3/10 (30.0%),1/10 (10.0%)
+"U501, Chon Buri",7,5/7 (71.4%),2/7 (28.6%),0/7 (0.0%)
+"U501, Samut Prakan",9,4/9 (44.4%),5/9 (55.6%),0/9 (0.0%)
+"U201, Phra Nakhon Si Ayutthaya",2,1/2 (50.0%),1/2 (50.0%),0/2 (0.0%)
+"U201, Chon Buri",1,0/1 (0.0%),1/1 (100.0%),0/1 (0.0%)
+"U201, Samut Prakan",16,3/16 (18.8%),12/16 (75.0%),1/16 (6.2%)
+"M405, Phra Nakhon Si Ayutthaya",5,4/5 (80.0%),1/5 (20.0%),0/5 (0.0%)
+"M405, Chon Buri",15,7/15 (46.7%),7/15 (46.7%),1/15 (6.7%)
+"M405, Samut Prakan",4,2/4 (50.0%),2/4 (50.0%),0/4 (0.0%)
+"M303, Phra Nakhon Si Ayutthaya",8,5/8 (62.5%),2/8 (25.0%),1/8 (12.5%)
+"M303, Chon Buri",1,1/1 (100.0%),0/1 (0.0%),0/1 (0.0%)
+"M303, Samut Prakan",0,0/0,0/0,0/0
+"A200, Phra Nakhon Si Ayutthaya",0,0/0,0/0,0/0
+"A200, Chon Buri",6,3/6 (50.0%),2/6 (33.3%),1/6 (16.7%)
+"A200, Samut Prakan",0,0/0,0/0,0/0
+"cut by backend, both AI judges agreed",78,33/78 (42.3%),43/78 (55.1%),2/78 (2.6%)

@@ -1,0 +1,31 @@
+judge_id,answer,reason
+J-0002,yes,Tree strip about 6 m deep at the top of the circle; rest is roofs
+J-0018,unsure,Tan surface beside the roof may be graded soil or concrete
+J-0019,yes,Open dry soil fills the lower left of the circle
+J-0020,unsure,Bridge shadow hides the river bank
+J-0031,no,Foundation grid of a building under construction
+J-0032,unsure,Smooth brown plot beside a factory; graded land or ploughed field
+J-0035,unsure,Bare surface of what looks like a dump or fill site
+J-0040,unsure,Edge of planted rows and a tilled plot in use
+J-0051,unsure,Strip about 7 m wide between long roofs; soil or concrete
+J-0066,no,Roof and its shadow; open soil starts outside the circle
+J-0068,yes,Bare bank about 6 m by 8 m on the left; rest is water
+J-0071,unsure,Cracked bare yard; soil or concrete
+J-0073,yes,Open sandy soil around a structure on a worksite
+J-0075,unsure,Grey surface; gravel or wet ground
+J-0079,no,Junction of dirt haul roads covers the circle
+J-0081,unsure,Excavated ground by water; wet or dry not clear
+J-0085,no,Two paved lanes and their gravel bed
+J-0094,unsure,Pipe rack over a road; tan patch on the right not clear
+J-0096,yes,Wide bare filled soil
+J-0098,unsure,Regular grid of dark marks; plants or pile heads
+J-0105,yes,Rough bare fill with sparse plants
+J-0122,no,Formwork and concrete members fill the circle
+J-0125,no,Farm track between covered rows
+J-0132,yes,Soil and grass strip about 6 m wide beside a building
+J-0135,unsure,Grey lot; gravel or concrete
+J-0144,yes,Grass verge about 6 m wide between car park and road
+J-0145,unsure,Tan yard beside a roof; soil or concrete
+J-0150,yes,Grass strip behind the houses at the top of the circle
+J-0158,yes,Soil and grass patch above the road
+J-0184,unsure,Corner of a farm plot or pond and its dirt bank

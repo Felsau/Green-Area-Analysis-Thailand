@@ -1,0 +1,34 @@
+﻿lu_code,name_th,group_backend,group_c23,points,ai_judged,ai_plantable,ai_not_plantable,ai_unsure,ai_centre_plantable,ai_centre_not_plantable,ai_centre_unsure,note
+U502,โรงงานอุตสาหกรรม,exclude,exclude,50,50,15,31,4,11,29,10,
+U201,หมู่บ้านบนพื้นราบ,neutral,neutral,28,19,4,14,1,1,16,2,
+U501,นิคมอุตสาหกรรม,exclude,exclude,26,26,15,10,1,13,10,3,
+M405,พื้นที่ถม,prefer,neutral,24,24,13,10,1,12,8,4,
+M303,บ่อทราย,neutral,neutral,16,9,6,2,1,4,3,2,
+A101,นาข้าว,neutral,neutral,13,7,2,0,5,2,0,5,
+U301,สถานที่ราชการและสถาบันต่าง ๆ,neutral,neutral,8,2,1,0,1,0,1,1,too few
+U401,สนามบิน,exclude,exclude,7,7,2,5,0,0,4,3,
+U601,สถานที่พักผ่อนหย่อนใจ,neutral,neutral,6,4,2,0,2,2,0,2,too few
+A200,ไร่ร้าง,neutral,prefer,6,6,3,2,1,3,2,1,
+(no parcel),,no_parcel,no_parcel,4,4,1,2,1,1,2,1,too few
+A703,โรงเรือนเลี้ยงสัตว์ปีก,neutral,neutral,4,4,0,3,1,0,3,1,too few
+A204,มันสำปะหลัง,neutral,neutral,4,1,0,0,1,0,0,1,too few
+A203,อ้อย,neutral,neutral,4,4,2,1,1,2,1,1,too few
+A100,นาร้าง,prefer,prefer,3,3,3,0,0,3,0,0,too few
+M304,บ่อดิน,neutral,neutral,2,2,2,0,0,1,0,1,too few
+M701,ที่ทิ้งขยะ,neutral,neutral,2,2,0,0,2,0,0,2,too few
+M102,ทุ่งหญ้าสลับไม้พุ่ม/ไม้ละเมาะ,prefer,prefer,2,2,2,0,0,1,1,0,too few
+F200,ป่าผลัดใบรอสภาพฟื้นฟู,exclude,exclude,2,2,2,0,0,2,0,0,too few
+W203,คลองชลประทาน,exclude,exclude,1,1,0,0,1,0,0,1,too few
+M101,ทุ่งหญ้าธรรมชาติ,prefer,prefer,1,1,1,0,0,1,0,0,too few
+A703/A902,โรงเรือนเลี้ยงสัตว์ปีก / สถานที่เพาะเลี้ยงปลา,exclude,exclude,1,1,0,1,0,0,0,1,too few
+U405,ถนน,exclude,exclude,1,1,1,0,0,0,1,0,too few
+M302,บ่อลูกรัง,neutral,neutral,1,0,0,0,0,0,0,0,too few
+A702,โรงเรือนเลี้ยงโค กระบือ และม้า,neutral,neutral,1,1,1,0,0,1,0,0,too few
+W201,อ่างเก็บน้ำ,exclude,exclude,1,1,1,0,0,1,0,0,too few
+A405,มะพร้าว,neutral,neutral,1,1,0,1,0,0,1,0,too few
+A704,โรงเรือนเลี้ยงสุกร,neutral,neutral,1,1,1,0,0,1,0,0,too few
+M301,เหมืองแร่,neutral,neutral,1,0,0,0,0,0,0,0,too few
+U503,ลานตากและแหล่งรับซื้อทาง การเกษตร,neutral,neutral,1,1,0,0,1,0,0,1,too few
+U101,ตัวเมืองและย่านการค้า,exclude,neutral,1,1,0,0,1,0,0,1,too few
+M201,พื้นที่ลุ่ม,neutral,neutral,1,1,0,1,0,0,1,0,too few
+A901,สถานที่เพาะเลี้ยงสัตว์น้ำผสม,exclude,exclude,1,1,1,0,0,1,0,0,too few

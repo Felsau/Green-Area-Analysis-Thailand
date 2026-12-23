@@ -1,0 +1,753 @@
+﻿judge,round,id,answer,centre,reason
+A,1,K-0001,unsure,,Cannot tell if bare soil or concrete
+A,1,K-0002,no,,Paved plaza and dark roof cover circle
+A,1,K-0003,yes,,Large grassy field covers most of circle
+A,1,K-0004,yes,,Grass and open soil cover the circle
+A,1,K-0005,no,,Paved airport apron covers the entire circle
+A,1,K-0006,no,,Concrete airport apron covers the entire circle
+A,1,K-0007,no,,House roofs and narrow alley fill circle
+A,1,K-0008,unsure,,Cannot tell if concrete or wet soil
+A,1,K-0009,yes,,Open grass and soil cover the circle
+A,1,K-0010,no,,Paved street intersection and roofs fill circle
+A,1,K-0011,no,,Paved streets and house roofs fill circle
+A,1,K-0012,yes,,Open grass and bare soil fill circle
+A,1,K-0013,no,,Pond water covers the entire circle
+A,1,K-0014,no,,Building roof and paved lane cover circle
+A,1,K-0015,yes,,Open grass and bare soil fill circle
+A,1,K-0016,yes,,Green grass patch covers east of circle
+A,1,K-0017,no,,Roofs and paved courtyard fill the circle
+A,1,K-0018,no,,Asphalt street and roofs fill the circle
+A,1,K-0019,yes,,Open soil and grassy bank inside circle
+A,1,K-0020,yes,,Trees and grass cover the entire circle
+A,1,K-0021,yes,,Grass and open ground beside paved road
+A,1,K-0022,yes,,Green yard with tree between upper houses
+A,1,K-0023,no,,Pond water and hut roofs cover circle
+A,1,K-0024,no,,Concrete toll plaza covers the entire circle
+A,1,K-0025,yes,,Open grass patch next to runway
+A,1,K-0026,yes,,Open grassy soil lot beside buildings
+A,1,K-0027,unsure,,Cannot tell bare soil or concrete yard
+A,1,K-0028,yes,,Open soil with green shrubs
+A,1,K-0029,yes,,Grass patch next to warehouse roof
+A,1,K-0030,unsure,,Cannot tell dirt track or dark ground
+A,1,K-0031,no,,House roofs and paved driveways
+A,1,K-0032,yes,,Dry grass or soil beside factory
+A,1,K-0033,yes,,Open graded bare soil area
+A,1,K-0034,no,,Townhouse roofs and paved street
+A,1,K-0035,no,,Paved road and house roof
+A,1,K-0036,no,,Paved residential road and driveways
+A,1,K-0037,no,,House roofs and paved yard
+A,1,K-0038,yes,,Dense grass and green shrubs
+A,1,K-0039,yes,,Green grass and shrubs behind houses
+A,1,K-0040,yes,,Grassy bank behind residential houses
+A,1,K-0041,no,,Warehouse roofs and narrow alley
+A,1,K-0042,yes,,Vegetated bank next to canal water
+A,1,K-0043,yes,,Open sandy soil beside green water
+A,1,K-0044,yes,,Overgrown grass and shrubs in lot
+A,1,K-0045,yes,,Grass strip and soil beside house
+A,1,K-0046,no,,Building roofs and paved street
+A,1,K-0047,no,,Concrete industrial yard and tracks
+A,1,K-0048,yes,,Green shrubs and trees beside building
+A,1,K-0049,yes,,Roadway with grassy vegetated strips inside circle
+A,1,K-0050,no,,House roofs and paved residential street fill circle
+A,1,K-0051,no,,Large industrial building roofs cover the circle
+A,1,K-0052,yes,,Road and roofs with grassy front yard inside
+A,1,K-0053,yes,,Open bare soil and dry grass plot
+A,1,K-0054,yes,,Gravel lot with green grass and trees inside
+A,1,K-0055,yes,,Dense trees and vegetation cover most of circle
+A,1,K-0056,no,,Concrete airport apron beside parked aircraft
+A,1,K-0057,no,,Large building roof covers the entire circle
+A,1,K-0058,no,,Two large roofs with narrow gap between
+A,1,K-0059,no,,Roofs and road leave too little open ground
+A,1,K-0060,no,,Paved alley and building roofs fill circle
+A,1,K-0061,yes,,Building roof and open soil with weeds
+A,1,K-0062,no,,Airport concrete apron and taxiway inside circle
+A,1,K-0063,yes,,Highway ramp with grassy slope beside it
+A,1,K-0064,yes,,Building roof with trees and grass beside
+A,1,K-0065,yes,,Unpaved dirt tracks surrounded by grassy ground
+A,1,K-0066,yes,,Bare soil and green grass cover circle
+A,1,K-0067,yes,,Green trees and grassy yard inside circle
+A,1,K-0068,no,,House roof paved yard and street only
+A,1,K-0069,no,,Large paved concrete lot covers entire circle
+A,1,K-0070,no,,Large warehouse roof covers almost entire circle
+A,1,K-0071,yes,,Paved lot with grassy tree strip inside
+A,1,K-0072,yes,,House roof with grassy side yard inside
+A,1,K-0073,no,,Canal water and paved embankments fill circle
+A,1,K-0074,yes,,Open grass and bare soil inside circle
+A,1,K-0075,yes,,Open bare soil behind warehouse building
+A,1,K-0076,yes,,Trees and grass fill most of circle
+A,1,K-0077,yes,,Grassy embankment with trees inside right half
+A,1,K-0078,no,,House roof and paved road fill circle
+A,1,K-0079,no,,Paved residential road and house roofs
+A,1,K-0080,no,,House roof and paved yard fill circle
+A,1,K-0081,no,,Paved alley and warehouse roofs fill circle
+A,1,K-0082,yes,,Open green grass covers most of circle
+A,1,K-0083,yes,,Open grass and soil beside airport runway
+A,1,K-0084,yes,,Open bare soil and dry grass
+A,1,K-0085,yes,,Trees and grassy garden in upper circle
+A,1,K-0086,yes,,Open grassy strip behind residential buildings
+A,1,K-0087,yes,,Open green grass field fills circle
+A,1,K-0088,no,,Paved airport apron with painted markings
+A,1,K-0089,no,,Shipping containers on paved container yard
+A,1,K-0090,yes,,Open soil strip north of concrete road
+A,1,K-0091,no,,Dense house roofs and narrow paved gaps
+A,1,K-0092,no,,Warehouse roof and paved road fill circle
+A,1,K-0093,unsure,,Cannot tell if bare soil or concrete
+A,2,J-0001,yes,ground,Open bare soil with space for tree
+A,2,J-0002,yes,unclear,Trees in circle centre shadowed between structures
+A,2,J-0003,no,road,Paved concrete yard between two warehouse roofs
+A,2,J-0004,yes,unclear,Open soil southeast centre on blurry boundary
+A,2,J-0005,yes,ground,Open grassy bare field south of houses
+A,2,J-0006,no,road,Paved street between dense townhouse roofs
+A,2,J-0007,no,road,Paved electrical substation yard and access road
+A,2,J-0008,unsure,unclear,Possible ploughed crop plot with faint rows
+A,2,J-0009,yes,ground,Open grassy ground beside canal embankment
+A,2,J-0010,no,road,Concrete loading yard with parked trailers
+A,2,J-0011,no,roof,Structure roof on paved industrial yard
+A,2,J-0012,yes,ground,Open bare soil embankment beside canal
+A,2,J-0013,no,roof,Large industrial building roof ridge
+A,2,J-0014,no,roof,Large white industrial building roof
+A,2,J-0015,yes,ground,Open grass north of market stall roofs
+A,2,J-0016,no,roof,Solar panel rows with narrow gaps
+A,2,J-0017,no,unclear,Building roofs and shadowed alley no soil
+A,2,J-0018,no,road,Warehouse roof edge and concrete loading yard
+A,2,J-0019,yes,unclear,Open soil patch beside two warehouse roofs
+A,2,J-0020,yes,unclear,Grassy riverbank beside bridge centre in shadow
+A,2,J-0021,yes,ground,Open dry grass and bare soil field
+A,2,J-0022,no,road,Paved concrete yard with parked truck
+A,2,J-0023,no,road,Paved street between terracotta townhouse roofs
+A,2,J-0024,no,road,Paved car park with painted stall lines
+A,2,J-0025,yes,ground,natural ground with trees and shrubs
+A,2,J-0026,no,roof,townhouse roofs and paved residential street
+A,2,J-0027,yes,ground,open bare soil with sparse grass
+A,2,J-0028,yes,ground,vegetated ground with shrubs and trees
+A,2,J-0029,yes,ground,open dark soil and dry grass
+A,2,J-0030,yes,ground,open sandy soil and shrubs near houses
+A,2,J-0031,unsure,unclear,blurry grid of structures and unclear surface
+A,2,J-0032,unsure,unclear,flat brown soil possibly ploughed crop plot
+A,2,J-0033,no,roof,building roof and concrete construction structure
+A,2,J-0034,yes,ground,open grass lawn beside warehouse
+A,2,J-0035,yes,ground,open dry bare soil near water
+A,2,J-0036,yes,ground,open reddish soil with sparse vegetation
+A,2,J-0037,yes,ground,vacant open soil and patchy grass
+A,2,J-0038,yes,ground,open ground with shrubs and grass
+A,2,J-0039,no,roof,completely covered by warehouse roof
+A,2,J-0040,unsure,crop,orchard crop rows and ploughed field
+A,2,J-0041,no,roof,warehouse roofs and paved concrete alley
+A,2,J-0042,no,road,warehouse roof and concrete paved yard
+A,2,J-0043,yes,ground,open grass ground near house and trees
+A,2,J-0044,no,road,curved warehouse roof and paved yard
+A,2,J-0045,yes,ground,green shrubs and grass beside truck yard
+A,2,J-0046,no,unclear,industrial structures and concrete construction yard
+A,2,J-0047,no,road,two warehouse roofs and narrow paved gap
+A,2,J-0048,yes,ground,open dry soil with sparse scrub
+A,2,J-0049,no,road,Concrete airport apron covers the entire circle
+A,2,J-0050,no,roof,Rowhouse roofs and paved streets fill circle
+A,2,J-0051,unsure,unclear,Cannot tell if gap is soil or concrete
+A,2,J-0052,no,roof,Building roof covers nearly the entire circle
+A,2,J-0053,yes,ground,Open grassy ground covers most of circle
+A,2,J-0054,yes,ground,Natural grass and bare ground fill circle
+A,2,J-0055,no,unclear,Two warehouse roofs and narrow shadowed gap
+A,2,J-0056,no,road,Paved container yard and shipping containers fill circle
+A,2,J-0057,yes,roof,House roof at centre with open grass inside
+A,2,J-0058,no,roof,Large factory roof covers the entire circle
+A,2,J-0059,yes,ground,Open grassy verge covers lower half of circle
+A,2,J-0060,yes,ground,Open natural grass covers entire left view
+A,2,J-0061,yes,ground,Natural green grass and scrub fill circle
+A,2,J-0062,yes,ground,Open soil and grass lot fills circle
+A,2,J-0063,yes,ground,Open bare soil and grass fill circle
+A,2,J-0064,no,roof,Solar panels on building roof cover circle
+A,2,J-0065,no,roof,Large white factory roof covers entire circle
+A,2,J-0066,yes,unclear,Open soil outside shadowed building edge in circle
+A,2,J-0067,no,roof,Building under construction covers most of circle
+A,2,J-0068,yes,water,Water at centre with bare soil on left
+A,2,J-0069,no,water,Open water covers the entire circle
+A,2,J-0070,no,road,Wide concrete road covers most of circle
+A,2,J-0071,yes,ground,Cleared bare soil with erosion rills fills circle
+A,2,J-0072,yes,road,Paved road at centre with grassy verge inside
+A,2,J-0073,yes,unclear,open soil in circle structure at centre
+A,2,J-0074,unsure,unclear,landfill waste surface unclear if bare soil
+A,2,J-0075,no,water,pond water and concrete yard fill circle
+A,2,J-0076,yes,ground,open soil and grass across whole circle
+A,2,J-0077,unsure,crop,active crop plots divided by narrow track
+A,2,J-0078,yes,ground,open dry grass and soil across circle
+A,2,J-0079,no,road,dirt road junction covers the whole circle
+A,2,J-0080,no,unclear,two building roofs and narrow gap between
+A,2,J-0081,yes,ground,open sandy soil bank across the circle
+A,2,J-0082,yes,ground,dense green shrubs and trees cover circle
+A,2,J-0083,yes,ground,open soil and grass cover left view
+A,2,J-0084,yes,ground,open soil below grassy bank beside road
+A,2,J-0085,yes,unclear,grassy median in circle grey bed unclear
+A,2,J-0086,no,roof,large building roof covers the whole circle
+A,2,J-0087,unsure,unclear,flat yard unclear if soil or concrete
+A,2,J-0088,yes,ground,open bare soil across the whole circle
+A,2,J-0089,yes,ground,shrub hedgerow and open grass across circle
+A,2,J-0090,no,roof,house roofs and paved street fill circle
+A,2,J-0091,yes,ground,open soil and grass beside paved road
+A,2,J-0092,unsure,crop,ploughed crop rows cover the whole circle
+A,2,J-0093,yes,ground,sandy soil and shrubs along shoreline bank
+A,2,J-0094,yes,roof,grass patch in circle structure at centre
+A,2,J-0095,unsure,unclear,construction trenches unclear if soil or concrete
+A,2,J-0096,unsure,unclear,pale surface unclear if soil or concrete
+A,2,J-0097,yes,ground,Shrubs and bare soil inside circle
+A,2,J-0098,yes,ground,Bare sandy soil with spaced small shrubs
+A,2,J-0099,yes,ground,Grassy canal bank between water and road
+A,2,J-0100,no,roof,Large corrugated building roof covers circle
+A,2,J-0101,no,ground,Solar panels leave gaps too narrow for trees
+A,2,J-0102,yes,ground,Open bare soil and dirt tracks
+A,2,J-0103,no,roof,Building roofs and paved lane cover circle
+A,2,J-0104,no,road,Concrete airport apron and parked aircraft
+A,2,J-0105,unsure,unclear,Cannot tell if shallow water or soil
+A,2,J-0106,unsure,crop,Active green crop or rice field
+A,2,J-0107,yes,ground,Open green grass and natural ground
+A,2,J-0108,yes,ground,Open bare soil with parked equipment
+A,2,J-0109,no,roof,Industrial building roof covers circle
+A,2,J-0110,yes,ground,Open bare soil beside warehouse wall
+A,2,J-0111,no,road,Asphalt highway lanes cover entire circle
+A,2,J-0112,yes,ground,Open grass and scrub in left view
+A,2,J-0113,no,roof,Building roof covers entire circle
+A,2,J-0114,no,road,Paved concrete container yard covers circle
+A,2,J-0115,no,road,Paved yard and parked shipping containers
+A,2,J-0116,no,water,Deep green pond water covers circle
+A,2,J-0117,no,roof,White building roof covers entire circle
+A,2,J-0118,yes,roof,House roof at centre with trees nearby
+A,2,J-0119,yes,ground,Open bare soil above crane boom
+A,2,J-0120,yes,ground,Pale sandy soil and grassy slope
+A,2,J-0121,no,roof,Dark panel structures cover the whole circle
+A,2,J-0122,yes,roof,Bare soil beside concrete construction structure
+A,2,J-0123,no,roof,Warehouse roofs and paved yard fill circle
+A,2,J-0124,unsure,crop,Crop plot with parallel ploughed rows
+A,2,J-0125,yes,ground,Unpaved soil strip between greenhouse roofs
+A,2,J-0126,no,roof,Large warehouse roof covers whole circle
+A,2,J-0127,yes,ground,Open bare soil fills the whole circle
+A,2,J-0128,unsure,crop,Diked rice or crop plot in use
+A,2,J-0129,yes,ground,Open sandy soil with sparse scrub vegetation
+A,2,J-0130,no,road,Paved yard and road edge fill circle
+A,2,J-0131,no,road,Concrete apron covers the entire circle
+A,2,J-0132,no,road,Building roof and paved surfaces fill circle
+A,2,J-0133,yes,ground,Bare soil around green equipment inside circle
+A,2,J-0134,yes,ground,Soil bank beside pond water inside circle
+A,2,J-0135,no,road,Flat concrete yard covers the whole circle
+A,2,J-0136,no,roof,Warehouse roof covers almost the entire circle
+A,2,J-0137,no,roof,Building roof and paved yard fill circle
+A,2,J-0138,no,road,Building roofs and narrow paved alley fill circle
+A,2,J-0139,yes,ground,Open bare soil covers most of circle
+A,2,J-0140,no,roof,Large warehouse roof covers the whole circle
+A,2,J-0141,yes,ground,Open bare soil and dry grass beside tank
+A,2,J-0142,unsure,unclear,Thick cloud covers the entire yellow circle
+A,2,J-0143,yes,ground,Grassy embankment and dirt track inside circle
+A,2,J-0144,yes,road,Grassy tree strip beside paved road inside circle
+A,2,J-0145,unsure,unclear,Cannot tell if yard is soil or concrete
+A,2,J-0146,yes,ground,Open bare soil and shrubs inside circle
+A,2,J-0147,no,road,Paved car park with white parking lines
+A,2,J-0148,no,roof,Paved car park and dark building roof
+A,2,J-0149,no,roof,Entirely on large metal warehouse roof
+A,2,J-0150,no,roof,House roofs and narrow shaded alley inside
+A,2,J-0151,yes,ground,Bare soil earthworks and dirt mounds
+A,2,J-0152,no,road,Paved truck and container parking yard
+A,2,J-0153,yes,ground,Open bare soil on cleared dirt ground
+A,2,J-0154,no,roof,Entirely on large corrugated metal roof
+A,2,J-0155,no,road,Concrete paved yard with grid slab joints
+A,2,J-0156,no,roof,Building roof and industrial equipment structures
+A,2,J-0157,no,water,Canal water and narrow paved road bank
+A,2,J-0158,yes,road,Paved road centre with open soil above
+A,2,J-0159,no,roof,Stacked shipping containers in container yard
+A,2,J-0160,yes,ground,Open bare soil at cleared dirt site
+A,2,J-0161,yes,ground,Dirt dike and grassy soil beside pond
+A,2,J-0162,unsure,crop,Active rice or crop field plot
+A,2,J-0163,yes,ground,Open bare soil beside warehouse roof
+A,2,J-0164,no,roof,Weathered flat building roof inside parapet
+A,2,J-0165,no,roof,Entirely on white warehouse roof
+A,2,J-0166,yes,ground,Green grass and shrubs on open ground
+A,2,J-0167,no,roof,Entirely on large grey warehouse roof
+A,2,J-0168,no,road,Concrete paved yard between industrial buildings
+A,2,J-0169,no,road,Paved road and building roof fill circle
+A,2,J-0170,yes,ground,Open bare soil and dirt track
+A,2,J-0171,yes,ground,Open soil and sparse grass throughout circle
+A,2,J-0172,no,road,Entire circle is paved concrete yard
+A,2,J-0173,no,roof,Entire circle is white industrial building roof
+A,2,J-0174,yes,ground,Open bare soil covers entire circle
+A,2,J-0175,yes,ground,Natural ground with grass and shrubs
+A,2,J-0176,yes,ground,Bare soil and sparse grass plot
+A,2,J-0177,yes,ground,Open grassy ground covers entire circle
+A,2,J-0178,yes,ground,Open bare soil mound covers circle
+A,2,J-0179,no,roof,Entire circle is white factory roof
+A,2,J-0180,no,roof,Overhead structure and paved road only
+A,2,J-0181,yes,roof,Open bare soil beside building roof
+A,2,J-0182,unsure,unclear,Cannot tell if concrete or vegetated soil
+A,2,J-0183,yes,ground,Open grass and soil covers entire circle
+A,2,J-0184,yes,ground,Wide earthen berm with grass and soil
+A,2,J-0185,no,roof,Building roof and concrete yard fill circle
+A,2,J-0186,no,roof,Building roof covers nearly entire circle
+A,2,J-0187,no,road,Paved loading apron and warehouse roof only
+A,2,J-0188,yes,ground,Open soil and weeds beside stacked pipes
+A,2,J-0189,no,roof,Entire circle is roof with solar panels
+A,2,J-0190,no,roof,Warehouse roof and paved edge fill circle
+A,2,K-0001,unsure,unclear,Cannot tell bare soil from concrete yard
+A,2,K-0002,no,roof,Paved plaza and small structure roof
+A,2,K-0003,yes,ground,Grass embankment beside narrow paved road
+A,2,K-0004,yes,ground,Grass and bare sandy soil beside field
+A,2,K-0005,no,road,Concrete airport apron with yellow marking
+A,2,K-0006,no,road,Concrete airport apron with tire marks
+A,2,K-0007,yes,road,Narrow lane between houses with green yards
+A,2,K-0008,unsure,unclear,Cannot tell bare soil from concrete yard
+A,2,K-0009,yes,ground,Open grass and soil beside low wall
+A,2,K-0010,yes,road,Paved street with green residential yard edges
+A,2,K-0011,no,road,Paved street intersection surrounded by houses
+A,2,K-0012,yes,ground,Open bare soil and grassy vacant lot
+A,2,K-0013,no,water,Open water inside large recreational pond
+A,2,K-0014,no,roof,Building roof in dense urban block
+A,2,K-0015,yes,ground,Open soil and grass beside road junction
+A,2,K-0016,yes,ground,Green grass beside paved estate corner
+A,2,K-0017,no,road,Narrow paved alley between two building roofs
+A,2,K-0018,no,road,Asphalt road junction with narrow grass verges
+A,2,K-0019,yes,ground,Bare soil and green grass embankment
+A,2,K-0020,yes,ground,Dense green trees and grass park strip
+A,2,K-0021,yes,ground,Grassy field edge beside diagonal paved road
+A,2,K-0022,yes,road,Residential street beside houses and green yard
+A,2,K-0023,no,roof,Pond with thatched huts and wooden walkway
+A,2,K-0024,no,road,Wide concrete highway toll plaza lanes
+A,2,K-0025,yes,ground,Open grassy airfield beside airport taxiway
+A,2,K-0026,yes,ground,Open grassy lot beside narrow lane
+A,2,K-0027,no,road,Paved industrial yard and construction site
+A,2,K-0028,yes,ground,Open sandy soil and grass clumps
+A,2,K-0029,yes,roof,Building roof edge beside open green grass
+A,2,K-0030,unsure,unclear,Blurry tan strip between unclear dark surfaces
+A,2,K-0031,no,roof,House roof and paved gaps fill circle
+A,2,K-0032,no,roof,Industrial building roof covers the whole circle
+A,2,K-0033,yes,ground,Open bare soil across entire circle
+A,2,K-0034,no,roof,Rowhouse roofs and paved street fill circle
+A,2,K-0035,yes,ground,Shrubby roadside verge beside paved street
+A,2,K-0036,no,road,Paved street and house edges fill circle
+A,2,K-0037,yes,roof,Centre on house roof with open soil left
+A,2,K-0038,yes,ground,Dense green grass and shrubs fill circle
+A,2,K-0039,yes,ground,Green shrub strip in lower half of circle
+A,2,K-0040,yes,ground,Green grassy bank covers half the circle
+A,2,K-0041,no,road,Two warehouse roofs and narrow paved alley
+A,2,K-0042,no,water,Circle lies entirely over canal water
+A,2,K-0043,yes,ground,Bare sandy soil beside pond edge
+A,2,K-0044,yes,ground,Open grass and shrubs fill circle
+A,2,K-0045,yes,roof,House roof centre with green side yard
+A,2,K-0046,no,roof,Rowhouse roofs and paved street fill circle
+A,2,K-0047,no,road,Concrete storage yard and tracks fill circle
+A,2,K-0048,yes,roof,Centre on roof beside green vegetated lot
+A,2,K-0049,yes,road,Paved road centre with grassy verge left
+A,2,K-0050,no,ground,Small corner shrub amidst roofs and street
+A,2,K-0051,no,roof,Industrial building roofs and concrete fill circle
+A,2,K-0052,yes,road,Paved street centre with grassy roadside verges
+A,2,K-0053,yes,ground,Open bare soil and dry grass throughout
+A,2,K-0054,unsure,unclear,Cannot tell if grey car park or soil
+A,2,K-0055,yes,ground,Dense trees and shrubs fill most of circle
+A,2,K-0056,no,road,Concrete airport apron beside parked aircraft
+A,2,K-0057,no,roof,Large teal building roof fills entire circle
+A,2,K-0058,no,road,Warehouse roofs and narrow paved alley
+A,2,K-0059,yes,roof,Centre on roof with green yard north
+A,2,K-0060,no,road,Paved street alley and townhouse roofs
+A,2,K-0061,no,roof,Warehouse roof covers almost entire circle
+A,2,K-0062,no,road,Paved airport apron with concrete slabs
+A,2,K-0063,yes,ground,Open soil and grass beside highway ramp
+A,2,K-0064,yes,roof,Centre on roof with green ground beside
+A,2,K-0065,yes,ground,Unpaved dirt track surrounded by green grass
+A,2,K-0066,yes,ground,Open bare soil and grass patch
+A,2,K-0067,yes,ground,Garden trees and shrubs beside house road
+A,2,K-0068,no,roof,House roof and paved yard fill circle
+A,2,K-0069,no,road,Large paved concrete yard or car park
+A,2,K-0070,no,roof,Entire circle on large warehouse roof
+A,2,K-0071,yes,road,Paved yard centre with green verge left
+A,2,K-0072,yes,roof,Centre on roof with green yard right
+A,2,K-0073,yes,water,Canal water centre with green bank above
+A,2,K-0074,yes,ground,Open grass and bare soil lot
+A,2,K-0075,yes,ground,Open bare soil behind warehouse roof
+A,2,K-0076,yes,ground,Dense green trees and shrubs cover circle
+A,2,K-0077,yes,crop,Tree strip right beside brown crop plot
+A,2,K-0078,no,roof,House roof and paved surroundings fill circle
+A,2,K-0079,no,road,Paved street and house roofs fill circle
+A,2,K-0080,no,roof,House roof and paved driveway fill circle
+A,2,K-0081,no,road,Concrete alley between warehouse roofs
+A,2,K-0082,yes,ground,Green grass field beside narrow concrete path
+A,2,K-0083,yes,ground,Open grass and soil in airfield infield
+A,2,K-0084,yes,ground,Open bare soil lot beside road
+A,2,K-0085,yes,ground,Green trees and garden beside estate street
+A,2,K-0086,yes,ground,Open grassy ground beside townhouse wall
+A,2,K-0087,yes,ground,Open green grass sports field
+A,2,K-0088,no,road,Paved airport apron with slab joints
+A,2,K-0089,no,roof,Shipping containers on paved concrete yard
+A,2,K-0090,no,road,Wide concrete road covers almost whole circle
+A,2,K-0091,no,roof,House roofs and paved street fill circle
+A,2,K-0092,no,roof,Warehouse roof and paved alley fill circle
+A,2,K-0093,unsure,unclear,Blurry image cannot tell soil or concrete
+B,1,K-0001,yes,,open bare ground beside building and road
+B,1,K-0002,no,,buildings and paved entrance
+B,1,K-0003,yes,,grass verge beside gravel road
+B,1,K-0004,yes,,grass and open soil
+B,1,K-0005,no,,airport apron
+B,1,K-0006,no,,airport apron
+B,1,K-0007,no,,roofs and paved lanes
+B,1,K-0008,unsure,,grey wet soil or shallow water
+B,1,K-0009,yes,,open grass area
+B,1,K-0010,no,,road and roofs with small crowns
+B,1,K-0011,no,,roofs and roads
+B,1,K-0012,yes,,open soil and dry vegetation
+B,1,K-0013,no,,water
+B,1,K-0014,no,,roof
+B,1,K-0015,yes,,grass and bare soil
+B,1,K-0016,yes,,vegetated patch beside new houses
+B,1,K-0017,no,,roofs and narrow paved lane
+B,1,K-0018,no,,road junction with narrow hedge strip
+B,1,K-0019,yes,,open soil and grass
+B,1,K-0020,yes,,trees on natural ground
+B,1,K-0021,yes,,open grass beside track
+B,1,K-0022,yes,,small planted garden beside road
+B,1,K-0023,no,,pond with huts
+B,1,K-0024,no,,paved highway
+B,1,K-0025,yes,,open grass
+B,1,K-0026,yes,,open grass and soil
+B,1,K-0027,unsure,,construction yard soil or concrete unclear
+B,1,K-0028,yes,,open soil with grass clumps
+B,1,K-0029,yes,,vegetation beside roof
+B,1,K-0030,no,,dirt road between covered waste
+B,1,K-0031,no,,roofs and road
+B,1,K-0032,no,,roof with tiny ground sliver
+B,1,K-0033,yes,,open bare soil
+B,1,K-0034,no,,roofs and road
+B,1,K-0035,no,,road and roofs
+B,1,K-0036,no,,roofs and paved lane
+B,1,K-0037,no,,roofs and paving
+B,1,K-0038,yes,,grass and shrubs
+B,1,K-0039,yes,,dense grass and shrubs
+B,1,K-0040,yes,,vegetated strip beside houses
+B,1,K-0041,no,,roofs and paved yard
+B,1,K-0042,unsure,,shallow water or wet soil
+B,1,K-0043,yes,,open soil beside pond
+B,1,K-0044,yes,,open grass and soil
+B,1,K-0045,yes,,soil strip beside house
+B,1,K-0046,no,,roofs
+B,1,K-0047,no,,concrete precast storage yard
+B,1,K-0048,no,,roofs
+B,1,K-0049,no,,road with narrow verges
+B,1,K-0050,no,,roofs and road
+B,1,K-0051,no,,roofs
+B,1,K-0052,no,,road and roofs with tiny gardens
+B,1,K-0053,yes,,open bare soil
+B,1,K-0054,no,,paved or gravel parking yard
+B,1,K-0055,yes,,trees on natural ground
+B,1,K-0056,no,,airport apron
+B,1,K-0057,no,,roof
+B,1,K-0058,no,,roofs
+B,1,K-0059,no,,roofs and paved yard
+B,1,K-0060,no,,roofs and paved lanes
+B,1,K-0061,no,,roof with little open ground
+B,1,K-0062,no,,airport apron and taxiway
+B,1,K-0063,yes,,grass embankment inside circle
+B,1,K-0064,yes,,trees and soil beside building
+B,1,K-0065,yes,,vegetation and soil beside track
+B,1,K-0066,yes,,open sandy soil and shrubs
+B,1,K-0067,yes,,garden patch with trees
+B,1,K-0068,no,,roofs
+B,1,K-0069,no,,paved lot
+B,1,K-0070,no,,roof
+B,1,K-0071,no,,paved lot with narrow hedge
+B,1,K-0072,no,,roofs
+B,1,K-0073,no,,canal and road
+B,1,K-0074,yes,,open soil and grass
+B,1,K-0075,yes,,open soil beside roof
+B,1,K-0076,yes,,shrubs and grass
+B,1,K-0077,unsure,,ploughed plot with vegetated bank
+B,1,K-0078,no,,roof and road
+B,1,K-0079,yes,,tree patch beside road
+B,1,K-0080,no,,roof
+B,1,K-0081,no,,road and roofs
+B,1,K-0082,unsure,,green water plants or crop bed
+B,1,K-0083,yes,,open grass beside runway
+B,1,K-0084,yes,,open bare soil
+B,1,K-0085,yes,,trees beside road
+B,1,K-0086,yes,,grass beside house
+B,1,K-0087,yes,,open grass field
+B,1,K-0088,no,,airport apron
+B,1,K-0089,no,,containers on paved yard
+B,1,K-0090,no,,concrete road with soil sliver
+B,1,K-0091,no,,roofs and road
+B,1,K-0092,no,,roof and paved lane
+B,1,K-0093,no,,paved yard
+B,2,J-0001,yes,ground,dark open soil beside dirt tracks
+B,2,J-0002,no,roof,roofs with only small tree clumps
+B,2,J-0003,no,road,paved yard between warehouses
+B,2,J-0004,yes,ground,bare soil and grass beside warehouse
+B,2,J-0005,yes,ground,open dry vegetation plot
+B,2,J-0006,no,road,street and house roofs
+B,2,J-0007,no,road,substation gravel yard with equipment
+B,2,J-0008,unsure,crop,field plots split by dike
+B,2,J-0009,yes,ground,open grassland beside dirt road
+B,2,J-0010,no,road,paved yard with trailers and building
+B,2,J-0011,no,roof,site cabins and dirt road
+B,2,J-0012,yes,ground,open bare bank soil
+B,2,J-0013,no,roof,large building roof
+B,2,J-0014,no,roof,large white roof
+B,2,J-0015,yes,roof,stalls with open grass patch beside
+B,2,J-0016,no,roof,rows of solar panels
+B,2,J-0017,no,roof,roofs with solar panels
+B,2,J-0018,unsure,unclear,bare sandy surface beside large roof
+B,2,J-0019,no,roof,roofs meeting with tiny ground gap
+B,2,J-0020,no,water,water under shadow and concrete bridge
+B,2,J-0021,yes,ground,open scrub land
+B,2,J-0022,no,road,paved apron beside building
+B,2,J-0023,no,roof,row houses and street
+B,2,J-0024,no,road,paved parking lot
+B,2,J-0025,yes,ground,dense vegetation
+B,2,J-0026,no,roof,dense house roofs
+B,2,J-0027,yes,ground,open bare soil
+B,2,J-0028,yes,ground,trees and shrubs with small path
+B,2,J-0029,yes,ground,open dry burnt grass
+B,2,J-0030,yes,ground,shrubs and bare soil beside houses
+B,2,J-0031,no,roof,construction foundations and concrete structures
+B,2,J-0032,yes,ground,open bare soil
+B,2,J-0033,no,roof,building under construction
+B,2,J-0034,yes,ground,open grass lawn
+B,2,J-0035,unsure,unclear,dumped or filled bare surface
+B,2,J-0036,yes,ground,open bare orange soil
+B,2,J-0037,yes,ground,open grass and soil
+B,2,J-0038,yes,ground,shrubs and dark soil
+B,2,J-0039,no,roof,green metal roof
+B,2,J-0040,yes,ground,tree plot and bare soil
+B,2,J-0041,no,roof,building roofs and paved lanes
+B,2,J-0042,no,roof,factory roof
+B,2,J-0043,yes,ground,open grass field
+B,2,J-0044,no,road,paved yard and curved roofs
+B,2,J-0045,yes,ground,trees and bare soil
+B,2,J-0046,no,roof,industrial equipment structures
+B,2,J-0047,no,roof,factory roofs
+B,2,J-0048,yes,ground,open scrub soil
+B,2,J-0049,no,road,airport taxiway concrete
+B,2,J-0050,no,roof,row house roofs
+B,2,J-0051,no,ground,narrow strip between long roofs
+B,2,J-0052,no,roof,white roof beside water
+B,2,J-0053,yes,ground,grass south of wall
+B,2,J-0054,yes,ground,open grass and soil
+B,2,J-0055,no,roof,two roofs with narrow gap
+B,2,J-0056,no,road,container yard
+B,2,J-0057,yes,roof,house with soil patches around
+B,2,J-0058,no,roof,large factory roof
+B,2,J-0059,yes,ground,grass beside road
+B,2,J-0060,yes,ground,open grass field
+B,2,J-0061,yes,ground,dense grass and vegetation
+B,2,J-0062,yes,ground,open dry grass lot
+B,2,J-0063,yes,ground,open grass behind shed
+B,2,J-0064,no,roof,solar panel roof
+B,2,J-0065,no,roof,large white roof
+B,2,J-0066,no,roof,warehouse roof
+B,2,J-0067,no,roof,houses under construction
+B,2,J-0068,no,water,pond edge with tiny soil tip
+B,2,J-0069,no,water,open water
+B,2,J-0070,no,road,paved internal road
+B,2,J-0071,unsure,unclear,cracked bare surface soil or concrete
+B,2,J-0072,yes,road,road with grass verge inside circle
+B,2,J-0073,unsure,unclear,construction site soil with structures
+B,2,J-0074,unsure,unclear,landfill waste surface
+B,2,J-0075,unsure,unclear,grey gravel or wet flat area
+B,2,J-0076,yes,ground,open bare soil and grass
+B,2,J-0077,unsure,ground,field path between crop plots
+B,2,J-0078,yes,ground,open bare soil
+B,2,J-0079,yes,ground,bare soil with vehicle tracks
+B,2,J-0080,no,roof,long shed roofs
+B,2,J-0081,unsure,unclear,excavated wet soil by water
+B,2,J-0082,yes,ground,shrubs and grass strip
+B,2,J-0083,yes,ground,open grass and sandy soil
+B,2,J-0084,yes,ground,scrub and soil beside road
+B,2,J-0085,no,road,paved lanes and gravel strip
+B,2,J-0086,no,roof,large metal roof
+B,2,J-0087,unsure,unclear,grey gravel yard or bare ground
+B,2,J-0088,yes,ground,open bare soil
+B,2,J-0089,yes,ground,grass field with shrubs
+B,2,J-0090,no,road,street and roofs
+B,2,J-0091,yes,ground,bare soil plot with small structure
+B,2,J-0092,unsure,crop,rice field with furrow rows
+B,2,J-0093,yes,ground,sandy soil with shrubs near water
+B,2,J-0094,no,road,pipe rack over paved road
+B,2,J-0095,unsure,unclear,construction trenches in bare soil
+B,2,J-0096,yes,ground,wide bare filled soil
+B,2,J-0097,yes,ground,tree strip and bare soil
+B,2,J-0098,unsure,unclear,sandy surface with regular dark tufts
+B,2,J-0099,yes,road,grass verges beside canal road
+B,2,J-0100,no,roof,large building roof
+B,2,J-0101,no,roof,solar panel rows cover circle
+B,2,J-0102,yes,ground,bare earth on worksite
+B,2,J-0103,no,roof,houses and paved lane
+B,2,J-0104,no,road,airport apron with aircraft tail
+B,2,J-0105,yes,ground,open bare fill with sparse tufts
+B,2,J-0106,unsure,crop,rice field in use
+B,2,J-0107,yes,ground,grass and shrubs
+B,2,J-0108,yes,ground,open soil among construction items
+B,2,J-0109,no,roof,factory roof
+B,2,J-0110,yes,ground,bare soil beside building
+B,2,J-0111,no,road,runway pavement
+B,2,J-0112,yes,ground,open grassland
+B,2,J-0113,no,roof,building roof
+B,2,J-0114,no,roof,striped raised structure at port
+B,2,J-0115,no,road,paved yard with trailers
+B,2,J-0116,no,water,pond water
+B,2,J-0117,no,roof,white flat roof
+B,2,J-0118,yes,roof,house with small lawn and trees
+B,2,J-0119,yes,ground,bare soil beside stored materials
+B,2,J-0120,yes,ground,open bare soil and gravel
+B,2,J-0121,no,roof,dense panel or cover structure
+B,2,J-0122,no,roof,construction foundation structures
+B,2,J-0123,no,roof,houses and paved lane
+B,2,J-0124,unsure,crop,ploughed crop field
+B,2,J-0125,no,road,narrow track between covered structures
+B,2,J-0126,no,roof,large white roof
+B,2,J-0127,yes,ground,bare soil beside shed
+B,2,J-0128,unsure,crop,field plot probably in use
+B,2,J-0129,yes,ground,open bare soil with dry shrubs
+B,2,J-0130,no,road,paved strip beside building
+B,2,J-0131,no,road,airport apron
+B,2,J-0132,yes,road,soil strip between path and building
+B,2,J-0133,yes,ground,soil patches among stacked materials
+B,2,J-0134,yes,water,sandy bank at pond edge
+B,2,J-0135,unsure,unclear,gravel or paved lot with stakes
+B,2,J-0136,no,roof,warehouse roof
+B,2,J-0137,no,roof,shed roof and paved yard
+B,2,J-0138,no,roof,dense buildings and lanes
+B,2,J-0139,yes,ground,bare soil on worksite
+B,2,J-0140,no,roof,large factory roof
+B,2,J-0141,yes,ground,open dry ground between tanks
+B,2,J-0142,unsure,unclear,cloud hides the surface
+B,2,J-0143,yes,ground,grass beside dirt road
+B,2,J-0144,no,road,parking lot and road
+B,2,J-0145,no,road,paved yard and roof
+B,2,J-0146,yes,ground,bare soil and vegetation edge
+B,2,J-0147,no,road,marked car park
+B,2,J-0148,no,roof,buildings fill circle
+B,2,J-0149,no,roof,large white roof
+B,2,J-0150,yes,roof,grass strip behind houses
+B,2,J-0151,yes,ground,bare earth mounds
+B,2,J-0152,no,road,paved truck yard
+B,2,J-0153,yes,ground,open sandy soil
+B,2,J-0154,no,road,flat concrete yard or slab
+B,2,J-0155,no,road,concrete slab panels
+B,2,J-0156,no,roof,roof with equipment
+B,2,J-0157,no,water,canal and paved road
+B,2,J-0158,no,road,paved road junction
+B,2,J-0159,no,roof,stacked shipping containers
+B,2,J-0160,yes,ground,bare construction soil
+B,2,J-0161,yes,ground,grass between dirt road and pond
+B,2,J-0162,unsure,crop,field plot in farmland
+B,2,J-0163,yes,ground,bare soil beside building
+B,2,J-0164,no,roof,building rooftop
+B,2,J-0165,no,roof,large white roof
+B,2,J-0166,yes,ground,grass and shrubs
+B,2,J-0167,no,roof,large grey roof
+B,2,J-0168,no,road,paved factory yard
+B,2,J-0169,no,roof,buildings and paved road
+B,2,J-0170,yes,ground,bare graded soil
+B,2,J-0171,yes,ground,open rough bare ground
+B,2,J-0172,no,road,concrete car park
+B,2,J-0173,no,roof,large white roof
+B,2,J-0174,yes,ground,open graded soil
+B,2,J-0175,yes,ground,grass and shrubs
+B,2,J-0176,yes,ground,open soil and grass
+B,2,J-0177,yes,ground,open grass
+B,2,J-0178,yes,ground,soil mound and bare earth
+B,2,J-0179,no,roof,white building roof
+B,2,J-0180,no,roof,plant structures and paved lane
+B,2,J-0181,yes,roof,bare soil beside long roof
+B,2,J-0182,unsure,unclear,parking lot surface soil or paved
+B,2,J-0183,yes,ground,open dry grass
+B,2,J-0184,unsure,crop,field plot beside dirt path
+B,2,J-0185,no,roof,building roof
+B,2,J-0186,no,roof,large pale roof
+B,2,J-0187,no,road,paved strip beside factory
+B,2,J-0188,yes,ground,small soil patch among stored pipes
+B,2,J-0189,no,roof,roof with solar panels
+B,2,J-0190,no,roof,warehouse roof
+B,2,K-0001,yes,ground,open bare ground beside building and road
+B,2,K-0002,no,road,buildings and paved entrance
+B,2,K-0003,yes,road,grass verge beside gravel road
+B,2,K-0004,yes,ground,grass and open soil
+B,2,K-0005,no,road,airport apron
+B,2,K-0006,no,road,airport apron
+B,2,K-0007,no,road,roofs and paved lanes
+B,2,K-0008,unsure,unclear,grey wet soil or shallow water
+B,2,K-0009,yes,ground,open grass area
+B,2,K-0010,no,road,road and roofs with small crowns
+B,2,K-0011,no,road,roofs and roads
+B,2,K-0012,yes,ground,open soil and dry vegetation
+B,2,K-0013,no,water,water
+B,2,K-0014,no,roof,roof
+B,2,K-0015,yes,ground,grass and bare soil
+B,2,K-0016,yes,road,vegetated patch beside new houses
+B,2,K-0017,no,road,roofs and narrow paved lane
+B,2,K-0018,no,road,road junction with narrow hedge strip
+B,2,K-0019,yes,ground,open soil and grass
+B,2,K-0020,yes,ground,trees on natural ground
+B,2,K-0021,yes,ground,open grass beside track
+B,2,K-0022,yes,road,small planted garden beside road
+B,2,K-0023,no,roof,pond with huts
+B,2,K-0024,no,road,paved highway
+B,2,K-0025,yes,ground,open grass
+B,2,K-0026,yes,ground,open grass and soil
+B,2,K-0027,unsure,unclear,construction yard soil or concrete unclear
+B,2,K-0028,yes,ground,open soil with grass clumps
+B,2,K-0029,yes,roof,vegetation beside roof
+B,2,K-0030,no,road,dirt road between covered waste
+B,2,K-0031,no,roof,roofs and road
+B,2,K-0032,no,roof,roof with tiny ground sliver
+B,2,K-0033,yes,ground,open bare soil
+B,2,K-0034,no,roof,roofs and road
+B,2,K-0035,no,road,road and roofs
+B,2,K-0036,no,road,roofs and paved lane
+B,2,K-0037,no,roof,roofs and paving
+B,2,K-0038,yes,ground,grass and shrubs
+B,2,K-0039,yes,ground,dense grass and shrubs
+B,2,K-0040,yes,roof,vegetated strip beside houses
+B,2,K-0041,no,roof,roofs and paved yard
+B,2,K-0042,unsure,unclear,shallow water or wet soil
+B,2,K-0043,yes,ground,open soil beside pond
+B,2,K-0044,yes,ground,open grass and soil
+B,2,K-0045,yes,roof,soil strip beside house
+B,2,K-0046,no,roof,roofs
+B,2,K-0047,no,road,concrete precast storage yard
+B,2,K-0048,no,roof,roofs
+B,2,K-0049,no,road,road with narrow verges
+B,2,K-0050,no,road,roofs and road
+B,2,K-0051,no,roof,roofs
+B,2,K-0052,no,road,road and roofs with tiny gardens
+B,2,K-0053,yes,ground,open bare soil
+B,2,K-0054,no,road,paved or gravel parking yard
+B,2,K-0055,yes,ground,trees on natural ground
+B,2,K-0056,no,road,airport apron
+B,2,K-0057,no,roof,roof
+B,2,K-0058,no,roof,roofs
+B,2,K-0059,no,roof,roofs and paved yard
+B,2,K-0060,no,road,roofs and paved lanes
+B,2,K-0061,no,roof,roof with little open ground
+B,2,K-0062,no,road,airport apron and taxiway
+B,2,K-0063,yes,roof,grass embankment inside circle
+B,2,K-0064,yes,roof,trees and soil beside building
+B,2,K-0065,yes,road,vegetation and soil beside track
+B,2,K-0066,yes,ground,open sandy soil and shrubs
+B,2,K-0067,yes,ground,garden patch with trees
+B,2,K-0068,no,roof,roofs
+B,2,K-0069,no,road,paved lot
+B,2,K-0070,no,roof,roof
+B,2,K-0071,no,road,paved lot with narrow hedge
+B,2,K-0072,no,roof,roofs
+B,2,K-0073,no,water,canal and road
+B,2,K-0074,yes,ground,open soil and grass
+B,2,K-0075,yes,ground,open soil beside roof
+B,2,K-0076,yes,ground,shrubs and grass
+B,2,K-0077,unsure,crop,ploughed plot with vegetated bank
+B,2,K-0078,no,roof,roof and road
+B,2,K-0079,yes,road,tree patch beside road
+B,2,K-0080,no,roof,roof
+B,2,K-0081,no,road,road and roofs
+B,2,K-0082,unsure,roof,green water plants or crop bed
+B,2,K-0083,yes,ground,open grass beside runway
+B,2,K-0084,yes,ground,open bare soil
+B,2,K-0085,yes,ground,trees beside road
+B,2,K-0086,yes,roof,grass beside house
+B,2,K-0087,yes,ground,open grass field
+B,2,K-0088,no,road,airport apron
+B,2,K-0089,no,roof,containers on paved yard
+B,2,K-0090,no,road,concrete road with soil sliver
+B,2,K-0091,no,roof,roofs and road
+B,2,K-0092,no,roof,roof and paved lane
+B,2,K-0093,no,road,paved yard
