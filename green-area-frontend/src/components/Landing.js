@@ -244,7 +244,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
 
                 <div className="c__plate c__hero-plate">
                   <div className="c__plate-badge" aria-label="ค่า NDVI เฉลี่ยทั่วประเทศ">
-                    <b>{meanUrbanNdvi(ranking?.data ?? [])?.toFixed(2) ?? '0.41'}</b>
+                    <b>{meanUrbanNdvi(ranking?.data ?? [])?.toFixed(2) ?? '-'}</b>
                     <span>μ NDVI</span>
                   </div>
                   <div className="c__plate-frame">
