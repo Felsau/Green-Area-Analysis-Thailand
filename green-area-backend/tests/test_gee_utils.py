@@ -112,18 +112,40 @@ class TestCloudFilterIsSingleSourced:
                 if fn.endswith(".py"):
                     yield os.path.join(dirpath, fn)
 
+    # ข้อยกเว้นเดียว: method registry ของ GIS worker เก็บ "ชื่อ property" ไว้ 1 ที่ เพราะ worker
+    # สร้าง graph เองด้วย SDK ที่ฉีดเข้าไป (import gee_utils ไม่ได้ — gee_utils import ee จริง)
+    # ค่าและเกณฑ์ยังมาจาก gee_utils ผ่าน hash pin + AST (processing_provider.legacy_spec) และ
+    # test_registry_mirror_matches_gee_utils ด้านล่างบังคับว่าชื่อต้องตรงกับที่ gee_utils filter จริง
+    MIRROR = os.path.join("gis_worker", "method_registry.py")
+
     def test_only_gee_utils_filters_on_cloud_percentage(self):
         import io
         offenders = []
+        root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
         for path in self._py_sources():
             if os.path.basename(path) == "gee_utils.py":
                 continue
             with io.open(path, encoding="utf-8") as f:
-                if self.FILTER_KEY in f.read():
-                    offenders.append(os.path.relpath(path))
+                text = f.read()
+            if self.FILTER_KEY not in text:
+                continue
+            if (os.path.relpath(path, root) == self.MIRROR and text.count(self.FILTER_KEY) == 1
+                    and f"S2_SCENE_CLOUD_PROPERTY = '{self.FILTER_KEY}'" in text):
+                continue
+            offenders.append(os.path.relpath(path))
         assert offenders == [], (
             "ต้องเรียก gee_utils.s2_clean_collection แทนการ filter เมฆเอง: "
             + ", ".join(offenders))
+
+    def test_registry_mirror_matches_gee_utils(self):
+        import ast
+        from gis_worker.method_registry import S2_SCENE_CLOUD_PROPERTY
+        tree = ast.parse(open(gee_utils.__file__, encoding="utf-8").read())
+        fields = {c.args[0].value for c in ast.walk(tree)
+                  if isinstance(c, ast.Call) and isinstance(c.func, ast.Attribute) and c.func.attr == "lt"
+                  and c.args and isinstance(c.args[0], ast.Constant) and isinstance(c.args[0].value, str)
+                  and c.args[0].value != "CLOUD_COVER"}
+        assert fields == {S2_SCENE_CLOUD_PROPERTY}
 
     def test_fallback_is_looser_than_primary(self):
         from gee_utils import S2_CLOUD_FILTER_FALLBACK_PCT, S2_CLOUD_FILTER_PCT

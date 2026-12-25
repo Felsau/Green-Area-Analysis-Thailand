@@ -31,6 +31,12 @@ import { useSwipeCompare } from './hooks/useSwipeCompare';
 import { useAreaTools }   from './hooks/useAreaTools';
 import { useCanvasViewport } from './hooks/useCanvasViewport';
 import { useMapLayers }      from './hooks/useMapLayers';
+import {usePublishedGeoTiff} from './hooks/usePublishedGeoTiff';
+import PublishedGeoTiffPanel from './components/PublishedGeoTiffPanel';
+import {publishedGeoTiffLayers} from './utils/mapLayers/publishedGeoTiffLayer';
+import {publishedLddLayers} from './utils/mapLayers/publishedLddLayer';
+import {publishedSnapshotMatches} from './utils/publishedAnalysis';
+import { gisConfigured } from './utils/gisClient';
 import Sidebar    from './components/Sidebar';
 import AppHeader  from './components/AppHeader';
 import MapTooltip from './components/MapTooltip';
@@ -48,7 +54,7 @@ const TAB_IDS = ['stats', 'trend', 'cooling', 'compare', 'recommend'];
 
 export default function Dashboard({
   thailandData, loading, theme, onToggleTheme, auth,
-  onGoHome, onCookieSettings, onOpenPolicy,
+  onGoHome, onCookieSettings, onOpenPolicy, onOpenGis,
 }) {
   const [viewState, setViewState]       = useState(INITIAL_VIEW_STATE);
   const [tooltip, setTooltip]           = useState(null);
@@ -77,8 +83,31 @@ export default function Dashboard({
   const timelapse = useTimelapseData();
   const cooling = useCoolingData();
   const landuse = useLanduseData();
+  // One atomic bundle drives map, legend and summary; reject scope/year mismatch
+  // during the render itself, before asynchronous reset effects can run.
+  const lddMode=landuse.landuseSource==='published';
+  const publishedLdd = lddMode && !district.selectedDistrictEN
+    &&publishedSnapshotMatches(landuse.landuseData,{province:province.selectedProvinceEN,data_year:landuse.landuseYear,month:0,product:'landuse'})?landuse.landuseData:null;
+  const publishedFit=useRef(null);
+  const lddSourceRef=useRef(landuse.landuseSource);lddSourceRef.current=landuse.landuseSource;
+  useEffect(()=>{
+    if(landuse.landuseSource!=='published'){publishedFit.current=null;return;}
+    if(!publishedLdd || publishedFit.current===publishedLdd.snapshot_id)return;
+    const [west,south,east,north]=turf.bbox(publishedLdd.geometry);
+    publishedFit.current=publishedLdd.snapshot_id;
+    setViewState(v=>({...v,longitude:(west+east)/2,latitude:(south+north)/2,
+      zoom:Math.min(17,Math.max(5,Math.log2(360/Math.max(east-west,north-south,.0001))-2)),pitch:0,bearing:0}));
+  },[publishedLdd,landuse.landuseSource]);
   const coverage = useCoverageCompute();
   const raster = useRasterOverlay();
+  const publishedGeo=usePublishedGeoTiff();
+  const geoMode=publishedGeo.source==='published';
+  const publishedMode=geoMode||lddMode;
+  useEffect(()=>{
+    const b=publishedGeo.bundle?.raster?.bounds;if(!b)return;
+    setViewState(v=>({...v,longitude:(b[0]+b[2])/2,latitude:(b[1]+b[3])/2,
+      zoom:Math.min(17,Math.max(5,Math.log2(360/Math.max(b[2]-b[0],b[3]-b[1],.0001))-2)),pitch:0,bearing:0}));
+  },[publishedGeo.bundle]);
   const swipe = useSwipeCompare();
   // วาดพื้นที่เอง + บันทึกพื้นที่ — orchestration อยู่ใน useAreaTools
   const {
@@ -226,24 +255,24 @@ export default function Dashboard({
   // land use composition is scope-bound (province OR district) — clear on either change
   // so the card never shows the previous scope's proportions.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { landuse.resetLanduse(); }, [province.selectedProvinceEN, district.selectedDistrictEN]);
+  useEffect(() => { if(lddSourceRef.current==='published')landuse.clearLanduseScope();else landuse.resetLanduse(); }, [province.selectedProvinceEN, district.selectedDistrictEN]);
 
   // Raster overlay: (re)fetch NDVI/LST tiles when the overlay or scope changes.
   // fetchTiles is a stable useCallback; province/district/overlay drive the refetch.
   useEffect(() => {
-    if (raster.overlay === 'none' || !province.selectedProvinceEN) return;
+    if (publishedMode || raster.overlay === 'none' || !province.selectedProvinceEN) return;
     raster.fetchTiles(raster.overlay, province.selectedProvinceEN,
                       district.selectedDistrictEN || null, selectedYear);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [raster.overlay, province.selectedProvinceEN, district.selectedDistrictEN, selectedYear]);
+  }, [publishedMode,raster.overlay, province.selectedProvinceEN, district.selectedDistrictEN, selectedYear]);
 
   // Swipe compare: (re)fetch both years when active / scope / metric / years change.
   useEffect(() => {
-    if (!swipe.active || !province.selectedProvinceEN) return;
+    if (publishedMode || !swipe.active || !province.selectedProvinceEN) return;
     setSwipeTilesReady({ a: false, b: false });  // new tiles incoming → not ready
     swipe.load(province.selectedProvinceEN, district.selectedDistrictEN || null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [swipe.active, swipe.mode, swipe.metric, swipe.yearA, swipe.yearB,
+  }, [publishedMode,swipe.active, swipe.mode, swipe.metric, swipe.yearA, swipe.yearB,
       province.selectedProvinceEN, district.selectedDistrictEN]);
 
   const showingDistricts = !!(province.selectedProvinceEN && district.districtsData);
@@ -291,6 +320,7 @@ export default function Dashboard({
   // Single raster overlay — exit swipe + flatten to top-down so the pixel data
   // reads cleanly.
   const enableOverlay = useCallback((kind) => {
+    if(lddSourceRef.current==='published')landuse.setLanduseSource('dynamic_world');
     swipe.reset();
     raster.setOverlay(kind);
     setViewState(vs => ({
@@ -342,15 +372,17 @@ export default function Dashboard({
 
   // All Deck.GL layers (province choropleth + swipe rasters + draw overlay),
   // memoised in independent groups — see useMapLayers.
-  const layers = useMapLayers({
+  const legacyLayers = useMapLayers({
     thailandData, effectiveNdviCache, timelapseMetric,
     province, district, trend, recommend, raster, swipe, draw,
     showingDistricts, viewState, setViewState, setTooltip, setSidebarTab,
     selectProvince, viewportBounds, onSwipeTileLoad,
     satelliteBase: basemap === 'satellite',
     selectedYear,
+    publishedLdd,
     sufficiencyByProvince,
   });
+  const layers=useMemo(()=>geoMode?publishedGeoTiffLayers(publishedGeo.bundle):lddMode?publishedLddLayers(publishedLdd):legacyLayers,[geoMode,lddMode,publishedGeo.bundle,publishedLdd,legacyLayers]);
 
   const sidebarData = {
     provinceList,
@@ -404,10 +436,11 @@ export default function Dashboard({
     coolingData:    cooling.coolingData,
     coolingLoading: cooling.coolingLoading,
     coolingYear:    cooling.coolingYear,
-    landuseData:    landuse.landuseData,
+    landuseData:    landuse.landuseSource==='published' ? publishedLdd : landuse.landuseData,
     landuseLoading: landuse.landuseLoading,
     landuseYear:    landuse.landuseYear,
     landuseSource:  landuse.landuseSource,
+    landuseError:   landuse.landuseError,
     computing:        coverage.computing,
     computeProgress:  coverage.computeProgress,
   };
@@ -439,13 +472,13 @@ export default function Dashboard({
                        district.selectedDistrictEN || null, landuse.landuseYear,
                        landuse.landuseSource),
     setLanduseYear:  landuse.setLanduseYear,
-    setLanduseSource: landuse.setLanduseSource,
+    setLanduseSource: source => { if(source==='published') { timelapse.setPlaying(false);raster.clearOverlay();swipe.reset(); } landuse.setLanduseSource(source); },
     onComputeMissing: coverage.computeMissing,
     onCancelCompute:  coverage.cancelCompute,
   };
 
   return (
-    <div className="App" data-sidebar={sidebarCollapsed ? 'collapsed' : 'open'}>
+    <div className="App" data-published-geotiff={geoMode ? 'true' : undefined} data-sidebar={sidebarCollapsed||geoMode ? 'collapsed' : 'open'}>
       <AppHeader
         loading={loading}
         sidebarCollapsed={sidebarCollapsed}
@@ -458,20 +491,22 @@ export default function Dashboard({
         profile={auth.profile}
         onShowAccount={() => setShowAccount(true)}
         onShowAdmin={() => setShowAdmin(true)}
-        onSavedAreas={toggleSavedPanel}
+        onSavedAreas={publishedMode?undefined:toggleSavedPanel}
+        publishedSource={geoMode?'Published GeoTIFF':lddMode?'Published LDD':undefined}
         onSignOut={auth.signOut}
+        onOpenGis={onOpenGis}
       />
 
-      <aside className="side">
+      <aside className="side" style={geoMode?{display:'none'}:undefined}>
         <Sidebar data={sidebarData} handlers={sidebarHandlers} />
       </aside>
 
-      <div className="canvas" ref={canvasRef}>
+      <div className="canvas" ref={canvasRef} onMouseLeave={gisConfigured() ? () => setTooltip(null) : undefined}>
         {/* แผนที่แบน: ปิดการหมุน/เอียง ทิศเหนืออยู่บนเสมอ */}
         <DeckGL
           viewState={viewState}
           onViewStateChange={handleViewStateChange}
-          onClick={handleMapClick}
+          onClick={publishedMode?undefined:handleMapClick}
           controller={{ dragRotate: false, touchRotate: false }}
           layers={layers}
           getCursor={getCursor}
@@ -479,17 +514,19 @@ export default function Dashboard({
         >
           <Map mapStyle={mapStyle} preserveDrawingBuffer={true} />
         </DeckGL>
-        {tooltip && <MapTooltip tooltip={tooltip} />}
-        <MapLegend
+        {!publishedMode && tooltip && <MapTooltip tooltip={tooltip} />}
+        <PublishedGeoTiffPanel view={{...publishedGeo,otherPublished:lddMode,setSource:value=>{if(value==='published'){timelapse.setPlaying(false);landuse.setLanduseSource('dynamic_world');}publishedGeo.setSource(value);}}}/>
+        {!geoMode && (!lddMode||publishedLdd) && <MapLegend
+          published={publishedLdd}
           overlay={swipe.active ? swipe.metric : raster.overlay}
           tileInfo={swipe.active
             ? (swipe.mode === 'diff' ? swipe.diffTile : swipe.tileA)
             : raster.tileInfo}
           choropleth={timelapseMetric === 'lst' ? 'lst'
             : (!timelapseMetric && sufficiencyByProvince) ? 'sufficiency' : 'ndvi'}
-        />
+        />}
 
-        <MapOverlayControls
+        {!publishedMode && <MapOverlayControls
           selectedProvinceEN={province.selectedProvinceEN}
           swipe={swipe}
           raster={raster}
@@ -499,7 +536,7 @@ export default function Dashboard({
           canvasRef={canvasRef}
           basemap={basemap}
           setBasemap={setBasemap}
-        />
+        />}
 
         <div className="map-controls">
           <button
@@ -517,6 +554,7 @@ export default function Dashboard({
             data-active={draw.drawActive || !!draw.result}
             onClick={() => (draw.drawActive || draw.result ? draw.reset() : draw.startDraw())}
             aria-label="วาดพื้นที่วิเคราะห์เอง"
+            disabled={publishedMode}
             title="วาดพื้นที่วิเคราะห์เอง"
           >✏️</button>
           <button
@@ -524,18 +562,19 @@ export default function Dashboard({
             data-active={savedPanelOpen}
             onClick={toggleSavedPanel}
             aria-label="พื้นที่ที่บันทึกไว้"
+            disabled={publishedMode}
             title="พื้นที่ที่บันทึกไว้"
           >📁</button>
         </div>
 
-        <DrawControl draw={draw} year={selectedYear}
+        {!publishedMode && <DrawControl draw={draw} year={selectedYear}
           resolveProvince={resolveProvince}
-          onSave={handleSaveArea} saving={savedAreas.saving} />
+          onSave={handleSaveArea} saving={savedAreas.saving} />}
 
-        <SavedAreasPanel open={savedPanelOpen} onClose={() => setSavedPanelOpen(false)}
+        <SavedAreasPanel open={savedPanelOpen&&!publishedMode} onClose={() => setSavedPanelOpen(false)}
           saved={savedAreas} onLoad={handleLoadSaved} />
 
-        <TimelapsePlayer timelapse={timelapse} />
+        {!publishedMode && <TimelapsePlayer timelapse={timelapse} />}
       </div>
 
       <AboutModal open={showAbout} onClose={() => setShowAbout(false)}

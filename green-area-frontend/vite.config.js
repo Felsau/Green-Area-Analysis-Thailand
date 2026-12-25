@@ -27,5 +27,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/setupTests.js',
     css: false,
+    // เผื่อ findBy* หลายตัวต่อเทสต์บนเครื่อง CI (asyncUtilTimeout = 4 วินาทีใน setupTests.js)
+    testTimeout: 15000,
   },
 });

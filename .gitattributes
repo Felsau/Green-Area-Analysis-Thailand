@@ -1,0 +1,85 @@
+# Applied GIS migrations are checksum-bound by the local migration ledger and
+# independent review records. Preserve their exact bytes on every platform.
+# Legacy 000-026 are bound too: the T0 rebuild evidence (dev/gis_local/t0-rebuild) pins their LF
+# bytes, so a CRLF checkout would stop the rebuild at 035 and again at 041/042.
+/green-area-backend/migrations/00[0-9]_*.sql -text
+/green-area-backend/migrations/01[0-9]_*.sql -text
+/green-area-backend/migrations/02[0-6]_*.sql -text
+/green-area-backend/migrations/02[7-9]_*.sql -text
+/green-area-backend/migrations/03[0-6]_*.sql -text
+/green-area-backend/migrations/037_*.sql -text
+/green-area-backend/migrations/038_*.sql -text
+/green-area-backend/migrations/039_*.sql -text
+/green-area-backend/migrations/040_*.sql -text
+/green-area-backend/migrations/041_*.sql -text
+/green-area-backend/migrations/042_*.sql -text
+# Preserve reviewed/applied foundation hashes and source-bound test evidence.
+/green-area-backend/migrations/04[3-5]_*.sql -text
+/green-area-backend/migrations/046_gis_gee_live_authority.sql -text
+/green-area-backend/gis_worker/gee_sdk_transport.py -text
+/green-area-backend/tests/test_gee_sdk_transport.py -text
+/dev/gis_local/gee_transport_local.py -text
+/dev/gis_local/gee_transport_checks.py -text
+/green-area-backend/gis_worker/gee_execution_safety.py -text
+/green-area-backend/gis_worker/gee_safety_worker.py -text
+/green-area-backend/gis_worker/gee_safety_child.py -text
+/green-area-backend/tests/test_gee_execution_safety.py -text
+/dev/gis_local/gee_safety_local.py -text
+/dev/gis_local/gee_safety_checks.py -text
+/dev/gis_local/gee_safety_boundaries.py -text
+/dev/gis_local/gee-safety-review.json -text
+/docs/gis/a6-4d1-contracts.md -text
+/docs/gis/a6-4d1-handoff.md -text
+# A6.4d-2 reviewed runtime/image and evidence bindings also preserve exact bytes.
+/green-area-backend/gis_worker/gee_runtime_*.py -text
+/green-area-backend/tests/test_gee_runtime_preparation.py -text
+/dev/gis_local/gee_runtime_*.py -text
+/dev/gis_local/tests/test_gee_runtime_policy.py -text
+/dev/gis_local/gee_live_runtime.Dockerfile -text
+/dev/gis_local/gee-runtime-*.json -text
+/docs/gis/a6-4d2-*.md -text
+# Migrations 047-052 are checksum-bound by the ledger like 027-046 above.
+/green-area-backend/migrations/04[7-9]_*.sql -text
+/green-area-backend/migrations/05[0-2]_*.sql -text
+# 053/054 (method legacy-v2) are not applied yet; keep their bytes fixed for the ledger checksum like 027-052.
+/green-area-backend/migrations/053_*.sql -text
+/green-area-backend/migrations/054_*.sql -text
+# 055-057 (LDD boundary asset v2/v3, outside-area set; 053-055 before C28) are checksum-bound the same way.
+/green-area-backend/migrations/055_*.sql -text
+/green-area-backend/migrations/056_*.sql -text
+/green-area-backend/migrations/057_*.sql -text
+# Hash-pinned validator assets (ldd_provider pins them; migration 051 pins the boundary one). A line-ending
+# conversion on a Windows checkout would change their bytes and make every LDD validation fail.
+/green-area-backend/gis_worker/ldd_codes.json -text
+/green-area-backend/gis_worker/province_boundaries.json -text
+/green-area-backend/gis_worker/province_boundaries_ldd.json -text
+/green-area-backend/gis_worker/ldd_codes_v2.json -text
+# Python sources pinned by the dev/gis_local review records (gee-mock, gee-live, gee-genuine, gee-boundary,
+# gee-transport-final). The runners hash the bytes on disk, so a CRLF checkout on Windows would not match.
+/green-area-backend/gis_worker/gee_genuine_identity.py -text
+/green-area-backend/gis_worker/gee_genuine_runtime.py -text
+/green-area-backend/gis_worker/gee_genuine_transport.py -text
+/green-area-backend/gis_worker/gee_genuine_worker.py -text
+/green-area-backend/gis_worker/gee_live_bridge.py -text
+/green-area-backend/gis_worker/gee_live_contracts.py -text
+/green-area-backend/gis_worker/gee_live_worker.py -text
+/green-area-backend/gis_worker/gee_mock_queue.py -text
+/green-area-backend/gis_worker/gee_operator_delivery.py -text
+/green-area-backend/gis_worker/gee_recorder_channel.py -text
+/green-area-backend/gis_worker/gee_restricted_network.py -text
+/green-area-backend/tests/test_gee_credential_boundary.py -text
+/green-area-backend/tests/test_gee_genuine_foundation.py -text
+/dev/gis_local/gee_boundary_entry.py -text
+/dev/gis_local/gee_boundary_local.py -text
+/dev/gis_local/gee_genuine_checks.py -text
+/dev/gis_local/gee_genuine_local.py -text
+/dev/gis_local/gee_live_local.py -text
+/dev/gis_local/gee_mock_local.py -text
+/dev/gis_local/gee_transport_extra_checks.py -text
+/dev/gis_local/tests/test_gee_genuine_local.py -text
+/dev/gis_local/tests/test_gee_transport_local.py -text
+# The T3 identity setup SQL is pinned by dev/gis_local/t0-rebuild/t3-identity-independent-review.json.
+/dev/gis_worker/identity_probe.sql -text
+# The processing fixtures are pinned by byte size and sha256 in processing_provider.py;
+# a CRLF checkout (core.autocrlf=true) changes their bytes and fails 47 backend tests.
+/green-area-backend/gis_worker/processing_fixtures/*.json -text
