@@ -3,13 +3,16 @@
 // landing/sign-in screens. This mounts it directly with a fake signed-in
 // `auth`, which is what catches a broken import or a hook wired to the wrong
 // prop after the split out of App.js.
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import Dashboard from './Dashboard';
+import { INITIAL_VIEW_STATE } from './constants';
 
 // WebGL/mapping libs don't run under jsdom — same stubs App.test.js uses.
+// deck เก็บ props ล่าสุดที่ส่งให้แผนที่ เพื่อดูตำแหน่งและจำลองรายงานจาก deck.gl
+const { deck } = vi.hoisted(() => ({ deck: { props: null } }));
 vi.mock('@deck.gl/react', () => ({
   __esModule: true,
-  default: ({ children }) => <div data-testid="deckgl">{children}</div>,
+  default: (props) => { deck.props = props; return <div data-testid="deckgl">{props.children}</div>; },
 }));
 vi.mock('@deck.gl/layers', () => ({
   GeoJsonLayer: class {},
@@ -66,4 +69,22 @@ test('round-trips the ?tab= deep link through state and back into the URL', asyn
   renderDashboard();
   await screen.findByTestId('deckgl');
   await waitFor(() => expect(window.location.search).toBe('?tab=recommend'));
+});
+
+test('เปิดจากลิงก์ ?p=: แผนที่ไปที่จังหวัดนั้น แม้แผนที่จะพร้อมทีหลังและรายงานตำแหน่งเริ่มต้นกลับมา', async () => {
+  window.history.replaceState(null, '', '/?p=Chiang+Mai');
+  renderDashboard({
+    thailandData: { type: 'FeatureCollection',
+                    features: [{ type: 'Feature', properties: { name: 'Chiang Mai' }, geometry: null }] },
+  });
+  await screen.findByTestId('deckgl');
+  // turf ถูก mock ให้ bbox เป็น 0 ทุกค่า → ศูนย์กลาง 0,0 และซูมสูงสุดของการเลือกจังหวัด (10)
+  const province = { longitude: 0, latitude: 0, zoom: 10 };
+  await waitFor(() => expect(deck.props.viewState).toMatchObject(province));
+  // deck.gl รายงานตำแหน่งที่ตัวเองเริ่มด้วย ตอนพร้อมใช้งานและตอนได้ขนาดจริง
+  for (const size of [{ width: 300, height: 150 }, { width: 1208, height: 686 }]) {
+    act(() => { deck.props.onViewStateChange({
+      viewState: { ...INITIAL_VIEW_STATE, ...size }, interactionState: { isDragging: false } }); });
+    expect(deck.props.viewState).toMatchObject(province);
+  }
 });
