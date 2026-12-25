@@ -41,6 +41,8 @@
 
 @media (max-width: 640px) {
   .consent-bar { flex-direction: column; align-items: stretch; }
+  /* พอเรียงบนลงล่าง flex-basis 420px ข้างบนกลายเป็นความสูง แถบบังเกือบทั้งจอมือถือ */
+  .consent-bar__text { flex: 0 0 auto; min-width: 0; }
   .consent-bar__actions > .btn { flex: 1 1 0; justify-content: center; }
 }
 

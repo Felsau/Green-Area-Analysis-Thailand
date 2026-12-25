@@ -30,6 +30,7 @@ import { useRasterOverlay } from './hooks/useRasterOverlay';
 import { useSwipeCompare } from './hooks/useSwipeCompare';
 import { useAreaTools }   from './hooks/useAreaTools';
 import { useCanvasViewport } from './hooks/useCanvasViewport';
+import { useMapView }        from './hooks/useMapView';
 import { useMapLayers }      from './hooks/useMapLayers';
 import Sidebar    from './components/Sidebar';
 import AppHeader  from './components/AppHeader';
@@ -50,7 +51,7 @@ export default function Dashboard({
   thailandData, loading, theme, onToggleTheme, auth,
   onGoHome, onCookieSettings, onOpenPolicy,
 }) {
-  const [viewState, setViewState]       = useState(INITIAL_VIEW_STATE);
+  const { viewState, setViewState, handleViewStateChange } = useMapView(INITIAL_VIEW_STATE);
   const [tooltip, setTooltip]           = useState(null);
   const [sidebarTab, setSidebarTab]     = useState('stats');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -269,7 +270,6 @@ export default function Dashboard({
   }, [province.resetProvince, district.resetDistrict, trend.resetTrend,
       compare.resetCompare, recommend.resetRecommend]);
 
-  const handleViewStateChange = useCallback(({ viewState: vs }) => setViewState(vs), []);
   // draw mode → crosshair (กำลังปักหมุด); ปกติ → pointer เมื่อ hover พื้นที่
   const getCursor = useCallback(
     ({ isHovering }) => (draw.drawActive ? 'crosshair' : isHovering ? 'pointer' : 'default'),
