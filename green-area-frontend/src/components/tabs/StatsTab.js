@@ -165,8 +165,10 @@ export default function StatsTab({ data, handlers }) {
         </>
       )}
 
-      {/* Province NDVI */}
-      <Accordion title={selectedDistrict ? 'NDVI · จังหวัด' : 'NDVI · พื้นที่สีเขียว'} meta="Sentinel-2 / annual" defaultOpen={!selectedDistrict}>
+      {/* Province NDVI · Accordion จำค่าเปิดปิดตั้งแต่ครั้งแรก key ทำให้เริ่มใหม่เมื่อเลือกหรือล้าง
+          อำเภอ: เลือกแล้วพับ ล้างแล้วเปิด ไม่งั้นกด "ล้าง" แล้วค่าของจังหวัดยังพับซ่อนอยู่ */}
+      <Accordion key={selectedDistrict ? 'district' : 'province'}
+                 title={selectedDistrict ? 'NDVI · จังหวัด' : 'NDVI · พื้นที่สีเขียว'} meta="Sentinel-2 / annual" defaultOpen={!selectedDistrict}>
         {ndviLoading ? (
           <div className="helper">กำลังดึงข้อมูลจาก GEE…</div>
         ) : (

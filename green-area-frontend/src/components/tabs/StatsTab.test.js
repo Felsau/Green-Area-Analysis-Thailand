@@ -100,3 +100,22 @@ it('ปุ่ม CSV ส่ง urbanStats ที่จอแสดงไปใ�
   fireEvent.click(screen.getByRole('button', { name: 'CSV' }));
   expect(exportStatsCsv).toHaveBeenCalledWith(expect.objectContaining({ urbanStats }));
 });
+
+// กด "ล้าง" อำเภอแล้วค่าของจังหวัดต้องเปิดให้เห็นเลย เดิม Accordion จำว่าพับอยู่ตั้งแต่ตอนเลือกอำเภอ
+it('เลือกอำเภอ → ส่วน NDVI ของจังหวัดพับ · ล้างอำเภอ → กลับมาเปิด', () => {
+  const props = (selectedDistrict) => ({
+    data: {
+      selectedProvince: 'กรุงเทพมหานคร', selectedProvinceEN: 'Bangkok Metropolis', selectedDistrict,
+      ndviStats: { ndvi_mean: 0.396, green_area_pct: 64.9 }, ndviMonthly: [], lstMonthly: [],
+      districtNdviStats: null, districtNdviMonthly: [], districtLstMonthly: [], urbanStatus: 'idle',
+    },
+    handlers: new Proxy({}, { get: () => () => {} }),
+  });
+  const provinceSection = () => screen.getByRole('button', { name: /NDVI · (จังหวัด|พื้นที่สีเขียว)/ });
+  const { rerender } = render(<StatsTab {...props(null)} />);
+  expect(provinceSection()).toHaveAttribute('aria-expanded', 'true');
+  rerender(<StatsTab {...props('หนองจอก')} />);
+  expect(provinceSection()).toHaveAttribute('aria-expanded', 'false');
+  rerender(<StatsTab {...props(null)} />);
+  expect(provinceSection()).toHaveAttribute('aria-expanded', 'true');
+});

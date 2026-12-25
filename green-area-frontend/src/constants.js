@@ -134,6 +134,7 @@ export const DATA_YEAR_SPAN = CURRENT_YEAR - DATA_START_YEAR + 1;
 // บางไทร อยู่ในบางซ้าย (อยุธยา) และกัลยาณิวัฒนา อยู่ในแม่แจ่ม (เชียงใหม่) จึงเหลือ 926
 // แยกอำเภอเพิ่มเมื่อไหร่ เลขนี้ต้องขยับตาม (constants.test.js นับจากไฟล์จริง)
 export const TOTAL_DISTRICTS = 926;
+export const TOTAL_PROVINCES = Object.keys(PROVINCE_TH).length;   // 77
 
 // แหล่งข้อมูลการใช้ที่ดิน — ตรงกับ LANDUSE_SOURCES ฝั่ง backend (schema ผลลัพธ์เดียวกัน)
 //   dynamic_world = ดาวเทียมจำแนกอัตโนมัติ รายปี ทั้งประเทศ

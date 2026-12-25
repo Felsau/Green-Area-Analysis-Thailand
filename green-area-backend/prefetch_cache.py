@@ -3,8 +3,8 @@
 ตรวจ Supabase จริง (4 ส.ค. 2569) พบว่า 165/170 แถวของ `ndvi_annual` จะถูกมองว่า
 stale โดย `_is_stale()` (ขาด `validation`/`data_quality`/`canopy` หรือ
 `cache_version` เก่า) รวมทั้ง 77/77 จังหวัดของปีปัจจุบันด้วย — เปิดจังหวัดไหนก่อน
-ก็ตกไป recompute สดตอนนั้น ส่วน LST ไม่มี staleness check (แคชค้างตลอดไปจนกว่าจะ
-ลบ) แต่ปี 2025 (ปีล่าสุดที่ข้อมูลครบ) ยังไม่มีแคชเลยสักแถว
+ก็ตกไป recompute สดตอนนั้น (ตอนนั้น LST ยังไม่ตรวจความเก่าของแคช ตอนนี้ตรวจทั้ง
+`cache_version` และปีที่คำนวณก่อนจบ เหมือน NDVI แล้ว)
 
 สคริปต์นี้ไม่คำนวณเอง — เรียก endpoint จริงผ่าน TestClient ในโพรเซสเดียวกัน
 ให้ endpoint ตัดสินใจเองว่า cache ที่มีพอหรือต้อง recompute เพื่อไม่ให้ตรรกะใน
@@ -15,13 +15,25 @@ stale โดย `_is_stale()` (ขาด `validation`/`data_quality`/`canopy` �
     ndvi / lst          ระดับจังหวัด — 77 รายการต่อปีต่อชั้น
     urban               urban subset (FR-12) เทียบค่าอ้างอิง m²/คน ในเขต built-up เท่านั้น
                         จำเป็นต่อการเทียบค่าอ้างอิง m²/คน ให้ตรงนิยาม — ค่า m²/คน ทั้งจังหวัด
-                        เอาป่า/เกษตรนอกเมืองมาหารด้วย จึงไม่มีจังหวัดไหนต่ำกว่าเกณฑ์ 9
+                        เอาป่า/เกษตรนอกเมืองมาหารด้วย จึงไม่มีจังหวัดไหนต่ำกว่าค่าอ้างอิง 10
                         เลยสักจังหวัด (ต่ำสุดคือ กทม. ~87) ซึ่งขัดกับความเป็นจริง
     district-ndvi /     ระดับอำเภอ — 928 อำเภอทั้งประเทศ ถ้าไม่ใส่ `--only`
     district-lst        `/analysis/cooling/{province}` ต้องมีทั้งสองชั้นของปีเดียวกัน
                         และต้องได้อย่างน้อย 10 อำเภอและครึ่งหนึ่งของจังหวัด
                         (required_districts ใน cooling.py) ถึงจะคืนความชัน
                         → วอร์มทีละจังหวัดด้วย `--only`
+    recommend /         จุดแนะนำปลูก ระดับจังหวัด / ระดับอำเภอ — คำนวณหนักที่สุดต่อพื้นที่
+    district-recommend  จึงไม่รวมใน `all` ต้องสั่งชื่อเอง · อันดับพันธุ์ไม้อ่านค่าเฉลี่ย LST/NDVI
+                        จากแคชของพื้นที่และปีเดียวกัน (_site_metrics ใน recommend/endpoints.py)
+                        → ใส่ ndvi lst ไว้ก่อน recommend ในคำสั่งเดียวกันเสมอ
+
+    "cache เดิม" ของสองชั้นนี้แปลว่าข้ามการหาจุดและผลประโยชน์ได้ แต่ยังเรียก GEE สร้าง tile
+    ของแผนที่ความร้อนทุกครั้ง เพราะ tile URL อยู่ในหน่วยความจำของโพรเซสเท่านั้น และหมดอายุ
+    30 นาทีหลังสร้างแม้มีคนใช้อยู่ตลอด (recommend/tile_cache.py) สคริปต์นี้รันคนละโพรเซสกับ
+    เซิร์ฟเวอร์จริงจึงอุ่น tile ให้ไม่ได้ — แต่ละพื้นที่จะมีผู้ใช้ที่ต้องรอสร้าง tile ใหม่ทุก 30 นาที
+
+`--district` จำกัดชั้นระดับอำเภอเฉพาะอำเภอที่ระบุ (ชื่อตามฟิลด์ name ใน
+data/thailand_districts.json เช่น NongChok ไม่มีเว้นวรรค)
 
 Run:
     cd green-area-backend
@@ -30,6 +42,17 @@ Run:
     python prefetch_cache.py --layer district-ndvi district-lst \
         --only "Bangkok Metropolis" --years 2025              # ทุกอำเภอของ กทม. (50 อำเภอ)
     python prefetch_cache.py --layer ndvi --years 2025        # เฉพาะ NDVI ปี 2025
+
+    # รอบทดลอง 5-7 ม.ค. 2570 (กทม. ทั้งจังหวัด + เขตหนองจอก) — ปี 2026 ต้องรันหลัง 07:00 น.
+    # วันที่ 1 ม.ค. 2570 เวลาไทย (00:00 UTC) เพราะแถวที่คำนวณก่อนปีจบจะถูกทิ้งและคำนวณใหม่
+    # ในการเรียกครั้งแรกหลังปีจบ (computed_before_year_end ใน dependencies.py)
+    # (บรรทัดเดียวต่อคำสั่ง — PowerShell ต่อบรรทัดแบบ bash ไม่ได้)
+    # คำสั่งแรกคืออันดับทั้ง 77 จังหวัดของปี 2026 ก่อนรันครบอันดับปีนั้นจะว่างหรือไม่ครบ
+    # กราฟรายเดือน ประชากรในระยะ 300 ม. และค่าเฉพาะเขตเมืองระดับอำเภอ ไม่มีในสคริปต์นี้
+    # ให้กดคำนวณในหน้าผู้ดูแลระบบ หัวข้อ "ความพร้อมของข้อมูล" ซึ่งใช้ตรวจผลหลังรันได้ด้วย
+    python prefetch_cache.py --layer urban --years 2026
+    python prefetch_cache.py --layer ndvi lst district-ndvi district-lst recommend district-recommend --only "Bangkok Metropolis" --district NongChok --years 2025
+    python prefetch_cache.py --layer ndvi lst district-ndvi district-lst recommend district-recommend --only "Bangkok Metropolis" --district NongChok --years 2026
 """
 import argparse
 import logging
@@ -37,46 +60,62 @@ import os
 import sys
 import time
 
-os.environ.setdefault("RATE_LIMIT", "100000/minute")  # ปลด slowapi (60/min) —
-# มีไว้กันยิง GEE ผ่าน API จริง ไม่เกี่ยวกับสคริปต์วอร์มแคชในเครื่อง
+from fastapi.testclient import TestClient
 
-try:
-    sys.stdout.reconfigure(encoding='utf-8')
-except (AttributeError, OSError):
-    pass
-
-logging.basicConfig(level=logging.WARNING)
-
-from fastapi.testclient import TestClient  # noqa: E402
-
-import main  # noqa: E402 — import ตอนนี้ถึงจะรัน ee.Initialize() ใน main.py
-from dependencies import (CURRENT_YEAR, DISTRICT_GEOMETRIES,  # noqa: E402
+from dependencies import (CURRENT_YEAR, DISTRICT_GEOMETRIES,
                           PROVINCE_GEOMETRIES, require_user)
-
-main.app.dependency_overrides[require_user] = lambda: {
-    "id": "prefetch-script", "email": "prefetch@local"}
-client = TestClient(main.app)
 
 # ชั้นที่ทำงานทีละจังหวัด (1 รายการ = 1 จังหวัด/ปี)
 PROVINCE_LAYERS = {
     "ndvi": "/ndvi/{province}",
     "lst": "/lst/{province}",
     "urban": "/analysis/urban-subset/{province}",
+    "recommend": "/recommend/{province}",
 }
 # ชั้นที่ทำงานทีละอำเภอ (1 รายการ = 1 อำเภอ/ปี) — ขยายเป็นทุกอำเภอของจังหวัดที่เลือก
 DISTRICT_LAYERS = {
     "district-ndvi": "/ndvi/{province}/districts/{district}",
     "district-lst": "/lst/{province}/districts/{district}",
+    "district-recommend": "/recommend/{province}/districts/{district}",
 }
 ALL_LAYERS = {**PROVINCE_LAYERS, **DISTRICT_LAYERS}
+# ชื่อย่อของ --layer · all ไม่ได้มาจาก PROVINCE_LAYERS ตรงๆ เพื่อไม่ให้ recommend ติดไปด้วย
+LAYER_ALIASES = {"both": ["ndvi", "lst"], "all": ["ndvi", "lst", "urban"]}
 
 
-def warm_one(layer: str, province: str, district: str | None,
+def connect() -> TestClient:
+    """เปิดแอปจริงในโพรเซสนี้ แล้วคืน client ที่ข้ามการล็อกอิน
+
+    อยู่ในฟังก์ชัน ไม่ทำตอน import เพราะ main.py ต่อ GEE ทันทีที่ถูก import และผู้ใช้ปลอมมีผล
+    กับทั้งแอป — ถ้าทำตอน import เทสต์ที่ import ไฟล์นี้จะพาผู้ใช้ปลอมไปค้างใน main.app
+    จนเทสต์ที่ต้องได้ 401 ผ่านการล็อกอินไปด้วย
+    """
+    # ปลด slowapi (60/min) — มีไว้กันยิง GEE ผ่าน API จริง ไม่เกี่ยวกับสคริปต์วอร์มแคชในเครื่อง
+    # ต้องตั้งก่อน import main (อ่านค่าครั้งเดียวตอน import) และทับค่าจาก .env ที่โหลดไปแล้ว
+    os.environ["RATE_LIMIT"] = "100000/minute"
+    import main
+    main.app.dependency_overrides[require_user] = lambda: {
+        "id": "prefetch-script", "email": "prefetch@local"}
+    # ข้อผิดพลาดใน endpoint (เช่น Supabase ไม่ตอบ) ให้กลับมาเป็น HTTP 500 แล้วนับเป็นรายการที่ล้มเหลว
+    # ค่าตั้งต้นของ TestClient จะโยน exception ออกมาจนสคริปต์หยุดทั้งรอบโดยไม่มีสรุป
+    return TestClient(main.app, raise_server_exceptions=False)
+
+
+def expand_layers(names: list[str]) -> list[str]:
+    """ขยายชื่อย่อแล้วตัดซ้ำ โดยคงลำดับที่ผู้ใช้พิมพ์ไว้"""
+    return list(dict.fromkeys(x for name in names for x in LAYER_ALIASES.get(name, [name])))
+
+
+def warm_one(client: TestClient, layer: str, province: str, district: str | None,
              year: int) -> tuple[str, float]:
-    """เรียก endpoint จริง 1 ครั้ง → คืน (สถานะ, เวลาที่ใช้วิ)
+    """เรียก endpoint จริง → คืน (สถานะ, เวลาที่ใช้วิของการเรียกครั้งแรก)
 
-    สถานะ: "cached" (endpoint ตอบจาก cache, ไม่เสีย GEE quota) / "computed"
-    (recompute จริง) / "error: ..." (HTTP ไม่ใช่ 200)
+    สถานะ: "cached" (endpoint ตอบจาก cache, ไม่เสีย GEE quota ยกเว้น tile ของชั้น
+    recommend) / "computed" (recompute จริงและเก็บลงแคชแล้ว) / "error: ..." (HTTP ไม่ใช่ 200
+    หรือคำนวณได้แต่ไม่ได้เก็บ)
+
+    ส่งแค่ year — ชั้น recommend ใช้แคชเฉพาะเมื่อน้ำหนักเท่ากับค่าเริ่มต้น (หน้าเว็บส่งค่าเริ่มต้น
+    มาครบสี่ตัว จึงได้แถวเดียวกัน) น้ำหนักที่ต่างไปจะคำนวณสดทุกครั้งและไม่ถูกเก็บ
 
     404 ถือเป็น error ตามปกติ — แปลว่าปีนั้นไม่มีภาพดาวเทียมครอบคลุมพื้นที่นั้น
     ซึ่งเป็นข้อมูลที่ควรเห็นในสรุป ไม่ใช่กลืนเงียบ
@@ -87,12 +126,21 @@ def warm_one(layer: str, province: str, district: str | None,
     elapsed = time.time() - started
     if resp.status_code != 200:
         return f"error: HTTP {resp.status_code} {resp.text[:120]}", elapsed
-    return ("cached" if resp.json().get("from_cache") else "computed"), elapsed
+    if resp.json().get("from_cache"):
+        return "cached", elapsed
+    # urban กับ recommend ตอบ 200 แม้เขียนแคชไม่สำเร็จ (endpoint แค่ log เตือน) จึงเรียกซ้ำดูว่า
+    # รอบนี้มาจากแคชจริง ไม่อย่างนั้นสรุปจะบอกว่าครบ ทั้งที่ผู้ใช้คนแรกยังต้องรอคำนวณ
+    again = client.get(path, params={"year": year})
+    if again.status_code != 200 or not again.json().get("from_cache"):
+        return "error: คำนวณได้แต่ไม่ได้เก็บลงแคช (ดูคำเตือนใน log ด้านบน)", elapsed
+    return "computed", elapsed
 
 
-def build_jobs(layers: list[str], provinces: list[str],
-               years: list[int]) -> list[tuple[str, str, str | None, int]]:
+def build_jobs(layers: list[str], provinces: list[str], years: list[int],
+               only_districts: list[str] | None = None,
+               ) -> list[tuple[str, str, str | None, int]]:
     """กาง (ชั้น × พื้นที่ × ปี) เป็นรายการงาน — ชั้นระดับอำเภอกางเป็นทุกอำเภอของจังหวัดนั้น
+    หรือเฉพาะชื่อใน only_districts (ชื่อที่จังหวัดนั้นไม่มีจะไม่เกิดงาน)
 
     เรียงตามปี→ชั้น→จังหวัด ให้ผลลัพธ์ของปีหนึ่งครบก่อนขึ้นปีถัดไป (ถ้าถูกฆ่ากลางทาง
     จะได้ข้อมูลปีล่าสุดที่ใช้เดโมได้ครบก่อน)
@@ -102,7 +150,9 @@ def build_jobs(layers: list[str], provinces: list[str],
         for layer in layers:
             for province in provinces:
                 if layer in DISTRICT_LAYERS:
-                    districts = sorted(d for (p, d) in DISTRICT_GEOMETRIES if p == province)
+                    districts = sorted(
+                        d for (p, d) in DISTRICT_GEOMETRIES if p == province
+                        and (only_districts is None or d in only_districts))
                     jobs.extend((layer, province, d, year) for d in districts)
                 else:
                     jobs.append((layer, province, None, year))
@@ -110,17 +160,26 @@ def build_jobs(layers: list[str], provinces: list[str],
 
 
 def main_cli():
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except (AttributeError, OSError):
+        pass
+    logging.basicConfig(level=logging.WARNING)
+
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--years", type=int, nargs="+",
                         default=[CURRENT_YEAR - 1, CURRENT_YEAR],
                         help="ปีที่จะวอร์ม (ค่าเริ่มต้น: ปีก่อนหน้า + ปีปัจจุบัน)")
     parser.add_argument("--layer", nargs="+", default=["ndvi", "lst"],
-                        choices=list(ALL_LAYERS) + ["both", "all"],
+                        choices=list(ALL_LAYERS) + list(LAYER_ALIASES),
                         help="ชั้นข้อมูลที่จะวอร์ม (ใส่หลายตัวได้) · "
-                             "both = ndvi+lst (ค่าเริ่มต้น) · all = ทุกชั้นระดับจังหวัด")
+                             "both = ndvi+lst (ค่าเริ่มต้น) · all = ndvi+lst+urban "
+                             "(ไม่รวม recommend)")
     parser.add_argument("--only", action="append", default=None,
                         help="จำกัดเฉพาะจังหวัดที่ระบุ (ใส่ซ้ำได้)")
+    parser.add_argument("--district", action="append", default=None,
+                        help="จำกัดชั้นระดับอำเภอเฉพาะอำเภอที่ระบุ (ใส่ซ้ำได้) เช่น NongChok")
     args = parser.parse_args()
 
     if not os.getenv("GEE_PROJECT"):
@@ -133,22 +192,27 @@ def main_cli():
         print(f"❌ ไม่รู้จักจังหวัด: {', '.join(unknown)}")
         sys.exit(1)
 
-    # ขยาย alias แล้วตัดซ้ำ โดยคงลำดับที่ผู้ใช้พิมพ์ไว้
-    layers: list[str] = []
-    for name in args.layer:
-        expanded = (["ndvi", "lst"] if name == "both"
-                    else list(PROVINCE_LAYERS) if name == "all"
-                    else [name])
-        layers.extend(x for x in expanded if x not in layers)
-
-    jobs = build_jobs(layers, provinces, args.years)
+    layers = expand_layers(args.layer)
     district_layers_used = [x for x in layers if x in DISTRICT_LAYERS]
+    if args.district:
+        # หยุดตั้งแต่ตรงนี้ ไม่อย่างนั้นสคริปต์จบแบบ "สำเร็จ" ทั้งที่อำเภอที่ตั้งใจไม่ถูกวอร์ม
+        if not district_layers_used:
+            print(f"❌ --district ใช้กับชั้นระดับอำเภอเท่านั้น: {', '.join(DISTRICT_LAYERS)}")
+            sys.exit(1)
+        known = {d for (p, d) in DISTRICT_GEOMETRIES if p in provinces}
+        unknown = [d for d in args.district if d not in known]
+        if unknown:
+            print(f"❌ ไม่รู้จักอำเภอในจังหวัดที่เลือก: {', '.join(unknown)}")
+            sys.exit(1)
+
+    jobs = build_jobs(layers, provinces, args.years, args.district)
     print(f"วอร์มแคช {len(jobs)} รายการ · จังหวัด {len(provinces)} × ปี {args.years} "
           f"× ชั้นข้อมูล {layers}")
-    if district_layers_used and not args.only:
+    if district_layers_used and not args.only and not args.district:
         print(f"⚠️  ชั้นระดับอำเภอ {district_layers_used} ครอบคลุมทั้ง 928 อำเภอ "
               f"(ไม่ได้ใส่ --only) — อาจใช้เวลาหลายชั่วโมง")
 
+    client = connect()
     started = time.time()
     counts = {"cached": 0, "computed": 0, "error": 0}
     errors: list[str] = []
@@ -159,7 +223,7 @@ def main_cli():
             scope = f"{province}/{district}" if district else province
             print(f"⏳ [{i}/{len(jobs)}] {layer} {scope}/{year} ... "
                   f"(เหลือ ~{eta_min:.0f} นาที)", end=" ", flush=True)
-            status, took = warm_one(layer, province, district, year)
+            status, took = warm_one(client, layer, province, district, year)
             bucket = "error" if status.startswith("error") else status
             counts[bucket] += 1
             if bucket == "error":

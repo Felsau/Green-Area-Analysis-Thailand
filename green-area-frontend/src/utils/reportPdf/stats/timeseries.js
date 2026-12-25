@@ -1,4 +1,5 @@
 // Time-series (Phase B-2) — แนวโน้ม NDVI/Green%/LST รายปีย้อนหลัง.
+import { CURRENT_YEAR } from '../../../constants';
 import { COLOR, sectionTitle, calloutBox, note } from '../components';
 import { yearlyLineChart } from '../charts';
 
@@ -68,9 +69,12 @@ export const timeseriesSections = (ctx) => {
     });
   }
 
-  tsHtml += note(
-    `* ใช้ปีปัจจุบัน (${tsr.end_year}) เป็นข้อมูลปีบางส่วน — ค่าอาจยังไม่สมบูรณ์เมื่อยังไม่ครบทุกฤดูกาล`
-  );
+  // กราฟจบที่ปีของรายงาน ซึ่งโดยปกติเป็นปีที่ครบแล้ว เตือนเฉพาะตอนจบที่ปีปัจจุบันจริง
+  if (Number(tsr.end_year) >= CURRENT_YEAR) {
+    tsHtml += note(
+      `* ใช้ปีปัจจุบัน (${tsr.end_year}) เป็นข้อมูลปีบางส่วน — ค่าอาจยังไม่สมบูรณ์เมื่อยังไม่ครบทุกฤดูกาล`
+    );
+  }
 
   return [{ label: 'Time-series', html: tsHtml }];
 };
