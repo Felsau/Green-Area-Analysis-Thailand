@@ -1,4 +1,4 @@
-import { PROVINCE_TH, AVAILABLE_YEARS, yearLabel } from '../../constants';
+import { PROVINCE_TH, AVAILABLE_YEARS, TOTAL_PROVINCES, yearLabel } from '../../constants';
 import { WHO_CAVEAT_SHORT } from '../../utils/greenMetric';
 import { exportRankingCsv } from '../../utils/exportUtils';
 import ExportBar from '../ui/ExportBar';
@@ -8,10 +8,8 @@ import SufficiencySection from './overview/SufficiencySection';
 import PopulationHeatScatter from './overview/PopulationHeatScatter';
 import FullRankingTable from './overview/FullRankingTable';
 
-// 77 — total Thai provinces. The ranking only covers provinces that already have
-// cached data, so we show coverage (X/77) to avoid implying it's the whole country.
-const TOTAL_PROVINCES = Object.keys(PROVINCE_TH).length;
-
+// The ranking only covers provinces that already have cached data, so we show
+// coverage (X/77) to avoid implying it's the whole country.
 export default function OverviewPanel({ data, handlers }) {
   const {
     rankingData = [], rankingStats = null, rankingLoading = false, selectedYear,
