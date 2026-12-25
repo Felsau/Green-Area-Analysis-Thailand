@@ -137,7 +137,7 @@ export default function RecommendTab({ data, handlers }) {
             </div>
             {recommendData.ldd_filter && (
               <div className="helper" style={{ color: 'var(--ink-4)', fontSize: 11 }}>
-                ตรวจจุดกับข้อมูลการใช้ที่ดินของกรมพัฒนาที่ดิน ปี {recommendData.ldd_filter.edition_year} แล้ว จุดที่อยู่ในย่านการค้ากลางเมือง สนามบิน ถนน แหล่งน้ำ บ่อเลี้ยงสัตว์น้ำ เขตอุตสาหกรรม และป่าเดิม ถูกตัดออก{recommendData.ldd_filter.outside_dropped && ' รวมถึงจุดที่อยู่นอกจังหวัดตามแปลงของกรมพัฒนาที่ดิน'}
+                ตรวจจุดกับข้อมูลการใช้ที่ดินของกรมพัฒนาที่ดิน ปี {recommendData.ldd_filter.edition_year} แล้ว จุดที่อยู่ในย่านการค้ากลางเมือง สนามบิน ถนน แหล่งน้ำ บ่อเลี้ยงสัตว์น้ำ เขตอุตสาหกรรม เหมืองและบ่อขุดที่ยังใช้งาน และป่าเดิม ถูกตัดออก{recommendData.ldd_filter.outside_dropped && ' รวมถึงจุดที่อยู่นอกจังหวัดตามแปลงของกรมพัฒนาที่ดิน'}
               </div>
             )}
             <div className="rank-table">

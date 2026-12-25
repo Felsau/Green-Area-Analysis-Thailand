@@ -278,3 +278,12 @@ def test_points_outside_is_every_asked_point_without_a_near_parcel(monkeypatch):
 def test_filter_meta_says_whether_outside_points_were_dropped():
     assert ldd.ldd_filter_meta({"year_be": 2568})["outside_dropped"] is True
     assert ldd.ldd_filter_meta({"year_be": 2568, "keep_outside": True})["outside_dropped"] is False
+
+
+@pytest.mark.parametrize("code", ["M301", "M302", "M303", "M304", "M303/M405"])
+def test_working_mines_and_pits_are_excluded(code):
+    assert classify_code(code) == EXCLUDE
+
+
+def test_abandoned_pits_stay_preferred():
+    assert classify_code("M300") == PREFER
