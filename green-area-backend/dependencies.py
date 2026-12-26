@@ -185,6 +185,32 @@ def _unauthenticated() -> HTTPException:
     return HTTPException(status_code=401, detail="กรุณาเข้าสู่ระบบใหม่อีกครั้ง")
 
 
+def _auth_unavailable() -> HTTPException:
+    """ยังไม่รู้ว่า token ใช้ได้ไหมเพราะติดต่อ Supabase ไม่ได้ — ต่างจาก token ใช้ไม่ได้
+    ตอบ 503 เพื่อให้หน้าเว็บลองซ้ำเอง ไม่ใช่บอกให้เข้าสู่ระบบใหม่ทั้งที่เข้าใหม่ก็ไม่ช่วย
+    """
+    return HTTPException(status_code=503,
+                         detail="ตรวจสอบการเข้าสู่ระบบไม่ได้ชั่วคราว กรุณาลองอีกครั้ง")
+
+
+# เผื่อนาฬิกาคลาดกัน และเผื่อคำขอที่ค้างรอเซิร์ฟเวอร์ตื่นจน token หมดอายุกลางทาง
+JWT_LEEWAY_S = 60
+
+
+def _log_token_rejected(token: str, err: Exception) -> None:
+    """บันทึกว่าไม่รับ token เพราะอะไร · 25 ธ.ค. 2569 เซิร์ฟเวอร์ตอบ 401 ทั้ง 33 คำขอหลังตื่น
+    รอบหนึ่ง แล้วหาสาเหตุย้อนหลังไม่ได้เพราะไม่มี log · ลงแค่ชนิด error กับ iat/exp ที่ห่าง
+    จากนาฬิกาเครื่องนี้กี่วินาที (iat เป็นบวก = นาฬิกาเครื่องนี้ช้า) ไม่ลงตัว token หรืออีเมล
+    """
+    try:
+        claims = jwt.decode(token, options={"verify_signature": False})
+        now = time.time()
+        times = " ".join(f"{k}{claims[k] - now:+.0f}s" for k in ("iat", "exp"))
+    except Exception:
+        times = "อ่านเวลาใน token ไม่ได้"
+    logger.warning("🔑 ไม่รับ token: %s (%s)", type(err).__name__, times)
+
+
 @lru_cache(maxsize=1)
 def _jwks_client() -> PyJWKClient:
     jwks_url = f"{SUPABASE_URL.rstrip('/')}/auth/v1/.well-known/jwks.json"
@@ -203,13 +229,19 @@ def _verify_jwt_locally(token: str) -> dict | None:
     """
     try:
         signing_key = _jwks_client().get_signing_key_from_jwt(token)
-    except Exception:
+    except Exception as e:
         # ไม่มี key ที่ตรง kid (โปรเจกต์ legacy HS256) หรือดึง JWKS ไม่สำเร็จ → fallback
+        logger.warning("🔑 ตรวจ token ในเครื่องไม่ได้ (%s) ถาม Supabase แทน", type(e).__name__)
         return None
     try:
+        # verify_iat=False: ค่าเริ่มต้นของ PyJWT ไม่รับ token ที่ iat อยู่ในอนาคตแม้วินาทีเดียว
+        # นาฬิกาเซิร์ฟเวอร์ช้ากว่า Supabase นิดเดียว คนที่เพิ่งล็อกอินก็โดน 401 ทั้งที่ลายเซ็นถูกต้อง
+        # ลายเซ็นยืนยันแล้วว่า Supabase เป็นคนออก เวลาที่ออกจึงไม่ใช่เรื่องสิทธิ์ · exp ยังตรวจตามเดิม
         return jwt.decode(token, signing_key.key, algorithms=["ES256", "RS256"],
-                          audience="authenticated")
-    except jwt.InvalidTokenError:
+                          audience="authenticated", leeway=JWT_LEEWAY_S,
+                          options={"verify_iat": False})
+    except jwt.InvalidTokenError as e:
+        _log_token_rejected(token, e)
         raise _unauthenticated()
 
 
@@ -237,8 +269,14 @@ def require_user(authorization: str | None = Header(default=None)) -> dict:
 
     try:
         resp = get_supabase().auth.get_user(token)
-    except Exception:
-        raise _unauthenticated()
+    except Exception as e:
+        # 4xx = Supabase ตอบแล้วว่าไม่รับ token นี้ · นอกนั้น (เน็ตขาด, 429, 5xx) คือยังไม่รู้คำตอบ
+        status = getattr(e, "status", None) or 0
+        if 400 <= status < 500 and status != 429:
+            _log_token_rejected(token, e)
+            raise _unauthenticated()
+        logger.error("🔑 ถาม Supabase เรื่อง token ไม่สำเร็จ: %s", type(e).__name__)
+        raise _auth_unavailable()
     user = getattr(resp, "user", None)
     if not user:
         raise _unauthenticated()

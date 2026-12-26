@@ -62,6 +62,10 @@ function App() {
   // below), so a returning signed-in visitor skips the marketing page too.
   const { showLanding, enterDashboard, goToLanding } = useLandingGate();
 
+  // ลิงก์ตั้งรหัสผ่านจากอีเมลเปิดในแท็บที่ยังไม่ผ่านหน้าแรก ถ้าไม่ปิดหน้าแรกไว้ พอตั้งรหัสเสร็จแล้วออกจากระบบ
+  // หน้าแรกจะขึ้นแทนหน้าเข้าสู่ระบบ ผู้ใช้ไม่เห็นข้อความว่าตั้งสำเร็จ
+  useEffect(() => { if (auth.isRecovery) enterDashboard(); }, [auth.isRecovery, enterDashboard]);
+
   // Province boundaries — fetched here rather than inside Dashboard so the
   // request starts while the landing page is still up (entry into the map then
   // feels instant), and so it doesn't pull the dashboard chunk in early.

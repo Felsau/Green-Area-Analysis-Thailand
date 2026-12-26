@@ -15,7 +15,7 @@ export default function ExportBar({ targetId, baseName, onCsv, onPdf, includeMap
     try { await fn(); }
     catch (e) {
       console.error(e);
-      pushError('ส่งออกไม่สำเร็จ: ' + (e?.message || e));
+      pushError('สร้างไฟล์ไม่สำเร็จ — ลองอีกครั้ง');
     } finally { setBusy(null); }
   };
 

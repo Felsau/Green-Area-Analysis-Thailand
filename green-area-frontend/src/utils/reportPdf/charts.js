@@ -21,7 +21,7 @@ export const yearlyLineChart = ({
   if (points.length === 0) {
     return `<div class="chart-block" style="margin:6px 40px 14px;padding:12px 14px;background:#fff;border:1px solid ${COLOR.border};border-radius:6px;">
       <div style="font-size:11.5pt;font-weight:700;color:${COLOR.text};">${title}</div>
-      <div style="font-size:9pt;color:${COLOR.muted};margin-top:6px;">ไม่มีข้อมูล cached ในช่วงปีที่ระบุ</div>
+      <div style="font-size:9pt;color:${COLOR.muted};margin-top:6px;">ไม่มีข้อมูลในช่วงปีที่ระบุ</div>
     </div>`;
   }
 
@@ -38,7 +38,7 @@ export const yearlyLineChart = ({
           <div style="font-size:10pt;color:${COLOR.muted};">ปี ${p.year}${valueLabel ? ` · ${valueLabel}` : ''}</div>
         </div>
         <div style="font-size:8.5pt;color:${COLOR.muted};margin-top:8px;font-style:italic;line-height:1.5;">
-          มีข้อมูล cached ปีเดียว — ยังไม่สามารถแสดงแนวโน้มได้ · เปิดดูปีอื่นในแอปก่อน trigger compute เพื่อให้รายงานครั้งถัดไปมีเส้นแนวโน้ม
+          มีข้อมูลปีเดียว จึงยังแสดงแนวโน้มไม่ได้
         </div>
       </div>
     `;

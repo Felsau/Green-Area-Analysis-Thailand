@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { API_BASE, PROVINCE_TH, TOTAL_DISTRICTS, DATA_YEAR_SPAN, LATEST_FULL_YEAR } from '../constants';
+import { API_BASE, PROVINCE_TH, TOTAL_DISTRICTS, TOTAL_PROVINCES, DATA_YEAR_SPAN, LATEST_FULL_YEAR } from '../constants';
 import { fetchWithRetry } from '../utils/fetchRetry';
 import { WHO_REFERENCE_M2 } from '../utils/greenMetric';
 import { meanUrbanNdvi, splitIndexRows } from '../utils/rankingRows';
@@ -90,6 +90,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
   const [scrolled, setScrolled] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
   const [ranking, setRanking] = useState(null);   // raw /analysis/ranking payload, or null
+  const [rankingNote, setRankingNote] = useState('กำลังโหลดข้อมูล');   // ขึ้นแทนอันดับตอนยังไม่มี
 
   // Live national ranking (green m²/person within built-up areas only).
   // Best-effort: the cover still works without it, so a failed/empty fetch
@@ -102,11 +103,17 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
         // คำขอนี้คือคำขอแรกสุดที่ผู้ใช้ยิงไป backend (หน้าปกโหลดก่อนล็อกอิน) จึงเป็น
         // ตัวที่รับแรง cold start เต็ม ๆ — ป้ายที่ขึ้นตรงนี้ช่วยได้มากที่สุด
         const res = await fetchWithRetry(`${API_BASE}/analysis/ranking?year=${LATEST_FULL_YEAR}`, { signal: ctrl.signal });
-        if (!res.ok) return;
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
-        if (Array.isArray(json.data) && json.data.length) setRanking(json);
+        // ใช้เฉพาะตอนครบทุกจังหวัด · หลังขึ้นปีใหม่อันดับของปีที่เพิ่งจบเริ่มจากว่าง แล้วเพิ่มทีละ
+        // จังหวัดที่มีคนเปิด ถ้ารับตอนยังไม่ครบ หน้าแรกจะบอกว่าค่าของจังหวัดเดียวคือค่าเฉลี่ย
+        // ทั่วประเทศและต่ำสุดของประเทศ
+        if (Array.isArray(json.data) && json.data.length >= TOTAL_PROVINCES) setRanking(json);
+        else setRankingNote('ยังไม่มีข้อมูลอันดับ');
       } catch (err) {
-        if (err?.name !== 'AbortError') console.error('โหลดอันดับจังหวัดไม่สำเร็จ:', err);
+        if (ctrl.signal.aborted) return;
+        console.error('โหลดอันดับจังหวัดไม่สำเร็จ:', err);
+        setRankingNote('โหลดข้อมูลไม่สำเร็จ');
       }
     })();
     return () => ctrl.abort();
@@ -192,7 +199,10 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
               <b>GreenLens</b>
             </a>
             <div className={`c__nav-links${navOpen ? ' is-open' : ''}`} role="list">
-              <a href="#index" role="listitem" onClick={() => setNavOpen(false)}>ดัชนีจังหวัด</a>
+              {/* ลิงก์ไปดัชนีขึ้นเฉพาะตอนมีส่วนดัชนีให้ไป (อันดับยังไม่ครบ = ไม่มีส่วนนั้น) */}
+              {topRows.length > 0 && (
+                <a href="#index" role="listitem" onClick={() => setNavOpen(false)}>ดัชนีจังหวัด</a>
+              )}
               <a href="#feat" role="listitem" onClick={() => setNavOpen(false)}>ความสามารถ</a>
               <a href="#method" role="listitem" onClick={() => setNavOpen(false)}>วิธีการ</a>
               <button
@@ -238,13 +248,13 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
                     <button className="c__btn c__btn--primary" onClick={onEnter}>
                       เปิดแดชบอร์ด <span aria-hidden="true">→</span>
                     </button>
-                    <a className="c__link" href="#index">เลื่อนดูดัชนีจังหวัด</a>
+                    {topRows.length > 0 && <a className="c__link" href="#index">เลื่อนดูดัชนีจังหวัด</a>}
                   </div>
                 </div>
 
                 <div className="c__plate c__hero-plate">
                   <div className="c__plate-badge" aria-label="ค่า NDVI เฉลี่ยทั่วประเทศ">
-                    <b>{meanUrbanNdvi(ranking?.data ?? [])?.toFixed(2) ?? '0.41'}</b>
+                    <b>{meanUrbanNdvi(ranking?.data ?? [])?.toFixed(2) ?? '-'}</b>
                     <span>μ NDVI</span>
                   </div>
                   <div className="c__plate-frame">
@@ -256,7 +266,11 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
                     />
                     <div className="c__plate-tag">
                       <b>{lowRows.at(-1)?.th ?? 'กรุงเทพมหานคร'}</b>
-                      <span>{lowRows.length ? `${lowRows.at(-1).val} m²/คน · ต่ำสุดของประเทศ` : 'กำลังโหลดข้อมูล'}</span>
+                      <span>
+                        {lowRows.length
+                          ? `${lowRows.at(-1).val} m²/คน · ต่ำสุดของประเทศ`
+                          : rankingNote}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -294,7 +308,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
                   </div>
                   <div role="rowgroup">
                     {topRows.map((r, i) => <IndexRow key={r.en} r={r} i={i} onEnter={onEnter} />)}
-                    {/* ช่องว่างตรงกลางมีจริงเมื่อจังหวัดมากกว่าที่โชว์ (ต้นปีอาจมีแค่ไม่กี่จังหวัด) */}
+                    {/* ช่องว่างตรงกลางมีจริงเมื่อจังหวัดมากกว่าที่โชว์ */}
                     {total > topRows.length + lowRows.length && (
                       <div className="c__index-sep" aria-hidden="true">
                         <span>{`··· จังหวัดอันดับ ${total - topRows.length}–${lowRows.length + 1} ···`}</span>

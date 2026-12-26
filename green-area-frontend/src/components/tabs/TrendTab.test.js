@@ -32,3 +32,19 @@ test('after the trend has loaded, CSV export works', () => {
   fireEvent.click(csv);
   expect(exportTrendCsv).toHaveBeenCalledTimes(1);
 });
+
+test('ปีที่โหลดไม่สำเร็จค้างข้อความไว้ใต้ปุ่ม แต่ไม่ขึ้นระหว่างโหลดรอบใหม่', () => {
+  const data = { selectedProvinceEN: 'Tak', trendYears: [2020], trendData: [], trendMetric: 'ndvi_mean', trendError: 'โหลดข้อมูลแนวโน้มปี 2020 ไม่สำเร็จ' };
+  const onFetchTrend = vi.fn();
+  const { rerender } = render(<TrendTab data={{ ...data, trendLoading: false }} handlers={{ ...handlers, onFetchTrend }} />);
+  expect(screen.getByText(data.trendError)).toBeInTheDocument();
+  // เลือกปีไว้แล้วแต่โหลดไม่ได้ บอกให้ "เลือกปี" อีกจะเข้าใจว่าตัวเองทำผิด
+  expect(screen.queryByText(/เลือกปีอย่างน้อยสองปี/)).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'ลองอีกครั้ง' }));
+  expect(onFetchTrend).toHaveBeenCalledWith('Tak', [2020]);
+  // ไม่ได้เลือกปีไว้ก็ไม่มีอะไรให้โหลด กดได้แต่เงียบจะเหมือนปุ่มเสีย
+  rerender(<TrendTab data={{ ...data, trendYears: [], trendLoading: false }} handlers={handlers} />);
+  expect(screen.getByRole('button', { name: 'ลองอีกครั้ง' })).toBeDisabled();
+  rerender(<TrendTab data={{ ...data, trendLoading: true }} handlers={handlers} />);
+  expect(screen.queryByText(data.trendError)).not.toBeInTheDocument();
+});

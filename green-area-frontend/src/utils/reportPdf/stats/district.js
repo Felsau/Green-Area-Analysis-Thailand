@@ -18,7 +18,7 @@ export const districtSections = (ctx) => {
       ['NDVI · อำเภอ', 'ค่า'],
       [
         ['NDVI Mean', fmt(districtNdviStats.ndvi_mean, 3)],
-        ['NDVI Min (mask น้ำ)', fmt(districtNdviStats.ndvi_min, 3)],
+        ['NDVI Min (ไม่นับน้ำ)', fmt(districtNdviStats.ndvi_min, 3)],
         ['NDVI Max', fmt(districtNdviStats.ndvi_max, 3)],
         ['พื้นที่สีเขียว (>0.3)', `${fmt(districtNdviStats.green_area_pct, 1)}%`],
         ['พื้นที่สีเขียว (km²)', fmtInt(districtNdviStats.green_area_km2)],

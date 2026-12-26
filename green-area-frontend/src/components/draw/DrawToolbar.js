@@ -15,7 +15,7 @@ export default function DrawToolbar({ points, area, loading, onUndo, onAnalyze, 
       </div>
       {loading && (
         <div className="draw-panel__hint draw-panel__hint--busy">
-          กำลังวิเคราะห์พื้นที่จาก Google Earth Engine (~20–40 วินาที)…
+          กำลังวิเคราะห์พื้นที่จากภาพดาวเทียม ประมาณ 20–40 วินาที…
         </div>
       )}
       <div className="draw-panel__btns">

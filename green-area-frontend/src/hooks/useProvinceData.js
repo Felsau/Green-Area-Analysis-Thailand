@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
-import { API_BASE, API_COMPUTE_TIMEOUT_MS, LATEST_FULL_YEAR } from '../constants';
-import { pushApiError } from '../utils/apiErrors';
+import { API_BASE, API_COMPUTE_TIMEOUT_MS, LATEST_FULL_YEAR, PROVINCE_TH } from '../constants';
+import { apiErrorMessage, pushApiError } from '../utils/apiErrors';
+import { fetchParts } from '../utils/fetchParts';
 import { fetchWithRetry } from '../utils/fetchRetry';
 
 export function useProvinceData({ setNdviCache }) {
@@ -24,6 +25,9 @@ export function useProvinceData({ setNdviCache }) {
   const [lstStats, setLstStats]                     = useState(null);
   const [lstMonthly, setLstMonthly]                 = useState([]);
   const [lstLoading, setLstLoading]                 = useState(false);
+  // เหตุผลที่โหลดไม่สำเร็จ ค้างไว้ในแผงคู่กับปุ่มลองใหม่ · toast หายเองใน 5 วินาที แล้วเหลือแต่ "—"
+  // กับ "ยังไม่มีข้อมูล" ซึ่งไม่จริง (เกิดกับผู้ทดสอบ 25 ธ.ค. 2569 ตอนทุกคำขอได้ 401)
+  const [loadError, setLoadError]                   = useState(null);
   // last-click-wins: abort any in-flight province fetch when a new one starts,
   // so a slow response for province A can't overwrite the panel after B is picked
   const abortRef = useRef(null);
@@ -46,6 +50,8 @@ export function useProvinceData({ setNdviCache }) {
     setLstMonthly([]);
     setUrbanStats(null);
     setUrbanStatus('loading');
+    setLoadError(null);
+    let partial = false;  // มีค่าให้แสดงบ้างแล้ว ที่ล้มคือบางส่วน
     try {
       const enc = encodeURIComponent;
       const qs = `?year=${year}`;
@@ -77,33 +83,36 @@ export function useProvinceData({ setNdviCache }) {
           if (isCurrent()) setUrbanStatus('error');
         });
 
-      const [statsRes, monthlyRes, lstRes, lstMonthlyRes] = await Promise.all([
-        fetchWithRetry(`${API_BASE}/ndvi/${enc(provinceName)}${qs}`, { signal }),
-        fetchWithRetry(`${API_BASE}/ndvi/${enc(provinceName)}/monthly${qs}`, { signal }),
-        fetchWithRetry(`${API_BASE}/lst/${enc(provinceName)}${qs}`, { signal }),
-        fetchWithRetry(`${API_BASE}/lst/${enc(provinceName)}/monthly${qs}`, { signal }),
-      ]);
-      const [stats, monthly, lst, lstMonthlyJson] = await Promise.all([
-        statsRes.json(), monthlyRes.json(), lstRes.json(), lstMonthlyRes.json(),
-      ]);
-      if (statsRes.ok) setNdviStats(stats);
-      setNdviMonthly(monthlyRes.ok ? (monthly.monthly?.filter(m => m.ndvi !== null) ?? []) : []);
-      if (lstRes.ok) setLstStats(lst);
-      setLstMonthly(lstMonthlyRes.ok ? (lstMonthlyJson.monthly?.filter(m => m.lst !== null) ?? []) : []);
+      const [[stats, monthly, lst, lstMonthlyJson], failure] = await fetchParts([
+        `${API_BASE}/ndvi/${enc(provinceName)}${qs}`,
+        `${API_BASE}/ndvi/${enc(provinceName)}/monthly${qs}`,
+        `${API_BASE}/lst/${enc(provinceName)}${qs}`,
+        `${API_BASE}/lst/${enc(provinceName)}/monthly${qs}`,
+      ], { signal });
+      if (!isCurrent()) return;
+      partial = !!(stats || lst);
+      if (stats) setNdviStats(stats);
+      setNdviMonthly(monthly?.monthly?.filter(m => m.ndvi !== null) ?? []);
+      if (lst) setLstStats(lst);
+      setLstMonthly(lstMonthlyJson?.monthly?.filter(m => m.lst !== null) ?? []);
       // ndviCache colours the country choropleth and holds ONE value per
       // province, reduced to the newest year (/cache/ndvi-latest). Writing an
       // older year's value into it would leave the map mixing years — one
       // province drawn on 2021 while the rest sit on the latest. Only the
       // default year (latest full year, the one /cache/ndvi-latest serves) may refresh it.
-      if (statsRes.ok && stats.ndvi_mean != null && year === LATEST_FULL_YEAR) {
+      if (stats?.ndvi_mean != null && year === LATEST_FULL_YEAR) {
         setNdviCache(prev => ({ ...prev, [provinceName]: stats.ndvi_mean }));
       }
+      if (failure) throw failure;  // ค่าที่มาถึงแสดงไปแล้วข้างบน ส่วนที่ขาดต้องบอก
     } catch (err) {
-      if (err?.name === 'AbortError') return;  // superseded by a newer selection
+      // superseded by a newer selection
+      if (err?.name === 'AbortError' || abortRef.current !== controller) return;
       console.error('ดึงข้อมูล NDVI/LST ไม่สำเร็จ:', err);
       // ข้อความจะเลือกเองตามชนิดของปัญหา (timeout / เน็ตไม่ถึง / 5xx / 4xx)
       // และยุบซ้ำให้อัตโนมัติเมื่อคำขออื่นล้มด้วยสาเหตุเดียวกัน
-      pushApiError(err, `ข้อมูลจังหวัด ${provinceName}`);
+      const subject = `ข้อมูล${partial ? 'บางส่วนของ' : ''}${PROVINCE_TH[provinceName] || provinceName}`;
+      setLoadError(apiErrorMessage(err, subject));
+      pushApiError(err, subject);
     } finally {
       // only the most-recent request may clear the loading flags
       if (abortRef.current === controller) {
@@ -125,6 +134,9 @@ export function useProvinceData({ setNdviCache }) {
     setLstMonthly([]);
     setUrbanStats(null);
     setUrbanStatus('idle');
+    setLoadError(null);
+    setNdviLoading(false);  // คำขอที่ถูกยกเลิกไม่ปิดสถานะให้
+    setLstLoading(false);
   }, []);
 
   return {
@@ -132,7 +144,7 @@ export function useProvinceData({ setNdviCache }) {
     selectedProvinceEN, setSelectedProvinceEN,
     provinceArea, setProvinceArea,
     ndviStats, ndviMonthly, ndviLoading, urbanStats, urbanStatus,
-    lstStats, lstMonthly, lstLoading,
+    lstStats, lstMonthly, lstLoading, loadError,
     fetchNDVI, resetProvince,
   };
 }

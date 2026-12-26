@@ -1,9 +1,9 @@
 import { useCallback, useRef, useState } from 'react';
 import { API_BASE, LATEST_FULL_YEAR } from '../constants';
 import { pushError } from '../utils/toast';
-import { pushApiError } from '../utils/apiErrors';
+import { apiErrorMessage, pushApiError } from '../utils/apiErrors';
+import { fetchParts } from '../utils/fetchParts';
 import { fetchWithRetry } from '../utils/fetchRetry';
-import { apiFetch } from '../utils/apiClient';
 
 export function useDistrictData() {
   const [districtsData, setDistrictsData]               = useState(null);
@@ -19,6 +19,7 @@ export function useDistrictData() {
   const [districtLstStats, setDistrictLstStats]         = useState(null);
   const [districtLstMonthly, setDistrictLstMonthly]     = useState([]);
   const [districtLstLoading, setDistrictLstLoading]     = useState(false);
+  const [districtLoadError, setDistrictLoadError]       = useState(null);  // ดู loadError ใน useProvinceData
   // last-click-wins: abort any in-flight district fetch when a new one starts,
   // so a slow response for district A can't overwrite the panel after B is picked
   const abortRef = useRef(null);
@@ -41,7 +42,7 @@ export function useDistrictData() {
   const loadDistrictCache = async (provinceName) => {
     if (!provinceName || loadedCacheProvinces.has(provinceName)) return;
     try {
-      const r = await apiFetch(`${API_BASE}/cache/districts?province=${encodeURIComponent(provinceName)}`);
+      const r = await fetchWithRetry(`${API_BASE}/cache/districts?province=${encodeURIComponent(provinceName)}`);
       if (!r.ok) return;
       const { annual = [] } = await r.json();
       const latestByKey = {};
@@ -79,34 +80,39 @@ export function useDistrictData() {
     setDistrictNdviMonthly([]);
     setDistrictLstStats(null);
     setDistrictLstMonthly([]);
+    setDistrictLoadError(null);
+    let partial = false;
     try {
       const enc = encodeURIComponent;
       const base = `${enc(provinceName)}/districts/${enc(districtName)}`;
       const qs = `?year=${year}`;
-      const [statsRes, monthlyRes, lstRes, lstMonthlyRes] = await Promise.all([
-        fetchWithRetry(`${API_BASE}/ndvi/${base}${qs}`, { signal }),
-        fetchWithRetry(`${API_BASE}/ndvi/${base}/monthly${qs}`, { signal }),
-        fetchWithRetry(`${API_BASE}/lst/${base}${qs}`, { signal }),
-        fetchWithRetry(`${API_BASE}/lst/${base}/monthly${qs}`, { signal }),
-      ]);
-      const [stats, monthly, lst, lstMonthlyJson] = await Promise.all([
-        statsRes.json(), monthlyRes.json(), lstRes.json(), lstMonthlyRes.json(),
-      ]);
-      if (statsRes.ok) setDistrictNdviStats(stats);
-      setDistrictNdviMonthly(monthlyRes.ok ? (monthly.monthly?.filter(m => m.ndvi !== null) ?? []) : []);
-      if (lstRes.ok) setDistrictLstStats(lst);
-      setDistrictLstMonthly(lstMonthlyRes.ok ? (lstMonthlyJson.monthly?.filter(m => m.lst !== null) ?? []) : []);
+      const [[stats, monthly, lst, lstMonthlyJson], failure] = await fetchParts([
+        `${API_BASE}/ndvi/${base}${qs}`,
+        `${API_BASE}/ndvi/${base}/monthly${qs}`,
+        `${API_BASE}/lst/${base}${qs}`,
+        `${API_BASE}/lst/${base}/monthly${qs}`,
+      ], { signal });
+      if (abortRef.current !== controller) return;
+      partial = !!(stats || lst);
+      if (stats) setDistrictNdviStats(stats);
+      setDistrictNdviMonthly(monthly?.monthly?.filter(m => m.ndvi !== null) ?? []);
+      if (lst) setDistrictLstStats(lst);
+      setDistrictLstMonthly(lstMonthlyJson?.monthly?.filter(m => m.lst !== null) ?? []);
       // districtCache is the newest-year value per district (loadDistrictCache
       // reduces /cache/districts the same way) and colours the district layer —
       // keep older years out of it so the map never mixes years.
-      if (statsRes.ok && stats.ndvi_mean != null && year === LATEST_FULL_YEAR) {
+      if (stats?.ndvi_mean != null && year === LATEST_FULL_YEAR) {
         const key = `${provinceName}::${districtName}`;
         setDistrictCache(prev => ({ ...prev, [key]: stats.ndvi_mean }));
       }
+      if (failure) throw failure;
     } catch (err) {
-      if (err?.name === 'AbortError') return;  // superseded by a newer selection
+      // superseded by a newer selection
+      if (err?.name === 'AbortError' || abortRef.current !== controller) return;
       console.error('ดึงข้อมูล NDVI/LST อำเภอไม่สำเร็จ:', err);
-      pushApiError(err, `ข้อมูลอำเภอ ${districtName}`);
+      const subject = `ข้อมูล${partial ? 'บางส่วนของ' : ''}อำเภอที่เลือก`;
+      setDistrictLoadError(apiErrorMessage(err, subject));
+      pushApiError(err, subject);
     } finally {
       // only the most-recent request may clear the loading flags
       if (abortRef.current === controller) {
@@ -126,6 +132,10 @@ export function useDistrictData() {
     setDistrictArea(null);
     setDistrictLstStats(null);
     setDistrictLstMonthly([]);
+    setDistrictLoadError(null);
+    // คำขอที่ถูกยกเลิกไม่ปิดสถานะให้ (finally ปิดเฉพาะตัวล่าสุด) ไม่ปิดตรงนี้ "กำลังโหลดข้อมูล" จะค้าง
+    setDistrictNdviLoading(false);
+    setDistrictLstLoading(false);
   }, []);
 
   return {
@@ -135,7 +145,7 @@ export function useDistrictData() {
     districtArea, setDistrictArea,
     districtNdviStats, districtNdviMonthly, districtNdviLoading,
     districtCache,
-    districtLstStats, districtLstMonthly, districtLstLoading,
+    districtLstStats, districtLstMonthly, districtLstLoading, districtLoadError,
     ensureDistrictsLoaded, fetchDistrictNDVI, loadDistrictCache, resetDistrict,
   };
 }

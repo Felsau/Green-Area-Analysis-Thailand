@@ -1,4 +1,5 @@
 import { API_BASE, API_COMPUTE_TIMEOUT_MS } from '../constants';
+import { clientError } from './apiErrors';
 import { fetchWithRetry } from './fetchRetry';
 
 // Fetch a GEE raster tile descriptor ({ tile_url, kind, min, max, palette }) for
@@ -9,14 +10,7 @@ export async function fetchTileInfo(kind, provinceEN, districtEN, year, signal) 
   const qs = `year=${year}${districtEN ? `&district_name=${enc(districtEN)}` : ''}`;
   const res = await fetchWithRetry(
     `${API_BASE}/maps/${enc(provinceEN)}/${kind}-tiles?${qs}`, { signal }, { timeoutMs: API_COMPUTE_TIMEOUT_MS });
-  if (!res.ok) {
-    let detail = `HTTP ${res.status}`;
-    try { const j = await res.json(); if (j?.detail) detail = j.detail; }
-    catch { /* not JSON — keep status */ }
-    const e = new Error(detail);
-    e.status = res.status;
-    throw e;
-  }
+  if (!res.ok) throw clientError(res, await res.json().catch(() => null));
   const json = await res.json();
   return { ...json, kind };
 }
@@ -29,13 +23,6 @@ export async function fetchDiffTile(kind, provinceEN, districtEN, yearA, yearB, 
   const qs = `year_a=${yearA}&year_b=${yearB}${districtEN ? `&district_name=${enc(districtEN)}` : ''}`;
   const res = await fetchWithRetry(
     `${API_BASE}/maps/${enc(provinceEN)}/${kind}-diff-tiles?${qs}`, { signal }, { timeoutMs: API_COMPUTE_TIMEOUT_MS });
-  if (!res.ok) {
-    let detail = `HTTP ${res.status}`;
-    try { const j = await res.json(); if (j?.detail) detail = j.detail; }
-    catch { /* not JSON — keep status */ }
-    const e = new Error(detail);
-    e.status = res.status;
-    throw e;
-  }
+  if (!res.ok) throw clientError(res, await res.json().catch(() => null));
   return res.json();
 }

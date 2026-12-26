@@ -30,6 +30,7 @@ import { useRasterOverlay } from './hooks/useRasterOverlay';
 import { useSwipeCompare } from './hooks/useSwipeCompare';
 import { useAreaTools }   from './hooks/useAreaTools';
 import { useCanvasViewport } from './hooks/useCanvasViewport';
+import { useMapView }        from './hooks/useMapView';
 import { useMapLayers }      from './hooks/useMapLayers';
 import {usePublishedGeoTiff} from './hooks/usePublishedGeoTiff';
 import PublishedGeoTiffPanel from './components/PublishedGeoTiffPanel';
@@ -57,7 +58,7 @@ export default function Dashboard({
   thailandData, loading, theme, onToggleTheme, auth,
   onGoHome, onCookieSettings, onOpenPolicy, onOpenGis,
 }) {
-  const [viewState, setViewState]       = useState(INITIAL_VIEW_STATE);
+  const { viewState, setViewState, handleViewStateChange } = useMapView(INITIAL_VIEW_STATE);
   const [tooltip, setTooltip]           = useState(null);
   const [sidebarTab, setSidebarTab]     = useState('stats');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -98,7 +99,7 @@ export default function Dashboard({
     publishedFit.current=publishedLdd.snapshot_id;
     setViewState(v=>({...v,longitude:(west+east)/2,latitude:(south+north)/2,
       zoom:Math.min(17,Math.max(5,Math.log2(360/Math.max(east-west,north-south,.0001))-2)),pitch:0,bearing:0}));
-  },[publishedLdd,landuse.landuseSource]);
+  },[publishedLdd,landuse.landuseSource,setViewState]);
   const coverage = useCoverageCompute();
   const raster = useRasterOverlay();
   const publishedGeo=usePublishedGeoTiff();
@@ -108,7 +109,7 @@ export default function Dashboard({
     const b=publishedGeo.bundle?.raster?.bounds;if(!b)return;
     setViewState(v=>({...v,longitude:(b[0]+b[2])/2,latitude:(b[1]+b[3])/2,
       zoom:Math.min(17,Math.max(5,Math.log2(360/Math.max(b[2]-b[0],b[3]-b[1],.0001))-2)),pitch:0,bearing:0}));
-  },[publishedGeo.bundle]);
+  },[publishedGeo.bundle,setViewState]);
   const swipe = useSwipeCompare();
   // LDD ฉบับที่เปิดใช้แทน Dynamic World เฉพาะชั้น "ที่ดิน" กับการ์ดสัดส่วน เครื่องมืออื่นทำงานตามเดิม
   const [landuseRequested, setLanduseRequested] = useState(false);
@@ -241,18 +242,24 @@ export default function Dashboard({
   }, [urlReady, province.selectedProvinceEN, district.selectedDistrictEN,
       sidebarTab, selectedYear]);
 
+  // โหลดค่าของพื้นที่ที่เลือกอยู่ใหม่ทั้งชุด ใช้ทั้งตอนเปลี่ยนปีและปุ่ม "ลองอีกครั้ง"
+  const reloadSelection = () => {
+    const provinceEN = province.selectedProvinceEN;
+    if (!provinceEN) return;
+    province.fetchNDVI(provinceEN, selectedYear);
+    district.loadDistrictCache(provinceEN);  // ข้ามเองถ้าโหลดสำเร็จไปแล้ว
+    if (district.selectedDistrictEN) {
+      district.fetchDistrictNDVI(provinceEN, district.selectedDistrictEN, selectedYear);
+    }
+  };
+
   // Year changed while something is selected → reload that scope at the new
   // year. Guarded by yearRef so first render (and the ?year= restore, which
   // primes the ref) doesn't duplicate the fetch selectProvince already made.
   useEffect(() => {
     if (yearRef.current === selectedYear) return;
     yearRef.current = selectedYear;
-    const provinceEN = province.selectedProvinceEN;
-    if (!provinceEN) return;
-    province.fetchNDVI(provinceEN, selectedYear);
-    if (district.selectedDistrictEN) {
-      district.fetchDistrictNDVI(provinceEN, district.selectedDistrictEN, selectedYear);
-    }
+    reloadSelection();
     // Intentional partial deps — hook fns are stable; the year is the trigger
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedYear]);
@@ -311,7 +318,6 @@ export default function Dashboard({
   }, [province.resetProvince, district.resetDistrict, trend.resetTrend,
       compare.resetCompare, recommend.resetRecommend]);
 
-  const handleViewStateChange = useCallback(({ viewState: vs }) => setViewState(vs), []);
   // draw mode → crosshair (กำลังปักหมุด); ปกติ → pointer เมื่อ hover พื้นที่
   const getCursor = useCallback(
     ({ isHovering }) => (draw.drawActive ? 'crosshair' : isHovering ? 'pointer' : 'default'),
@@ -415,12 +421,14 @@ export default function Dashboard({
     lstStats:             province.lstStats,
     lstMonthly:           province.lstMonthly,
     lstLoading:           province.lstLoading,
+    loadError:            province.loadError,
     districtNdviStats:    district.districtNdviStats,
     districtNdviMonthly:  district.districtNdviMonthly,
     districtNdviLoading:  district.districtNdviLoading,
     districtLstStats:     district.districtLstStats,
     districtLstMonthly:   district.districtLstMonthly,
     districtLstLoading:   district.districtLstLoading,
+    districtLoadError:    district.districtLoadError,
     sidebarTab,
     trendYears:    trend.trendYears,
     trendData:     trend.trendData,
@@ -428,6 +436,8 @@ export default function Dashboard({
     trendProgress: trend.trendProgress,
     trendMetric:   trend.trendMetric,
     trendForecast: trend.trendForecast,
+    trendError:    trend.trendError,
+    trendEmpty:    trend.trendEmpty,
     compareList:    compare.compareList,
     compareYear:    compare.compareYear,
     compareData:    compare.compareData,
@@ -465,6 +475,7 @@ export default function Dashboard({
     onReset:            handleReset,
     onSelectProvince:   selectProvince,
     onClearDistrict:    district.resetDistrict,
+    onReload:           reloadSelection,
     setSidebarTab,
     onToggleTrendYear:  trend.toggleTrendYear,
     setTrendMetric:     trend.setTrendMetric,

@@ -113,7 +113,7 @@ export default function LandusePanel({
       </div>
 
       {landuseLoading && (
-        <div className="helper">{usesActive ? 'กำลังโหลดรูปแปลง LDD…' : 'กำลังจำแนกการใช้ที่ดินจาก GEE… ครั้งแรกอาจใช้เวลาราวครึ่งนาที'}</div>
+        <div className="helper">{usesActive ? 'กำลังโหลดรูปแปลง LDD…' : 'กำลังคำนวณสัดส่วนการใช้ที่ดิน… ครั้งแรกอาจใช้เวลาราวครึ่งนาที'}</div>
       )}
 
       {!landuseLoading && !landuseData && (
@@ -188,7 +188,7 @@ export default function LandusePanel({
           <div className="helper" style={{ marginTop: 8 }}>
             แหล่งข้อมูล: {landuseData.source_label} ·{' '}
             {isLdd
-              ? `ฉบับปี พ.ศ. ${landuseData.data_year} (ค.ศ. ${landuseData.data_year_ce}) · ${usesActive ? 'พื้นที่จากรูปแปลงในไฟล์ที่เปิดใช้' : 'พื้นที่จาก polygon จริง'}`
+              ? `ฉบับปี พ.ศ. ${landuseData.data_year} (ค.ศ. ${landuseData.data_year_ce}) · คิดพื้นที่จากขอบเขตในแผนที่ของ LDD`
               : `ปี ${landuseData.data_year} · จัดกลุ่ม 5 ประเภทหลักตามนิยาม LDD`}{' '}
             · พื้นที่รวม {landuseData.total_km2?.toLocaleString()} km²
           </div>

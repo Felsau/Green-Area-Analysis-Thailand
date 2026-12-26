@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { API_BASE, LATEST_FULL_YEAR, DATA_START_YEAR, API_COMPUTE_TIMEOUT_MS } from '../constants';
 import { pushError } from '../utils/toast';
+import { clientError, pushApiError } from '../utils/apiErrors';
 import { fetchWithRetry } from '../utils/fetchRetry';
 
 // ปีแรกที่มีภาพ Sentinel-2 — ย้ายไป constants แล้วเพื่อให้หน้าแรก (ตัวเลข
@@ -38,7 +39,7 @@ export function useTimelapseData() {
       const url = `${API_BASE}/timelapse/${metric}/provinces?start_year=${DEFAULT_START}&end_year=${LATEST_FULL_YEAR}`;
       const r = await fetchWithRetry(url, { signal: controller.signal }, { timeoutMs: API_COMPUTE_TIMEOUT_MS });
       if (controller.signal.aborted) return;
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (!r.ok) throw clientError(r, await r.json().catch(() => null));
       const json = await r.json();
       if (controller.signal.aborted) return;
       // setData ก่อนเสมอ (แม้ years จะว่าง) เพื่อให้ TimelapsePlayer แสดง branch
@@ -46,12 +47,12 @@ export function useTimelapseData() {
       setData(json);
       setYear(json.years?.[0] ?? null);
       if (!json.years?.length) {
-        pushError(`ยังไม่มีข้อมูล ${metric.toUpperCase()} พอสำหรับ time-lapse — ลองคลิกจังหวัดเพื่อ cache ก่อน`);
+        pushError(`ยังไม่มีข้อมูล ${metric.toUpperCase()} พอสำหรับ Time-lapse`);
       }
     } catch (e) {
       if (e?.name === 'AbortError') return;  // ถูก cancel ไม่ต้อง toast
       console.error('fetchTimelapse error:', e);
-      pushError('โหลดข้อมูล time-lapse ไม่สำเร็จ — ' + (e?.message || e));
+      pushApiError(e, 'ข้อมูล Time-lapse');
       setLoadError(true);
     } finally {
       if (abortRef.current === controller) {

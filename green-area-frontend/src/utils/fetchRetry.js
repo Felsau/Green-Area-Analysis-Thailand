@@ -27,17 +27,19 @@
 //
 // ── retry เฉพาะกรณีที่ยิงซ้ำแล้วมีโอกาสต่างเดิม ──────────────────────────
 //   network error, 5xx  → retry (อาการสะดุดชั่วคราว)
+//   network error ตอนที่เครื่องน่าจะหลับ → รอจนเครื่องตื่นก่อน แล้วยิงใหม่ (utils/serverWake.js)
 //   timeout             → **ไม่ retry** งานมันนานจริง ยิงซ้ำได้ผลเดิมแต่ผู้ใช้รอสองเท่า
 //   4xx                 → คืน response เลย (retry ก็ได้ผลเดิม)
 //   AbortError          → โยนออกทันที
-import { apiFetch } from './apiClient';
+import { apiFetch, signedInUser } from './apiClient';
 import {
   API_TIMEOUT_MS,
   API_RETRY_HEADROOM_MS,
   API_MIN_ATTEMPT_MS,
 } from '../constants';
 import { API_ERROR, ApiError, createAbortError, isAbortError } from './apiErrors';
-import { beginRequest, endRequest, markServerAlive } from './backendStatus';
+import { beginRequest, endRequest, markServerAlive, serverKnownAlive } from './backendStatus';
+import { waitForServer } from './serverWake';
 
 // หน่วงเวลาที่ยกเลิกได้ — ถ้าผู้ใช้เปลี่ยนจังหวัดระหว่างรอ backoff ต้องเลิกทันที
 // ไม่ใช่นอนจนครบแล้วค่อยรู้ตัว
@@ -121,9 +123,11 @@ export async function fetchWithRetry(url, options = {}, {
   retryOnError = true,
 } = {}) {
   const callerSignal = options.signal;
-  const startedAt = Date.now();
+  let startedAt = Date.now();
   const remaining = () => totalBudgetMs - (Date.now() - startedAt);
   const maxAttempts = retryOnError ? retries : 0;
+  let waited = false;
+  const user = signedInUser();
 
   // นับคำขอนี้เข้าสถานะรวม เพื่อให้ป้าย "กำลังปลุกเซิร์ฟเวอร์" ขึ้นได้เมื่อช้าผิดปกติ
   // คู่กับ endRequest() ใน finally — ต้องเรียกครั้งเดียวต่อหนึ่ง fetchWithRetry
@@ -134,6 +138,8 @@ export async function fetchWithRetry(url, options = {}, {
 
     for (let attempt = 0; attempt <= maxAttempts; attempt++) {
       if (callerSignal?.aborted) throw createAbortError();
+      // คำขออาจค้างหรือรออยู่เป็นนาที ถ้าออกจากระบบหรือสลับบัญชีไปแล้ว ห้ามส่งซ้ำในชื่อคนใหม่
+      if (user && signedInUser() !== user) throw createAbortError();
 
       const budget = remaining();
       if (budget <= 0) break;
@@ -154,6 +160,20 @@ export async function fetchWithRetry(url, options = {}, {
         // ใช้เวลานานกว่าที่เผื่อไว้ ยิงซ้ำมีแต่ทำให้ผู้ใช้รอนานเป็นเท่าตัวและไปเพิ่มงาน
         // ให้เซิร์ฟเวอร์ที่กำลังหนักอยู่แล้ว · retry ไว้ใช้กับ network error และ 5xx เท่านั้น
         if (err?.kind === API_ERROR.TIMEOUT) break;
+
+        if (retryOnError && !waited && err?.kind === API_ERROR.NETWORK && !serverKnownAlive()) {
+          waited = true;
+          const from = Date.now();
+          const failure = await waitForServer(callerSignal);
+          if (failure) {
+            lastErr = new ApiError(failure, err.message, { url, cause: err });
+            break;
+          }
+          // ครั้งที่ล้มเพราะเครื่องหลับไม่นับเป็นการลอง และเวลาที่รอไม่กินงบของคำขอ
+          startedAt += Date.now() - from;
+          attempt -= 1;
+          continue;
+        }
       }
 
       if (attempt === maxAttempts) break;
