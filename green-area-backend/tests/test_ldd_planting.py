@@ -177,6 +177,26 @@ def test_codes_at_points_empty_input_skips_gee():
     assert ldd.ldd_codes_at_points([], src) == {}
 
 
+@pytest.mark.parametrize("code,expected", [
+    ("A101", "นาข้าว"),
+    ("U201/A101", "หมู่บ้านบนพื้นราบ/นาข้าว"),      # รหัสผสมที่ตาราง กทม. ไม่มี
+    ("U201/A199", "หมู่บ้านบนพื้นราบ/พื้นที่เกษตรกรรม"),
+    ("A198/A199", "พื้นที่เกษตรกรรม"),               # ไม่พูดชื่อเดียวกันซ้ำ
+    ("X1", None),
+])
+def test_parcel_without_a_name_gets_a_readable_one(monkeypatch, code, expected):
+    fake = MagicMock()
+    (fake.Join.saveFirst.return_value.apply.return_value.map.return_value
+     .getInfo.return_value) = {"features": [
+         {"properties": {"idx": 0, "code": code, "name": " "}},
+         {"properties": {"idx": 1, "code": code, "name": "ชื่อจากไฟล์"}}]}
+    monkeypatch.setattr(ldd, "ee", fake)
+    out = ldd.ldd_codes_at_points([{"lat": 13.0, "lng": 100.0}] * 2,
+                                  {"asset": "a", "code_field": "c", "name_field": "n"})
+    assert out == {0: {"code": code, "name_th": expected},
+                   1: {"code": code, "name_th": "ชื่อจากไฟล์"}}
+
+
 class TestGetTopLocationsLdd:
     """get_top_locations with the ee namespace replaced by a MagicMock and the
     GEE sampling helpers patched; only the LDD step is real."""

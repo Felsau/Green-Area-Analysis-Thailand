@@ -26,6 +26,7 @@ import ee
 from dependencies import row_created_at
 from landuse import CATEGORY_BY_VALUE
 from ldd_codes import LDD_LU_CODES
+from ldd_planting import split_code
 
 # การตั้งค่า asset
 # GEE FeatureCollection asset id (เช่น 'projects/xxx/assets/LU_BKK_2566') ที่ได้จาก
@@ -262,12 +263,29 @@ def ldd_points_outside(candidates: list[dict], idxs: list[int], source: dict) ->
     return set(idxs) - {int(i) for i in near.aggregate_array("idx").getInfo()}
 
 
+def _code_name_th(code: str) -> str | None:
+    """ชื่อไทยของรหัส LDD สำหรับแปลงที่ไฟล์ต้นทางไม่ได้ใส่ชื่อไว้ ผู้ใช้จะได้ไม่เห็นรหัสเปล่า.
+
+    ตาราง ldd_codes มีแค่รหัสของ กทม. ส่วนที่ไม่มีในตารางจึงใช้ชื่อประเภทหลักตามอักษรตัวแรก
+    รหัสผสมต่อชื่อของแต่ละส่วนด้วย / แบบเดียวกับชื่อในไฟล์ของกรม
+    """
+    if code in LDD_LU_CODES:
+        return LDD_LU_CODES[code][1]
+    names: list[str] = []
+    for part in split_code(code):
+        main = CATEGORY_BY_VALUE.get(_L1_TO_VALUE.get(part[0]), {}).get("name_th")
+        name = LDD_LU_CODES[part][1] if part in LDD_LU_CODES else main
+        if name and name not in names:
+            names.append(name)
+    return "/".join(names) or None
+
+
 def ldd_codes_at_points(candidates: list[dict], source: dict) -> dict[int, dict]:
     """รหัส LU_CODE ของแปลง LDD ที่ candidate แต่ละจุดตกอยู่ → {index: {code, name_th}}.
 
     GEE roundtrip เดียวทั้ง pool: spatial join (intersects) จุดกับแปลงที่ filterBounds
     ด้วยกลุ่มจุดก่อน (ไม่สแกนทั้งจังหวัด) · จุดที่ไม่ตกในแปลงใดไม่อยู่ในผล · ชื่อไทย
-    อ่านจาก field ของ asset ก่อน แล้ว fallback ตาราง ldd_codes (มีแค่รหัสของ กทม.)
+    อ่านจาก field ของ asset ก่อน ไม่มีจึงเรียบเรียงจากรหัส (_code_name_th)
     """
     if not candidates:
         return {}
@@ -294,6 +312,6 @@ def ldd_codes_at_points(candidates: list[dict], source: dict) -> dict[int, dict]
         if code is None:
             continue
         code = str(code).strip()
-        name = p.get("name") or (LDD_LU_CODES.get(code) or (None, None))[1]
+        name = str(p.get("name") or "").strip() or _code_name_th(code)
         out[int(p["idx"])] = {"code": code, "name_th": name}
     return out

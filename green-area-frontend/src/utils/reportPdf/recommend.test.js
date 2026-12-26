@@ -48,3 +48,30 @@ describe('buildRecommendReport — ไม่มีคำว่า AI', () => {
     for (const s of sections) expect(s.html).not.toMatch(/\bAI\b/);
   });
 });
+
+describe('buildRecommendReport — แหล่งข้อมูลการใช้ที่ดินรายจุด', () => {
+  beforeEach(() => renderSegmentsToPdf.mockClear());
+  const spots = async (recommendData) => {
+    await buildRecommendReport({ ...baseData, recommendData: { weights: baseData.recommendData.weights, ...recommendData } });
+    return renderSegmentsToPdf.mock.calls[0][0].find((s) => s.label === 'Top Locations').html;
+  };
+  const ldd = { lat: 13.75, lng: 100.5, score: 0.8, landuse: { code: 'U', name_th: 'ชุมชน' },
+    ldd: { code: 'M101', name_th: 'ทุ่งหญ้าธรรมชาติ', edition_year: 2566 } };
+  const satellite = { ...ldd, ldd: { code: null, name_th: null, edition_year: 2566 } };
+
+  test('ทุกจุดมีข้อมูลของกรมพัฒนาที่ดิน จึงไม่มีเครื่องหมาย *', async () => {
+    const html = await spots({ top_locations: [ldd], ldd_filter: { edition_year: 2566 } });
+    expect(html).toContain('ทุ่งหญ้าธรรมชาติ'); expect(html).toContain('มาจากแผนที่ของกรมพัฒนาที่ดิน ปี 2566'); expect(html).not.toContain('*');
+  });
+
+  test('จุดที่ใช้ประเภทจากดาวเทียมมีเครื่องหมาย * และประโยคใต้ตารางบอกที่มา', async () => {
+    const html = await spots({ top_locations: [ldd, satellite], ldd_filter: { edition_year: 2566 } });
+    expect(html).toContain('ชุมชน *'); expect(html).not.toContain('ทุ่งหญ้าธรรมชาติ *');
+    expect(html).toContain('จุดที่มีเครื่องหมาย * ไม่มีข้อมูลของกรม จึงดูจากภาพดาวเทียมแทน');
+  });
+
+  test('จังหวัดที่ไม่มีข้อมูลของกรมพัฒนาที่ดิน แสดงเหมือนเดิม', async () => {
+    const html = await spots({ top_locations: [{ ...ldd, ldd: undefined }] });
+    expect(html).toContain('ชุมชน'); expect(html).not.toContain('*'); expect(html).not.toContain('กรมพัฒนาที่ดิน');
+  });
+});

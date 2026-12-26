@@ -20,32 +20,40 @@ const renderTab = (recommendData) => render(
   />,
 );
 
-test('shows LDD name with edition year and the filter note', () => {
+test('says which spots were left out, from which map, and the land use of each spot', () => {
   renderTab({
     ldd_filter: { source: 'ldd', edition_year: 2566 },
     top_locations: [pt({ ldd: { code: 'A405', name_th: 'ไม้ยืนต้น', rule: 'neutral', edition_year: 2566 } })],
   });
-  expect(screen.getByText(/การใช้ที่ดิน \(กรมพัฒนาที่ดิน ปี 2566\): ไม้ยืนต้น/)).toBeInTheDocument();
-  expect(screen.getByText(/ตรวจจุดกับข้อมูลการใช้ที่ดินของกรมพัฒนาที่ดิน ปี 2566/)).toBeInTheDocument();
+  expect(screen.getByText('การใช้ที่ดิน: ไม้ยืนต้น')).toBeInTheDocument();
+  expect(screen.getByText(/ตัดจุดที่ไม่เหมาะจะปลูกออกให้แล้ว.*กรมพัฒนาที่ดิน ปี 2566$/)).toBeInTheDocument();
 });
 
-test('falls back to the LDD code when name is null', () => {
+test('a spot the official map says nothing about shows the satellite land use, and says so', () => {
+  renderTab({
+    ldd_filter: { source: 'ldd', edition_year: 2566 },
+    top_locations: [pt({ landuse: { code: 'U', name_th: 'ชุมชน' }, ldd: { code: null, name_th: null, rule: 'neutral', edition_year: 2566 } })],
+  });
+  expect(screen.getByText('การใช้ที่ดิน: ชุมชน (ดูจากภาพดาวเทียม)')).toBeInTheDocument();
+});
+
+test('never shows a bare land-use code', () => {
   renderTab({ top_locations: [pt({ ldd: { code: 'A405/A411', name_th: null, rule: 'neutral', edition_year: 2566 } })] });
-  expect(screen.getByText(/ปี 2566\): A405\/A411/)).toBeInTheDocument();
+  expect(screen.queryByText(/A405/)).not.toBeInTheDocument();
 });
 
 test('adds the prefer tag', () => {
   renderTab({ top_locations: [pt({ ldd: { code: 'M1', name_th: 'ที่ว่าง', rule: 'prefer', edition_year: 2566 } })] });
-  expect(screen.getByText(/ที่ว่าง\/ที่ร้าง เหมาะปลูก/)).toBeInTheDocument();
+  expect(screen.getByText('การใช้ที่ดิน: ที่ว่าง (ที่ว่างหรือที่ร้าง เหมาะจะปลูก)')).toBeInTheDocument();
 });
 
 test('keeps the satellite rendering when ldd is absent', () => {
   renderTab({ top_locations: [pt({ landuse: { code: 'F', name_th: 'ป่าไม้' } })] });
-  expect(screen.getByText(/การใช้ที่ดิน: ป่าไม้/)).toBeInTheDocument();
+  expect(screen.getByText('การใช้ที่ดิน: ป่าไม้')).toBeInTheDocument();
   expect(screen.queryByText(/กรมพัฒนาที่ดิน/)).not.toBeInTheDocument();
 });
 
 test.each([[true, 1], [false, 0]])('says points outside the province were removed only when they were (%s)', (dropped, count) => {
   renderTab({ ldd_filter: { source: 'ldd', edition_year: 2566, outside_dropped: dropped }, top_locations: [pt({})] });
-  expect(screen.queryAllByText(/รวมถึงจุดที่อยู่นอกจังหวัด/)).toHaveLength(count);
+  expect(screen.queryAllByText(/รวมถึงจุดที่เลยเขตจังหวัดออกไป/)).toHaveLength(count);
 });

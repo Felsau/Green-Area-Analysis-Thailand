@@ -137,7 +137,7 @@ export default function RecommendTab({ data, handlers }) {
             </div>
             {recommendData.ldd_filter && (
               <div className="helper" style={{ color: 'var(--ink-4)', fontSize: 11 }}>
-                ตรวจจุดกับข้อมูลการใช้ที่ดินของกรมพัฒนาที่ดิน ปี {recommendData.ldd_filter.edition_year} แล้ว จุดที่อยู่ในย่านการค้ากลางเมือง สนามบิน ถนน แหล่งน้ำ บ่อเลี้ยงสัตว์น้ำ เขตอุตสาหกรรม เหมืองและบ่อขุดที่ยังใช้งาน และป่าเดิม ถูกตัดออก{recommendData.ldd_filter.outside_dropped && ' รวมถึงจุดที่อยู่นอกจังหวัดตามแปลงของกรมพัฒนาที่ดิน'}
+                ระบบตัดจุดที่ไม่เหมาะจะปลูกออกให้แล้ว เช่น ถนน สนามบิน แหล่งน้ำ บ่อปลา โรงงาน ย่านการค้า เหมืองที่ยังขุดอยู่ และป่าที่มีอยู่แล้ว{recommendData.ldd_filter.outside_dropped && ' รวมถึงจุดที่เลยเขตจังหวัดออกไป'} โดยดูจากแผนที่การใช้ที่ดินของกรมพัฒนาที่ดิน ปี {recommendData.ldd_filter.edition_year}
               </div>
             )}
             <div className="rank-table">
@@ -159,16 +159,17 @@ export default function RecommendTab({ data, handlers }) {
                   {/* ประเภทการใช้ที่ดินที่จุดนี้ (5 ประเภทหลักตามนิยาม LDD) — จุดจาก
                       cache รุ่นก่อนยังไม่มี field นี้ จึงต้องเช็คก่อนแสดง ·
                       guidance (แนวทางการปลูกตามประเภทที่ดิน) มาตั้งแต่ cache v8 */}
-                  {(p.ldd?.name_th || p.ldd?.code) ? (
+                  {p.ldd?.name_th ? (
                     <div style={{ fontSize: 11, color: 'var(--ink-3)' }}>
-                      การใช้ที่ดิน (กรมพัฒนาที่ดิน ปี {p.ldd.edition_year}): {p.ldd.name_th || p.ldd.code}
+                      การใช้ที่ดิน: {p.ldd.name_th}
                       {/* ไม่ต่อ guidance ของ DW เพราะเขียนตามประเภทจากดาวเทียม อาจขัดกับ
                           ประเภทจริงของ LDD (เช่น DW ว่าชุมชน แต่ LDD ว่าทุ่งหญ้า) */}
-                      {p.ldd.rule === 'prefer' && ' · ที่ว่าง/ที่ร้าง เหมาะปลูก'}
+                      {p.ldd.rule === 'prefer' && ' (ที่ว่างหรือที่ร้าง เหมาะจะปลูก)'}
                     </div>
                   ) : p.landuse && (
                     <div style={{ fontSize: 11, color: 'var(--ink-3)' }}>
-                      การใช้ที่ดิน: {p.landuse.name_th}
+                      {/* จังหวัดที่มีแผนที่ของกรม แต่จุดนี้ไม่อยู่ในแปลงใด ต้องบอกว่ามาจากดาวเทียม */}
+                      การใช้ที่ดิน: {p.landuse.name_th}{recommendData.ldd_filter && ' (ดูจากภาพดาวเทียม)'}
                       {p.landuse.guidance && (
                         <span style={{ color: 'var(--ink-4)' }}> — {p.landuse.guidance}</span>
                       )}

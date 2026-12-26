@@ -39,8 +39,10 @@ export const buildRecommendReport = async (data) => {
 
   if (recommendData.top_locations?.length > 0) {
     // จุดจาก cache รุ่นเก่าอาจไม่มีป้าย landuse — โชว์คอลัมน์เมื่อมีอย่างน้อยหนึ่งจุด
-    const lduName = (p) => p.ldd?.name_th || p.ldd?.code;
+    const lduName = (p) => p.ldd?.name_th;
     const hasLanduse = recommendData.top_locations.some((p) => p.landuse || lduName(p));
+    // จุดที่ไม่มีแปลงของกรมพัฒนาที่ดินรองรับใช้ประเภทจากดาวเทียม ใส่ * ไว้ ไม่ให้ประโยคใต้ตารางเหมาว่าเป็นข้อมูลของกรม
+    const fromSatellite = (p) => Boolean(recommendData.ldd_filter && !lduName(p) && p.landuse?.name_th);
     let th = sectionTitle(`Top ${recommendData.top_locations.length} จุดที่ควรปลูกต้นไม้`) +
       table(
         ['อันดับ', 'Latitude', 'Longitude', 'Score', 'ความเร่งด่วน',
@@ -50,11 +52,13 @@ export const buildRecommendReport = async (data) => {
           p.lat.toFixed(5), p.lng.toFixed(5),
           p.score.toFixed(3),
           p.score >= 0.7 ? 'เร่งด่วนสูง' : p.score >= 0.5 ? 'เร่งด่วน' : 'ปานกลาง',
-          ...(hasLanduse ? [lduName(p) || p.landuse?.name_th || '–'] : []),
+          ...(hasLanduse ? [(lduName(p) || p.landuse?.name_th || '–') + (fromSatellite(p) ? ' *' : '')] : []),
         ])
       );
     if (recommendData.ldd_filter) {
-      th += paragraph(`การใช้ที่ดินรายจุดอ้างอิงข้อมูลกรมพัฒนาที่ดิน ปี ${esc(recommendData.ldd_filter.edition_year)}`);
+      th += paragraph(`คอลัมน์การใช้ที่ดินมาจากแผนที่ของกรมพัฒนาที่ดิน ปี ${esc(recommendData.ldd_filter.edition_year)}${
+        recommendData.top_locations.some(fromSatellite)
+          ? ' ส่วนจุดที่มีเครื่องหมาย * ไม่มีข้อมูลของกรม จึงดูจากภาพดาวเทียมแทน' : ''}`);
     }
     // แนวทางการปลูกตามประเภทที่ดินที่พบในจุดแนะนำ (unique ต่อประเภท)
     const guides = [...new Map(recommendData.top_locations
