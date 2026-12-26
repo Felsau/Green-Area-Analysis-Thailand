@@ -105,6 +105,12 @@ export default function Dashboard({
   const publishedGeo=usePublishedGeoTiff();
   const geoMode=publishedGeo.source==='published';
   const publishedMode=geoMode||lddMode;
+  // เครื่องมือดูไฟล์ที่อัปโหลดเป็นงานของเจ้าหน้าที่ GIS · App ส่ง onOpenGis มาเฉพาะบัญชีที่มีสิทธิ์
+  const gisTools=!!onOpenGis;
+  const {setSource:setGeoSource}=publishedGeo,{setLanduseSource}=landuse;
+  const closeUploads=useCallback(()=>{setGeoSource('legacy');if(lddMode)setLanduseSource('dynamic_world');},[setGeoSource,setLanduseSource,lddMode]);
+  // สิทธิ์หายระหว่างที่ดูไฟล์อยู่ ปุ่มกลับจะหายไปด้วย จึงพากลับแผนที่ปกติให้เอง
+  useEffect(()=>{if(!gisTools&&publishedMode)closeUploads();},[gisTools,publishedMode,closeUploads]);
   // เช็คซ้ำทุก 10 วินาทีได้ bundle ก้อนใหม่ของฉบับเดิม เลื่อนแผนที่เฉพาะเมื่อฉบับเปลี่ยน ไม่ดึงผู้ใช้กลับทุกรอบ
   const geoFit=useRef(null);
   useEffect(()=>{
@@ -468,6 +474,7 @@ export default function Dashboard({
       : activeLdd.inUse ? (landuseRequested ? activeLdd.view?.summary ?? null : null) : landuse.landuseData,
     landuseLoading: !lddMode && activeLdd.inUse ? landuseRequested && activeLdd.loading : landuse.landuseLoading,
     activeLdd,
+    gisTools,
     landuseYear:    landuse.landuseYear,
     landuseSource:  landuse.landuseSource,
     landuseError:   landuse.landuseError,
@@ -525,7 +532,7 @@ export default function Dashboard({
         onShowAccount={() => setShowAccount(true)}
         onShowAdmin={() => setShowAdmin(true)}
         onSavedAreas={publishedMode?undefined:toggleSavedPanel}
-        publishedSource={geoMode?'Published GeoTIFF':lddMode?'Published LDD':undefined}
+        publishedSource={geoMode?'ไฟล์ GeoTIFF ที่อัปโหลด':lddMode?'ไฟล์การใช้ที่ดินที่อัปโหลด':undefined}
         onSignOut={auth.signOut}
         onOpenGis={onOpenGis}
       />
@@ -548,7 +555,7 @@ export default function Dashboard({
           <Map mapStyle={mapStyle} preserveDrawingBuffer={true} />
         </DeckGL>
         {!publishedMode && tooltip && <MapTooltip tooltip={tooltip} />}
-        <PublishedGeoTiffPanel view={{...publishedGeo,otherPublished:lddMode,setSource:value=>{if(value==='published'){timelapse.setPlaying(false);landuse.setLanduseSource('dynamic_world');}publishedGeo.setSource(value);}}}/>
+        {gisTools && <PublishedGeoTiffPanel view={{...publishedGeo,lddMode,lddShown:!!publishedLdd,onExit:closeUploads}}/>}
         {!geoMode && (!lddMode||publishedLdd) && <MapLegend
           published={publishedLdd}
           activeLdd={mapLdd}
@@ -571,6 +578,11 @@ export default function Dashboard({
           canvasRef={canvasRef}
           basemap={basemap}
           setBasemap={setBasemap}
+          onShowUploads={gisTools ? () => {
+            timelapse.setPlaying(false);
+            if (province.selectedProvinceEN) publishedGeo.setScope({ province: province.selectedProvinceEN });
+            setGeoSource('published');
+          } : undefined}
         />}
 
         <div className="map-controls">

@@ -19,10 +19,10 @@ const LST_STOPS = [
 ];
 
 export default function MapLegend({ overlay = 'none', tileInfo = null, choropleth = 'ndvi', published = null, activeLdd = null, lddUnavailable = false }) {
-  if(published) return <div className="legend-card" aria-label="คำอธิบาย Published LDD" data-source-snapshot={published.snapshot_id}>
-    <div className="legend-card__title">Published LDD · Local / ขอบเขตไฟล์</div>
+  if(published) return <div className="legend-card" aria-label="คำอธิบายสีของไฟล์ที่อัปโหลด" data-source-snapshot={published.snapshot_id}>
+    <div className="legend-card__title">การใช้ที่ดินในไฟล์ที่อัปโหลด</div>
     {published.legend.map(c=><div className="legend-card__row" key={c.code}><span className="legend-card__swatch" style={{background:`#${c.color}`}} />{c.name_th}</div>)}
-    <div>Edition {published.source_identity.edition_id.slice(0,8)} · ปี {published.source_identity.data_year}</div>
+    <div className="legend-card__row"><span className="legend-card__range">ปี ค.ศ. {published.source_identity.data_year}</span></div>
   </div>;
   // ชั้น "ที่ดิน" ที่วาดจากแปลง LDD ฉบับที่เปิดใช้ แทนภาพ Dynamic World
   if (activeLdd) {
@@ -63,7 +63,7 @@ export default function MapLegend({ overlay = 'none', tileInfo = null, choroplet
         </div>
         {lddUnavailable && (
           <div className="legend-card__row" role="status">
-            <span className="legend-card__range">อ่านข้อมูล LDD ที่เปิดใช้ไม่ได้ จึงแสดง Dynamic World แทน</span>
+            <span className="legend-card__range">เปิดแผนที่ของกรมพัฒนาที่ดินไม่ได้ จึงแสดงแผนที่จากภาพดาวเทียมแทน</span>
           </div>
         )}
       </div>

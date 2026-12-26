@@ -90,7 +90,7 @@ export function useLanduseData() {
         // A failed read or recheck clears Published state; the error stays on screen through later rechecks.
         shownRef.current = { key, snapshot: null };
         setLanduseData(null);
-        setLanduseError('Published ไม่พร้อมใช้งานหรือเปลี่ยนฉบับ กรุณาตรวจใหม่ ไม่มีการใช้ Legacy แทน');
+        setLanduseError('เปิดไฟล์การใช้ที่ดินไม่ได้ อาจยังไม่มีไฟล์ที่เปิดใช้ของจังหวัดและปีนี้ หรือมีการเปลี่ยนฉบับ กรุณากดแสดงอีกครั้ง');
         return;
       }
       console.error('fetchLanduse:', err);

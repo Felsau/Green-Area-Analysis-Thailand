@@ -1,9 +1,23 @@
-.published-geotiff-panel { position:absolute;top:16px;left:16px;z-index:20;max-width:360px;max-height:80%;overflow:auto;background:var(--card,#fff);color:var(--text,#173b2a);padding:12px;border:1px solid #b7c9bd;border-radius:10px;font-size:13px;box-sizing:border-box; }
+/* กล่องของไฟล์ที่อัปโหลด ขึ้นแทน .overlay-toggle ที่มุมเดียวกัน (ไม่แสดงพร้อมกัน) */
+.published-geotiff-panel { position:absolute;top:var(--s-3);left:var(--s-3);z-index:4;width:300px;max-width:calc(100% - 72px);max-height:calc(100% - 2 * var(--s-3));overflow:auto;background:var(--surface);color:var(--ink-1);padding:10px 12px;border:1px solid var(--rule);border-radius:var(--rad);box-shadow:0 2px 8px rgba(0,0,0,.10);font-size:12px;box-sizing:border-box; }
+.published-geotiff-panel__head { display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap; }
 .published-geotiff-panel label { display:block;margin-bottom:8px; }
-.published-geotiff-panel select,.published-geotiff-panel input { display:block;width:100%;box-sizing:border-box; }
+.published-geotiff-panel .field { display:block;width:100%;box-sizing:border-box;margin-top:3px; }
+.published-geotiff-panel .btn--primary { width:100%; }
 .published-geotiff-panel p { margin:8px 0;overflow-wrap:anywhere; }
-.published-geotiff-panel img { object-fit:contain;image-rendering:pixelated; }
+.published-geotiff-panel summary { cursor:pointer;margin:8px 0; }
 .published-geotiff-panel code { overflow-wrap:anywhere; }
+.published-geotiff-panel ul { margin:0;padding-left:18px; }
 .published-geotiff-gradient { width:100%;height:12px; }
-@media(max-width:600px) { .published-geotiff-panel { top:8px;left:8px;max-width:calc(100% - 64px);max-height:50%; } }
+/* สรุปไฟล์การใช้ที่ดินในการ์ดด้านข้าง */
+.published-ldd-summary { font-size:12.5px;color:var(--ink-1); }
+.published-ldd-summary p { margin:8px 0;overflow-wrap:anywhere; }
+.published-ldd-summary summary { cursor:pointer;margin:8px 0; }
+.published-ldd-summary ul { margin:0;padding-left:18px; }
+.published-ldd-summary table { width:100%;border-collapse:collapse; }
+.published-ldd-summary caption { text-align:left;color:var(--ink-3);margin-bottom:4px; }
+.published-ldd-summary th { text-align:left;font-weight:600; }
+.published-ldd-summary td { padding:3px 0;border-top:1px solid var(--rule); }
+.published-ldd-summary :is(th,td):last-child { text-align:right; }
+@media(max-width:600px) { .published-geotiff-panel { max-height:55%; } }
 @media(max-width:900px) { .App[data-published-geotiff="true"] { grid-template-columns:1fr;grid-template-rows:40px minmax(0,1fr);grid-template-areas:"header" "map"; } }

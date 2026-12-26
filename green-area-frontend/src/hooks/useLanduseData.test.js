@@ -24,7 +24,7 @@ test('Published bundle is cleared immediately for failed rechecks',async()=>{
   expect(result.current.landuseData.geometry.metadata.edition_id).toBe(result.current.landuseData.summary.metadata.edition_id);
   gisRequest.mockRejectedValueOnce(new Error('revoked'));
   await act(()=>result.current.fetchLanduse('Bangkok Metropolis',null,2026,'published'));
-  expect(result.current.landuseData).toBeNull();expect(result.current.landuseError).toContain('ไม่มีการใช้ Legacy แทน');
+  expect(result.current.landuseData).toBeNull();expect(result.current.landuseError).toContain('เปิดไฟล์การใช้ที่ดินไม่ได้');
   expect(fetchWithRetry).not.toHaveBeenCalled();
 });
 test('Published geometry is fetched once per snapshot and merged into the bundle',async()=>{
@@ -121,11 +121,11 @@ test('a failed recheck clears the snapshot and its error stays on screen through
  const {result}=renderHook(()=>useLanduseData());act(()=>result.current.setLanduseSource('published'));
  await act(()=>result.current.fetchLanduse('Bangkok Metropolis',null,2026,'published'));
  recheck();
- await waitFor(()=>expect(result.current.landuseError).toContain('ไม่มีการใช้ Legacy แทน'));expect(result.current.landuseData).toBeNull();
+ await waitFor(()=>expect(result.current.landuseError).toContain('เปิดไฟล์การใช้ที่ดินไม่ได้'));expect(result.current.landuseData).toBeNull();
  const next=pending();gisRequest.mockReturnValue(next.promise);
  recheck();
  expect(gisRequest).toHaveBeenCalledTimes(3);
- expect(result.current.landuseError).toContain('ไม่มีการใช้ Legacy แทน');expect(result.current.landuseLoading).toBe(false);
+ expect(result.current.landuseError).toContain('เปิดไฟล์การใช้ที่ดินไม่ได้');expect(result.current.landuseLoading).toBe(false);
  await act(async()=>{next.resolve(data('a'));await next.promise;});
  await waitFor(()=>expect(result.current.landuseData?.snapshot_id).toBe(data('a').snapshot_id));expect(result.current.landuseError).toBeNull();
 });

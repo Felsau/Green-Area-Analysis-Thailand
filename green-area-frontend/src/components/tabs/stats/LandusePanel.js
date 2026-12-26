@@ -1,9 +1,31 @@
 import Accordion from '../../ui/Accordion';
 import { AVAILABLE_YEARS, LANDUSE_SOURCES, LDD_PROVINCES, yearLabel } from '../../../constants';
-import { gisConfigured } from '../../../utils/gisClient';
 import { editionLabel } from '../../../utils/activeLdd';
 import PublishedLddSummary from '../../PublishedLddSummary';
 import PublishedAnalysisAvailability from '../../PublishedAnalysisAvailability';
+
+// ปุ่มเลือกแหล่งข้อมูลแบบติดกันสองช่อง
+function SourceToggle({ label, options }) {
+  return (
+    <div role="group" aria-label={label}
+         style={{ display: 'flex', border: '1px solid var(--rule)', borderRadius: 6,
+                  overflow: 'hidden', marginBottom: 8 }}>
+      {options.map((o, i) => (
+        <button key={o.label} type="button" title={o.hint} onClick={o.onClick} aria-pressed={o.active}
+          style={{
+            flex: 1, padding: '6px 10px', fontSize: 12, lineHeight: 1.2,
+            cursor: 'pointer', border: 'none',
+            borderLeft: i ? '1px solid var(--rule)' : 'none',
+            background: o.active ? 'var(--accent)' : 'transparent',
+            color: o.active ? '#fff' : 'var(--ink-2)',
+            fontWeight: o.active ? 600 : 500,
+          }}>
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 // สัดส่วนการใช้ที่ดิน 5 ประเภทหลัก (ชุมชน/เกษตร/ป่า/น้ำ/เบ็ดเตล็ด — จัดกลุ่มตาม
 // นิยามกรมพัฒนาที่ดิน) เป็น stacked bar + แถวต่อประเภท · fetch-on-demand เพราะเป็น
@@ -13,7 +35,7 @@ import PublishedAnalysisAvailability from '../../PublishedAnalysisAvailability';
 // แหล่ง LDD แนบ `detail` รหัสละเอียด 96 ประเภท → แสดงต่อท้าย 5 ประเภทหลัก
 export default function LandusePanel({
   scopeLabel, provinceEN, districtEN, landuseData, landuseLoading, landuseYear, landuseSource, landuseError,
-  setLanduseYear, setLanduseSource, onAnalyze, activeLdd = null, setPreferDynamicWorld,
+  setLanduseYear, setLanduseSource, onAnalyze, activeLdd = null, setPreferDynamicWorld, gisTools = false,
 }) {
   const classes = landuseData?.classes || [];
   const shown = classes.filter(c => c.share_pct > 0);
@@ -29,59 +51,33 @@ export default function LandusePanel({
 
   return (
     <Accordion title="การใช้ที่ดิน · 5 ประเภทหลัก"
-               meta={published ? 'Published LDD / Local' : usesActive ? `LDD / ${editionText}` : isLdd ? 'LDD 1:25,000' : 'Dynamic World / 10m'}
+               meta={published ? 'ไฟล์ที่อัปโหลด' : usesActive ? `LDD / ${editionText}` : isLdd ? 'LDD 1:25,000' : 'Dynamic World / 10m'}
                defaultOpen={published}>
-      {gisConfigured() && <div className="gis-actions" role="group" aria-label="Legacy หรือ Published LDD">
-        <button aria-pressed={!published} onClick={()=>setLanduseSource('dynamic_world')}>Legacy (ค่าเริ่มต้น)</button>
-        <button aria-pressed={published} disabled={!provinceEN || !!districtEN} onClick={()=>setLanduseSource('published')}>Published LDD (Local)</button>
-        {districtEN && <p>Published รองรับเฉพาะจังหวัด ไม่ตัดขอบอำเภอ</p>}
-      </div>}
       {published ? <>
-        <label>ปี Published (ค.ศ.) <input aria-label="ปี Published (ค.ศ.)" type="number" min="1980" max={new Date().getFullYear()+1}
-          value={landuseYear} onChange={e=>setLanduseYear(Number(e.target.value))} /></label>
-        <button className="btn btn--primary" disabled={landuseLoading || !!districtEN} onClick={onAnalyze}>โหลด Published LDD</button>
-        {landuseLoading && <p role="status">กำลังตรวจ Snapshot และไฟล์จริง…</p>}
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+          <label>ปีของไฟล์ (ค.ศ.) <input className="field" style={{ width: 80 }} aria-label="ปีของไฟล์ (ค.ศ.)" type="number" min="1980" max={new Date().getFullYear()+1}
+            value={landuseYear} onChange={e=>setLanduseYear(Number(e.target.value))} /></label>
+          <button className="btn btn--primary" disabled={landuseLoading || !!districtEN} onClick={onAnalyze}>แสดงบนแผนที่</button>
+          <button className="btn btn--sm" onClick={()=>setLanduseSource('dynamic_world')}>กลับไปแผนที่ปกติ</button>
+        </div>
+        {landuseLoading && <p role="status">กำลังเปิดไฟล์…</p>}
         {landuseError && <p role="alert">{landuseError}</p>}
         {!landuseLoading && landuseData?.source_identity?.namespace==='published' && <PublishedLddSummary bundle={landuseData} />}
         {!landuseData&&<PublishedAnalysisAvailability kind="landuse"/>}
       </> : <>
       {hasActive && (
-        <div className="gis-actions" role="group" aria-label="แหล่งข้อมูลชั้นที่ดิน">
-          <button type="button" aria-pressed={usesActive} onClick={() => setPreferDynamicWorld(false)}>
-            LDD {editionLabel(activeLdd.year)}
-          </button>
-          <button type="button" aria-pressed={!usesActive} onClick={() => setPreferDynamicWorld(true)}>
-            Dynamic World
-          </button>
-        </div>
+        <SourceToggle label="แหล่งข้อมูลชั้นที่ดิน" options={[
+          { label: 'กรมพัฒนาที่ดิน', hint: `ฉบับปี ${editionLabel(activeLdd.year)}`, active: usesActive, onClick: () => setPreferDynamicWorld(false) },
+          { label: 'ภาพดาวเทียม', active: !usesActive, onClick: () => setPreferDynamicWorld(true) },
+        ]} />
       )}
       {!published && activeLdd?.status === 'error' && (
-        <p className="helper" role="status">อ่านข้อมูล LDD ที่เปิดใช้ไม่ได้ตอนนี้ จึงแสดง Dynamic World แทน</p>
+        <p className="helper" role="status">เปิดแผนที่ของกรมพัฒนาที่ดินไม่ได้ตอนนี้ จึงแสดงแผนที่จากภาพดาวเทียมแทน</p>
       )}
       {/* Source toggle — โผล่เฉพาะจังหวัดที่มีข้อมูล LDD (ไม่งั้นคงไว้ที่ Dynamic World) */}
       {canUseLdd && !hasActive && (
-        <div role="group" aria-label="แหล่งข้อมูลการใช้ที่ดิน"
-             style={{ display: 'flex', border: '1px solid var(--rule)', borderRadius: 6,
-                      overflow: 'hidden', marginBottom: 8 }}>
-          {LANDUSE_SOURCES.map((s, i) => {
-            const active = landuseSource === s.id;
-            return (
-              <button key={s.id} type="button" title={s.hint}
-                onClick={() => setLanduseSource(s.id)}
-                aria-pressed={active}
-                style={{
-                  flex: 1, padding: '6px 10px', fontSize: 12, lineHeight: 1.2,
-                  cursor: 'pointer', border: 'none',
-                  borderLeft: i ? '1px solid var(--rule)' : 'none',
-                  background: active ? 'var(--accent)' : 'transparent',
-                  color: active ? '#fff' : 'var(--ink-2)',
-                  fontWeight: active ? 600 : 500,
-                }}>
-                {s.label}
-              </button>
-            );
-          })}
-        </div>
+        <SourceToggle label="แหล่งข้อมูลการใช้ที่ดิน" options={LANDUSE_SOURCES.map(s => (
+          { label: s.label, hint: s.hint, active: landuseSource === s.id, onClick: () => setLanduseSource(s.id) }))} />
       )}
 
       <div style={{ display: 'flex', gap: 8, alignItems: 'stretch' }}>
@@ -113,7 +109,7 @@ export default function LandusePanel({
       </div>
 
       {landuseLoading && (
-        <div className="helper">{usesActive ? 'กำลังโหลดรูปแปลง LDD…' : 'กำลังคำนวณสัดส่วนการใช้ที่ดิน… ครั้งแรกอาจใช้เวลาราวครึ่งนาที'}</div>
+        <div className="helper">{usesActive ? 'กำลังโหลดแผนที่ของกรมพัฒนาที่ดิน…' : 'กำลังคำนวณสัดส่วนการใช้ที่ดิน… ครั้งแรกอาจใช้เวลาราวครึ่งนาที'}</div>
       )}
 
       {!landuseLoading && !landuseData && (
@@ -193,6 +189,15 @@ export default function LandusePanel({
             · พื้นที่รวม {landuseData.total_km2?.toLocaleString()} km²
           </div>
         </>
+      )}
+
+      {/* งานของเจ้าหน้าที่ GIS อยู่ท้ายการ์ด บัญชีอื่นไม่เห็น */}
+      {gisTools && (
+        <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--rule)' }}>
+          <div className="helper" style={{ marginBottom: 6 }}>เจ้าหน้าที่ GIS{districtEN && ' (ไฟล์ที่อัปโหลดดูได้ทั้งจังหวัดเท่านั้น)'}</div>
+          <button className="btn btn--sm" disabled={!provinceEN || !!districtEN}
+            onClick={() => setLanduseSource('published')}>ดูไฟล์การใช้ที่ดินที่อัปโหลด</button>
+        </div>
       )}
       </>}
     </Accordion>

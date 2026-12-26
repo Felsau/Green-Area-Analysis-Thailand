@@ -14,7 +14,7 @@ export default function AppHeader({
         </div>
       </button>
       <div className="topbar__meta">
-        {publishedSource?<span className="topbar__source"><strong>{publishedSource}</strong> · Local · ขอบเขตไฟล์</span>:import.meta.env.VITE_LOCAL_DEMO === 'true'
+        {publishedSource?<span className="topbar__source"><strong>{publishedSource}</strong> · แสดงเฉพาะพื้นที่ในไฟล์</span>:import.meta.env.VITE_LOCAL_DEMO === 'true'
           ? <span className="topbar__source"><strong>Local Demo</strong> · อ่าน Cache ในเครื่อง · Live GEE ยังปิดอยู่</span>
           : <span className="topbar__source"><strong>Sentinel-2</strong> · Google Earth Engine</span>}
       </div>

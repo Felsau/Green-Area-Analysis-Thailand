@@ -8,7 +8,7 @@ import { AVAILABLE_YEARS, yearLabel } from '../constants';
 // Purely presentational — all state lives in the raster/swipe hooks passed in.
 export default function MapOverlayControls({
   selectedProvinceEN, swipe, raster, enableOverlay, enableSwipe,
-  swipeTilesReady, canvasRef, basemap, setBasemap,
+  swipeTilesReady, canvasRef, basemap, setBasemap, onShowUploads,
 }) {
   const { setSplit: setSwipeSplit } = swipe;
 
@@ -112,6 +112,14 @@ export default function MapOverlayControls({
             || (swipe.active && swipe.mode === 'split' && swipe.tileA && swipe.tileB
                 && !(swipeTilesReady.a && swipeTilesReady.b)))
             && <span className="overlay-toggle__status">กำลังโหลดภาพ…</span>}
+        </>)}
+
+        {/* เฉพาะเจ้าหน้าที่ GIS — Dashboard ไม่ส่ง onShowUploads ให้บัญชีอื่น */}
+        {onShowUploads && (<>
+          <span className="overlay-toggle__label overlay-toggle__label--sep">เจ้าหน้าที่ GIS</span>
+          <button className="overlay-btn overlay-btn--full" onClick={onShowUploads}>
+            ดูไฟล์ GeoTIFF ที่อัปโหลด
+          </button>
         </>)}
       </div>
 

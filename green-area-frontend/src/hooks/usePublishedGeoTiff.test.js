@@ -22,8 +22,20 @@ test('Failed refresh never retains raster or falls back to Legacy',async()=>{
  act(()=>window.dispatchEvent(new Event('gis-geotiff-publication-change')));
  await waitFor(()=>expect(result.current.error).toBe('corrupt'));expect(result.current.bundle).toBeNull();expect(result.current.source).toBe('published');
 });
+test('a background recheck keeps the file on screen until it answers',async()=>{
+ let answer;gisRequest.mockResolvedValueOnce(bundle).mockReturnValueOnce(new Promise(r=>{answer=r;}));
+ const {result}=renderHook(()=>usePublishedGeoTiff());act(()=>{result.current.setSource('published');result.current.setScope(target);});await act(async()=>result.current.load());
+ act(()=>window.dispatchEvent(new Event('gis-geotiff-publication-change')));
+ expect(gisRequest).toHaveBeenCalledTimes(2);expect(result.current.bundle).toBe(bundle);expect(result.current.loading).toBe(false);
+ const next=publishedGeoFixture('d');await act(async()=>answer(next));expect(result.current.bundle).toBe(next);
+});
 test('Mismatched product or month cannot render a stale snapshot',async()=>{
  gisRequest.mockResolvedValue({...bundle,source_identity:{...bundle.source_identity,month:1}});
  const {result}=renderHook(()=>usePublishedGeoTiff());act(()=>{result.current.setSource('published');result.current.setScope(target);});await act(async()=>result.current.load());
- expect(result.current.bundle).toBeNull();expect(result.current.error).toMatch(/Snapshot/);
+ expect(result.current.bundle).toBeNull();expect(result.current.error).toMatch(/ไม่ตรงกับที่เลือกไว้/);
+});
+test('a scope with no active file says so instead of "not found"',async()=>{
+ gisRequest.mockRejectedValueOnce(Object.assign(new Error('ไม่พบข้อมูล'),{status:404}));
+ const {result}=renderHook(()=>usePublishedGeoTiff());act(()=>{result.current.setSource('published');result.current.setScope(target);});await act(async()=>result.current.load());
+ expect(result.current.error).toBe('ยังไม่มีไฟล์ที่เปิดใช้สำหรับจังหวัด ตัวชี้วัด และช่วงเวลานี้');
 });

@@ -35,14 +35,14 @@ export default function Sidebar({ data, handlers }) {
   const isLoading   = published?data.landuseLoading:ndviLoading || districtNdviLoading;
 
   // โหลดไม่สำเร็จต้องไม่ขึ้นว่า "ยังไม่มีข้อมูล" เพราะจะอ่านได้ว่าพื้นที่นี้ไม่มีค่า
-  // โหมด Published ไม่ได้แสดงค่าของจังหวัด ข้อผิดพลาดของมันบอกในการ์ดการใช้ที่ดินอยู่แล้ว
+  // ตอนดูไฟล์ที่อัปโหลดไม่ได้แสดงค่าของจังหวัด ข้อผิดพลาดของมันบอกในการ์ดการใช้ที่ดินอยู่แล้ว
   const statusState = isLoading ? 'loading'
                     : !published && (loadError || districtLoadError) ? 'error'
                     : dataReady ? 'ready' : 'empty';
   const statusLabel = (published ? {
-    loading: 'กำลังตรวจ Published Snapshot',
-    ready:   'Published LDD · ขอบเขตไฟล์',
-    empty:   'Published LDD · ยังไม่มี Snapshot',
+    loading: 'กำลังเปิดไฟล์',
+    ready:   'กำลังดูไฟล์ที่อัปโหลด',
+    empty:   'ยังไม่ได้เปิดไฟล์',
   } : {
     loading: 'กำลังโหลดข้อมูล',
     error:   loadErrorLabel(dataReady || lstStats || districtLstStats),
@@ -102,7 +102,7 @@ export default function Sidebar({ data, handlers }) {
                   {AVAILABLE_YEARS.map(y => <option key={y} value={y}>{yearLabel(y)}</option>)}
                 </select>
               </label>}
-              {published&&<span>ปีที่ระบุใน Published: {data.landuseYear} · ไม่ใช่ค่า NDVI ทั้งจังหวัด</span>}
+              {published&&data.landuseData&&<span>ไฟล์ปี ค.ศ. {data.landuseYear}</span>}
             </div>
           </div>
 
@@ -117,8 +117,8 @@ export default function Sidebar({ data, handlers }) {
               <ErrorBoundary resetKey={`${selectedProvince}:${selectedDistrict}:${sidebarTab}`}>
                 {published&&sidebarTab!=='stats'?<>
                   <PublishedAnalysisAvailability bundle={data.landuseData} kind="landuse" feature={sidebarTab}/>
-                  <button onClick={()=>setSidebarTab('stats')}>เลือกแหล่งข้อมูล / ปี</button>
-                  <button onClick={()=>handlers.setLanduseSource('dynamic_world')}>กลับไป Legacy</button>
+                  <button className="btn btn--sm" onClick={()=>setSidebarTab('stats')}>เลือกปีของไฟล์</button>{' '}
+                  <button className="btn btn--sm" onClick={()=>handlers.setLanduseSource('dynamic_world')}>กลับไปแผนที่ปกติ</button>
                 </>:<>
                   {sidebarTab === 'stats'     && <StatsTab     data={data} handlers={handlers} />}
                   {sidebarTab === 'trend'     && <TrendTab     data={data} handlers={handlers} />}
@@ -139,10 +139,10 @@ export default function Sidebar({ data, handlers }) {
       ) : (
         <>
           <div className="context">
-            <div className="context__crumb">{published?'Published LDD':'ประเทศไทย'}</div>
+            <div className="context__crumb">{published?'ไฟล์การใช้ที่ดินที่อัปโหลด':'ประเทศไทย'}</div>
             <div className="context__title">{published?'ยังไม่ได้เลือกจังหวัด':'ดัชนีพื้นที่สีเขียว'}</div>
             <div className="context__status">
-              <span className="helper">{published?'ค้นหาจังหวัดเพื่อโหลด Published หรือเลือกกลับไป Legacy':'คลิกจังหวัดบนแผนที่เพื่อดูข้อมูลเชิงลึก'}</span>
+              <span className="helper">{published?'ค้นหาจังหวัดที่ต้องการดูไฟล์ หรือกลับไปแผนที่ปกติ':'คลิกจังหวัดบนแผนที่เพื่อดูข้อมูลเชิงลึก'}</span>
             </div>
           </div>
           <div className="panel">
@@ -150,7 +150,7 @@ export default function Sidebar({ data, handlers }) {
               <ErrorBoundary resetKey={`overview:${published}`}>
                 {published?<>
                   <PublishedAnalysisAvailability kind="landuse" feature="ranking"/>
-                  <button onClick={()=>handlers.setLanduseSource('dynamic_world')}>กลับไป Legacy</button>
+                  <button className="btn btn--sm" onClick={()=>handlers.setLanduseSource('dynamic_world')}>กลับไปแผนที่ปกติ</button>
                 </>:<OverviewPanel data={data} handlers={handlers} />}
               </ErrorBoundary>
             </div>

@@ -40,19 +40,19 @@ export function publishedSnapshotMatches(bundle,expected={}){
 }
 
 const unsupported=[
-  {key:'province',label:'วิเคราะห์จังหวัด / อำเภอ',reason:'ไฟล์ครอบคลุมเพียง Footprint ไม่รับรองพื้นที่ครบจังหวัด และยังไม่มีผลตัดขอบเขตอำเภอหรือพื้นที่ที่วาด'},
-  {key:'compare',label:'เปรียบเทียบจังหวัด',reason:'ยังไม่มี NDVI และสัดส่วนพื้นที่สีเขียวที่ครอบคลุมจังหวัดด้วยช่วงเวลาและวิธีที่เทียบกันได้ ไม่ใช้ค่า Legacy มาปน'},
-  {key:'trend',label:'Timeseries / แนวโน้ม',reason:'ต้องมีหลายช่วงเวลาที่สังเกตจริงและยืนยันได้ ไฟล์เดียวหรือปี/เดือนที่ระบุเองไม่ใช่อนุกรมเวลา'},
-  {key:'ranking',label:'Ranking',reason:'ขาดข้อมูลพื้นที่สีเขียวเขตเมืองและประชากรที่ใช้ตัวหารเดียวกัน จึงยังจัดอันดับจังหวัดไม่ได้'},
-  {key:'recommend',label:'จุดแนะนำ / Priority Score',reason:'ขาดชุด NDVI/LST ประชากร การเข้าถึง และปัจจัยความเหมาะสมที่จัดแนวพื้นที่และเวลาตรงกัน ไม่คำนวณคะแนนจากข้อมูลที่ขาด'},
-  {key:'cooling',label:'ความเย็น / ความสัมพันธ์ NDVI–LST',reason:'ยังไม่มีคู่ข้อมูลและแบบจำลองที่ตรวจสอบร่วมกัน ไม่อนุมานความสัมพันธ์หรือเหตุและผลจากสรุปไฟล์'},
-  {key:'saved',label:'วิเคราะห์พื้นที่ที่บันทึกไว้',reason:'รายการเดิมเก็บ Geometry ปี และผลวิเคราะห์เดิมไว้ครบ แต่ยังไม่ผูก Published Snapshot หรือผลตัด AOI ให้กลับไป Legacy เพื่อเปิดรายการเดิม'},
+  {key:'province',label:'วิเคราะห์จังหวัด / อำเภอ',reason:'ไฟล์อาจมีพื้นที่ไม่ครบจังหวัด และยังตัดตามเส้นอำเภอหรือพื้นที่ที่วาดเองไม่ได้'},
+  {key:'compare',label:'เปรียบเทียบจังหวัด',reason:'จะเทียบกันได้ต้องมีค่าที่ครอบคลุมทั้งจังหวัด และทำด้วยวิธีและช่วงเวลาเดียวกัน'},
+  {key:'trend',label:'แนวโน้ม',reason:'ต้องมีข้อมูลหลายช่วงเวลา ไฟล์เดียวบอกแนวโน้มไม่ได้'},
+  {key:'ranking',label:'จัดอันดับจังหวัด',reason:'ไฟล์ไม่มีพื้นที่สีเขียวในเขตเมืองและจำนวนประชากรที่ต้องใช้จัดอันดับ'},
+  {key:'recommend',label:'แนะนำจุดปลูก',reason:'ต้องใช้ความเขียว อุณหภูมิ ประชากร และระยะถึงพื้นที่สีเขียวพร้อมกัน ไฟล์เดียวมีไม่ครบ'},
+  {key:'cooling',label:'ความเย็น',reason:'ต้องมีทั้งความเขียวและอุณหภูมิของพื้นที่และช่วงเวลาเดียวกัน ไฟล์เดียวมีไม่ครบ'},
+  {key:'saved',label:'พื้นที่ที่บันทึกไว้',reason:'พื้นที่ที่บันทึกไว้ใช้คู่กับข้อมูลปกติของเว็บ กลับไปแผนที่ปกติเพื่อเปิดดู'},
 ];
 
 export function publishedAvailability(bundle,kind){
   const valid=publishedSnapshotMatches(bundle)&&((kind==='landuse')===(bundle?.source_identity?.product==='landuse'));
   return {snapshot_id:valid?bundle.snapshot_id:null,source:valid?bundle.source_identity:null,
-    features:[{key:'map',label:'แผนที่ / Legend',status:valid?'supported':'unavailable',reason:valid?'ใช้ข้อมูลจาก Snapshot ปัจจุบัน เฉพาะขอบเขตไฟล์':'ยังไม่มี Published Snapshot ที่ตรงขอบเขตและพร้อมแสดงผล'},
-      {key:'summary',label:kind==='landuse'?'สรุปรหัสและพื้นที่การใช้ที่ดิน':'สถิติพิกเซลที่มีข้อมูล / NoData',status:valid?'supported':'unavailable',reason:!valid?'ยังไม่มีสรุปที่ตรงกับ Published Snapshot':kind==='landuse'?'ใช้ Shape_Area เดิมและรหัส LDD ไม่ใช่ค่า NDVI':'ใช้สถิติจากไฟล์ที่ตรวจแล้ว NDVI ไม่มีหน่วย และ LST เป็น Celsius ไม่แปลง Kelvin ซ้ำ'},
+    features:[{key:'map',label:'ดูบนแผนที่',status:valid?'supported':'unavailable',reason:valid?'แสดงเฉพาะพื้นที่ที่มีในไฟล์':'ยังไม่ได้เปิดไฟล์ของจังหวัดและช่วงเวลานี้'},
+      {key:'summary',label:kind==='landuse'?'สรุปพื้นที่แต่ละประเภท':'ค่าเฉลี่ย ต่ำสุด และสูงสุด',status:valid?'supported':'unavailable',reason:!valid?'ยังไม่ได้เปิดไฟล์ของจังหวัดและช่วงเวลานี้':kind==='landuse'?'คิดจากพื้นที่ของแต่ละแปลงในไฟล์ ไม่ใช่ค่า NDVI':'คิดจากทุกจุดภาพที่มีค่าในไฟล์'},
       ...unsupported.map(f=>({...f,status:'unsupported'}))]};
 }

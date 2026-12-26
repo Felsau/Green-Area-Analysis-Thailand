@@ -2,7 +2,6 @@ import {fireEvent,render,screen} from '@testing-library/react';
 import {vi} from 'vitest';
 import Sidebar from './Sidebar';
 import {publishedLddFixture} from '../testFixtures/publishedSnapshots';
-vi.mock('../utils/gisClient',()=>({gisConfigured:()=>true}));
 vi.mock('./tabs/CompareTab',()=>({default:()=> <p>LEGACY_COMPARE_RESULT</p>}));
 vi.mock('./tabs/TrendTab',()=>({default:()=> <p>LEGACY_TREND_RESULT</p>}));
 vi.mock('./tabs/CoolingTab',()=>({default:()=> <p>LEGACY_COOLING_RESULT</p>}));
@@ -19,33 +18,33 @@ const setup=extra=>{
 };
 test('Published stats mount only LDD source controls/summary, never cached legacy NDVI or export',()=>{
  const {handlers,data}=setup();
- expect(screen.getByRole('region',{name:'สรุป Published LDD'})).toHaveAttribute('data-source-snapshot',data.landuseData.snapshot_id);
+ expect(screen.getByRole('region',{name:'สรุปไฟล์การใช้ที่ดินที่อัปโหลด'})).toHaveAttribute('data-source-snapshot',data.landuseData.snapshot_id);
  expect(screen.queryByText('NDVI · พื้นที่สีเขียว')).not.toBeInTheDocument();expect(screen.queryByText(/ข้อมูลสด.*Sentinel/)).not.toBeInTheDocument();
  expect(screen.queryByLabelText('ปีของข้อมูลที่แสดง')).not.toBeInTheDocument();
- fireEvent.click(screen.getByRole('button',{name:'โหลด Published LDD'}));expect(handlers.onFetchLanduse).toHaveBeenCalledWith('Bangkok Metropolis',null,2026,'published');
- fireEvent.click(screen.getByRole('button',{name:'Legacy (ค่าเริ่มต้น)'}));expect(handlers.setLanduseSource).toHaveBeenCalledWith('dynamic_world');
+ fireEvent.click(screen.getByRole('button',{name:'แสดงบนแผนที่'}));expect(handlers.onFetchLanduse).toHaveBeenCalledWith('Bangkok Metropolis',null,2026,'published');
+ fireEvent.click(screen.getByRole('button',{name:'กลับไปแผนที่ปกติ'}));expect(handlers.setLanduseSource).toHaveBeenCalledWith('dynamic_world');
 });
 test.each(['compare','trend','cooling','recommend'])('Published %s navigation explains unsupported state instead of mounting Legacy views',tab=>{
  const {handlers}=setup({sidebarTab:tab});
- expect(screen.getByRole('region',{name:'ความพร้อมของฟีเจอร์ Published'})).toBeInTheDocument();
+ expect(screen.getByRole('region',{name:'ไฟล์นี้ใช้ทำอะไรได้บ้าง'})).toBeInTheDocument();
  expect(screen.queryByText(/LEGACY_.*_RESULT/)).not.toBeInTheDocument();
- fireEvent.click(screen.getByRole('button',{name:'เลือกแหล่งข้อมูล / ปี'}));expect(handlers.setSidebarTab).toHaveBeenCalledWith('stats');
- fireEvent.click(screen.getByRole('button',{name:'กลับไป Legacy'}));expect(handlers.setLanduseSource).toHaveBeenCalledWith('dynamic_world');
+ fireEvent.click(screen.getByRole('button',{name:'เลือกปีของไฟล์'}));expect(handlers.setSidebarTab).toHaveBeenCalledWith('stats');
+ fireEvent.click(screen.getByRole('button',{name:'กลับไปแผนที่ปกติ'}));expect(handlers.setLanduseSource).toHaveBeenCalledWith('dynamic_world');
  expect(handlers.onFetchCompare).not.toHaveBeenCalled();expect(handlers.onFetchTrend).not.toHaveBeenCalled();expect(handlers.onFetchRecommend).not.toHaveBeenCalled();
 });
 test('missing or revoked bundle stays Published and unavailable, with reachable source controls',()=>{
  setup({landuseData:null,landuseError:'Published unavailable'});
- expect(screen.queryByRole('region',{name:'สรุป Published LDD'})).not.toBeInTheDocument();
- expect(screen.getByText(/Published LDD · ยังไม่มี Snapshot/)).toBeVisible();expect(screen.getByRole('button',{name:'Legacy (ค่าเริ่มต้น)'})).toBeVisible();
+ expect(screen.queryByRole('region',{name:'สรุปไฟล์การใช้ที่ดินที่อัปโหลด'})).not.toBeInTheDocument();
+ expect(screen.getByText('ยังไม่ได้เปิดไฟล์')).toBeVisible();expect(screen.getByRole('button',{name:'กลับไปแผนที่ปกติ'})).toBeVisible();
  expect(screen.getByRole('alert')).toHaveTextContent('Published unavailable');
 });
 test('Legacy comparison keeps the established component and data path',()=>{
  setup({landuseSource:'dynamic_world',sidebarTab:'compare'});expect(screen.getByText('LEGACY_COMPARE_RESULT')).toBeVisible();
- expect(screen.queryByRole('region',{name:'ความพร้อมของฟีเจอร์ Published'})).not.toBeInTheDocument();
+ expect(screen.queryByRole('region',{name:'ไฟล์นี้ใช้ทำอะไรได้บ้าง'})).not.toBeInTheDocument();
 });
 test('Published country overview never mounts Legacy ranking/compute/export and retains a source escape',()=>{
  const {handlers}=setup({selectedProvince:null,selectedProvinceEN:null,landuseData:null});
  expect(screen.queryByText('LEGACY_RANKING_RESULT')).not.toBeInTheDocument();
- expect(screen.getByText('ยังไม่ได้เลือกจังหวัด')).toBeVisible();expect(screen.getByText(/Ranking — ยังไม่รองรับ/)).toBeVisible();
- fireEvent.click(screen.getByRole('button',{name:'กลับไป Legacy'}));expect(handlers.setLanduseSource).toHaveBeenCalledWith('dynamic_world');
+ expect(screen.getByText('ยังไม่ได้เลือกจังหวัด')).toBeVisible();expect(screen.getByText('จัดอันดับจังหวัด — ยังทำไม่ได้')).toBeVisible();
+ fireEvent.click(screen.getByRole('button',{name:'กลับไปแผนที่ปกติ'}));expect(handlers.setLanduseSource).toHaveBeenCalledWith('dynamic_world');
 });

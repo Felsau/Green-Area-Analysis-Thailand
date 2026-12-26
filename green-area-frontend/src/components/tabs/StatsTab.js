@@ -63,12 +63,12 @@ export default function StatsTab({ data, handlers }) {
     districtNdviStats, districtNdviMonthly, districtNdviLoading,
     districtLstStats, districtLstMonthly, districtLstLoading,
     loadError, districtLoadError,
-    landuseData, landuseLoading, landuseYear, landuseSource, landuseError, activeLdd,
+    landuseData, landuseLoading, landuseYear, landuseSource, landuseError, activeLdd, gisTools,
   } = data;
   const { onClearDistrict, onReload, onFetchLanduse, setLanduseYear, setLanduseSource, setPreferDynamicWorld } = handlers;
 
   if(landuseSource==='published')return <div id="export-stats">
-    {selectedDistrict&&<p role="status">Published LDD ไม่รองรับอำเภอ <button onClick={onClearDistrict}>ล้างอำเภอ</button></p>}
+    {selectedDistrict&&<p role="status">ไฟล์ที่อัปโหลดดูได้ทั้งจังหวัดเท่านั้น <button className="btn btn--sm" onClick={onClearDistrict}>กลับไปดูทั้งจังหวัด</button></p>}
     <LandusePanel scopeLabel={selectedProvince} provinceEN={selectedProvinceEN} districtEN={selectedDistrictEN}
       landuseData={landuseData} landuseLoading={landuseLoading} landuseYear={landuseYear} landuseSource={landuseSource} landuseError={landuseError}
       setLanduseYear={setLanduseYear} setLanduseSource={setLanduseSource}
@@ -313,6 +313,7 @@ export default function StatsTab({ data, handlers }) {
         setLanduseSource={setLanduseSource}
         onAnalyze={onFetchLanduse}
         activeLdd={activeLdd}
+        gisTools={gisTools}
         setPreferDynamicWorld={setPreferDynamicWorld}
       />
 

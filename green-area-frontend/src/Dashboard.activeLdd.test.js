@@ -56,7 +56,7 @@ test('the summary card follows the same source, and one switch moves the map and
   await openLanduse(); await waitFor(() => expect(layers()).toContain('active-ldd-'));
   const analyse = await openCard(); fireEvent.click(analyse);
   expect(await screen.findByLabelText(/สัดส่วนการใช้ที่ดิน: .*75%/)).toBeInTheDocument(); expect(analysisCalls()).toEqual([]);
-  fireEvent.click(screen.getByText('Dynamic World', { selector: '[aria-label="แหล่งข้อมูลชั้นที่ดิน"] button' }));
+  fireEvent.click(screen.getByRole('button', { name: 'ภาพดาวเทียม' }));
   await waitFor(() => expect(layers()).toContain('raster-overlay-landuse')); expect(layers()).not.toContain('active-ldd-');
   expect(tileCalls()).toHaveLength(1); expect(screen.queryByLabelText(/สัดส่วนการใช้ที่ดิน: /)).not.toBeInTheDocument();
   fireEvent.click(analyse); await waitFor(() => expect(analysisCalls()[0]).toContain('source=dynamic_world'));
@@ -66,7 +66,7 @@ test.each([['none', async () => ({ data_year: null, snapshot_id: null })], ['unr
     latest = answer; await openLanduse(); await waitFor(() => expect(layers()).toContain('raster-overlay-landuse'));
     expect(screen.getByLabelText('คำอธิบายประเภทการใช้ที่ดิน')).toHaveTextContent('Dynamic World');
     // แจ้งที่คำอธิบายสีบนแผนที่ด้วย เพราะการ์ดด้านข้างพับอยู่เป็นค่าเริ่มต้น
-    const notes = () => screen.queryAllByText(/อ่านข้อมูล LDD ที่เปิดใช้ไม่ได้/).length;
+    const notes = () => screen.queryAllByText(/เปิดแผนที่ของกรมพัฒนาที่ดินไม่ได้/).length;
     expect(notes()).toBe(kind === 'unreadable' ? 1 : 0); await openCard();
     expect(notes()).toBe(kind === 'unreadable' ? 2 : 0);
   });
