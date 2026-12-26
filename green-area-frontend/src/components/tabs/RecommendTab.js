@@ -175,7 +175,7 @@ export default function RecommendTab({ data, handlers }) {
 
           {recommendData.from_cache && (
             <div className="helper" style={{ textAlign: 'right' }}>
-              จาก cache · {new Date(recommendData.cached_at).toLocaleString('th')}
+              คำนวณไว้เมื่อ {new Date(recommendData.cached_at).toLocaleString('th')}
             </div>
           )}
         </>

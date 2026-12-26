@@ -26,7 +26,7 @@ export const dataQualityRows = (dq) => {
   return [
     ['ภาพที่ใช้ทำ composite', `${(dq.image_count ?? 0).toLocaleString('th')} ภาพ`,
       `Sentinel-2 ที่เมฆทั้งภาพ < ${dq.cloud_filter_pct}%`],
-    ['ภาพปลอดเมฆต่อ pixel', `เฉลี่ย ${dq.clear_obs_mean} (ต่ำสุด ${dq.clear_obs_min})`,
+    ['ภาพปลอดเมฆต่อจุด', `เฉลี่ย ${dq.clear_obs_mean} (ต่ำสุด ${dq.clear_obs_min})`,
       'จำนวนตัวอย่างที่ median ใช้จริง'],
     ['การกระจายของ NDVI ในปี (σ)', dq.ndvi_sd_mean ?? '—',
       'รวมการแปรผันตามฤดูกาลและ noise ของเซนเซอร์'],

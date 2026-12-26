@@ -10,8 +10,8 @@ const dataQualityRows = (dq) => {
   return [
     ['ภาพที่ใช้ทำ composite', dq.image_count],
     ['เกณฑ์เมฆของภาพ (%)', dq.cloud_filter_pct],
-    ['ภาพปลอดเมฆต่อ pixel (เฉลี่ย)', dq.clear_obs_mean],
-    ['ภาพปลอดเมฆต่อ pixel (ต่ำสุด)', dq.clear_obs_min],
+    ['ภาพปลอดเมฆต่อจุด (เฉลี่ย)', dq.clear_obs_mean],
+    ['ภาพปลอดเมฆต่อจุด (ต่ำสุด)', dq.clear_obs_min],
     ['NDVI σ ในปี', dq.ndvi_sd_mean],
     ['ความไม่แน่นอน u (1σ, NDVI)', dq.uncertainty],
     ['ความไม่แน่นอน 2σ (% ของค่า)', dq.uncertainty_2sigma_pct],
@@ -49,11 +49,11 @@ const canopyRows = (c) => {
 const validationRows = (v) => {
   if (!v?.available) return [];
   const rows = [
-    ['— ความถูกต้องเทียบ ESA WorldCover (NFR-08) —'],
+    ['— ความถูกต้องเทียบ ESA WorldCover —'],
     ['พื้นที่สีเขียว NDVI (%)', v.ndvi_green_pct],
     ['พื้นที่สีเขียวอ้างอิง WorldCover (%)', v.worldcover_green_pct],
     ['ความต่าง (จุด%)', v.error_pp],
-    ['เกณฑ์ NFR-08 (± จุด%)', v.target_pp],
+    ['เกณฑ์ที่ตั้งไว้ (± จุด%)', v.target_pp],
     ['อยู่ในเกณฑ์', v.within_target ? 'อยู่ในเกณฑ์' : 'ต่างเกินเกณฑ์'],
     ['ปีของข้อมูลอ้างอิง', v.worldcover_epoch_year],
   ];

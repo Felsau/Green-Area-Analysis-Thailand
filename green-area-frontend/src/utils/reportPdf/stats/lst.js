@@ -27,7 +27,7 @@ export const lstSections = (ctx) => {
     [
       ['LST Mean', `${fmt(lstStats.lst_mean, 1)} °C`],
       ['LST Min', `${fmt(lstStats.lst_min, 1)} °C`],
-      ['LST Max', `${fmt(lstStats.lst_max, 1)} °C (pixel ร้อนสุด)`],
+      ['LST Max', `${fmt(lstStats.lst_max, 1)} °C (จุดที่ร้อนที่สุด)`],
     ],
     { firstColWidth: 200 }
   );
@@ -40,7 +40,7 @@ export const lstSections = (ctx) => {
       label: 'LST · Monthly',
       html: monthlyBarChart({
         title: 'LST รายเดือน',
-        subtitle: 'ค่า median อุณหภูมิผิวพื้นในแต่ละเดือน',
+        subtitle: 'ค่าเฉลี่ยอุณหภูมิผิวพื้นของทั้งพื้นที่ในแต่ละเดือน',
         year, unit: '°C',
         data: lstMonthly, valueKey: 'lst',
         color: COLOR.orange,

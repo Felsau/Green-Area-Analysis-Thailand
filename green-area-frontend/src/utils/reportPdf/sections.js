@@ -2,6 +2,11 @@
 import { MONTH_NAMES_TH, fmt } from './helpers';
 import { COLOR, sectionTitle, paragraph, table } from './components';
 
+// ที่มาของตาราง province_population ยังไม่มีหลักฐาน (งานตรวจ C24, 2 ธ.ค. 2569) ห้ามเขียนว่าเป็น
+// ทะเบียนราษฎร เพราะไม่ตรงกับทะเบียนปีใดเลย เช่น กทม. 10.72 ล้าน แต่ทะเบียนมี 5.47 ล้าน
+const _populationSource = (populationYear) =>
+  `ตารางประชากรรายจังหวัดของระบบ${populationYear ? ` (ข้อมูลปี พ.ศ. ${Number(populationYear) + 543})` : ''}`;
+
 const _yearRangeLabel = (year) => {
   const today = new Date();
   if (Number(year) === today.getFullYear()) {
@@ -11,7 +16,7 @@ const _yearRangeLabel = (year) => {
   return `ม.ค.–ธ.ค. ${Number(year) + 543}`;
 };
 
-export const methodologySection = (year) => `
+export const methodologySection = (year, { populationYear = null } = {}) => `
   ${sectionTitle('แหล่งข้อมูลและวิธีการ (Methodology)', { color: COLOR.muted })}
   ${table(
     ['ตัวชี้วัด', 'แหล่งข้อมูล', 'ความละเอียด', 'การกรอง'],
@@ -21,17 +26,17 @@ export const methodologySection = (year) => `
       // QA60 ช่วง ม.ค.2565–ก.พ.2567 → mask กลายเป็น no-op)
       ['NDVI', `Sentinel-2 SR Harmonized (${_yearRangeLabel(year)})`, '10 m', 'CLOUDY_PIXEL_PERCENTAGE < 20% (สำรอง < 80%) + Cloud Score+ cs ≥ 0.6 รายพิกเซล'],
       ['LST',  `Landsat 8/9 Collection 2 Level 2 (${_yearRangeLabel(year)})`, '30 m', 'CLOUD_COVER < 40% + QA_PIXEL cloud mask'],
-      // province_population เป็นตาราง seed จาก census/ทะเบียนราษฎร์ (ปีล่าสุดที่มี) —
+      // province_population เป็นตารางที่โหลดเข้าฐานข้อมูลไว้ (ปีล่าสุดที่มี) —
       // คนละแหล่งกับ WorldPop raster ที่ใช้เฉพาะ Urban Subset (population_urban) · ปีที่ใช้จริง
       // ของแต่ละแหล่งแสดงกำกับที่ตัวเลข (population_year / ปีใน endpoint นั้นๆ) ไม่ตายตัวในตารางนี้
-      ['ประชากร (ระดับจังหวัด)', 'ทะเบียนราษฎร์/census รายจังหวัด (seed table)', '—', '—'],
-      ['ประชากรในเขตเมือง (Urban Subset)', 'WorldPop (ผ่าน Supabase cache)', '100 m', '—'],
+      ['ประชากร (ระดับจังหวัด)', _populationSource(populationYear), '—', '—'],
+      ['ประชากรในเขตเมือง (Urban Subset)', 'WorldPop', '100 m', '—'],
       ['ขอบเขตจังหวัด/อำเภอ', 'GADM v4.1 (Database of Global Administrative Areas)', '—', '—'],
     ],
     { firstColWidth: 110, keepTogether: true }
   )}
   ${paragraph(
-    'NDVI คำนวณจาก <b>(B8 − B4) / (B8 + B4)</b> ของภาพ median composite ทั้งปี · พิกเซลน้ำ (NDVI < −0.1) ถูก mask ก่อนคำนวณ min/mean เพื่อหลีกเลี่ยงค่าผิดปกติจากแหล่งน้ำและเงาเมฆ · จำนวนภาพที่เข้า composite และเดือนที่ครอบคลุมจริงของพื้นที่นี้ ดูตาราง <b>"คุณภาพข้อมูล NDVI"</b> ในหัวข้อ NDVI',
+    'NDVI คำนวณจาก <b>(B8 − B4) / (B8 + B4)</b> ของภาพ median composite ทั้งปี · พิกเซลน้ำ (NDVI < 0) ถูก mask ก่อนคำนวณ min/mean เพื่อหลีกเลี่ยงค่าผิดปกติจากแหล่งน้ำและเงาเมฆ · จำนวนภาพที่เข้า composite และเดือนที่ครอบคลุมจริงของพื้นที่นี้ ดูตาราง <b>"คุณภาพข้อมูล NDVI"</b> ในหัวข้อ NDVI',
     { size: '9.5pt', muted: true }
   )}
   ${paragraph(
@@ -116,9 +121,9 @@ export const limitationsSection = () => {
         ${li(`<b>การวิเคราะห์เป็นรายปีเดียว</b> — ถ้าเลือกปีที่ยังไม่จบ ค่ารายปีจะยังไม่สมบูรณ์ เพราะยังไม่ครบทุกฤดูกาล ทำให้แนวโน้มฤดูแล้ง/ฝนสะท้อนไม่ครบ`)}
         ${li(`<b>เมฆและช่องว่างของ revisit</b> — Sentinel-2 (5 วัน) และ Landsat (8 วันรวมทั้ง 8 และ 9) อาจไม่มีภาพที่ผ่านเกณฑ์เมฆในบางเดือน โดยเฉพาะในฤดูฝน — เดือนที่แสดง N/A ในกราฟคือเดือนเหล่านี้`)}
         ${li(`<b>ค่าเฉลี่ยรายปี vs รายเดือน</b> — ค่าเฉลี่ยรายปีคำนวณจาก single median composite ของทั้งปี ส่วนค่ารายเดือนคำนวณ median ของแต่ละเดือนแยกกัน ทั้งสองค่าจึงมักไม่เท่ากันเล็กน้อย เพราะวิธี aggregate ต่างกัน`)}
-        ${li(`<b>ประชากรระดับจังหวัด</b> (ตัวหารของ m²/คน ในรายงานนี้และหน้าจัดอันดับ) มาจากทะเบียนราษฎร์/census ปีล่าสุดที่มีในระบบ — เป็นค่าคงที่ต่อจังหวัดต่อปี ไม่ได้ปรับตามฤดูกาล/การย้ายถิ่นระหว่างปี`)}
-        ${li(`<b>WorldPop</b> (ใช้เฉพาะ Urban Subset — population_urban) เป็น gridded population estimate ความละเอียด 100 m ที่ disaggregate มาจาก census ผ่าน covariates (สิ่งปลูกสร้าง, แสงไฟกลางคืน) — ไม่ใช่การสำรวจประชากรในตำแหน่งจริง การคำนวณ "พื้นที่ต่อคน" ในเขตเมืองจึงมี uncertainty ระดับชุมชน`)}
-        ${li(`<b>NDVI Min</b> หลังการ mask water (NDVI &lt; 0) ที่ยังต่ำผิดปกติบ่งชี้ว่ามี cloud-shadow บาง pixel ที่หลุดเงื่อนไข — โปรดตีความ Min ด้วยความระมัดระวัง`)}
+        ${li(`<b>ประชากรระดับจังหวัด</b> (ตัวหารของ m²/คน ที่คิดทั้งจังหวัด) มาจากตารางประชากรรายจังหวัดของระบบ ถ้าไม่มีข้อมูลปีเดียวกับภาพดาวเทียมจะใช้ปีล่าสุดที่มี จึงอาจเป็นคนละปีกัน และไม่ได้ปรับตามการย้ายถิ่นระหว่างปี`)}
+        ${li(`<b>WorldPop</b> (ใช้กับตัวเลขในเขตเมืองและเกณฑ์ 300 ม.) เป็น gridded population estimate ความละเอียด 100 m ที่ disaggregate มาจาก census ผ่าน covariates (สิ่งปลูกสร้าง, แสงไฟกลางคืน) — ไม่ใช่การสำรวจประชากรในตำแหน่งจริง การคำนวณ "พื้นที่ต่อคน" ในเขตเมืองจึงมี uncertainty ระดับชุมชน`)}
+        ${li(`<b>NDVI Min</b> คิดหลังตัดพิกเซลน้ำ (NDVI &lt; 0) ออกแล้ว ถ้ายังต่ำผิดปกติมักเกิดจากเงาเมฆที่กรองออกไม่หมด จึงควรดูค่าเฉลี่ยเป็นหลัก`)}
       </ol>
     </div>
   `;

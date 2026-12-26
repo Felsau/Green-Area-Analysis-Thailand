@@ -1,5 +1,5 @@
 // Time-series (Phase B-2) — แนวโน้ม NDVI/Green%/LST รายปีย้อนหลัง.
-import { CURRENT_YEAR } from '../../../constants';
+import { AVAILABLE_YEARS, CURRENT_YEAR } from '../../../constants';
 import { COLOR, sectionTitle, calloutBox, note } from '../components';
 import { yearlyLineChart } from '../charts';
 
@@ -12,9 +12,13 @@ export const timeseriesSections = (ctx) => {
     `แนวโน้มย้อนหลัง ${tsr.start_year}–${tsr.end_year}`,
     { color: COLOR.primary }
   );
+  // แนะนำเฉพาะปีที่หน้าเว็บมีให้เลือก ปีที่เก่ากว่านั้นผู้ใช้เปิดเองไม่ได้
+  const have = new Set(tsr.data.map(d => d.year));
+  const canOpen = AVAILABLE_YEARS.filter(y => y >= tsr.start_year && y <= tsr.end_year && !have.has(y));
   tsHtml += note(
-    `แสดง <b>${tsr.years_with_data} ปี</b> จาก ${tsr.years_in_range} ปีในช่วงที่ระบุ — เฉพาะปีที่มี cache · ` +
-    `ปีที่ขาดหาย = ยังไม่ได้คำนวณในระบบ (ต้องเปิดดูในแอปก่อนเพื่อ trigger compute)`
+    `แสดง <b>${tsr.years_with_data} ปี</b> จาก ${tsr.years_in_range} ปีในช่วงที่ระบุ` +
+    (canOpen.length
+      ? ` ปี ${canOpen.join(', ')} ยังไม่มีข้อมูลในระบบ ถ้าต้องการ ให้เปิดดูปีนั้นก่อน แล้วสร้างรายงานใหม่` : '')
   );
 
   // Delta callout (จุดแรก → จุดสุดท้าย)
@@ -39,7 +43,7 @@ export const timeseriesSections = (ctx) => {
   if (tsr.data.some(d => d.ndvi_mean != null)) {
     tsHtml += yearlyLineChart({
       title: 'NDVI Mean — แนวโน้มรายปี',
-      subtitle: 'ค่าเฉลี่ย NDVI ของ pixel ทั้งหมด (อ้างอิง median composite ทั้งปี)',
+      subtitle: 'ค่าเฉลี่ย NDVI ของทั้งพื้นที่ (median composite ทั้งปี)',
       data: tsr.data, valueKey: 'ndvi_mean',
       valueLabel: 'NDVI (0–1)',
       color: COLOR.green,

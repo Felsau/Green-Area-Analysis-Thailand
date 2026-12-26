@@ -67,9 +67,9 @@ export default function MapLegend({ overlay = 'none', tileInfo = null, choroplet
     }
 
     return (
-      <div className="legend-card" aria-label="คำอธิบาย raster overlay">
+      <div className="legend-card" aria-label="คำอธิบายสีของชั้นข้อมูล">
         <div className="legend-card__title">
-          {isLst ? 'อุณหภูมิผิว · LST' : 'พืชพรรณ · NDVI'} (raster)
+          {isLst ? 'อุณหภูมิผิว · LST' : 'พืชพรรณ · NDVI'} แบบละเอียด
         </div>
         <div className="legend-gradient" style={{ background: gradient }} />
         <div className="legend-gradient__scale">

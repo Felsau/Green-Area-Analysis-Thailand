@@ -76,7 +76,7 @@ export default function TimelapsePlayer({ timelapse }) {
     return (
       <div style={panel}>
         <div style={{ textAlign: 'center', padding: '4px 0', fontSize: 13, color: '#1f2421' }}>
-          กำลังโหลดข้อมูล time-lapse…
+          กำลังโหลดข้อมูล Time-lapse…
         </div>
       </div>
     );
@@ -87,9 +87,9 @@ export default function TimelapsePlayer({ timelapse }) {
       <div style={panel}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <div style={{ flex: 1, fontSize: 12.5, color: '#6b736d' }}>
-            โหลดข้อมูล time-lapse ไม่สำเร็จ
+            โหลดข้อมูล Time-lapse ไม่สำเร็จ
           </div>
-          <button style={btn()} onClick={fetchTimelapse}>ลองใหม่</button>
+          <button style={btn()} onClick={fetchTimelapse}>ลองอีกครั้ง</button>
           <button style={btn()} onClick={close} aria-label="ปิด">ปิด</button>
         </div>
       </div>
@@ -101,7 +101,7 @@ export default function TimelapsePlayer({ timelapse }) {
       <div style={panel}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <div style={{ flex: 1, fontSize: 12.5, color: '#6b736d' }}>
-            ไม่มีข้อมูล {metric.toUpperCase()} cache เพียงพอ — คลิกบางจังหวัดเพื่อ compute ก่อน
+            ยังไม่มีข้อมูล {metric.toUpperCase()} พอสำหรับ Time-lapse ลองสลับไปดู {metric === 'ndvi' ? 'LST' : 'NDVI'}
           </div>
           {metricToggle}
           <button style={btn()} onClick={close} aria-label="ปิด">ปิด</button>

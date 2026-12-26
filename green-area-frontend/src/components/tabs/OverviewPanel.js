@@ -65,7 +65,7 @@ export default function OverviewPanel({ data, handlers }) {
           </button>
         </div>
         {cacheCount > 0 && (
-          <div className="helper">{cacheCount} จังหวัดอยู่ในแคชแล้ว</div>
+          <div className="helper">มีค่า NDVI แล้ว {cacheCount} จังหวัด (ปีล่าสุดของแต่ละจังหวัด)</div>
         )}
       </section>
 
@@ -134,7 +134,7 @@ export default function OverviewPanel({ data, handlers }) {
                 )}
                 {computing && (
                   <div className="helper helper--warn">
-                    คำนวณสด GEE · อาจใช้เวลาหลายนาที (ปล่อยทิ้งไว้ได้ · กดดูจังหวัดอื่นต่อได้)
+                    กำลังคำนวณจากภาพดาวเทียม อาจใช้เวลาหลายนาที ระหว่างนี้ดูจังหวัดอื่นต่อได้
                   </div>
                 )}
               </div>

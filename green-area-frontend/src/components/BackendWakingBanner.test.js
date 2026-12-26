@@ -24,34 +24,34 @@ describe('BackendWakingBanner', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
-  it('ยังไม่เคยได้ response → ขึ้นข้อความปลุกเซิร์ฟเวอร์', () => {
+  it('ยังไม่เคยได้ response → ขึ้นข้อความกำลังเริ่มระบบ', () => {
     render(<BackendWakingBanner />);
     act(() => { beginRequest(); });
     tick(API_COLD_START_HINT_MS + 100);
-    expect(screen.getByText('กำลังปลุกเซิร์ฟเวอร์ อาจใช้เวลาประมาณ 1 นาที')).toBeInTheDocument();
+    expect(screen.getByText('กำลังเริ่มระบบ อาจใช้เวลาประมาณ 1 นาที')).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveAttribute('aria-live', 'polite');
   });
 
-  // อาการที่ผู้ใช้รายงาน: อยู่หน้า AI แนะนำที่เครื่องตื่นอยู่แล้ว แต่ป้ายบอกว่ากำลังปลุก
-  it('เครื่องตื่นอยู่แล้วแต่งานช้า → ต้องบอกว่ากำลังประมวลผล ไม่ใช่กำลังปลุก', () => {
+  // อาการที่ผู้ใช้รายงาน: อยู่หน้า AI แนะนำที่เครื่องตื่นอยู่แล้ว แต่ป้ายบอกว่ากำลังเริ่มระบบ
+  it('เครื่องตื่นอยู่แล้วแต่งานช้า → ต้องบอกว่ากำลังเตรียมข้อมูล ไม่ใช่กำลังเริ่มระบบ', () => {
     render(<BackendWakingBanner />);
     act(() => { markServerAlive(); beginRequest(); });
     tick(API_COLD_START_HINT_MS + 100);
 
-    expect(screen.getByText(/กำลังประมวลผลข้อมูลดาวเทียม/)).toBeInTheDocument();
-    expect(screen.queryByText(/กำลังปลุกเซิร์ฟเวอร์/)).not.toBeInTheDocument();
+    expect(screen.getByText(/กำลังเตรียมข้อมูล/)).toBeInTheDocument();
+    expect(screen.queryByText(/กำลังเริ่มระบบ/)).not.toBeInTheDocument();
   });
 
   it('ป้ายเปลี่ยนข้อความเองเมื่อพิสูจน์ได้ว่าเครื่องตื่นระหว่างที่ยังรออยู่', () => {
     render(<BackendWakingBanner />);
     act(() => { beginRequest(); beginRequest(); });
     tick(API_COLD_START_HINT_MS + 100);
-    expect(screen.getByText(/กำลังปลุกเซิร์ฟเวอร์/)).toBeInTheDocument();
+    expect(screen.getByText(/กำลังเริ่มระบบ/)).toBeInTheDocument();
 
     // คำขอตัวหนึ่งตอบกลับมา → อีกตัวที่ยังค้างไม่ใช่ cold start อีกต่อไป
     act(() => { markServerAlive(); endRequest(); });
-    expect(screen.getByText(/กำลังประมวลผลข้อมูลดาวเทียม/)).toBeInTheDocument();
-    expect(screen.queryByText(/กำลังปลุกเซิร์ฟเวอร์/)).not.toBeInTheDocument();
+    expect(screen.getByText(/กำลังเตรียมข้อมูล/)).toBeInTheDocument();
+    expect(screen.queryByText(/กำลังเริ่มระบบ/)).not.toBeInTheDocument();
   });
 
   it('เมื่อคำขอจบ ป้ายต้องหาย ไม่ค้าง', () => {

@@ -21,7 +21,7 @@ export const validationRows = (v) => {
       `ESA WorldCover v200 (ปี ${v.worldcover_epoch_year}) คลาสพืชพรรณ 10/20/30/40/90/95`],
     ['ความต่าง', `${v.error_pp > 0 ? '+' : ''}${fmt(v.error_pp, 1)} จุด%`,
       v.error_pp > 0 ? 'NDVI สูงกว่าค่าอ้างอิง' : 'NDVI ต่ำกว่าค่าอ้างอิง'],
-    ['เกณฑ์ NFR-08', `±${fmt(v.target_pp, 0)} จุด%`,
+    ['เกณฑ์ที่ตั้งไว้', `±${fmt(v.target_pp, 0)} จุด%`,
       v.within_target ? 'อยู่ในเกณฑ์' : 'ต่างเกินเกณฑ์ (ดูการแยกสาเหตุ)'],
   ];
   const b = v.breakdown;
@@ -29,7 +29,7 @@ export const validationRows = (v) => {
     rows.push(['WorldCover เขียว / NDVI ไม่เขียว', `${fmt(b.false_negative_pp, 1)} จุด%`,
       'ส่วนใหญ่เป็นนาข้าวช่วงพักดิน/น้ำท่วมขัง']);
     rows.push(['NDVI เขียว / WorldCover ไม่เขียว', `${fmt(b.false_positive_pp, 1)} จุด%`,
-      'ส่วนใหญ่เป็นพืชแทรกตัวเมืองใน pixel สิ่งปลูกสร้าง']);
+      'ส่วนใหญ่เป็นพืชที่แทรกอยู่ในจุดที่นับเป็นสิ่งปลูกสร้าง']);
     if (b.dominant) {
       rows.push(['ต้นเหตุหลัก', `${b.dominant.name} ${fmt(b.dominant.pp, 1)} จุด%`,
         KIND_TH[b.dominant.kind]]);
@@ -50,8 +50,8 @@ export const validationCallout = (v) => {
     (top ? ` โดยมาจากคลาส<b>${top.name}</b>เป็นหลัก ${fmt(top.pp, 1)} จุด% (${KIND_TH[top.kind]})` : '') +
     ' · ความต่างนี้เป็นผลจาก<b>นิยามที่ต่างกัน</b> ไม่ใช่ความผิดพลาดของการวัด — ' +
     'NDVI วัดพืชพรรณที่เขียวจริงในช่วงเวลานั้น ส่วน WorldCover จำแนกประเภทการใช้ที่ดิน ' +
-    'ซึ่งนับนาข้าวเป็นพื้นที่เกษตรตลอดปีแม้ช่วงพักดิน และตัดสินทั้ง pixel เมืองที่ปนต้นไม้กับ' +
-    'อาคารเป็นสิ่งปลูกสร้าง',
+    'ซึ่งนับนาข้าวเป็นพื้นที่เกษตรตลอดปีแม้ช่วงพักดิน และนับจุดในเมืองที่มีต้นไม้ปนกับ' +
+    'อาคารเป็นสิ่งปลูกสร้างทั้งจุด',
     COLOR.orange
   );
 };
@@ -59,7 +59,7 @@ export const validationCallout = (v) => {
 export const validationMethodNote = (v) => {
   if (!v?.available) return '';
   let text =
-    'วิธีตรวจสอบ (NFR-08): เทียบ green_area_pct ที่ระบบคำนวณจาก NDVI > 0.3 กับสัดส่วน' +
+    'วิธีตรวจสอบ: เทียบสัดส่วนพื้นที่สีเขียวที่ระบบคำนวณจาก NDVI > 0.3 กับสัดส่วน' +
     `คลาสพืชพรรณของ ESA WorldCover v200 (ข้อมูลปี ${v.worldcover_epoch_year} ความละเอียด 10 m) ` +
     'โดยค่าอ้างอิงรวมสัดส่วนที่ระดับ pixel 10 m ก่อนย่อ (reduceResolution) เพื่อไม่ให้พืชพรรณ' +
     'ที่กระจัดกระจายหายไปจากการอ่านผ่าน pyramid';
@@ -70,7 +70,7 @@ export const validationMethodNote = (v) => {
             `error = net + reference_scale_delta (${fmt(v.error_pp, 1)} = ` +
             `${fmt(b.net_pp, 1)} + ${fmt(b.reference_scale_delta_pp, 1)} จุด%)`;
   }
-  text += ' · ผลการตรวจสอบทั้ง 77 จังหวัดอยู่ใน REQUIREMENTS.md §5.1 ' +
-          '(ค่าเฉลี่ยความคลาดเคลื่อน −1.33 จุด% · MAE 5.53 จุด% · 60/77 จังหวัดอยู่ในเกณฑ์)';
+  text += ' · ผลการตรวจสอบทั้ง 77 จังหวัด: ' +
+          'ค่าเฉลี่ยความคลาดเคลื่อน −1.33 จุด% · MAE 5.53 จุด% · 60/77 จังหวัดอยู่ในเกณฑ์';
   return note(text);
 };
