@@ -74,3 +74,11 @@
 .modal__list li { margin-bottom: var(--s-1); }
 
 .modal__note { color: var(--ink-3); font-size: var(--t-sm); margin-top: var(--s-2); }
+
+/* หน้าเกี่ยวกับ: คำที่เห็นบนจออยู่ซ้าย ความหมายอยู่ขวา จอแคบให้ซ้อนกัน */
+.about-terms { display: grid; gap: var(--s-3); margin: 0; }
+.about-terms > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0 var(--s-4); }
+.about-terms dt { font-weight: 600; }
+.about-terms dd { margin: 0; }
+.about-source-id { display: block; color: var(--ink-3); font-size: var(--t-sm); overflow-wrap: anywhere; }
+@media (max-width: 600px) { .about-terms > div { grid-template-columns: 1fr; } }
