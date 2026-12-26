@@ -2,13 +2,18 @@ import { useCallback, useEffect, useState } from 'react';
 import { supabase, supabaseConfigured } from '../lib/supabaseClient';
 import { API_BASE } from '../constants';
 import { fetchWithRetry } from '../utils/fetchRetry';
-import { setApiAuthToken } from '../utils/apiClient';
+import { setApiAuthToken, setApiTokenRefresher } from '../utils/apiClient';
 
-const NOT_CONFIGURED = 'ระบบล็อกอินยังไม่ได้ตั้งค่า — ขาด VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY';
+// เกิดเมื่อ build โดยไม่มี VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY
+const NOT_CONFIGURED = 'ตอนนี้ยังเข้าสู่ระบบไม่ได้ — ติดต่อผู้ดูแลระบบ';
+
+const SESSION_EXPIRED = 'การเข้าสู่ระบบหมดอายุ — เข้าสู่ระบบใหม่อีกครั้ง';
+// คนที่มาจากลิงก์ในอีเมลจำรหัสผ่านไม่ได้ บอกให้ "เข้าสู่ระบบใหม่" จึงทำตามไม่ได้
+const RESET_LINK_EXPIRED = 'ลิงก์ตั้งรหัสผ่านหมดอายุแล้ว — กด "ขอลิงก์ใหม่" ด้านล่าง';
 
 // Supabase Auth error messages come back in English — translate the ones users
-// actually hit so the all-Thai UI stays consistent. Falls back to the raw
-// message (still useful signal) for anything unmapped.
+// actually hit so the all-Thai UI stays consistent. Anything unmapped goes to
+// the console and the user gets a generic Thai line, never raw English.
 const ERROR_MAP = [
   [/invalid login credentials/i, 'อีเมลหรือรหัสผ่านไม่ถูกต้อง — ลองใหม่อีกครั้ง'],
   [/email not confirmed/i, 'บัญชีนี้ยังไม่ได้ยืนยันอีเมล — ติดต่อผู้ดูแลระบบ'],
@@ -16,6 +21,11 @@ const ERROR_MAP = [
   [/password should be at least/i, 'รหัสผ่านสั้นเกินไป'],
   [/rate limit|security purposes/i, 'ขอถี่เกินไป — กรุณารอสักครู่แล้วลองใหม่'],
   [/user not found/i, 'ไม่พบบัญชีนี้ในระบบ'],
+  [/failed to fetch|networkerror|load failed/i, 'เชื่อมต่อระบบไม่ได้ — ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง'],
+  [/different from the old password/i, 'รหัสผ่านใหม่ต้องไม่ซ้ำกับรหัสผ่านเดิม'],
+  [/weak and easy to guess|password should contain/i, 'รหัสผ่านเดาง่ายเกินไป — ใช้ตัวอักษรผสมตัวเลข และไม่ใช้คำที่เดาได้'],
+  [/invalid format|email address .* is invalid/i, 'รูปแบบอีเมลไม่ถูกต้อง'],
+  [/session missing|session .*expired|refresh token/i, SESSION_EXPIRED],
 ];
 
 function translateAuthError(error) {
@@ -23,7 +33,8 @@ function translateAuthError(error) {
   for (const [pattern, th] of ERROR_MAP) {
     if (pattern.test(msg)) return th;
   }
-  return msg || 'เกิดข้อผิดพลาด — ลองใหม่อีกครั้ง';
+  console.warn('auth error ที่ยังไม่มีคำแปล:', msg);
+  return 'เกิดข้อผิดพลาด — ลองใหม่อีกครั้ง';
 }
 
 function authHeaders(token, withJson) {
@@ -60,6 +71,12 @@ export function useAuth() {
   useEffect(() => {
     if (!supabaseConfigured) { setInitializing(false); return undefined; }
     let active = true;
+    // ให้ apiFetch ขอ token ใหม่ได้เองเมื่อเซิร์ฟเวอร์ตอบ 401 · ผลจะวิ่งเข้า onAuthStateChange
+    // ข้างล่างด้วย (TOKEN_REFRESHED) หรือ SIGNED_OUT ถ้าต่ออายุไม่ได้และ token เดิมหมดอายุแล้ว
+    setApiTokenRefresher(async () => {
+      const { data } = await supabase.auth.refreshSession();
+      return data?.session?.access_token || null;
+    });
     supabase.auth.getSession().then(({ data }) => {
       if (!active) return;
       setSession(data.session || null);
@@ -75,7 +92,7 @@ export function useAuth() {
       if (newSession) loadProfile(newSession.access_token);
       else setProfile(null);
     });
-    return () => { active = false; sub.subscription.unsubscribe(); };
+    return () => { active = false; setApiTokenRefresher(null); sub.subscription.unsubscribe(); };
   }, [loadProfile]);
 
   const signIn = useCallback(async (email, password) => {
@@ -114,18 +131,21 @@ export function useAuth() {
   const resetPassword = useCallback(async (newPassword) => {
     if (!supabaseConfigured) return { ok: false, error: NOT_CONFIGURED };
     const { error } = await supabase.auth.updateUser({ password: newPassword });
-    if (error) return { ok: false, error: translateAuthError(error) };
+    if (error) {
+      const th = translateAuthError(error);
+      return { ok: false, error: th === SESSION_EXPIRED ? RESET_LINK_EXPIRED : th };
+    }
     // A leaked/guessed old password shouldn't still work on other devices
     // after a reset — best-effort, doesn't block success on failure.
     await supabase.auth.signOut({ scope: 'others' }).catch(() => {});
-    setIsRecovery(false);
+    // isRecovery ค้างไว้จนกว่าจะ signOut ไม่งั้นแดชบอร์ดขึ้นมาคั่น แล้วข้อความว่าตั้งสำเร็จหายไปด้วย
     return { ok: true };
   }, []);
 
   const changePassword = useCallback(async (currentPassword, newPassword) => {
     if (!supabaseConfigured) return { ok: false, error: NOT_CONFIGURED };
     const email = session?.user?.email;
-    if (!email) return { ok: false, error: 'เซสชันหมดอายุ — เข้าสู่ระบบใหม่อีกครั้ง' };
+    if (!email) return { ok: false, error: SESSION_EXPIRED };
     // Re-verify the current password via a real sign-in attempt before changing it.
     const { error: signInErr } = await supabase.auth.signInWithPassword({ email, password: currentPassword });
     if (signInErr) return { ok: false, error: 'รหัสผ่านปัจจุบันไม่ถูกต้อง' };
@@ -147,7 +167,7 @@ export function useAuth() {
 
   const updateProfile = useCallback(async (displayName, organization) => {
     const token = session?.access_token;
-    if (!token) return { ok: false, error: 'เซสชันหมดอายุ — เข้าสู่ระบบใหม่อีกครั้ง' };
+    if (!token) return { ok: false, error: 'การเข้าสู่ระบบหมดอายุ — เข้าสู่ระบบใหม่อีกครั้ง' };
     try {
       // retryOnError: false — ต้องการแค่ timeout ไม่ต้องการการยิงซ้ำ เพราะคำขอที่
       // timeout ไปแล้วอาจถึงเซิร์ฟเวอร์และบันทึกสำเร็จ การยิงซ้ำจึงไม่ปลอดภัย
@@ -171,7 +191,7 @@ export function useAuth() {
   // the session but not the password shouldn't be able to delete the account.
   const deleteAccount = useCallback(async (currentPassword) => {
     const token = session?.access_token;
-    if (!token) return { ok: false, error: 'เซสชันหมดอายุ — เข้าสู่ระบบใหม่อีกครั้ง' };
+    if (!token) return { ok: false, error: 'การเข้าสู่ระบบหมดอายุ — เข้าสู่ระบบใหม่อีกครั้ง' };
     const email = session?.user?.email;
     if (!currentPassword) return { ok: false, error: 'กรอกรหัสผ่านเพื่อยืนยัน' };
     if (email) {
@@ -201,6 +221,7 @@ export function useAuth() {
   const signOut = useCallback(async () => {
     if (!supabaseConfigured) return;
     await supabase.auth.signOut({ scope: 'local' });
+    setIsRecovery(false);  // ออกไม่สำเร็จ (เน็ตหลุด) ก็ต้องเลิก ไม่งั้นติดอยู่ที่หน้าตั้งรหัสผ่าน
   }, []);
 
   return {

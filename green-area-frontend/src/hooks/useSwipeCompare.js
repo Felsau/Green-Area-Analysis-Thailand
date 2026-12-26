@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { AVAILABLE_YEARS, LATEST_FULL_YEAR } from '../constants';
-import { pushError } from '../utils/toast';
+import { pushApiError } from '../utils/apiErrors';
 import { fetchTileInfo, fetchDiffTile } from '../utils/fetchTiles';
 
 // Compare two raster years of the same metric. Two modes:
@@ -47,7 +47,7 @@ export function useSwipeCompare() {
     } catch (err) {
       if (err?.name === 'AbortError') return;
       console.error('swipe load error:', err);
-      pushError('โหลดภาพเทียบไม่สำเร็จ — ' + (err?.message || err));
+      pushApiError(err, 'ภาพเทียบ 2 ปี');
       setTileA(null);
       setTileB(null);
       setDiffTile(null);

@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { API_BASE, API_COMPUTE_TIMEOUT_MS, LATEST_FULL_YEAR } from '../constants';
-import { pushError } from '../utils/toast';
+import { clientError, pushApiError } from '../utils/apiErrors';
 import { fetchWithRetry } from '../utils/fetchRetry';
 
 // Default น้ำหนัก — ตรงกับ backend (W_NDVI / W_LST / W_POP / W_ACCESS, รวม = 1.0)
@@ -44,16 +44,9 @@ export function useRecommendData() {
       const url = `${API_BASE}${path}${qs ? `?${qs}` : ''}`;
       // งานคำนวณสดจาก GEE — ใช้เวลาได้หลายนาที (วัดจริง /recommend เชียงใหม่ 242 วิ)
       const res  = await fetchWithRetry(url, { signal: controller.signal }, { timeoutMs: API_COMPUTE_TIMEOUT_MS });
-      if (!res.ok) {
-        // อ่าน detail (FastAPI HTTPException) ให้ user เห็นเหตุผลจริง เช่น
-        // "ปี 2026 ยังไม่มีข้อมูล Sentinel-2 เพียงพอ — ลองเลือกปีก่อนหน้านี้"
-        let detail = `HTTP ${res.status}`;
-        try { const j = await res.json(); if (j?.detail) detail = j.detail; }
-        catch { /* response ไม่ใช่ JSON — ใช้ status เป็น message พอ */ }
-        const e = new Error(detail);
-        e.status = res.status;
-        throw e;
-      }
+      // detail จาก backend บอกเหตุผลจริงให้ user เช่น
+      // "ปี 2026 ยังไม่มีข้อมูล Sentinel-2 เพียงพอ — ลองเลือกปีก่อนหน้านี้"
+      if (!res.ok) throw clientError(res, await res.json().catch(() => null));
       const json = await res.json();
       // กัน race ซ้อน: เช็คอีกครั้งหลัง await ว่ายังเป็น request ปัจจุบันอยู่หรือไม่
       if (controller.signal.aborted) return;
@@ -64,10 +57,7 @@ export function useRecommendData() {
       if (err?.name === 'AbortError') return;  // ถูก cancel ไม่ต้อง toast
       console.error('fetchRecommendation error:', err);
       setRecommendData(null);
-      // 4xx → server บอกเหตุชัดเจน แสดง detail ตรงๆ · 5xx/network → generic
-      pushError(err?.status >= 400 && err?.status < 500
-        ? err.message
-        : 'วิเคราะห์แนะนำจุดปลูกไม่สำเร็จ — ลองอีกครั้ง');
+      pushApiError(err, 'จุดปลูกที่แนะนำ');
     } finally {
       // เคลียร์ ref เฉพาะถ้า controller ตัวนี้ยังเป็นตัวล่าสุด
       if (inflightRef.current === controller) {

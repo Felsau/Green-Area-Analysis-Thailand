@@ -13,7 +13,6 @@
 // จึงไม่มีชนิดของมันที่นี่ — มันโยน DOMException ชื่อ AbortError ออกไปตามเดิม
 // และทุก call site เช็ค `err?.name === 'AbortError'` เพื่อเงียบอยู่แล้ว
 import { pushError } from './toast';
-import { API_TIMEOUT_MS } from '../constants';
 
 export const API_ERROR = {
   TIMEOUT: 'timeout',
@@ -23,17 +22,25 @@ export const API_ERROR = {
 };
 
 export class ApiError extends Error {
-  constructor(kind, message, { status = null, url = null, cause = null } = {}) {
+  constructor(kind, message, { status = null, url = null, cause = null, detail = null } = {}) {
     super(message);
     this.name = 'ApiError';
     this.kind = kind;
     this.status = status;
     this.url = url;
+    this.detail = detail;
     if (cause) this.cause = cause;
   }
 }
 
 export const isApiError = (err) => err instanceof ApiError;
+
+// response 4xx → ApiError พร้อมเหตุผลที่ backend บอกมา เช่น "ปี 2016 ไม่มีภาพดาวเทียม"
+// เอาเฉพาะ detail ที่เป็นข้อความ เพราะ 422 ของ FastAPI ส่ง detail เป็น array ที่ผู้ใช้อ่านไม่ได้
+export const clientError = (res, body) => new ApiError(API_ERROR.CLIENT, `HTTP ${res.status}`, {
+  status: res.status,
+  detail: typeof body?.detail === 'string' ? body.detail : null,
+});
 
 // เช็คด้วย name ไม่ใช่ instanceof — AbortError มาได้ทั้งจาก DOMException ของเบราว์เซอร์
 // และจาก Error ธรรมดาที่เราสร้างเองตอน DOMException ไม่มี (ดู abortError ใน fetchRetry)
@@ -46,9 +53,8 @@ export const createAbortError = () => {
   return err;
 };
 
-const timeoutSeconds = () => Math.round(API_TIMEOUT_MS / 1000);
-
 // ข้อความภาษาไทยสำหรับผู้ใช้ — ไม่ใช่ข้อความ debug
+// ห้ามมีคำของฝั่งผู้พัฒนา (เซิร์ฟเวอร์ แคช HTTP รหัสสถานะ) รายละเอียดพวกนั้นอยู่ใน console
 //
 // subject = สิ่งที่โหลดไม่สำเร็จ เช่น 'ข้อมูลจังหวัดเชียงใหม่' ใช้เฉพาะกรณีที่ปัญหา
 // ผูกกับคำขอนั้นจริง ๆ (4xx/5xx) · ส่วน timeout กับ network เป็นอาการของ "ทั้งระบบ"
@@ -58,13 +64,20 @@ export function apiErrorMessage(err, subject = 'ข้อมูล') {
   if (isApiError(err)) {
     switch (err.kind) {
       case API_ERROR.TIMEOUT:
-        return `เซิร์ฟเวอร์ไม่ตอบภายใน ${timeoutSeconds()} วินาที — อาจกำลังตื่นจากโหมดพัก ลองอีกครั้งได้เลย`;
+        return 'รอนานแล้วยังไม่ได้ข้อมูล — ลองอีกครั้งได้เลย';
       case API_ERROR.NETWORK:
-        return 'ติดต่อเซิร์ฟเวอร์ไม่ได้ — ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่';
+        return 'เชื่อมต่อระบบไม่ได้ — ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง';
       case API_ERROR.SERVER:
-        return `โหลด${subject}ไม่สำเร็จ — เซิร์ฟเวอร์ขัดข้อง (HTTP ${err.status}) ลองอีกครั้งในอีกสักครู่`;
+        return `โหลด${subject}ไม่สำเร็จ — ระบบขัดข้องชั่วคราว รอสักครู่แล้วลองอีกครั้ง`;
       case API_ERROR.CLIENT:
-        return `โหลด${subject}ไม่สำเร็จ — คำขอไม่ถูกต้อง (HTTP ${err.status})`;
+        // มาถึงตรงนี้แปลว่า apiFetch ต่ออายุการเข้าสู่ระบบให้แล้วแต่ยังไม่ผ่าน
+        if (err.status === 401) {
+          return 'ยืนยันบัญชีของคุณไม่ได้ — ลองอีกครั้ง ถ้ายังไม่ได้ ให้ออกจากระบบแล้วเข้าสู่ระบบใหม่';
+        }
+        if (err.status === 429) return 'มีการเรียกข้อมูลถี่เกินไป — รอประมาณ 1 นาทีแล้วลองอีกครั้ง';
+        // detail เป็นประโยคเต็มที่บอกเหตุผลและทางแก้อยู่แล้ว ไม่ต้องต่อท้าย "โหลด…ไม่สำเร็จ" ซ้ำ
+        if (err.detail) return err.detail;
+        break;
       default:
         break;
     }
@@ -79,8 +92,10 @@ export function apiErrorMessage(err, subject = 'ข้อมูล') {
 // ถ้าไม่ยุบ ผู้ใช้จะโดน toast เด้งซ้อนกัน 4-5 อันที่บอกเรื่องเดียวกัน
 // ส่วน 4xx/5xx ผูกกับคำขอนั้นจริง จึงแยกกุญแจตาม subject ให้เห็นครบ
 export function apiErrorToastKey(err, subject = 'ข้อมูล') {
-  if (isApiError(err) && (err.kind === API_ERROR.TIMEOUT || err.kind === API_ERROR.NETWORK)) {
-    return 'api:unreachable';
+  if (isApiError(err)) {
+    if (err.kind === API_ERROR.TIMEOUT || err.kind === API_ERROR.NETWORK) return 'api:unreachable';
+    // เข้าสู่ระบบไม่ผ่าน / เรียกถี่เกินไป กระทบทุกคำขอเหมือนกัน
+    if (err.status === 401 || err.status === 429) return `api:${err.status}`;
   }
   return `api:${subject}`;
 }

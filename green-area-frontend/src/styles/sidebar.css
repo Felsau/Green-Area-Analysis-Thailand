@@ -115,6 +115,7 @@
 
 .status-dot[data-state="loading"]::before { background: var(--warn); }
 .status-dot[data-state="empty"]::before   { background: var(--ink-5); }
+.status-dot[data-state="error"]::before   { background: var(--crit); }
 
 /* Scrollable section list */
 .panel {

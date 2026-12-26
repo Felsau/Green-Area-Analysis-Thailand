@@ -1,6 +1,7 @@
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { useProvinceData } from './useProvinceData';
 import { LATEST_FULL_YEAR } from '../constants';
+import { API_ERROR, ApiError } from '../utils/apiErrors';
 import { fetchWithRetry } from '../utils/fetchRetry';
 import { pushError } from '../utils/toast';
 
@@ -224,4 +225,83 @@ test('an HTTP error surfaces a toast and leaves stats null', async () => {
 
   expect(result.current.ndviStats).toBeNull();
   expect(result.current.ndviLoading).toBe(false);
+});
+
+// 25 ธ.ค. 2569: ทุกคำขอได้ 401 แล้วแผงขึ้น "—" กับ "ยังไม่มีข้อมูล" เหมือนจังหวัดนี้ไม่มีค่า
+test('ล้างจังหวัดระหว่างโหลด → เลิกขึ้นว่ากำลังโหลด', async () => {
+  fetchWithRetry.mockImplementation((_url, { signal }) => new Promise((_resolve, reject) => {
+    signal.addEventListener('abort', () => reject(Object.assign(new Error('x'), { name: 'AbortError' })));
+  }));
+  const { result } = renderHook(() => useProvinceData({ setNdviCache: vi.fn() }));
+  await act(async () => {
+    const loading = result.current.fetchNDVI('Tak');
+    result.current.resetProvince();
+    await loading;
+  });
+  expect(result.current.ndviLoading).toBe(false);
+  expect(result.current.lstLoading).toBe(false);
+});
+
+describe('loadError', () => {
+  const status = (code, body = {}) => ({ ok: code < 400, status: code, json: async () => body });
+  const good = { ndvi_mean: 0.5, monthly: [], lst_mean: 30 };
+  const load = async (respond, province = 'Bangkok Metropolis') => {
+    fetchWithRetry.mockImplementation(async (url) => respond(url));
+    const { result } = renderHook(() => useProvinceData({ setNdviCache: vi.fn() }));
+    await act(async () => { await result.current.fetchNDVI(province); });
+    return result;
+  };
+
+  beforeEach(() => vi.spyOn(console, 'error').mockImplementation(() => {}));
+  afterEach(() => console.error.mockRestore());
+
+  test('ทุกคำขอได้ 401 → บอกเหตุผลค้างไว้ และขึ้น toast ใบเดียว', async () => {
+    const result = await load(() => status(401, { detail: 'invalid' }));
+    expect(result.current.loadError).toContain('ยืนยันบัญชีของคุณไม่ได้');
+    expect(result.current.ndviStats).toBeNull();
+    expect(result.current.ndviLoading).toBe(false);
+    expect(pushError).toHaveBeenCalledTimes(1);
+  });
+
+  test('ล้มแค่บางคำขอ → ค่าที่ได้มายังแสดง และบอกว่าโหลดไม่ครบ', async () => {
+    const result = await load(url => (url.includes('/lst/') ? status(429) : status(200, good)));
+    expect(result.current.ndviStats).toEqual(good);
+    expect(result.current.lstStats).toBeNull();
+    expect(result.current.loadError).toContain('1 นาที');
+  });
+
+  // fetchWithRetry โยน error เมื่อ 5xx เดิม Promise.all จึงทิ้งค่าที่มาถึงแล้วทั้งหมด
+  test('ล่มแค่บางตัว (5xx) → ค่าที่มาถึงแล้วยังแสดง', async () => {
+    const result = await load((url) => {
+      if (url.includes('/lst/')) throw new ApiError(API_ERROR.SERVER, 'HTTP 503', { status: 503 });
+      return status(200, good);
+    });
+    expect(result.current.ndviStats).toEqual(good);
+    expect(result.current.lstStats).toBeNull();
+    expect(result.current.loadError).toContain('ข้อมูลบางส่วนของกรุงเทพมหานคร');
+  });
+
+  test('ชื่อจังหวัดในข้อความเป็นภาษาไทย', async () => {
+    const result = await load(() => { throw new Error('boom'); });
+    expect(result.current.loadError).toContain('ข้อมูลกรุงเทพมหานคร');
+  });
+
+  test('404 = ปีนั้นไม่มีภาพดาวเทียม ไม่ใช่การโหลดไม่สำเร็จ', async () => {
+    const result = await load(() => status(404, { detail: 'ไม่พบภาพ' }));
+    expect(result.current.loadError).toBeNull();
+    expect(pushError).not.toHaveBeenCalled();
+  });
+
+  test('โหลดใหม่สำเร็จ หรือล้างจังหวัด → ข้อความหาย', async () => {
+    const result = await load(() => status(401));
+    expect(result.current.loadError).not.toBeNull();
+    fetchWithRetry.mockImplementation(async () => status(200, good));
+    await act(async () => { await result.current.fetchNDVI('Bangkok Metropolis'); });
+    expect(result.current.loadError).toBeNull();
+
+    fetchWithRetry.mockImplementation(async () => status(401));
+    await act(async () => { await result.current.fetchNDVI('Bangkok Metropolis'); });
+    act(() => result.current.resetProvince());
+    expect(result.current.loadError).toBeNull();
+  });
 });

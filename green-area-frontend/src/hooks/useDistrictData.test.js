@@ -72,3 +72,43 @@ test('an older year never writes into the district colour cache', async () => {
     expect.objectContaining({ ndvi_mean: 0.28 }));
   expect(result.current.districtCache).toEqual({});
 });
+
+// คำขอที่ถูกยกเลิกไม่ปิดสถานะให้ เดิมกด "ล้าง" ระหว่างโหลดแล้ว "กำลังโหลดข้อมูล" ค้างไม่หาย
+test('ล้างอำเภอระหว่างโหลด → เลิกขึ้นว่ากำลังโหลด', async () => {
+  fetchWithRetry.mockImplementation((_url, { signal }) => new Promise((_resolve, reject) => {
+    signal.addEventListener('abort', () => reject(Object.assign(new Error('x'), { name: 'AbortError' })));
+  }));
+  const { result } = renderHook(() => useDistrictData());
+  await act(async () => {
+    const loading = result.current.fetchDistrictNDVI('Tak', 'Mae Sot');
+    result.current.resetDistrict();
+    await loading;
+  });
+  expect(result.current.districtNdviLoading).toBe(false);
+  expect(result.current.districtLstLoading).toBe(false);
+  expect(pushError).not.toHaveBeenCalled();
+});
+
+test('โหลดอำเภอไม่สำเร็จ → บอกเหตุผลค้างไว้ และหายเมื่อโหลดใหม่ได้', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  fetchWithRetry.mockResolvedValue({ ok: false, status: 401, json: async () => ({}) });
+  const { result } = renderHook(() => useDistrictData());
+  await act(async () => { await result.current.fetchDistrictNDVI('Chiang Mai', 'Mae Rim'); });
+  expect(result.current.districtLoadError).toContain('ยืนยันบัญชีของคุณไม่ได้');
+  expect(result.current.districtNdviLoading).toBe(false);
+  expect(pushError).toHaveBeenCalledTimes(1);
+
+  const good = { ndvi_mean: 0.42, monthly: [], lst_mean: 31 };
+  fetchWithRetry.mockImplementation(async (url) => {
+    if (url.includes('/lst/')) throw new Error('503');
+    return okJson(good);
+  });
+  await act(async () => { await result.current.fetchDistrictNDVI('Chiang Mai', 'Mae Rim'); });
+  expect(result.current.districtNdviStats).toEqual(good);
+  expect(result.current.districtLoadError).toContain('ข้อมูลบางส่วนของอำเภอที่เลือก');
+
+  fetchWithRetry.mockImplementation(async () => okJson(good));
+  await act(async () => { await result.current.fetchDistrictNDVI('Chiang Mai', 'Mae Rim'); });
+  expect(result.current.districtLoadError).toBeNull();
+  console.error.mockRestore();
+});
