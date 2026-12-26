@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FlyToInterpolator } from '@deck.gl/core';
 import * as turf from '@turf/turf';
 import { useDrawArea } from './useDrawArea';
@@ -56,10 +56,17 @@ export function useAreaTools({ thailandData, setViewState }) {
   }, [draw.points, draw.result, draw.recommendResult, save, resolveProvince]);
 
   // โหลดพื้นที่ที่บันทึก → ดึงตัวเต็ม + วาง polygon/ผลลัพธ์ + บินไปยังพื้นที่นั้น
+  // คำตอบอาจมาช้าเป็นนาทีถ้าต้องรอระบบเริ่ม ใช้เฉพาะรายการที่กดล่าสุด ถ้าปิดรายการหรือเริ่มวาดใหม่ไปแล้ว
+  // ต้องไม่มาทับ
+  const lastPick = useRef(null);
+  useEffect(() => {
+    if (!savedPanelOpen || draw.drawActive) lastPick.current = null;
+  }, [savedPanelOpen, draw.drawActive]);
   const { loadSaved } = draw;
   const handleLoadSaved = useCallback(async (row) => {
+    lastPick.current = row.id;
     const full = await getOne(row.id);
-    if (!full) return;
+    if (!full || lastPick.current !== row.id) return;
     loadSaved(full);
     setSavedPanelOpen(false);
     const ring = full.geometry?.coordinates?.[0];

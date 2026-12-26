@@ -54,6 +54,37 @@ test('a 401 from the backend renews the session through Supabase and retries', a
   setApiAuthToken(null);
 });
 
+// A server that has just started can hold /account/me for most of a minute. On a shared
+// computer the answer must not bring back the name and menu of whoever signed out meanwhile.
+test('a late profile answer is ignored after sign-out or an account switch', async () => {
+  const as = (sub) => ({ access_token: `a.${btoa(JSON.stringify({ sub }))}.b`, user: { id: sub } });
+  const answers = [];
+  vi.stubGlobal('fetch', vi.fn(() => new Promise((resolve) => {
+    answers.push((name) => resolve({ ok: true, status: 200, json: async () => ({ display_name: name }) }));
+  })));
+  let onChange;
+  auth.onAuthStateChange.mockImplementationOnce((cb) => {
+    onChange = cb;
+    return { data: { subscription: { unsubscribe: vi.fn() } } };
+  });
+  const { result, unmount } = renderHook(() => useAuth());
+  await waitFor(() => expect(result.current.initializing).toBe(false));
+
+  act(() => { onChange('SIGNED_IN', as('A')); });
+  act(() => { onChange('SIGNED_OUT', null); });
+  await act(async () => { answers[0]('A'); });
+  expect(result.current.profile).toBeNull();
+
+  act(() => { onChange('SIGNED_IN', as('A')); });
+  act(() => { onChange('SIGNED_IN', as('B')); });
+  await act(async () => { answers[2]('B'); });
+  await act(async () => { answers[1]('A'); });
+  expect(result.current.profile.display_name).toBe('B');
+  unmount();
+  vi.unstubAllGlobals();
+  setApiAuthToken(null);
+});
+
 // Someone on the reset page does not know the password, so "sign in again" is a dead end.
 // The page itself has the "ขอลิงก์ใหม่" button the message points to.
 test('an expired reset link asks for a new link instead of signing in', async () => {

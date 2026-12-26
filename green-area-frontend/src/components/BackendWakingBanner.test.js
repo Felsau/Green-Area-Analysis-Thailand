@@ -42,7 +42,8 @@ describe('BackendWakingBanner', () => {
     expect(screen.queryByText(/กำลังเริ่มระบบ/)).not.toBeInTheDocument();
   });
 
-  it('ป้ายเปลี่ยนข้อความเองเมื่อพิสูจน์ได้ว่าเครื่องตื่นระหว่างที่ยังรออยู่', () => {
+  // ลองกับเซิร์ฟเวอร์จริง 26 ธ.ค. 2569: พอเครื่องตื่น ป้ายบอกว่าอาจใช้เวลาหลายนาที แล้วข้อมูลก็ขึ้นใน 2 วินาที
+  it('เครื่องตื่นระหว่างรอ → ป้ายหาย และขึ้นว่ากำลังเตรียมข้อมูลเฉพาะเมื่อที่เหลือยังช้าต่อ', () => {
     render(<BackendWakingBanner />);
     act(() => { beginRequest(); beginRequest(); });
     tick(API_COLD_START_HINT_MS + 100);
@@ -50,6 +51,8 @@ describe('BackendWakingBanner', () => {
 
     // คำขอตัวหนึ่งตอบกลับมา → อีกตัวที่ยังค้างไม่ใช่ cold start อีกต่อไป
     act(() => { markServerAlive(); endRequest(); });
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    tick(API_COLD_START_HINT_MS + 100);
     expect(screen.getByText(/กำลังเตรียมข้อมูล/)).toBeInTheDocument();
     expect(screen.queryByText(/กำลังเริ่มระบบ/)).not.toBeInTheDocument();
   });

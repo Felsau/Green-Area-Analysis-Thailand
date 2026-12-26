@@ -3,7 +3,7 @@ import { API_BASE, LATEST_FULL_YEAR } from '../constants';
 import { pushError } from '../utils/toast';
 import { apiErrorMessage, pushApiError } from '../utils/apiErrors';
 import { fetchParts } from '../utils/fetchParts';
-import { apiFetch } from '../utils/apiClient';
+import { fetchWithRetry } from '../utils/fetchRetry';
 
 export function useDistrictData() {
   const [districtsData, setDistrictsData]               = useState(null);
@@ -42,7 +42,7 @@ export function useDistrictData() {
   const loadDistrictCache = async (provinceName) => {
     if (!provinceName || loadedCacheProvinces.has(provinceName)) return;
     try {
-      const r = await apiFetch(`${API_BASE}/cache/districts?province=${encodeURIComponent(provinceName)}`);
+      const r = await fetchWithRetry(`${API_BASE}/cache/districts?province=${encodeURIComponent(provinceName)}`);
       if (!r.ok) return;
       const { annual = [] } = await r.json();
       const latestByKey = {};

@@ -7,7 +7,8 @@ import { PROVINCE_TH } from '../constants';
 // (ranking ไม่เกี่ยว → ให้ fetch ตอบไม่ ok หน้าแรกซ่อนดัชนีจังหวัดไปเอง)
 vi.mock('../utils/fetchRetry', () => ({ fetchWithRetry: vi.fn() }));
 
-beforeEach(() => fetchWithRetry.mockResolvedValue({ ok: false }));
+// ต้องมีปีกกา ถ้าคืน mock ออกไป vitest จะเรียกมันเป็นตัวเก็บกวาดหลังทุกเทสต์
+beforeEach(() => { fetchWithRetry.mockResolvedValue({ ok: false }); });
 
 test('การ์ดฟีเจอร์แนะนำจุดปลูกไม่มีคำว่า AI', () => {
   const { container } = render(<Landing onEnter={vi.fn()} theme="light" onToggleTheme={vi.fn()} />);
@@ -24,7 +25,17 @@ test('ป้าย NDVI เฉลี่ยแสดง "-" เมื่อไม
   expect(badge.querySelector('b').textContent).toBe('-');
   expect(badge.textContent).not.toContain('0.41');
   // คำขอจบแล้ว ข้อความใต้ภาพต้องไม่ค้างที่ "กำลังโหลดข้อมูล"
-  expect(await screen.findByText('ยังไม่มีข้อมูลอันดับ')).toBeInTheDocument();
+  expect(await screen.findByText('โหลดข้อมูลไม่สำเร็จ')).toBeInTheDocument();
+});
+
+// 26 ธ.ค. 2569: เครื่องหลับอยู่ หน้าแรกบอกว่ายังไม่มีข้อมูล ทั้งที่ข้อมูลมีครบ
+test('เชื่อมต่อไม่ได้ → บอกว่าโหลดไม่สำเร็จ ไม่ใช่ไม่มีข้อมูล', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  fetchWithRetry.mockRejectedValue(new Error('Failed to fetch'));
+  render(<Landing onEnter={vi.fn()} theme="light" onToggleTheme={vi.fn()} />);
+  expect(await screen.findByText('โหลดข้อมูลไม่สำเร็จ')).toBeInTheDocument();
+  expect(screen.queryByText('ยังไม่มีข้อมูลอันดับ')).toBeNull();
+  console.error.mockRestore();
 });
 
 const rows = (names) => names.map((province, i) => ({

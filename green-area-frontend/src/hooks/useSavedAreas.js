@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { API_BASE } from '../constants';
 import { pushError, pushInfo } from '../utils/toast';
+import { isAbortError } from '../utils/apiErrors';
 import { fetchWithRetry } from '../utils/fetchRetry';
 
 // CRUD บน /saved-areas — บันทึก polygon ที่วาด + ผลวิเคราะห์ ไว้ดูย้อนหลัง
@@ -20,6 +21,7 @@ export function useSavedAreas() {
       if (res.ok) setItems(json.data || []);
       else pushError(json.detail || 'โหลดรายการพื้นที่ไม่สำเร็จ');
     } catch (err) {
+      if (isAbortError(err)) return;   // ออกจากระบบไประหว่างรอ
       console.error('list saved-areas error:', err);
       pushError('โหลดรายการพื้นที่ที่บันทึกไม่สำเร็จ');
     } finally {
@@ -63,6 +65,7 @@ export function useSavedAreas() {
       if (!res.ok) { pushError(json.detail || 'โหลดพื้นที่ไม่สำเร็จ'); return null; }
       return json;
     } catch (err) {
+      if (isAbortError(err)) return null;
       console.error('get saved-area error:', err);
       pushError('โหลดพื้นที่ไม่สำเร็จ');
       return null;

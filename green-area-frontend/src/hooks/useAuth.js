@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { supabase, supabaseConfigured } from '../lib/supabaseClient';
 import { API_BASE } from '../constants';
 import { fetchWithRetry } from '../utils/fetchRetry';
-import { setApiAuthToken, setApiTokenRefresher } from '../utils/apiClient';
+import { setApiAuthToken, setApiTokenRefresher, signedInUser } from '../utils/apiClient';
+import { isAbortError } from '../utils/apiErrors';
 
 // เกิดเมื่อ build โดยไม่มี VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY
 const NOT_CONFIGURED = 'ตอนนี้ยังเข้าสู่ระบบไม่ได้ — ติดต่อผู้ดูแลระบบ';
@@ -57,13 +58,16 @@ export function useAuth() {
 
   const loadProfile = useCallback(async (accessToken) => {
     if (!accessToken) { setProfile(null); return; }
+    const user = signedInUser();
     try {
       // ผ่าน fetchWithRetry เพื่อให้มี timeout — เดิมเป็น fetch() ดิบที่รอไม่จำกัด
       // คำขอนี้ยิงทันทีหลังได้ session จึงเป็นตัวแรก ๆ ที่ชน backend ที่ยังหลับอยู่
       const res = await fetchWithRetry(`${API_BASE}/account/me`, { headers: authHeaders(accessToken) });
       const json = await res.json().catch(() => ({}));
-      if (res.ok) setProfile(json);
+      // ระบบที่เพิ่งเริ่มตอบช้าได้เป็นนาที ถ้าออกจากระบบหรือสลับบัญชีไปแล้ว ห้ามเอาโปรไฟล์คนเดิมมาใส่
+      if (res.ok && signedInUser() === user) setProfile(json);
     } catch (err) {
+      if (isAbortError(err)) return;
       console.error('load profile error:', err);
     }
   }, []);

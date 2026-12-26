@@ -50,6 +50,9 @@ function claimsOf(token) {
   }
 }
 
+// ใครเข้าสู่ระบบอยู่ตอนนี้ (null = ไม่มี) ไว้เทียบก่อนกับหลังการรอนาน ๆ
+export const signedInUser = () => claimsOf(currentToken || '').sub ?? null;
+
 // ต้องดูเวลาที่ต่ออายุครั้งล่าสุดด้วย เพราะอายุคิดจากนาฬิกาเครื่องผู้ใช้ ถ้าเครื่องเดินเร็ว token
 // ที่เพิ่งได้ก็ดูเก่า แล้วการต่ออายุจะไปกระตุ้นคำขอใหม่ (useAuth.loadProfile) ที่ขอต่ออายุอีก วนไม่จบ
 const needsRenewal = (token) =>
