@@ -5,6 +5,8 @@ otherwise the admin page says "ready" while testers still wait for Earth Engine.
 Mock Supabase only; no network.
 run: cd green-area-backend && pytest tests/test_cache_status.py -v
 """
+from datetime import datetime, timezone
+
 import pytest
 from fastapi import HTTPException
 
@@ -145,5 +147,7 @@ def test_recommend_points_saved_before_ldd_are_stale_like_in_the_endpoint(monkey
 
     monkeypatch.setattr(module, "ldd_source_for", lambda province: {"asset": "a"} if province == P else None)
     assert [status(row), status(labelled)] == ["stale", "ready"]
+    just_now = datetime.now(timezone.utc).isoformat()
+    assert status({**row, "created_at": just_now}) == "ready"   # การตรวจล้ม ใช้ตอบได้ชั่วคราว
     monkeypatch.setattr(module, "ldd_source_for", lambda province: None)
     assert status(row) == "ready"

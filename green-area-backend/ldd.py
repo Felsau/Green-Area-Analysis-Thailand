@@ -17,11 +17,13 @@ ldd_available() = False → endpoint ตอบ 404 ที่อ่านรู�
 """
 import json
 import os
+from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 
 import ee
 
+from dependencies import row_created_at
 from landuse import CATEGORY_BY_VALUE
 from ldd_codes import LDD_LU_CODES
 
@@ -206,11 +208,27 @@ def ldd_source_for(province_name: str | None) -> dict | None:
 def ldd_checked(top: list[dict], ldd_source: dict | None) -> bool:
     """ผลนี้ผ่านการตรวจ LDD ครบหรือยัง — จังหวัดที่ไม่มี LDD ถือว่าครบ (ไม่มีอะไรให้ตรวจ).
 
-    get_top_locations ติด key `ldd` ให้ทุกจุดเมื่อตรวจสำเร็จ · ถ้าตรวจล้ม (GEE พลาด
-    ชั่วคราว) จุดจะไม่มี key นี้ → ไม่ cache ผลนั้น กันผลที่ไม่ได้ตรวจค้างใน DB
-    จนกว่าจะ bump RECOMMEND_CACHE_VERSION
+    get_top_locations ติด key `ldd` ให้ทุกจุดเมื่อตรวจสำเร็จ · ถ้าตรวจล้ม (GEE พลาด หรืออ่าน
+    asset ไม่ได้) จุดจะไม่มี key นี้ → ผลนั้นเก็บไว้ใช้ได้แค่ชั่วคราว (ldd_row_usable)
     """
     return ldd_source is None or all("ldd" in p for p in top)
+
+
+# ผลที่ตรวจ LDD ไม่สำเร็จใช้ตอบได้นานเท่านี้ แล้วคนถัดไปจะได้ผลที่คำนวณและตรวจใหม่
+UNCHECKED_ROW_TTL = timedelta(hours=1)
+
+
+def ldd_row_usable(row: dict, ldd_source: dict | None) -> bool:
+    """แถวใน planting_recommendations ใช้ตอบได้ไหมในแง่ของ LDD.
+
+    ตรวจครบแล้วใช้ได้เสมอ · ยังไม่ได้ตรวจใช้ได้เฉพาะที่เพิ่งคำนวณ เพราะถ้าไม่เก็บไว้เลย วันที่อ่าน asset ไม่ได้
+    ทุกคนที่เปิดจังหวัดนั้นต้องรอคำนวณใหม่ทุกครั้ง (30-240 วินาที) และคนที่มาพร้อมกันต้องต่อคิว · แถวที่คำนวณก่อน
+    จังหวัดนี้มี LDD เก่ากว่านั้น จึงคำนวณใหม่พร้อมตรวจเองเมื่อเพิ่มจังหวัดใน gee_assets.json
+    """
+    if ldd_checked(row.get("top_locations") or [], ldd_source):
+        return True
+    at = row_created_at(row)
+    return at is not None and datetime.now(timezone.utc) - at < UNCHECKED_ROW_TTL
 
 
 def ldd_filter_meta(source: dict) -> dict:

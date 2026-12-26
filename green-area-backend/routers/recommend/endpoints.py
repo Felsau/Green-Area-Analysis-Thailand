@@ -26,7 +26,7 @@ from dependencies import (supa_call, internal_error, RECOMMEND_CACHE_VERSION,
                           WORLDPOP_YEAR, computed_before_year_end)
 from impact import estimate_impact
 from landuse import build_summary
-from ldd import ldd_checked as _ldd_checked, ldd_filter_meta, ldd_source_for
+from ldd import ldd_checked as _ldd_checked, ldd_filter_meta, ldd_row_usable, ldd_source_for
 from polygon_utils import validate_drawn_polygon
 
 from .scoring import (W_NDVI, W_LST, W_POP, W_ACCESS,
@@ -182,11 +182,10 @@ def _run_recommendation_inner(province_name: str, district_name: str | None,
         # row ที่ cache_version < ปัจจุบัน = คำนวณก่อนยุค plantability mask → stale,
         # ลบทิ้งแล้วตกไปคำนวณใหม่ด้านล่าง (ลบก่อน ไม่งั้น insert รอบใหม่ชน
         # UNIQUE(province,district,year)) — pattern เดียวกับ ndvi/urban cache
-        # รวมถึง row ที่คำนวณก่อนปีนั้นจบ และ row ที่คำนวณก่อนจังหวัดนี้มี LDD บน GEE (จุดไม่มีป้าย ldd)
-        # → คำนวณใหม่เองอัตโนมัติเมื่อเพิ่มจังหวัดใน gee_assets.json ไม่ต้องล้างแคชด้วยมือ
+        # รวมถึง row ที่คำนวณก่อนปีนั้นจบ และ row ที่จุดยังไม่ได้ตรวจกับ LDD ของจังหวัด (ldd_row_usable)
         if row and (row.get("cache_version", 0) < RECOMMEND_CACHE_VERSION
                     or computed_before_year_end(row)
-                    or not _ldd_checked(row.get("top_locations") or [], ldd_source)):
+                    or not ldd_row_usable(row, ldd_source)):
             logger.info("♻️ Recommend stale cache: %s/%d — recomputing", label, year)
             supa_call(lambda s: s.table("planting_recommendations")
                       .delete().eq("id", row["id"]).execute())
@@ -238,8 +237,7 @@ def _run_recommendation_inner(province_name: str, district_name: str | None,
             lst_mean, ndvi_mean, ldd_source)
 
         # Cache เฉพาะ default weights (ไม่งั้นจะปนกัน + DB บวมโดยเปล่าประโยชน์)
-        # และเฉพาะผลที่ตรวจ LDD ครบแล้ว (ดู _ldd_checked)
-        if is_default and _ldd_checked(top, ldd_source):
+        if is_default:
             store_tile_url(province_name, district_name, year, tile_url)
             try:
                 # ไม่เก็บ tile_url ลง DB — URL ผูก GEE session ที่หมดอายุใน ~ชั่วโมง

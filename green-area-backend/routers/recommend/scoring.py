@@ -435,7 +435,7 @@ def get_top_locations(priority: ee.Image, ndvi_deficit: ee.Image,
     กับแปลงการใช้ที่ดินจริงอีกชั้น ตัดรหัสต้องห้าม (สนามบิน ถนน แหล่งน้ำ ฯลฯ ดู
     ldd_planting) และติด `ldd` ให้ทุกจุด · ตรวจไม่สำเร็จ (asset หาย/สิทธิ์) ไม่ล้ม
     ทั้งคำขอ: log แล้วคืนผลแบบไม่มี LDD (จุดจะไม่มี key `ldd` — endpoint ใช้เป็นสัญญาณ
-    ไม่ cache ผลนั้น)
+    ว่าผลนั้นเก็บไว้ใช้ได้แค่ชั่วคราว)
     """
     # priority เฉพาะ pixel ที่ปลูกได้ — reduceRegion ข้าม pixel ที่ถูก mask อยู่แล้ว
     # → percentile คิดบน distribution ของ "ที่ปลูกได้" เท่านั้น (ไม่ปนน้ำ/อาคาร/ป่าเดิม)

@@ -1,5 +1,6 @@
 """Endpoint-level tests for the LDD filter in the province recommend flow.
 GEE and Supabase are faked; the flow under test is _run_recommendation_inner."""
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 
 import pytest
@@ -77,9 +78,10 @@ def _run(prov="Bangkok Metropolis"):
                                         *ep.normalize_weights(0.35, 0.25, 0.25, 0.15))
 
 
-def _row(version, top):
+def _row(version, top, minutes_old=60 * 24 * 90):
+    at = datetime.now(timezone.utc) - timedelta(minutes=minutes_old)
     return {"id": 7, "cache_version": version, "top_locations": top,
-            "impact": {"impact": 1}, "created_at": "t"}
+            "impact": {"impact": 1}, "created_at": at.isoformat()}
 
 
 class TestLddChecked:
@@ -105,13 +107,20 @@ class TestProvinceFlow:
         assert env.passed_source == SRC
         assert env.supa.count("insert") == 1
 
-    def test_failed_check_no_meta_and_no_insert(self, env):
+    def test_failed_check_is_answered_and_kept_without_claiming_ldd(self, env):
         env.setup([], SRC, [_pt(True), _pt(False)])
         r = _run()
-        assert "ldd_filter" not in r
-        assert env.supa.count("insert") == 0
-        assert env.stored == []
-        assert len(r["top_locations"]) == 2
+        assert "ldd_filter" not in r and len(r["top_locations"]) == 2
+        assert env.supa.count("insert") == 1
+
+    def test_unchecked_row_answers_for_an_hour_then_is_checked_again(self, env):
+        """ถ้าไม่เก็บเลย ทุกคนที่เปิดจังหวัดนั้นตอนอ่าน asset ไม่ได้ ต้องรอคำนวณใหม่ทุกครั้ง"""
+        env.setup([_row(RECOMMEND_CACHE_VERSION, [_pt(False)], minutes_old=59)], SRC, [])
+        r = _run()
+        assert r["from_cache"] is True and env.computed == 0 and "ldd_filter" not in r
+        env.setup([_row(RECOMMEND_CACHE_VERSION, [_pt(False)], minutes_old=61)], SRC, [_pt(True)])
+        r = _run()
+        assert r["from_cache"] is False and env.computed == 1 and "ldd_filter" in r
 
     def test_no_source_behaves_as_before(self, env):
         env.setup([], None, [_pt(False)])
@@ -127,8 +136,7 @@ class TestProvinceFlow:
         assert env.supa.count("delete") == 0
 
     def test_current_version_cache_without_ldd_is_stale_when_source_exists(self, env):
-        assert RECOMMEND_CACHE_VERSION == 12
-        env.setup([_row(12, [_pt(False)])], SRC, [_pt(True)])
+        env.setup([_row(RECOMMEND_CACHE_VERSION, [_pt(False)])], SRC, [_pt(True)])
         r = _run()
         assert env.supa.count("delete") == 1
         assert env.computed == 1 and r["from_cache"] is False
@@ -136,7 +144,7 @@ class TestProvinceFlow:
         assert env.supa.count("insert") == 1
 
     def test_old_version_cache_deleted_and_recomputed(self, env):
-        env.setup([_row(11, [_pt(True)])], SRC, [_pt(True)])
+        env.setup([_row(RECOMMEND_CACHE_VERSION - 1, [_pt(True)])], SRC, [_pt(True)])
         _run()
         assert env.supa.count("delete") == 1 and env.computed == 1
 
@@ -154,8 +162,8 @@ class TestProvinceFlow:
         assert "ldd_filter" not in r
         assert env.supa.count("delete") == 0
 
-    def test_stale_recompute_with_failed_check_leaves_no_row(self, env):
-        env.setup([_row(12, [_pt(False)])], SRC, [_pt(False)])
+    def test_stale_recompute_with_failed_check_replaces_the_row(self, env):
+        env.setup([_row(RECOMMEND_CACHE_VERSION, [_pt(False)])], SRC, [_pt(False)])
         r = _run()
         assert env.supa.count("delete") == 1
-        assert env.supa.count("insert") == 0 and "ldd_filter" not in r
+        assert env.supa.count("insert") == 1 and "ldd_filter" not in r

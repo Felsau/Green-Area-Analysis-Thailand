@@ -64,6 +64,7 @@ from fastapi.testclient import TestClient
 
 from dependencies import (CURRENT_YEAR, DISTRICT_GEOMETRIES,
                           PROVINCE_GEOMETRIES, require_user)
+from ldd import ldd_source_for
 
 # ชั้นที่ทำงานทีละจังหวัด (1 รายการ = 1 จังหวัด/ปี)
 PROVINCE_LAYERS = {
@@ -112,7 +113,7 @@ def warm_one(client: TestClient, layer: str, province: str, district: str | None
 
     สถานะ: "cached" (endpoint ตอบจาก cache, ไม่เสีย GEE quota ยกเว้น tile ของชั้น
     recommend) / "computed" (recompute จริงและเก็บลงแคชแล้ว) / "error: ..." (HTTP ไม่ใช่ 200
-    หรือคำนวณได้แต่ไม่ได้เก็บ)
+    คำนวณได้แต่ไม่ได้เก็บ หรือตรวจจุดแนะนำกับ LDD ไม่สำเร็จ)
 
     ส่งแค่ year — ชั้น recommend ใช้แคชเฉพาะเมื่อน้ำหนักเท่ากับค่าเริ่มต้น (หน้าเว็บส่งค่าเริ่มต้น
     มาครบสี่ตัว จึงได้แถวเดียวกัน) น้ำหนักที่ต่างไปจะคำนวณสดทุกครั้งและไม่ถูกเก็บ
@@ -126,7 +127,10 @@ def warm_one(client: TestClient, layer: str, province: str, district: str | None
     elapsed = time.time() - started
     if resp.status_code != 200:
         return f"error: HTTP {resp.status_code} {resp.text[:120]}", elapsed
-    if resp.json().get("from_cache"):
+    body = resp.json()
+    if layer.endswith("recommend") and ldd_source_for(province) and "ldd_filter" not in body:
+        return "error: ตรวจจุดกับ LDD ไม่สำเร็จ ผลนี้ใช้ได้ไม่เกิน 1 ชั่วโมง (ดูคำเตือนใน log ด้านบน)", elapsed
+    if body.get("from_cache"):
         return "cached", elapsed
     # urban กับ recommend ตอบ 200 แม้เขียนแคชไม่สำเร็จ (endpoint แค่ log เตือน) จึงเรียกซ้ำดูว่า
     # รอบนี้มาจากแคชจริง ไม่อย่างนั้นสรุปจะบอกว่าครบ ทั้งที่ผู้ใช้คนแรกยังต้องรอคำนวณ

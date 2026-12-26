@@ -91,11 +91,9 @@ NDVI_ANNUAL_CACHE_VERSION = 4
 #              เปอร์เซ็นไทล์ที่ 99 ของจังหวัดชนบททุกแห่งที่วัด (ขอนแก่นปลูกได้ 7,420 km²
 #              แต่ผ่านเกณฑ์ 9.3 km² = 0.13%) → พื้นที่/จำนวนต้น/CO₂/มูลค่า เปลี่ยนทั้งชุด
 #              (กรุงเทพฯ ปี 2024: 14.30 → 74.44 km²)
-# v11 → v12: จังหวัดที่มีข้อมูลการใช้ที่ดิน LDD บน GEE (data/ldd/gee_assets.json หรือ
-#          กทม. ผ่าน LDD_LANDUSE_ASSET) ตรวจจุดแนะนำกับแปลง LDD อีกชั้น ตัดจุดในสนามบิน
-#          ถนน แหล่งน้ำ บ่อเลี้ยงสัตว์น้ำ อุตสาหกรรม ป่าเดิม (ldd_planting) และติดป้าย
-#          `ldd` ต่อจุด → top_locations ของ v11 อาจมีจุดที่ควรถูกตัด
-RECOMMEND_CACHE_VERSION = 12
+# การตรวจจุดกับแปลง LDD ไม่ได้ขยับเลขนี้ — แถวของจังหวัดที่มี LDD ดูจากป้าย `ldd` ของจุดแทน
+#          (ldd.ldd_row_usable) ถ้าขยับ แถวของจังหวัดที่ไม่มี LDD จะถูกทิ้งไปคำนวณใหม่ทั้งที่ผลเท่าเดิม
+RECOMMEND_CACHE_VERSION = 11
 MONTH_NAMES = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
                'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
 
@@ -127,6 +125,15 @@ def latest_full_year() -> int:
     return datetime.now().year - 1
 
 
+def row_created_at(row: dict) -> datetime | None:
+    """created_at ของแถว cache เป็นเวลา UTC · None = ไม่มีหรืออ่านไม่ออก (legacy, ข้อมูลทดสอบ)"""
+    try:
+        at = datetime.fromisoformat(str(row.get("created_at")).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return at if at.tzinfo else at.replace(tzinfo=timezone.utc)
+
+
 def computed_before_year_end(row: dict) -> bool:
     """แถว cache ของปี Y ที่คำนวณตอนปี Y ยังไม่จบ และตอนนี้ปี Y จบแล้ว → ต้องคำนวณใหม่.
 
@@ -136,19 +143,11 @@ def computed_before_year_end(row: dict) -> bool:
     คำนวณหลังปีจบแล้วจึงไม่วนคำนวณซ้ำ · เส้นแบ่ง 1 ม.ค. ปีถัดไป UTC (วันที่ของภาพ)
     แถวที่ไม่มี year หรือ created_at (legacy, ข้อมูลทดสอบ) ไม่นับ
     """
-    year, created = row.get("year"), row.get("created_at")
-    if not year or not created:
+    year, at = row.get("year"), row_created_at(row)
+    if not year or at is None:
         return False
     year_end = datetime(int(year) + 1, 1, 1, tzinfo=timezone.utc)
-    if datetime.now(timezone.utc) < year_end:
-        return False
-    try:
-        at = datetime.fromisoformat(str(created).replace("Z", "+00:00"))
-    except ValueError:
-        return False
-    if at.tzinfo is None:
-        at = at.replace(tzinfo=timezone.utc)
-    return at < year_end
+    return at < year_end <= datetime.now(timezone.utc)
 
 
 def drop_unfinished(rows: list[dict], strip: bool = False) -> list[dict]:

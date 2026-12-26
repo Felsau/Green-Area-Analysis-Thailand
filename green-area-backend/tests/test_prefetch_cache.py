@@ -43,6 +43,7 @@ class FakeClient:
 def clean_app(monkeypatch):
     """คืน RATE_LIMIT และผู้ใช้ปลอมให้เหมือนเดิมเสมอ แม้เทสต์จะล้ม"""
     monkeypatch.setenv("RATE_LIMIT", "60/minute")
+    monkeypatch.setattr(prefetch_cache, "ldd_source_for", lambda province: None)  # ไม่ขึ้นกับ .env ของเครื่อง
     yield
     main.app.dependency_overrides.pop(require_user, None)
 
@@ -131,6 +132,15 @@ def test_computed_but_not_saved_is_reported_as_failed(run_cli, capsys):
     out = capsys.readouterr().out
     assert "compute ใหม่ 0 · ล้มเหลว 1" in out
     assert "urban Bangkok Metropolis/2026 — error: คำนวณได้แต่ไม่ได้เก็บลงแคช" in out
+
+
+def test_spots_not_checked_against_ldd_are_reported_as_failed(monkeypatch):
+    """ผลแบบนี้ถูกเก็บก็จริง แต่ใช้ตอบได้แค่ชั่วโมงเดียว ถ้านับว่าสำเร็จ วันรุ่งขึ้นผู้ใช้คนแรกต้องรอคำนวณ"""
+    monkeypatch.setattr(prefetch_cache, "ldd_source_for", lambda province: {"asset": "a"})
+    for layer in ("recommend", "district-recommend"):
+        status, _ = prefetch_cache.warm_one(FakeClient(), layer, BKK, "NongChok", 2025)
+        assert status.startswith("error: ตรวจจุดกับ LDD ไม่สำเร็จ")
+    assert prefetch_cache.warm_one(FakeClient(), "ndvi", BKK, None, 2025)[0] == "computed"
 
 
 def test_exception_inside_an_endpoint_does_not_stop_the_run(monkeypatch, tmp_path):
