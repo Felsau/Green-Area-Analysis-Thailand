@@ -6,7 +6,7 @@ FeatureCollection asset** แล้ว rasterize เข้าค่า `landuse`
 เหมือน Dynamic World ทุกอย่างหลัง `ee.Image` จึงใช้ร่วมกัน
 
 Backend จะเปิด provider นี้เมื่อ **ตั้ง env `LDD_LANDUSE_ASSET`** เท่านั้น — ไม่ตั้ง =
-ปุ่ม "LDD ราชการ" ในหน้า Stats จะไม่โผล่ ระบบใช้ Dynamic World ตามเดิม
+ปุ่ม "กรมพัฒนาที่ดิน" ในหน้า Stats จะไม่โผล่ ระบบใช้ Dynamic World ตามเดิม
 
 ---
 

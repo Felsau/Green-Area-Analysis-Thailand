@@ -68,7 +68,7 @@ export default function RecommendTab({ data, handlers }) {
             <span className="weight-row__val">{recommendWeights[key].toFixed(2)}</span>
           </div>
         ))}
-        <div className="helper">น้ำหนักรวมจะถูก normalize อัตโนมัติ</div>
+        <div className="helper">ไม่ต้องปรับให้รวมกันได้ 1 ระบบคิดสัดส่วนให้เอง</div>
       </section>
 
       <div style={{ display: 'flex', gap: 8 }}>

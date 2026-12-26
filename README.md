@@ -169,7 +169,7 @@ docker build --target production --build-arg VITE_API_URL=https://your-backend.e
 | `ADMIN_TOKEN` | ⚠️ | ใช้ลบ cache (`DELETE /cache`) — production ต้องเป็น secret สุ่ม ≥ 16 ตัว ไม่งั้น backend refuse start |
 | `ALLOWED_ORIGINS` | ⚠️ | CORS origin (default `http://localhost:3000`) — production ต้องใส่ URL ของ frontend |
 | `WORLDPOP_YEAR` | – | ปี WorldPop ที่ใช้คำนวณประชากร (default `2020`, ช่วงที่มี 2000–2020) |
-| `LDD_LANDUSE_ASSET` | – | GEE FeatureCollection asset ของ LDD 1:25,000 (เช่น `projects/xxx/assets/LU_BKK_2566`) — ไม่ตั้ง = ปุ่ม "LDD ราชการ" ปิด ใช้ Dynamic World แทน (ดู [data/ldd/README.md](green-area-backend/data/ldd/README.md)) |
+| `LDD_LANDUSE_ASSET` | – | GEE FeatureCollection asset ของ LDD 1:25,000 (เช่น `projects/xxx/assets/LU_BKK_2566`) — ไม่ตั้ง = ปุ่ม "กรมพัฒนาที่ดิน" ปิด ใช้ Dynamic World แทน (ดู [data/ldd/README.md](green-area-backend/data/ldd/README.md)) |
 | `RATE_LIMIT` | – | rate limit ต่อ IP (slowapi format, default `60/minute`) |
 | `SLOW_REQUEST_MS` | – | threshold log request ช้า (default `5000`) |
 | `LOG_LEVEL` | – | `INFO` (default), `DEBUG`, `WARNING` |

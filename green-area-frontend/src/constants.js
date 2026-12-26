@@ -146,8 +146,8 @@ export const TOTAL_PROVINCES = Object.keys(PROVINCE_TH).length;   // 77
 //   dynamic_world = ดาวเทียมจำแนกอัตโนมัติ รายปี ทั้งประเทศ
 //   ldd           = ข้อมูลราชการ LDD 1:25,000 สำรวจภาคสนาม (มีรายละเอียด 96 ประเภท)
 export const LANDUSE_SOURCES = [
-  { id: 'dynamic_world', label: 'Dynamic World', hint: 'ดาวเทียม 10m · รายปี · ทั้งประเทศ' },
-  { id: 'ldd', label: 'LDD ราชการ', hint: 'กรมพัฒนาที่ดิน 1:25,000 · ปี 2566' },
+  { id: 'dynamic_world', label: 'ภาพดาวเทียม', hint: 'Dynamic World 10m · รายปี · ทั้งประเทศ' },
+  { id: 'ldd', label: 'กรมพัฒนาที่ดิน', hint: 'กรมพัฒนาที่ดิน 1:25,000 · ปี 2566' },
 ];
 // จังหวัด (ชื่อ EN) ที่มีข้อมูล LDD ในระบบ — ตรงกับ LDD_COVERAGE_PROVINCES ฝั่ง backend
 // ยังไม่ครอบคลุมจังหวัดนี้ → UI ไม่โชว์ตัวเลือก LDD (คงไว้ที่ Dynamic World)
