@@ -32,10 +32,10 @@ export const ndviSections = (ctx) => {
       ndviStats.ndvi_mean >= 0.6 ? 'พืชพรรณหนาแน่น (ป่า/เกษตรเข้มข้น)'
         : ndviStats.ndvi_mean >= 0.3 ? 'พืชพรรณปานกลาง (เกษตร/ทุ่งหญ้า)'
         : 'พืชพรรณน้อย (เมือง/พื้นที่เปิดโล่ง)'],
-    ['NDVI Min (หลัง mask น้ำ)', fmt(ndviStats.ndvi_min, 3),
+    ['NDVI Min (ไม่นับน้ำ)', fmt(ndviStats.ndvi_min, 3),
       ndviStats.ndvi_min >= 0.05 ? 'พืชพรรณบาง'
         : ndviStats.ndvi_min >= 0 ? 'พื้นดินเปิดโล่ง/อาคาร'
-        : 'อาจมีน้ำ/เมฆเงาที่ mask ไม่ครบ'],
+        : 'อาจมีน้ำหรือเงาเมฆที่ตัดออกไม่หมด'],
     ['NDVI Max', fmt(ndviStats.ndvi_max, 3), 'จุดเรือนยอดป่าหนาแน่นที่สุด'],
     ['พื้นที่สีเขียว (NDVI > 0.3)', `${fmt(ndviStats.green_area_pct, 1)}% (${fmtInt(ndviStats.green_area_km2)} km²)`,
       'รวมป่า + เกษตร + ทุ่งหญ้า'],
@@ -48,7 +48,8 @@ export const ndviSections = (ctx) => {
       'พืชพรรณที่มีค่า NDVI สูง รวมป่าและพืชเกษตร',
     ]);
   }
-  ndviRows.push(['ประชากร', fmtInt(ndviStats.population), 'จาก WorldPop 100m']);
+  ndviRows.push(['ประชากร', fmtInt(ndviStats.population), ndviStats.population_year
+    ? `ข้อมูลปี ${ndviStats.population_year} (พ.ศ. ${Number(ndviStats.population_year) + 543})` : '—']);
   // กำกับขอบเขตไว้ในชื่อแถว — รายงานมีหัวข้อเขตเมืองแยกอีกส่วน (stats/urban.js)
   // ที่ให้ค่าเดียวกันคนละฐาน ถ้าไม่บอกว่าแถวนี้คิดทั้งจังหวัดจะอ่านเป็นค่าขัดกันเอง
   ndviRows.push(['พืชพรรณ/คน (ทั้งจังหวัด)', `${fmt(ndviStats.green_area_m2_per_person, 2)} m²`,
@@ -108,7 +109,7 @@ export const ndviSections = (ctx) => {
 
   if (ndviStats.ndvi_min != null && ndviStats.ndvi_min < -0.05) {
     ndviHtml += note(
-      `⚠ NDVI Min ที่ต่ำผิดปกติบ่งชี้ว่ายังมี pixel น้ำ/cloud-shadow หลงเหลือ — ลอง clear cache แล้วโหลดใหม่`
+      `⚠ NDVI Min ที่ต่ำผิดปกติมักเกิดจากผิวน้ำหรือเงาเมฆที่กรองออกไม่หมด ควรดูค่าเฉลี่ยเป็นหลัก`
     );
   }
 
@@ -119,7 +120,7 @@ export const ndviSections = (ctx) => {
       label: 'NDVI · Monthly',
       html: monthlyBarChart({
         title: 'NDVI รายเดือน',
-        subtitle: 'ค่า median NDVI ของ pixel ทั้งหมดในแต่ละเดือน',
+        subtitle: 'ค่าเฉลี่ย NDVI ของทั้งพื้นที่ในแต่ละเดือน',
         year, unit: 'NDVI (0–1)',
         data: ndviMonthly, valueKey: 'ndvi',
         color: COLOR.green, yMax: 1, yMin: 0,

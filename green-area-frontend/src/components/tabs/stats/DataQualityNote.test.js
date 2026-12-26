@@ -31,7 +31,7 @@ test('shows the GCOS level with the measured uncertainty', () => {
   render(<DataQualityNote dataQuality={DQ} />);
   expect(screen.getByText(/ผ่านเกณฑ์ Threshold/)).toBeInTheDocument();
   expect(screen.getByText(/±0\.032 NDVI · 8\.6% \(2σ\)/)).toBeInTheDocument();
-  expect(screen.getByText(/65 ภาพ · 21\.6 ภาพปลอดเมฆ\/pixel · 9\/12 เดือน/)).toBeInTheDocument();
+  expect(screen.getByText(/65 ภาพ · ภาพปลอดเมฆเฉลี่ย 21\.6 ภาพต่อจุด · 9\/12 เดือน/)).toBeInTheDocument();
   expect(screen.getByText(/median composite จากภาพ Sentinel-2/)).toBeInTheDocument();
 });
 

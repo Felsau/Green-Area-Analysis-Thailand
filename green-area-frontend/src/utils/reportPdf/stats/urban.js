@@ -36,7 +36,7 @@ export const urbanSections = (ctx) => {
      `${fmt(u.green_in_urban_km2, 2)} km²`,
      `${fmt(u.green_share_in_urban_pct, 1)}% ของ Built-up`],
     ['ประชากรในเขต Built-up', fmtInt(u.population_urban),
-     'จาก WorldPop ' + u.worldpop_year + ' (mask ด้วย Built-up)'],
+     'จาก WorldPop ' + u.worldpop_year + ' (เฉพาะเขต Built-up)'],
     ['พืชพรรณ/คน (Urban)',
      u.m2_per_person_urban != null ? `${fmt(u.m2_per_person_urban, 2)} m²` : '—',
      describeVsWhoReference(u.m2_per_person_urban, WHO_REFERENCE_M2)],

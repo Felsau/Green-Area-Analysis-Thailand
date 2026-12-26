@@ -62,7 +62,7 @@ export default function PopulationHeatScatter({ rankingData = [], year }) {
       {state === 'loading' && <div className="helper">กำลังโหลดอุณหภูมิผิว…</div>}
       {state === 'error' && <div className="helper">โหลดอุณหภูมิผิวไม่สำเร็จ ลองโหลดอันดับใหม่อีกครั้ง</div>}
       {state === 'ready' && points.length === 0 && (
-        <div className="helper">ยังไม่มีอุณหภูมิผิวของปี {year} ในแคช</div>
+        <div className="helper">ยังไม่มีข้อมูลอุณหภูมิผิวของปี {year}</div>
       )}
 
       {state === 'ready' && points.length > 0 && (

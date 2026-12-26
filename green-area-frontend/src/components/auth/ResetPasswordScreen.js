@@ -25,6 +25,12 @@ export default function ResetPasswordScreen({ auth, onGoTo }) {
     onGoTo('signin', 'ตั้งรหัสผ่านใหม่แล้ว — เข้าสู่ระบบด้วยรหัสผ่านใหม่');
   };
 
+  // ออกจากระบบก่อน ไม่งั้นสถานะของลิงก์เดิมค้างอยู่ พอเข้าสู่ระบบตามปกติจะวนกลับมาหน้านี้
+  const askNewLink = async () => {
+    await auth.signOut();
+    onGoTo('forgot');
+  };
+
   return (
     <div data-screen-label="05 ตั้งรหัสผ่านใหม่">
       {err && <div className="auth-note auth-note--err">{err}</div>}
@@ -59,6 +65,9 @@ export default function ResetPasswordScreen({ auth, onGoTo }) {
 
       <div className="auth-hint" style={{ marginTop: 'var(--s-3)' }}>
         ลิงก์นี้ใช้ได้ครั้งเดียวและหมดอายุใน <span style={{ fontFamily: 'var(--mono)' }}>60</span> นาที
+      </div>
+      <div className="auth-foot">
+        <button type="button" className="auth-link-btn" onClick={askNewLink}>ขอลิงก์ใหม่</button>
       </div>
     </div>
   );

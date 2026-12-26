@@ -25,7 +25,7 @@ export default function DataQualityNote({ dataQuality, compact = false }) {
         )}
       </div>
       <div className="helper">
-        {images?.toLocaleString('th')} ภาพ · {obsMean} ภาพปลอดเมฆ/pixel · {months}/12 เดือน
+        {images?.toLocaleString('th')} ภาพ · ภาพปลอดเมฆเฉลี่ย {obsMean} ภาพต่อจุด · {months}/12 เดือน
         {seasonsMissing?.length > 0 && ` · ไม่มีภาพฤดู${seasonsMissing.join(', ')}`}
       </div>
       {!compact && (

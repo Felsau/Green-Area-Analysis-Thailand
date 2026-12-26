@@ -7,14 +7,16 @@ import {
 import {
   WHO_REFERENCE_M2, WHO_CAVEAT_FULL, describeVsWhoReference,
 } from '../../greenMetric';
+import { TOTAL_PROVINCES } from '../../../constants';
 
 const buildComparisonText = (contextResp) => {
   if (!contextResp?.target?.urban_rank) return '';
   const { urban_rank, urban_total_ranked } = contextResp.target;
-  return `เทียบพื้นที่สีเขียวต่อคน (urban subset) กับ ${urban_total_ranked} จังหวัดที่มีข้อมูล ` +
-    `cached ปัจจุบัน จังหวัดนี้อยู่ <b>อันดับ ${urban_rank} จาก ${urban_total_ranked}</b> ` +
-    `— ดูรายชื่อจริงในตาราง "อันดับพื้นที่สีเขียวต่อคน (Urban Subset)" ของส่วน Comparison ` +
-    `· อันดับยังเปลี่ยนได้เมื่อมีข้อมูลครบ 77 จังหวัด`;
+  return `เทียบพื้นที่สีเขียวต่อคนในเขตเมืองกับ ${urban_total_ranked} จังหวัดที่มีข้อมูล ` +
+    `จังหวัดนี้อยู่ <b>อันดับ ${urban_rank} จาก ${urban_total_ranked}</b> (อันดับ 1 คือน้อยที่สุด) ` +
+    `— ตาราง "อันดับพื้นที่สีเขียวต่อคน (Urban Subset)" แสดง ${contextResp.ranked_top.length} จังหวัดที่น้อยที่สุด` +
+    (urban_total_ranked < TOTAL_PROVINCES
+      ? ` อันดับยังเปลี่ยนได้เมื่อมีข้อมูลครบ ${TOTAL_PROVINCES} จังหวัด` : '');
 };
 
 // รายงานค่าที่วัดได้ตามจริง + เทียบเส้นอ้างอิง 10 m²/คน แบบไม่ตัดสินผ่าน/ตก
@@ -45,7 +47,7 @@ const buildDeficitText = (ndviStats, urbanResp) => {
 export const closingSections = (ctx) => {
   const { ndviStats, lstStats, urbanResp, contextResp, year } = ctx;
   return [
-    { label: 'Methodology', html: methodologySection(year) },
+    { label: 'Methodology', html: methodologySection(year, { populationYear: ndviStats?.population_year }) },
     {
       label: 'Conclusions',
       html: conclusionsSection({

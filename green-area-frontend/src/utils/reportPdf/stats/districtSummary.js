@@ -13,8 +13,8 @@ export const districtSummarySections = (ctx) => {
   const cached = districtSummary.districts_in_cache;
   const total = districtSummary.districts_total;
   dsHtml += note(
-    `แสดง ${cached} อำเภอจากทั้งหมด ${total} อำเภอที่มีข้อมูล cached ปี ${year} · ` +
-    `เรียงตาม NDVI Mean จากมากไปน้อย — เปิดเข้าแต่ละอำเภอใน UI เพื่อ trigger compute สำหรับอำเภอที่ยังไม่มี cache`
+    `มีข้อมูลปี ${year} แล้ว ${cached} จาก ${total} อำเภอ เรียงตาม NDVI Mean จากมากไปน้อย` +
+    (cached < total ? ' ถ้าต้องการอำเภอที่ขาด ให้เปิดดูอำเภอนั้นในระบบก่อน แล้วสร้างรายงานใหม่' : '')
   );
 
   const rows = districtSummary.data.map((d, i) => [

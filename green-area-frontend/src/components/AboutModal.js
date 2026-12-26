@@ -7,7 +7,7 @@ export const DATASETS = [
   ['Sentinel-2 (ESA Copernicus)', 'COPERNICUS/S2_SR_HARMONIZED — คำนวณ NDVI ความละเอียด 10 m'],
   ['Landsat 8/9 (USGS/NASA)', 'LC08 / LC09 C02/T1_L2 — อุณหภูมิผิวพื้น (LST) 30 m'],
   ['ESA WorldCover v200', 'นิยามเขตเมือง (Built-up) สำหรับ Urban subset'],
-  ['WorldPop (GP/100m)', 'ความหนาแน่นประชากร — คำนวณ m²/คน และ priority'],
+  ['WorldPop (GP/100m)', 'จำนวนคนในแต่ละช่องขนาด 100 × 100 ม. — คำนวณ m²/คน ในเขตเมืองและพื้นที่ที่วาดเอง เกณฑ์ 300 ม. และคะแนนจุดปลูก'],
   ['GADM 4.1', 'ขอบเขตจังหวัด / อำเภอ'],
   ['CARTO + OpenStreetMap', 'แผนที่ฐาน (basemap)'],
   ['Esri World Imagery', 'แผนที่ฐานแบบภาพถ่ายดาวเทียม — Esri, Maxar, Earthstar Geographics'],

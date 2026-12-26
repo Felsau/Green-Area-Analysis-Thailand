@@ -22,5 +22,6 @@ test('fetchRecommendation ล้มด้วย network error → toast ไม�
     await result.current.fetchRecommendation('Bangkok Metropolis');
   });
 
-  expect(pushError).toHaveBeenCalledWith('วิเคราะห์แนะนำจุดปลูกไม่สำเร็จ — ลองอีกครั้ง');
+  expect(pushError).toHaveBeenCalledTimes(1);
+  expect(pushError.mock.calls[0][0]).toBe('โหลดจุดปลูกที่แนะนำไม่สำเร็จ — ลองอีกครั้ง');
 });

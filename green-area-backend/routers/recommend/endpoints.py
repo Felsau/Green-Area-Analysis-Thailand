@@ -85,8 +85,8 @@ def _imagery_unavailable_error(year: int, district_name: str | None) -> HTTPExce
     """
     scope = "อำเภอนี้" if district_name else "พื้นที่นี้"
     return HTTPException(status_code=422, detail=(
-        f"คำนวณ priority สำหรับปี {year} ไม่สำเร็จ — "
-        f"ข้อมูลภาพถ่ายดาวเทียมอาจไม่ครอบคลุม{scope} ลองปีก่อนหน้านี้"
+        f"หาจุดปลูกของปี {year} ไม่สำเร็จ — "
+        f"ภาพดาวเทียมอาจไม่ครอบคลุม{scope} ลองเลือกปีก่อนหน้านี้"
     ))
 
 

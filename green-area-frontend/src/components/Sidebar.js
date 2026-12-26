@@ -6,6 +6,7 @@ import RecommendTab from './tabs/RecommendTab';
 import CoolingTab   from './tabs/CoolingTab';
 import ProvinceSearch from './ProvinceSearch';
 import ErrorBoundary from './ErrorBoundary';
+import { loadErrorLabel } from './ui/LoadErrorNote';
 import { AVAILABLE_YEARS, yearLabel } from '../constants';
 
 const TABS = [
@@ -20,7 +21,8 @@ export default function Sidebar({ data, handlers }) {
   const {
     selectedProvince, selectedDistrict,
     sidebarTab,
-    ndviStats, districtNdviStats, ndviLoading, districtNdviLoading,
+    ndviStats, districtNdviStats, ndviLoading, districtNdviLoading, lstStats, districtLstStats,
+    loadError, districtLoadError,
     districtsLoading,
     provinceList, ndviCache, selectedYear,
   } = data;
@@ -30,10 +32,16 @@ export default function Sidebar({ data, handlers }) {
   const dataReady   = !!(ndviStats || districtNdviStats);
   const isLoading   = ndviLoading || districtNdviLoading;
 
-  const statusLabel = isLoading ? 'กำลังโหลดข้อมูล GEE'
-                    : dataReady ? 'ข้อมูลสด · Sentinel-2'
-                    : 'ยังไม่มีข้อมูล';
-  const statusState = isLoading ? 'loading' : dataReady ? 'ready' : 'empty';
+  // โหลดไม่สำเร็จต้องไม่ขึ้นว่า "ยังไม่มีข้อมูล" เพราะจะอ่านได้ว่าพื้นที่นี้ไม่มีค่า
+  const statusState = isLoading ? 'loading'
+                    : (loadError || districtLoadError) ? 'error'
+                    : dataReady ? 'ready' : 'empty';
+  const statusLabel = {
+    loading: 'กำลังโหลดข้อมูล',
+    error:   loadErrorLabel(dataReady || lstStats || districtLstStats),
+    ready:   'โหลดข้อมูลแล้ว',
+    empty:   'ยังไม่มีข้อมูล',
+  }[statusState];
 
   return (
     <>

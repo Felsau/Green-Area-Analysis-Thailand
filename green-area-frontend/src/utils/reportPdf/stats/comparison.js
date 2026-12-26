@@ -1,5 +1,5 @@
 // Comparison context — เทียบจังหวัดกับค่าเฉลี่ย N จังหวัดที่มี cache + อันดับ NDVI.
-import { PROVINCE_TH } from '../../../constants';
+import { PROVINCE_TH, TOTAL_PROVINCES } from '../../../constants';
 import { fmt, arrow } from '../helpers';
 import { COLOR, sectionTitle, table, calloutBox, note } from '../components';
 import { WHO_CAVEAT_SHORT } from '../../greenMetric';
@@ -21,7 +21,9 @@ export const comparisonSections = (ctx) => {
   );
   cHtml += note(
     `ข้อมูลในส่วนนี้เป็น <b>ระดับจังหวัด</b> (${selectedProvince}) ไม่ใช่ระดับอำเภอ — ` +
-    `คำนวณจาก ${N} จังหวัดเท่านั้น <b>ไม่ใช่ค่าเฉลี่ยจริงทั้งประเทศ 77 จังหวัด</b>`
+    (N < TOTAL_PROVINCES
+      ? `คำนวณจาก ${N} จังหวัดเท่านั้น <b>ไม่ใช่ค่าเฉลี่ยจริงทั้งประเทศ ${TOTAL_PROVINCES} จังหวัด</b>`
+      : `คำนวณจากข้อมูลครบทั้ง ${TOTAL_PROVINCES} จังหวัด`)
   );
 
   cHtml += table(
@@ -48,7 +50,7 @@ export const comparisonSections = (ctx) => {
   // ตารางเทียบค่าเฉลี่ยด้านบนที่ใช้ค่าทั้งจังหวัด
   if (contextResp.ranked_top?.length > 0) {
     const targetEN = selectedProvinceEN;
-    cHtml += sectionTitle('อันดับพื้นที่สีเขียวต่อคน (Urban Subset, อันดับสูงสุด 10)', { color: COLOR.primary });
+    cHtml += sectionTitle(`อันดับพื้นที่สีเขียวต่อคน (Urban Subset, ${contextResp.ranked_top.length} จังหวัดที่น้อยที่สุด)`, { color: COLOR.primary });
     cHtml += note(
       `อันดับนี้มาจาก <b>urban subset</b> (เฉพาะเขต Built-up — รายละเอียดดู section "Urban") ` +
       `คนละแหล่งข้อมูลกับตารางเทียบค่าเฉลี่ยด้านบนที่เป็นทั้งจังหวัด · ${WHO_CAVEAT_SHORT}`
@@ -70,7 +72,9 @@ export const comparisonSections = (ctx) => {
   }
   if (target?.urban_rank) {
     cHtml += calloutBox(
-      `อันดับพื้นที่สีเขียวต่อคน (Urban Subset): <b>#${target.urban_rank} จาก ${target.urban_total_ranked} จังหวัด</b> ที่มี cached ปี ${year} · อันดับนี้อาจเปลี่ยนเมื่อมีข้อมูลครบ 77 จังหวัด`,
+      `อันดับพื้นที่สีเขียวต่อคน (Urban Subset): <b>อันดับ ${target.urban_rank} จาก ${target.urban_total_ranked} จังหวัด</b>ที่มีข้อมูลปี ${year} (อันดับ 1 คือน้อยที่สุด)` +
+        (target.urban_total_ranked < TOTAL_PROVINCES
+          ? ` อันดับนี้อาจเปลี่ยนเมื่อมีข้อมูลครบ ${TOTAL_PROVINCES} จังหวัด` : ''),
       COLOR.primary
     );
   }

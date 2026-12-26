@@ -1,27 +1,27 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import StatsTab, { urbanFallbackHint, degC } from './StatsTab';
+import StatsTab, { urbanFallbackHint, populationNote, degC } from './StatsTab';
 import { exportStatsCsv } from '../../utils/exportUtils';
 
 vi.mock('../../utils/exportUtils', () => ({ exportStatsCsv: vi.fn() }));
 
 // แถว "ต่อหัวประชากร" ถอยไปแสดงค่าทั้งจังหวัดเมื่อไม่มีค่าเขตเมือง — ข้อความกำกับ
-// ต้องบอกเหตุผลตามสถานะจริงของคำขอ ไม่ใช่โชว์ "กำลังดึง…" ค้างไว้ทุกกรณีที่ค่ายังไม่มา
+// ต้องบอกเหตุผลตามสถานะจริงของคำขอ ไม่ใช่โชว์ "กำลังโหลด…" ค้างไว้ทุกกรณีที่ค่ายังไม่มา
 describe('urbanFallbackHint', () => {
-  it('กำลังโหลด → บอกว่ากำลังดึง', () => {
-    expect(urbanFallbackHint('loading', null)).toBe('กำลังดึงค่าเฉพาะเขตเมือง…');
+  it('กำลังโหลด → บอกว่ากำลังโหลด', () => {
+    expect(urbanFallbackHint('loading', null)).toBe('กำลังโหลดค่าเฉพาะเขตเมือง…');
   });
 
   it('โหลดไม่สำเร็จ → บอกว่าไม่สำเร็จ + กำกับว่าค่าที่เห็นคือทั้งจังหวัด', () => {
     const hint = urbanFallbackHint('error', null);
     expect(hint).toContain('ไม่สำเร็จ');
     expect(hint).toContain('ทั้งจังหวัด');
-    expect(hint).not.toContain('กำลังดึง');
+    expect(hint).not.toContain('กำลังโหลด');
   });
 
   it('สำเร็จแต่หารไม่ได้ (ประชากรเขตเมือง 0) → อธิบายเหตุ ไม่ใช่ข้อความโหลด', () => {
     const hint = urbanFallbackHint('ready', { m2_per_person_urban: null, population_urban: 0 });
     expect(hint).toContain('ประชากร');
-    expect(hint).not.toContain('กำลังดึง');
+    expect(hint).not.toContain('กำลังโหลด');
   });
 
   it('ยังไม่เริ่มคำขอ → ไม่มีข้อความ', () => {
@@ -34,10 +34,26 @@ describe('urbanFallbackHint', () => {
 
   // regression: เดิม UI เช็ค `urbanStats === null` ตัวเดียว ซึ่งเป็นจริงทั้งตอน
   // loading และ error → ข้อความโหลดค้างตลอดกาลหลังคำขอล้ม
-  it('ไม่มีสถานะไหนนอกจาก loading ที่ให้ข้อความ "กำลังดึง"', () => {
+  it('ไม่มีสถานะไหนนอกจาก loading ที่ให้ข้อความ "กำลังโหลด"', () => {
     ['idle', 'ready', 'error'].forEach(status => {
-      expect(urbanFallbackHint(status, null)).not.toBe('กำลังดึงค่าเฉพาะเขตเมือง…');
+      expect(urbanFallbackHint(status, null)).not.toBe('กำลังโหลดค่าเฉพาะเขตเมือง…');
     });
+  });
+});
+
+describe('populationNote', () => {
+  const ndvi = { green_area_m2_per_person: 94.7, population_year: 2023 };
+  const urban = { m2_per_person_urban: 32.6, worldpop_year: 2020 };
+
+  it('บอกปีของประชากรแยกตามค่าที่แสดง', () => {
+    expect(populationNote(ndvi, urban)).toBe(
+      'ค่าต่อหัวในเขตเมืองคิดจากประชากรปี 2020 (ข้อมูล WorldPop) ส่วนค่าทั้งจังหวัดคิดจากประชากรปี 2023');
+    expect(populationNote(ndvi, null)).toBe('ค่าต่อหัวทั้งจังหวัดคิดจากประชากรปี 2023');
+  });
+
+  it('ไม่มีค่าต่อหัวให้อธิบาย → ไม่มีหมายเหตุ', () => {
+    expect(populationNote(null, null)).toBeNull();
+    expect(populationNote({ ndvi_mean: 0.3, population_year: 2023 }, { m2_per_person_urban: null, worldpop_year: 2020 })).toBeNull();
   });
 });
 
@@ -118,4 +134,35 @@ it('เลือกอำเภอ → ส่วน NDVI ของจังห�
   expect(provinceSection()).toHaveAttribute('aria-expanded', 'false');
   rerender(<StatsTab {...props(null)} />);
   expect(provinceSection()).toHaveAttribute('aria-expanded', 'true');
+});
+
+describe('โหลดข้อมูลไม่สำเร็จ', () => {
+  const data = {
+    selectedProvince: 'กรุงเทพมหานคร', selectedProvinceEN: 'Bangkok Metropolis',
+    ndviStats: null, lstStats: null, ndviMonthly: [], lstMonthly: [],
+    districtNdviMonthly: [], districtLstMonthly: [], urbanStatus: 'error',
+  };
+
+  it('ค้างข้อความไว้ในแผง และปุ่มลองอีกครั้งโหลดใหม่ได้', () => {
+    const onReload = vi.fn();
+    render(<StatsTab data={{ ...data, loadError: 'เหตุผลของจังหวัด' }} handlers={{ onReload }} />);
+    expect(screen.getByText('เหตุผลของจังหวัด')).toBeInTheDocument();
+    expect(screen.getByText('โหลดข้อมูลไม่สำเร็จ')).toBeInTheDocument();
+    // ช่องเป็น "—" อยู่ ห้ามบอกว่าแสดงค่าทั้งจังหวัดแทน
+    expect(screen.queryByText(/แสดงค่าทั้งจังหวัดแทน/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'ลองอีกครั้ง' }));
+    expect(onReload).toHaveBeenCalledTimes(1);
+  });
+
+  it('ได้มาบางส่วน → หัวข้อบอกว่าไม่ครบ ไม่ใช่ไม่สำเร็จ', () => {
+    const ndviStats = { ndvi_mean: 0.3, green_area_m2_per_person: 94.7 };
+    render(<StatsTab data={{ ...data, ndviStats, loadError: 'x' }} handlers={{}} />);
+    expect(screen.getByText('โหลดข้อมูลไม่ครบ')).toBeInTheDocument();
+    expect(screen.getByText(/แสดงค่าทั้งจังหวัดแทน/)).toBeInTheDocument();
+  });
+
+  it('ไม่มีปัญหา → ไม่มีข้อความและไม่มีปุ่ม', () => {
+    render(<StatsTab data={data} handlers={{}} />);
+    expect(screen.queryByRole('button', { name: 'ลองอีกครั้ง' })).not.toBeInTheDocument();
+  });
 });

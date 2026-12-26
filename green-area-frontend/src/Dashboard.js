@@ -203,18 +203,24 @@ export default function Dashboard({
   }, [urlReady, province.selectedProvinceEN, district.selectedDistrictEN,
       sidebarTab, selectedYear]);
 
+  // โหลดค่าของพื้นที่ที่เลือกอยู่ใหม่ทั้งชุด ใช้ทั้งตอนเปลี่ยนปีและปุ่ม "ลองอีกครั้ง"
+  const reloadSelection = () => {
+    const provinceEN = province.selectedProvinceEN;
+    if (!provinceEN) return;
+    province.fetchNDVI(provinceEN, selectedYear);
+    district.loadDistrictCache(provinceEN);  // ข้ามเองถ้าโหลดสำเร็จไปแล้ว
+    if (district.selectedDistrictEN) {
+      district.fetchDistrictNDVI(provinceEN, district.selectedDistrictEN, selectedYear);
+    }
+  };
+
   // Year changed while something is selected → reload that scope at the new
   // year. Guarded by yearRef so first render (and the ?year= restore, which
   // primes the ref) doesn't duplicate the fetch selectProvince already made.
   useEffect(() => {
     if (yearRef.current === selectedYear) return;
     yearRef.current = selectedYear;
-    const provinceEN = province.selectedProvinceEN;
-    if (!provinceEN) return;
-    province.fetchNDVI(provinceEN, selectedYear);
-    if (district.selectedDistrictEN) {
-      district.fetchDistrictNDVI(provinceEN, district.selectedDistrictEN, selectedYear);
-    }
+    reloadSelection();
     // Intentional partial deps — hook fns are stable; the year is the trigger
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedYear]);
@@ -369,12 +375,14 @@ export default function Dashboard({
     lstStats:             province.lstStats,
     lstMonthly:           province.lstMonthly,
     lstLoading:           province.lstLoading,
+    loadError:            province.loadError,
     districtNdviStats:    district.districtNdviStats,
     districtNdviMonthly:  district.districtNdviMonthly,
     districtNdviLoading:  district.districtNdviLoading,
     districtLstStats:     district.districtLstStats,
     districtLstMonthly:   district.districtLstMonthly,
     districtLstLoading:   district.districtLstLoading,
+    districtLoadError:    district.districtLoadError,
     sidebarTab,
     trendYears:    trend.trendYears,
     trendData:     trend.trendData,
@@ -382,6 +390,8 @@ export default function Dashboard({
     trendProgress: trend.trendProgress,
     trendMetric:   trend.trendMetric,
     trendForecast: trend.trendForecast,
+    trendError:    trend.trendError,
+    trendEmpty:    trend.trendEmpty,
     compareList:    compare.compareList,
     compareYear:    compare.compareYear,
     compareData:    compare.compareData,
@@ -416,6 +426,7 @@ export default function Dashboard({
     onReset:            handleReset,
     onSelectProvince:   selectProvince,
     onClearDistrict:    district.resetDistrict,
+    onReload:           reloadSelection,
     setSidebarTab,
     onToggleTrendYear:  trend.toggleTrendYear,
     setTrendMetric:     trend.setTrendMetric,

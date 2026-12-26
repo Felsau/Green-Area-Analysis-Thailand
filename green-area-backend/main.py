@@ -60,17 +60,6 @@ if not IS_PRODUCTION:
 # เครื่อง dev (ALLOWED_ORIGINS = localhost) ยังเปิดได้ตามเดิม
 _docs = {} if not IS_PRODUCTION else {"docs_url": None, "redoc_url": None, "openapi_url": None}
 app = FastAPI(**_docs)
-# CORS — จำกัดเฉพาะ method/header ที่ API ใช้จริง (least privilege)
-# ไม่เปิด allow_credentials เพราะ API ใช้ token header ไม่ใช่ cookie
-# POST ใช้สำหรับ /analysis/custom-area (ส่ง GeoJSON polygon ใน body)
-# PATCH ใช้สำหรับ /account/me (แก้ display_name) · Authorization = Supabase access token
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=ALLOWED_ORIGINS,
-    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["X-Admin-Token", "Authorization", "Content-Type"],
-)
-
 # Rate limit แบบ global ต่อ IP — กันใช้ผิดประเภท + GEE quota หมด
 # default 60 req/min ครอบคลุมทุก endpoint · override ผ่าน env RATE_LIMIT
 #
@@ -82,6 +71,20 @@ limiter = Limiter(key_func=get_remote_address, default_limits=[_rate_limit])
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(SlowAPIMiddleware)
+
+# CORS — จำกัดเฉพาะ method/header ที่ API ใช้จริง (least privilege)
+# ไม่เปิด allow_credentials เพราะ API ใช้ token header ไม่ใช่ cookie
+# POST ใช้สำหรับ /analysis/custom-area (ส่ง GeoJSON polygon ใน body)
+# PATCH ใช้สำหรับ /account/me (แก้ display_name) · Authorization = Supabase access token
+#
+# ต้องเพิ่มหลัง SlowAPIMiddleware (ตัวที่เพิ่มทีหลังอยู่ชั้นนอก) ไม่งั้นคำตอบ 429 ไม่มี header ของ CORS
+# เบราว์เซอร์บล็อกไว้ หน้าเว็บจึงบอกว่าอินเทอร์เน็ตมีปัญหาแล้วยิงซ้ำ ทั้งที่แค่เรียกถี่เกินไป
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["X-Admin-Token", "Authorization", "Content-Type"],
+)
 
 # Observability — log request ที่ช้าผิดปกติ (ส่วนใหญ่คือ GEE compute ที่ block .getInfo())
 # เพื่อเห็นคอขวด/endpoint ที่ควร cache · ใส่ X-Process-Time-Ms ทุก response ไว้ debug

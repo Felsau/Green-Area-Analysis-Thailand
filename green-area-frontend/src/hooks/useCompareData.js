@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { API_BASE, LATEST_FULL_YEAR } from '../constants';
-import { pushError } from '../utils/toast';
-import { fetchWithRetry } from '../utils/fetchRetry';
+import { pushApiError } from '../utils/apiErrors';
+import { fetchParts } from '../utils/fetchParts';
 
 export function useCompareData() {
   const [compareList, setCompareList]       = useState([]);
@@ -14,12 +14,12 @@ export function useCompareData() {
     if (provinces.length < 2) return;
     setCompareLoading(true);
     try {
-      const res  = await fetchWithRetry(`${API_BASE}/compare?provinces=${provinces.join(',')}&year=${year}`);
-      const json = await res.json();
-      setCompareData(json.data.filter(d => d.available));
+      const [[json], failure] = await fetchParts([`${API_BASE}/compare?provinces=${provinces.join(',')}&year=${year}`]);
+      if (failure) throw failure;
+      setCompareData(json?.data?.filter(d => d.available) ?? []);
     } catch (err) {
       console.error('fetchCompareData error:', err);
-      pushError('โหลดข้อมูลเปรียบเทียบไม่สำเร็จ — ลองอีกครั้ง');
+      pushApiError(err, 'ข้อมูลเปรียบเทียบ');
     } finally {
       setCompareLoading(false);
     }

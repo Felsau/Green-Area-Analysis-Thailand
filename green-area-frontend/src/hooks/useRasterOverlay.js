@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { API_BASE, API_COMPUTE_TIMEOUT_MS } from '../constants';
-import { pushError } from '../utils/toast';
+import { clientError, pushApiError } from '../utils/apiErrors';
 import { fetchWithRetry } from '../utils/fetchRetry';
 
 // Live raster overlay (real pixel-level NDVI/LST tiles) drawn over the basemap,
@@ -27,19 +27,14 @@ export function useRasterOverlay() {
       const url = `${API_BASE}/maps/${enc(provinceEN)}/${kind}-tiles?${qs}`;
       const res = await fetchWithRetry(url, { signal }, { timeoutMs: API_COMPUTE_TIMEOUT_MS });
       if (signal.aborted) return;
-      if (!res.ok) {
-        let detail = `HTTP ${res.status}`;
-        try { const j = await res.json(); if (j?.detail) detail = j.detail; }
-        catch { /* not JSON — keep status */ }
-        throw new Error(detail);
-      }
+      if (!res.ok) throw clientError(res, await res.json().catch(() => null));
       const json = await res.json();
       if (signal.aborted) return;
       setTileInfo({ ...json, kind });
     } catch (err) {
       if (err?.name === 'AbortError') return;
       console.error('fetchTiles error:', err);
-      pushError('โหลด raster overlay ไม่สำเร็จ — ' + (err?.message || err));
+      pushApiError(err, 'ชั้นข้อมูลบนแผนที่');
       setTileInfo(null);
     } finally {
       if (abortRef.current === controller) {

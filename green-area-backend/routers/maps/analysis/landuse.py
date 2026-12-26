@@ -33,12 +33,12 @@ _REDUCE_SCALE_M = 100
 
 
 def _compute_summary(geom: ee.Geometry, province_name: str,
-                     district_name: str | None, year: int, scope: str) -> dict:
+                     district_name: str | None, year: int) -> dict:
     """คำนวณสัดส่วนสด (GEE) → response dict · raise 404 เมื่อไม่มีภาพ DW ปีนั้น"""
     lu = landuse_image_checked(geom, year)
     if lu is None:
         raise HTTPException(status_code=404,
-            detail=f"ไม่พบข้อมูล Dynamic World สำหรับ {scope} ปี {year}")
+            detail=f"ยังไม่มีข้อมูลการใช้ที่ดินของพื้นที่นี้ในปี {year} — ลองเลือกปีอื่น")
 
     # พื้นที่ (m²) รวมต่อประเภท — group ด้วยค่า band 'landuse' → roundtrip เดียว
     grouped = (ee.Image.pixelArea().addBands(lu)
@@ -54,7 +54,7 @@ def _compute_summary(geom: ee.Geometry, province_name: str,
 
 
 def _compute_summary_ldd(geom: ee.Geometry, province_name: str,
-                         district_name: str | None, scope: str) -> dict:
+                         district_name: str | None) -> dict:
     """สัดส่วนจาก polygon LDD จริง → response dict (มี detail รหัสละเอียด).
 
     edition คงที่ (ไม่ผูกปี) · พื้นที่คิดจาก Shape_Area ทางการ ไม่ใช่ประมาณจาก pixel ·
@@ -68,7 +68,7 @@ def _compute_summary_ldd(geom: ee.Geometry, province_name: str,
     area_by_value, area_by_code = ldd_summary_areas(geom)
     if not area_by_value:
         raise HTTPException(status_code=404,
-            detail=f"ไม่พบ polygon การใช้ที่ดิน LDD ในพื้นที่ {scope}")
+            detail="ไม่พบข้อมูลการใช้ที่ดินของกรมพัฒนาที่ดินในพื้นที่นี้")
 
     return {"province": province_name, "district": district_name,
             **ldd_meta(), **build_summary(area_by_value),
@@ -93,7 +93,7 @@ def get_landuse_summary(province_name: str, year: OptionalYearParam = None,
             detail=f"source ไม่ถูกต้อง — รองรับ {', '.join(LANDUSE_SOURCES)}")
     if source == "ldd" and not ldd_available():
         raise HTTPException(status_code=404,
-            detail="ยังไม่ได้ตั้งค่าข้อมูล LDD (LDD_LANDUSE_ASSET) ในระบบ")
+            detail="ข้อมูลของกรมพัฒนาที่ดินยังไม่พร้อมใช้งาน — เลือก Dynamic World แทน")
 
     if district_name:
         raw_geom = get_district_geom(province_name, district_name)
@@ -116,10 +116,10 @@ def get_landuse_summary(province_name: str, year: OptionalYearParam = None,
         try:
             if source == "ldd":
                 result = _compute_summary_ldd(ee.Geometry(raw_geom),
-                                              province_name, district_name, scope)
+                                              province_name, district_name)
             else:
                 result = _compute_summary(ee.Geometry(raw_geom), province_name,
-                                          district_name, year, scope)
+                                          district_name, year)
             _summary_cache.set(key, result)
             return result
         except HTTPException:

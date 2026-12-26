@@ -4,12 +4,13 @@ import { AVAILABLE_YEARS, yearLabel } from '../../constants';
 import { exportTrendCsv } from '../../utils/exportUtils';
 import Pill from '../ui/Pill';
 import ExportBar from '../ui/ExportBar';
+import LoadErrorNote from '../ui/LoadErrorNote';
 
 export default function TrendTab({ data, handlers }) {
   const {
     selectedProvince, selectedProvinceEN, selectedDistrict,
     trendYears, trendData, trendLoading, trendProgress, trendMetric,
-    trendForecast,
+    trendForecast, trendError, trendEmpty,
   } = data;
   const { onToggleTrendYear, setTrendMetric, onFetchTrend } = handlers;
 
@@ -70,6 +71,16 @@ export default function TrendTab({ data, handlers }) {
         {trendLoading ? 'กำลังโหลด…' : 'ดูแนวโน้ม'}
       </button>
 
+      {!trendLoading && (
+        <LoadErrorNote
+          message={trendError}
+          partial={trendData.length > 0}
+          onRetry={() => onFetchTrend(selectedProvinceEN, trendYears)}
+          disabled={blocked}
+        />
+      )}
+      {!trendLoading && trendEmpty && <div className="helper">{trendEmpty}</div>}
+
       {trendLoading ? (
         <div className="helper">
           {trendProgress}
@@ -93,7 +104,7 @@ export default function TrendTab({ data, handlers }) {
                 <Tooltip
                   contentStyle={{ background: '#fff', border: '1px solid #cdd1ca', borderRadius: 3, fontSize: 12, padding: '4px 8px' }}
                   formatter={(v, name) => {
-                    if (name === 'band') return [`${fmtValue(v[0])} – ${fmtValue(v[1])}`, 'ช่วงคาดการณ์ 95%'];
+                    if (name === 'band') return [`${fmtValue(v[0])} – ${fmtValue(v[1])}`, 'ช่วงที่น่าจะเป็น (95%)'];
                     if (name === 'forecast') return [fmtValue(v), 'คาดการณ์'];
                     return [fmtValue(v), trendMetric === 'ndvi_mean' ? 'NDVI' : 'พื้นที่สีเขียว'];
                   }}
@@ -118,15 +129,15 @@ export default function TrendTab({ data, handlers }) {
               </ComposedChart>
             </ResponsiveContainer>
           </div>
-          <div className="helper">
-            แสดงเฉพาะปีที่มีข้อมูลใน cache · {trendData.length} ปี
-            {fc?.points?.length > 0 && (
-              <> · เส้นประ = คาดการณ์ {fc.points.length} ปีข้างหน้า
-                 (linear regression · แถบ = ช่วงเชื่อมั่น 95% · R² {fc.r2?.toFixed(2)})</>
-            )}
-          </div>
+          <div className="helper">แสดงเฉพาะปีที่มีข้อมูล รวม {trendData.length} ปี</div>
+          {fc?.points?.length > 0 && (
+            <div className="helper">
+              เส้นประคือค่าที่คาดไว้ {fc.points.length} ปีข้างหน้า แถบสีจางคือช่วงที่ค่าจริงน่าจะอยู่ (โอกาส 95%){' '}
+              คิดจากแนวโน้มเส้นตรงในช่วงปีที่เลือก ค่า R² {fc.r2?.toFixed(2)}
+            </div>
+          )}
         </section>
-      ) : (
+      ) : !trendError && !trendEmpty && (
         <div className="empty">
           เลือกปีอย่างน้อยสองปี แล้วกด <strong>ดูแนวโน้ม</strong> เพื่อดูข้อมูลย้อนหลังเปรียบเทียบกัน
         </div>

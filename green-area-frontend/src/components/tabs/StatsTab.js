@@ -3,6 +3,7 @@ import { exportStatsCsv } from '../../utils/exportUtils';
 import Accordion from '../ui/Accordion';
 import { Figure, KVRow, KV, Note } from '../ui/Metric';
 import ExportBar from '../ui/ExportBar';
+import LoadErrorNote from '../ui/LoadErrorNote';
 import MonthlyChart from './stats/MonthlyChart';
 import GreenDeficitNote from './stats/GreenDeficitNote';
 import UhiRiskNote from './stats/UhiRiskNote';
@@ -27,14 +28,30 @@ export const degC = (v) => (v != null ? `${v}°C` : '—');
  * เพราะเหตุใด — ไม่ใช่ปล่อยให้เข้าใจว่าระบบค้าง
  */
 export function urbanFallbackHint(urbanStatus, urbanStats) {
-  if (urbanStatus === 'loading') return 'กำลังดึงค่าเฉพาะเขตเมือง…';
-  if (urbanStatus === 'error') return 'ดึงค่าเฉพาะเขตเมืองไม่สำเร็จ — แสดงค่าทั้งจังหวัด';
+  if (urbanStatus === 'loading') return 'กำลังโหลดค่าเฉพาะเขตเมือง…';
+  if (urbanStatus === 'error') return 'โหลดค่าเฉพาะเขตเมืองไม่สำเร็จ แสดงค่าทั้งจังหวัดแทน';
   // ตอบกลับสำเร็จแต่หารไม่ได้ (urban.py คืน m2_per_person_urban = null เมื่อ
   // ประชากรในเขต built-up รวมได้ 0 — เขตเมืองเล็กมากหรือ WorldPop ไม่ครอบคลุม)
   if (urbanStatus === 'ready' && urbanStats?.m2_per_person_urban == null) {
     return 'เขตเมืองไม่มีข้อมูลประชากรพอคำนวณ — แสดงค่าทั้งจังหวัด';
   }
   return null;
+}
+
+/** ค่าเขตเมืองกับค่าทั้งจังหวัดใช้ประชากรคนละชุดคนละปี ต้องบอกแยกกัน.
+ *
+ * เดิมบอกปีของตารางรายจังหวัดปีเดียว จึงอ่านได้ว่าค่าหลัก (เขตเมือง) ใช้ปีนั้นด้วย
+ * ทั้งที่ urban.py หารด้วย WorldPop
+ */
+export function populationNote(ndviStats, urbanStats) {
+  const parts = [];
+  if (urbanStats?.m2_per_person_urban != null && urbanStats.worldpop_year) {
+    parts.push(`ค่าต่อหัวในเขตเมืองคิดจากประชากรปี ${urbanStats.worldpop_year} (ข้อมูล WorldPop)`);
+  }
+  if (ndviStats?.green_area_m2_per_person != null && ndviStats.population_year) {
+    parts.push(`${parts.length ? 'ส่วนค่า' : 'ค่าต่อหัว'}ทั้งจังหวัดคิดจากประชากรปี ${ndviStats.population_year}`);
+  }
+  return parts.join(' ') || null;
 }
 
 export default function StatsTab({ data, handlers }) {
@@ -45,12 +62,19 @@ export default function StatsTab({ data, handlers }) {
     lstStats, lstMonthly, lstLoading,
     districtNdviStats, districtNdviMonthly, districtNdviLoading,
     districtLstStats, districtLstMonthly, districtLstLoading,
+    loadError, districtLoadError,
     landuseData, landuseLoading, landuseYear, landuseSource,
   } = data;
-  const { onClearDistrict, onFetchLanduse, setLanduseYear, setLanduseSource } = handlers;
+  const { onClearDistrict, onReload, onFetchLanduse, setLanduseYear, setLanduseSource } = handlers;
 
   return (
     <div id="export-stats" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+
+      <LoadErrorNote
+        message={districtLoadError || loadError}
+        partial={!!(ndviStats || lstStats || districtNdviStats || districtLstStats)}
+        onRetry={onReload}
+      />
 
       {/* District banner */}
       {selectedDistrict && (
@@ -83,7 +107,7 @@ export default function StatsTab({ data, handlers }) {
         <>
           <Accordion title={`NDVI · อำเภอ${selectedDistrict ? ' ' + selectedDistrict : ''}`} meta="Sentinel-2 / 100m" defaultOpen={true}>
             {districtNdviLoading ? (
-              <div className="helper">กำลังดึงข้อมูลจาก GEE…</div>
+              <div className="helper">กำลังโหลดข้อมูล…</div>
             ) : (
               <>
                 <Figure
@@ -135,7 +159,7 @@ export default function StatsTab({ data, handlers }) {
           {districtLstStats && (
             <Accordion title="อุณหภูมิผิวพื้น · อำเภอ" meta="Landsat 8/9" defaultOpen={false}>
               {districtLstLoading ? (
-                <div className="helper">กำลังดึง LST จาก Landsat…</div>
+                <div className="helper">กำลังโหลดข้อมูลอุณหภูมิ…</div>
               ) : (
                 <>
                   <Figure
@@ -148,7 +172,7 @@ export default function StatsTab({ data, handlers }) {
                   </KVRow>
                   <Note tone="warn">
                     LST คืออุณหภูมิผิวพื้น/พืช จากดาวเทียม สูงกว่าอุณหภูมิอากาศปกติ 5–20°C ·
-                    Max คือพิกเซลที่ร้อนที่สุดในพื้นที่
+                    Max คือจุดที่ร้อนที่สุดในพื้นที่
                   </Note>
                   {districtLstMonthly.length > 0 && (
                     <div>
@@ -170,7 +194,7 @@ export default function StatsTab({ data, handlers }) {
       <Accordion key={selectedDistrict ? 'district' : 'province'}
                  title={selectedDistrict ? 'NDVI · จังหวัด' : 'NDVI · พื้นที่สีเขียว'} meta="Sentinel-2 / annual" defaultOpen={!selectedDistrict}>
         {ndviLoading ? (
-          <div className="helper">กำลังดึงข้อมูลจาก GEE…</div>
+          <div className="helper">กำลังโหลดข้อมูล…</div>
         ) : (
           <>
             <Figure
@@ -209,7 +233,8 @@ export default function StatsTab({ data, handlers }) {
                 <KV
                   label="ต่อหัวประชากร (ทั้งจังหวัด)"
                   value={ndviStats?.green_area_m2_per_person != null ? `${ndviStats.green_area_m2_per_person.toFixed(1)} m²` : '—'}
-                  hint={urbanFallbackHint(urbanStatus, urbanStats)}
+                  hint={ndviStats?.green_area_m2_per_person != null
+                    ? urbanFallbackHint(urbanStatus, urbanStats) : null}
                 />
               )}
             </KVRow>
@@ -230,10 +255,9 @@ export default function StatsTab({ data, handlers }) {
                 />
               </KVRow>
             )}
-            {/* ประชากร fallback: m²/คน อ้างอิงประชากรคนละปีกับ NDVI — บอกปีจริงให้ผู้ใช้รู้ */}
-            {ndviStats?.population_year != null && ndviStats.population_year !== ndviStats.year && (
+            {populationNote(ndviStats, urbanStats) && (
               <div className="helper" style={{ marginTop: 4 }}>
-                * “ต่อหัวประชากร” คำนวณจากประชากรปี {ndviStats.population_year} (ปี {ndviStats.year} ยังไม่มีข้อมูลประชากร)
+                {populationNote(ndviStats, urbanStats)}
               </div>
             )}
             {!selectedDistrict && ndviMonthly.length > 0 && (
@@ -284,7 +308,7 @@ export default function StatsTab({ data, handlers }) {
       {(lstStats || lstLoading) && (
         <Accordion title={`อุณหภูมิผิวพื้น${selectedDistrict ? ' · จังหวัด' : ''}`} meta="Landsat 8/9" defaultOpen={false}>
           {lstLoading ? (
-            <div className="helper">กำลังดึงข้อมูล LST…</div>
+            <div className="helper">กำลังโหลดข้อมูลอุณหภูมิ…</div>
           ) : lstStats ? (
             <>
               <Figure
@@ -296,7 +320,7 @@ export default function StatsTab({ data, handlers }) {
                 <KV label="Max" value={degC(lstStats.lst_max)} />
               </KVRow>
               <Note tone="warn">
-                LST คืออุณหภูมิผิวพื้น สูงกว่าอุณหภูมิอากาศ 5–20°C · Max = พิกเซลร้อนสุดในพื้นที่
+                LST คืออุณหภูมิผิวพื้น สูงกว่าอุณหภูมิอากาศ 5–20°C · Max คือจุดที่ร้อนที่สุดในพื้นที่
               </Note>
               {!selectedDistrict && lstMonthly.length > 0 && (
                 <div>

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { API_BASE } from '../constants';
+import { clientError } from '../utils/apiErrors';
 import { pushError } from '../utils/toast';
 import { fetchWithRetry } from '../utils/fetchRetry';
 
@@ -11,6 +12,9 @@ import { fetchWithRetry } from '../utils/fetchRetry';
 // fetch had no such retry, so a transient 401 left the map permanently
 // colourless until a manual refresh. A short backoff covers that window.
 const CACHE_RETRIES = 4;
+// 401 ลองน้อยกว่า เพราะ apiFetch ลองซ้ำให้แล้วทุกรอบ รัวต่อมีแต่กินโควตาคำขอต่อนาที ซึ่งคนที่ใช้
+// เครือข่ายเดียวกันใช้ร่วมกัน
+const CACHE_RETRIES_401 = 1;
 const CACHE_RETRY_MS = 1500;
 
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -37,19 +41,21 @@ export function useNdviCache(enabled = true) {
           // ให้พร้อมก่อน ถ้าปล่อยให้ fetchWithRetry retry ด้วยจะกลายเป็น retry ซ้อน
           // retry = 9 ครั้ง · เอาแค่ timeout ก็พอ ส่วนการลองใหม่ปล่อยให้ลูปข้างนอกทำ
           const r = await fetchWithRetry(`${API_BASE}/cache/ndvi-latest`, {}, { retries: 0 });
-          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          if (!r.ok) throw clientError(r);
           const json = await r.json();
           if (cancelled) return;
           setNdviCache(json.data || {});
           return;  // success
         } catch (err) {
           if (cancelled) return;
-          if (attempt < CACHE_RETRIES) {
+          if (attempt < (err.status === 401 ? CACHE_RETRIES_401 : CACHE_RETRIES)) {
             await sleep(CACHE_RETRY_MS);  // token likely still settling — try again
+            if (cancelled) return;
             continue;
           }
           console.warn('NDVI cache load failed after retries:', err);
-          pushError('โหลด NDVI cache ไม่สำเร็จ — แผนที่อาจไม่มีสี ลองรีเฟรชหน้าเว็บ');
+          pushError('โหลดสีของแผนที่ไม่สำเร็จ — ลองรีเฟรชหน้าเว็บ');
+          return;
         }
       }
     };
