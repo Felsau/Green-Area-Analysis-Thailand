@@ -35,19 +35,40 @@ function clearHintTimer() {
   }
 }
 
+function startHintClock() {
+  clearHintTimer();
+  hintTimer = setTimeout(() => {
+    hintTimer = null;
+    if (inFlight > 0) {
+      hint = serverKnownAlive() ? 'working' : 'waking';
+      emit();
+    }
+  }, API_COLD_START_HINT_MS);
+}
+
 // เรียกทุกครั้งที่ได้ response จาก backend (สถานะใดก็ได้) — เป็นหลักฐานว่าเครื่องตื่น
 export function markServerAlive() {
   lastAliveAt = Date.now();
-  // ถ้าป้าย "กำลังปลุกเซิร์ฟเวอร์" ขึ้นอยู่ แต่เพิ่งพิสูจน์ได้ว่าเครื่องตื่นแล้ว
-  // ให้เปลี่ยนข้อความทันทีระหว่างที่คำขออื่นยังค้างอยู่ ไม่ต้องรอให้จบก่อน
-  if (hint === 'waking' && inFlight > 0) {
-    hint = 'working';
+  // เครื่องตื่นแล้ว ป้าย "กำลังเริ่มระบบ" ไม่จริงอีกต่อไป เอาออกแล้วจับเวลาใหม่ คำขอที่เหลือมักเสร็จใน
+  // ไม่กี่วินาที ถ้าขึ้น "อาจใช้เวลาหลายนาที" ทันที คนจะปิดหน้าไปทั้งที่ข้อมูลกำลังจะขึ้น
+  if (hint === 'waking') {
+    hint = null;
     emit();
+    startHintClock();
   }
 }
 
-const serverKnownAlive = () =>
+export const serverKnownAlive = () =>
   lastAliveAt > 0 && Date.now() - lastAliveAt < API_SERVER_ALIVE_TTL_MS;
+
+// ถามแล้วเครื่องไม่ตอบ ทั้งที่เน็ตของผู้ใช้ปกติ · ถ้าป้ายค้างว่า "กำลังเตรียมข้อมูล" อยู่ (เครื่องดับกลางการ
+// คำนวณ) ตอนนี้ไม่มีอะไรทำงานแล้ว ต้องเปลี่ยนเป็นกำลังเริ่มระบบ
+export function markServerAsleep() {
+  if (hint === 'working') {
+    hint = 'waking';
+    emit();
+  }
+}
 
 export function subscribeBackendStatus(fn) {
   subscribers.add(fn);
@@ -58,16 +79,7 @@ export function subscribeBackendStatus(fn) {
 export function beginRequest() {
   inFlight += 1;
   // ตั้งนาฬิกาเฉพาะตอนเริ่มจากศูนย์ — คำขอตัวที่ 2, 3, 4 ที่ตามมาไม่ต้องตั้งซ้ำ
-  if (inFlight === 1 && hint === null) {
-    clearHintTimer();
-    hintTimer = setTimeout(() => {
-      hintTimer = null;
-      if (inFlight > 0) {
-        hint = serverKnownAlive() ? 'working' : 'waking';
-        emit();
-      }
-    }, API_COLD_START_HINT_MS);
-  }
+  if (inFlight === 1 && hint === null) startHintClock();
 }
 
 // เรียกใน finally ของ fetchWithRetry เสมอ ไม่ว่าจะสำเร็จ ล้มเหลว หรือถูกยกเลิก

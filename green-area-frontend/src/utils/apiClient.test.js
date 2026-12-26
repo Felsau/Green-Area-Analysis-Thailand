@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { API_BASE } from '../constants';
-import { apiFetch, setApiAuthToken, setApiTokenRefresher } from './apiClient';
+import { apiFetch, setApiAuthToken, setApiTokenRefresher, signedInUser } from './apiClient';
 
 beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: true })));
@@ -82,6 +82,17 @@ describe('apiFetch — เทียบ origin ของ URL กับ API_BASE',
 });
 
 // 25 ธ.ค. 2569 ทุกคำขอของผู้ทดสอบได้ 401 ทั้งที่เข้าสู่ระบบอยู่ หน้าเว็บไม่ลองซ้ำและไม่บอกอะไร
+test('signedInUser บอกว่าใครเข้าสู่ระบบอยู่ และเป็น null เมื่อออกแล้ว', () => {
+  const token = (sub) => `h.${btoa(JSON.stringify({ sub }))}.s`;
+  expect(signedInUser()).toBeNull();
+  setApiAuthToken(token('A'));
+  expect(signedInUser()).toBe('A');
+  setApiAuthToken(token('B'));
+  expect(signedInUser()).toBe('B');
+  setApiAuthToken(null);
+  expect(signedInUser()).toBeNull();
+});
+
 describe('apiFetch — เซิร์ฟเวอร์ตอบ 401', () => {
   const jwt = (ageSeconds, name) =>
     `${name}.${btoa(JSON.stringify({ iat: Math.floor(Date.now() / 1000) - ageSeconds }))}.sig`;

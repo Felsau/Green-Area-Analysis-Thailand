@@ -90,7 +90,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
   const [scrolled, setScrolled] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
   const [ranking, setRanking] = useState(null);   // raw /analysis/ranking payload, or null
-  const [rankingSettled, setRankingSettled] = useState(false);   // คำขอจบแล้ว ไม่ว่าจะได้อันดับหรือไม่
+  const [rankingNote, setRankingNote] = useState('กำลังโหลดข้อมูล');   // ขึ้นแทนอันดับตอนยังไม่มี
 
   // Live national ranking (green m²/person within built-up areas only).
   // Best-effort: the cover still works without it, so a failed/empty fetch
@@ -103,16 +103,17 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
         // คำขอนี้คือคำขอแรกสุดที่ผู้ใช้ยิงไป backend (หน้าปกโหลดก่อนล็อกอิน) จึงเป็น
         // ตัวที่รับแรง cold start เต็ม ๆ — ป้ายที่ขึ้นตรงนี้ช่วยได้มากที่สุด
         const res = await fetchWithRetry(`${API_BASE}/analysis/ranking?year=${LATEST_FULL_YEAR}`, { signal: ctrl.signal });
-        if (!res.ok) return;
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         // ใช้เฉพาะตอนครบทุกจังหวัด · หลังขึ้นปีใหม่อันดับของปีที่เพิ่งจบเริ่มจากว่าง แล้วเพิ่มทีละ
         // จังหวัดที่มีคนเปิด ถ้ารับตอนยังไม่ครบ หน้าแรกจะบอกว่าค่าของจังหวัดเดียวคือค่าเฉลี่ย
         // ทั่วประเทศและต่ำสุดของประเทศ
         if (Array.isArray(json.data) && json.data.length >= TOTAL_PROVINCES) setRanking(json);
+        else setRankingNote('ยังไม่มีข้อมูลอันดับ');
       } catch (err) {
-        if (err?.name !== 'AbortError') console.error('โหลดอันดับจังหวัดไม่สำเร็จ:', err);
-      } finally {
-        if (!ctrl.signal.aborted) setRankingSettled(true);
+        if (ctrl.signal.aborted) return;
+        console.error('โหลดอันดับจังหวัดไม่สำเร็จ:', err);
+        setRankingNote('โหลดข้อมูลไม่สำเร็จ');
       }
     })();
     return () => ctrl.abort();
@@ -268,7 +269,7 @@ export default function Landing({ onEnter, theme, onToggleTheme, onCookieSetting
                       <span>
                         {lowRows.length
                           ? `${lowRows.at(-1).val} m²/คน · ต่ำสุดของประเทศ`
-                          : rankingSettled ? 'ยังไม่มีข้อมูลอันดับ' : 'กำลังโหลดข้อมูล'}
+                          : rankingNote}
                       </span>
                     </div>
                   </div>

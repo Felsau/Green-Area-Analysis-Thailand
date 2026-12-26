@@ -10,7 +10,7 @@ import {
 } from '../constants';
 import { apiFetch } from './apiClient';
 
-vi.mock('./apiClient', () => ({ apiFetch: vi.fn() }));
+vi.mock('./apiClient', () => ({ apiFetch: vi.fn(), signedInUser: () => null }));
 
 const ok = (body = {}) => ({ ok: true, status: 200, json: async () => body });
 const status = (code) => ({ ok: false, status: code, json: async () => ({}) });
@@ -67,7 +67,9 @@ describe('fetchWithRetry — แยกชนิดความล้มเหล
     expect(apiFetch).toHaveBeenCalledTimes(3);
   });
 
-  it('network error: โยน ApiError kind=network และเก็บต้นเหตุไว้ใน cause', async () => {
+  // ตอนเครื่องน่าจะหลับอยู่จะรอก่อน ดู serverWake.test.js
+  it('network error ตอนเครื่องตื่นอยู่: โยน ApiError kind=network และเก็บต้นเหตุไว้ใน cause', async () => {
+    markServerAlive();
     const boom = new TypeError('Failed to fetch');
     apiFetch.mockRejectedValue(boom);
     const p = fetchWithRetry('https://api.test/ndvi').catch(e => e);
@@ -129,6 +131,7 @@ describe('fetchWithRetry — เพดานเวลาและการไม
   it('งบรวมต้องขยายตาม timeoutMs ไม่ใช่ค่าคงที่ที่ตัดงานยาวทิ้ง', async () => {
     const LONG = 480_000;
     let call = 0;
+    markServerAlive();   // เครื่องตื่นอยู่ → ลองใหม่เร็ว ไม่เข้าช่วงรอเครื่องตื่น
     apiFetch.mockImplementation((_url, opts) => {
       call += 1;
       if (call === 1) return Promise.reject(new TypeError('Failed to fetch'));
@@ -292,16 +295,15 @@ describe('fetchWithRetry — สถานะ "กำลังปลุกเซ�
     await vi.advanceTimersByTimeAsync(API_COLD_START_HINT_MS + 100);
     expect(backendHint()).toBe('waking');
 
-    // สามตัวแรกตอบกลับมาแล้ว = พิสูจน์ว่าเครื่องตื่น → ป้ายต้องเปลี่ยนข้อความเองทันที
-    // จาก "กำลังปลุกเซิร์ฟเวอร์" เป็น "กำลังประมวลผล" ทั้งที่ตัวสุดท้ายยังค้างอยู่
+    // สามตัวแรกตอบกลับมาแล้ว = พิสูจน์ว่าเครื่องตื่น → ป้ายหายทันที ทั้งที่ตัวสุดท้ายยังค้างอยู่
     resolvers.slice(0, 3).forEach(r => r(ok()));
     await vi.advanceTimersByTimeAsync(10);
-    expect(backendHint()).toBe('working');
+    expect(backendHint()).toBe(null);
 
     resolvers[3](ok());
     await all;
     expect(backendHint()).toBe(null);
 
-    expect(seen).toEqual([null, 'waking', 'working', null]);
+    expect(seen).toEqual([null, 'waking', null]);
   });
 });

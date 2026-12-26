@@ -9,9 +9,8 @@ vi.mock('../utils/toast', () => ({ pushError: vi.fn() }));
 beforeEach(() => { vi.clearAllMocks(); vi.useFakeTimers(); vi.spyOn(console, 'warn').mockImplementation(() => {}); });
 afterEach(() => { vi.useRealTimers(); console.warn.mockRestore(); });
 
-// apiFetch ลอง 401 ซ้ำให้แล้วทุกรอบ ถ้าวนครบห้ารอบ หนึ่งหน้าจะยิงสิบครั้ง และกินโควตาคำขอต่อนาที
-// ของทุกคนที่ใช้เครือข่ายเดียวกัน
-test.each([[401, 2], [422, 5]])('ได้ %i → ลอง %i รอบแล้วบอกผู้ใช้ครั้งเดียว', async (status, rounds) => {
+// apiFetch ลอง 401 ซ้ำให้แล้ว และ fetchWithRetry ลองเรื่องอื่นให้แล้ว วนซ้อนที่นี่อีกมีแต่รอนานขึ้น
+test.each([[401, 2], [422, 1]])('ได้ %i → ลอง %i รอบแล้วบอกผู้ใช้ครั้งเดียว', async (status, rounds) => {
   fetchWithRetry.mockResolvedValue({ ok: false, status });
   renderHook(() => useNdviCache());
   await act(async () => { await vi.advanceTimersByTimeAsync(30_000); });
@@ -20,7 +19,7 @@ test.each([[401, 2], [422, 5]])('ได้ %i → ลอง %i รอบแล�
 });
 
 test('ออกจากหน้าระหว่างพักก่อนลองใหม่ → ไม่ยิงเพิ่ม', async () => {
-  fetchWithRetry.mockResolvedValue({ ok: false, status: 422 });
+  fetchWithRetry.mockResolvedValue({ ok: false, status: 401 });
   const { unmount } = renderHook(() => useNdviCache());
   await act(async () => { await vi.advanceTimersByTimeAsync(100); });
   unmount();
