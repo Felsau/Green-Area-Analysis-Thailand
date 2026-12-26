@@ -12,6 +12,7 @@ import CookieConsent from './components/CookieConsent';
 import LegalModal from './components/auth/LegalModal';
 import { pushError } from './utils/toast';
 import { useGisAccess } from './hooks/useGisAccess';
+import { gisConfigured } from './utils/gisClient';
 
 // The dashboard carries deck.gl, maplibre, turf, recharts and every sidebar
 // tab. None of it renders on the landing page or the auth gate, so it loads on
@@ -19,6 +20,9 @@ import { useGisAccess } from './hooks/useGisAccess';
 // the marketing page without paying for the map engine first.
 const Dashboard = lazy(() => import('./Dashboard'));
 const GisManagement = lazy(() => import('./components/GisManagement'));
+
+// ?view=gis เปิดหน้าจัดการ GIS เฉพาะเว็บที่เปิดใช้ GIS · เว็บอื่นใช้ที่อยู่เดียวกันแล้วได้แผนที่ตามปกติ
+const gisInAddress = () => gisConfigured() && new URLSearchParams(window.location.search).get('view') === 'gis';
 
 // Brand splash — shared by the "resolving session" state and the Suspense
 // fallback while the dashboard chunk is in flight, so the handoff into the map
@@ -43,9 +47,9 @@ function App() {
   const { theme, toggleTheme } = useTheme();
   const auth = useAuth();
   const gisAccess = useGisAccess(auth.user?.id);
-  const [gisView, setGisView] = useState(() => new URLSearchParams(window.location.search).get('view') === 'gis');
+  const [gisView, setGisView] = useState(gisInAddress);
   useEffect(() => {
-    const update = () => setGisView(new URLSearchParams(window.location.search).get('view') === 'gis');
+    const update = () => setGisView(gisInAddress());
     window.addEventListener('popstate', update);
     return () => window.removeEventListener('popstate', update);
   }, []);

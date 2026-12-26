@@ -1,12 +1,15 @@
-import {render,screen,waitFor,fireEvent} from '@testing-library/react';
+import {act,render,screen,waitFor,fireEvent} from '@testing-library/react';
 import Dashboard from './Dashboard';
-import {publishedLddFixture} from './testFixtures/publishedSnapshots';
-const mock=vi.hoisted(()=>({source:'published',bundle:null}));
+import {publishedGeoFixture,publishedLddFixture} from './testFixtures/publishedSnapshots';
+const mock=vi.hoisted(()=>({source:'published',bundle:null,geo:null,move:null}));
 vi.mock('./utils/gisClient',()=>({gisConfigured:()=>true,gisRequest:vi.fn()}));
 vi.mock('./hooks/useLanduseData',()=>({useLanduseData:()=>({landuseSource:mock.source,landuseData:mock.bundle,landuseYear:2026,landuseLoading:false,
   landuseError:mock.bundle?null:'unavailable',setLanduseSource:vi.fn(),setLanduseYear:vi.fn(),fetchLanduse:vi.fn(),resetLanduse:vi.fn(),clearLanduseScope:vi.fn()})}));
+vi.mock('./hooks/usePublishedGeoTiff',()=>({usePublishedGeoTiff:()=>({source:mock.geo?'published':'legacy',bundle:mock.geo,error:'',loading:false,
+  scope:{province:'Bangkok Metropolis',data_year:2026,month:0,product:'ndvi'},setSource:vi.fn(),setScope:vi.fn(),load:vi.fn()})}));
 vi.mock('./hooks/useMapLayers',()=>({useMapLayers:()=>[{id:'legacy-sensitive-layer'}]}));
-vi.mock('@deck.gl/react',()=>({default:({children,layers})=><div data-testid="deckgl" data-layers={layers.map(l=>l.id).join(',')}>{children}</div>}));
+vi.mock('@deck.gl/react',()=>({default:({children,layers,viewState,onViewStateChange})=>{mock.move=onViewStateChange;
+  return <div data-testid="deckgl" data-longitude={viewState.longitude} data-layers={layers.map(l=>l.id).join(',')}>{children}</div>;}}));
 vi.mock('@deck.gl/layers',()=>({GeoJsonLayer:class {constructor(props){this.props=props;this.id=props.id;}},BitmapLayer:class {},ScatterplotLayer:class {},TextLayer:class {}}));
 vi.mock('@deck.gl/geo-layers',()=>({TileLayer:class {}}));
 vi.mock('@deck.gl/extensions',()=>({ClipExtension:class {}}));
@@ -15,8 +18,9 @@ vi.mock('@turf/turf',()=>({area:()=>6400,bbox:()=>[100.5,13.7,100.51,13.71]}));
 vi.mock('react-map-gl/maplibre',()=>({default:()=>null}));
 const auth={user:{id:'test',email:'local@example.invalid'},profile:{role:'user',display_name:'Local'},signOut:vi.fn()};
 const boundary={type:'FeatureCollection',features:[{type:'Feature',properties:{name:'Bangkok Metropolis'},geometry:{type:'Polygon',coordinates:[]}}]};
-function mount(){return render(<Dashboard thailandData={boundary} loading={false} theme="light" onToggleTheme={vi.fn()} auth={auth} onGoHome={vi.fn()} onCookieSettings={vi.fn()} onOpenPolicy={vi.fn()}/>);}
-beforeEach(()=>{window.history.replaceState(null,'','/?p=Bangkok%20Metropolis');mock.source='published';mock.bundle=null;});
+const page=()=><Dashboard thailandData={boundary} loading={false} theme="light" onToggleTheme={vi.fn()} auth={auth} onGoHome={vi.fn()} onCookieSettings={vi.fn()} onOpenPolicy={vi.fn()}/>;
+function mount(){return render(page());}
+beforeEach(()=>{window.history.replaceState(null,'','/?p=Bangkok%20Metropolis');mock.source='published';mock.bundle=null;mock.geo=null;});
 
 test.each(['missing','year','province','lineage'])('selected Published mode with %s snapshot never falls through to Legacy map or legend',async kind=>{
  if(kind!=='missing'){
@@ -44,6 +48,14 @@ test('valid LDD map, legend, summary and availability bind the same snapshot wit
 test('Legacy mode keeps the original map path and enables existing saved/draw controls',()=>{
  mock.source='dynamic_world';mount();expect(screen.getByTestId('deckgl')).toHaveAttribute('data-layers','legacy-sensitive-layer');
  expect(screen.getByRole('button',{name:'วาดพื้นที่วิเคราะห์เอง'})).toBeEnabled();expect(screen.getByRole('button',{name:'พื้นที่ที่บันทึกไว้'})).toBeEnabled();
+});
+test('a repeated check of the same Published GeoTIFF leaves the map where the user moved it',async()=>{
+ window.history.replaceState(null,'','/');mock.source='dynamic_world';mock.geo=publishedGeoFixture('a');const view=mount();
+ const longitude=()=>Number(screen.getByTestId('deckgl').dataset.longitude);
+ await waitFor(()=>expect(longitude()).toBeCloseTo(100.501,4));
+ act(()=>mock.move({viewState:{longitude:99,latitude:15,zoom:8},interactionState:{isDragging:true}}));expect(longitude()).toBe(99);
+ mock.geo=publishedGeoFixture('a');view.rerender(page());expect(longitude()).toBe(99);
+ mock.geo=publishedGeoFixture('b');view.rerender(page());await waitFor(()=>expect(longitude()).toBeCloseTo(100.501,4));
 });
 test('country-back navigation keeps Published unavailable without exposing Legacy overview',async()=>{
  mock.bundle=publishedLddFixture();mount();await screen.findByRole('region',{name:'สรุป Published LDD'});

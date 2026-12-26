@@ -105,11 +105,15 @@ export default function Dashboard({
   const publishedGeo=usePublishedGeoTiff();
   const geoMode=publishedGeo.source==='published';
   const publishedMode=geoMode||lddMode;
+  // เช็คซ้ำทุก 10 วินาทีได้ bundle ก้อนใหม่ของฉบับเดิม เลื่อนแผนที่เฉพาะเมื่อฉบับเปลี่ยน ไม่ดึงผู้ใช้กลับทุกรอบ
+  const geoFit=useRef(null);
   useEffect(()=>{
-    const b=publishedGeo.bundle?.raster?.bounds;if(!b)return;
+    if(publishedGeo.source!=='published'){geoFit.current=null;return;}
+    const b=publishedGeo.bundle?.raster?.bounds;if(!b||geoFit.current===publishedGeo.bundle.snapshot_id)return;
+    geoFit.current=publishedGeo.bundle.snapshot_id;
     setViewState(v=>({...v,longitude:(b[0]+b[2])/2,latitude:(b[1]+b[3])/2,
       zoom:Math.min(17,Math.max(5,Math.log2(360/Math.max(b[2]-b[0],b[3]-b[1],.0001))-2)),pitch:0,bearing:0}));
-  },[publishedGeo.bundle,setViewState]);
+  },[publishedGeo.bundle,publishedGeo.source,setViewState]);
   const swipe = useSwipeCompare();
   // LDD ฉบับที่เปิดใช้แทน Dynamic World เฉพาะชั้น "ที่ดิน" กับการ์ดสัดส่วน เครื่องมืออื่นทำงานตามเดิม
   const [landuseRequested, setLanduseRequested] = useState(false);
