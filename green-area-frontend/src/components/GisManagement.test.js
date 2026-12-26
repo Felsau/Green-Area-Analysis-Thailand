@@ -644,3 +644,18 @@ test('LDD set status error displays alert without breaking dataset detail', asyn
   expect(await screen.findByRole('alert')).toHaveTextContent('ระบบ GIS ยังไม่พร้อม');
   expect(screen.getByText('ฉบับข้อมูล (หน้านี้)')).toBeInTheDocument();
 });
+
+const currentSteps = () => [...screen.getByRole('list', { name: 'ขั้นตอนจัดการชุดข้อมูล' }).querySelectorAll('[aria-current]')]
+  .map(li => [li.tagName, li.getAttribute('aria-current'), li.querySelector('strong').textContent]);
+
+test('C37 with no dataset selected, step 1 is the only current step', async () => {
+  show(); await screen.findByRole('button', { name: ds.title });
+  expect(currentSteps()).toEqual([['LI', 'step', 'ขั้นที่ 1']]);
+});
+
+test('C37 with a dataset selected, step 2 is the only current step, and closing it goes back to step 1', async () => {
+  show(); await openDataset();
+  expect(currentSteps()).toEqual([['LI', 'step', 'ขั้นที่ 2']]);
+  fireEvent.click(screen.getByRole('button', { name: 'กลับรายการชุดข้อมูล' }));
+  expect(currentSteps()).toEqual([['LI', 'step', 'ขั้นที่ 1']]);
+});

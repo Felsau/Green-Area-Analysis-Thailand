@@ -25,6 +25,9 @@
 .gis-workflow { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:0; margin:24px 0 12px; list-style:none; }
 .gis-workflow li { border-top:2px solid var(--rule-2); padding-top:10px; font-size:var(--t-sm); }
 .gis-workflow li strong { display:block; color:var(--accent); font-weight:600; }
+/* The current step differs in line thickness and font weight, not only in colour. */
+.gis-workflow li[aria-current="step"] { border-top:5px solid var(--accent); padding-top:7px; color:var(--ink-0); font-weight:600; }
+.gis-workflow li[aria-current="step"] strong { font-weight:700; }
 .gis-step-label { margin:0 0 4px; }
 .gis-help,.gis-page .gis-help { color:var(--ink-3); font-size:var(--t-sm); }
 .gis-context,.gis-next-step { padding:14px 16px; border-left:3px solid var(--accent); background:var(--accent-soft); }
@@ -40,6 +43,7 @@
 .gis-job-detail { scroll-margin-top:78px; }
 .gis-dataset-detail h2 { scroll-margin-top:78px; }
 @media(max-width:960px) {
+  .gis-workflow { grid-template-columns:repeat(2,1fr); row-gap:16px; }
   .gis-master-detail { grid-template-columns:1fr; gap:16px; }
   .gis-catalog { position:static; }.gis-dataset-list { max-height:36vh; }
   .gis-master-detail.has-selection .gis-dataset-detail { grid-row:1; }
@@ -47,7 +51,6 @@
 }
 @media(max-width:480px) {
   .gis-page { padding:20px 14px; }.gis-heading { gap:12px; }.gis-heading h1 { font-size:var(--t-xl); }
-  .gis-workflow { grid-template-columns:repeat(2,1fr); row-gap:16px; }
   .gis-actions { gap:8px; }.gis-actions button { min-height:44px; }
   .gis-dialog { padding:20px 16px; }.gis-table-wrap { max-width:100%; }
   .gis-navigation button { padding:10px 12px; }.gis-banner { padding:12px 14px; }
