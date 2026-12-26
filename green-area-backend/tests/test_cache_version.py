@@ -226,6 +226,21 @@ class TestNdviAnnualDenseThresholdCache:
         assert again.json()["dense_area_pct"] == 10.0
         assert env.calls == ["ndvi_annual"]
 
+    def test_unreadable_reference_is_tried_again_not_remembered_as_missing(self, env, monkeypatch):
+        """อ่านค่าอ้างอิงพลาดครั้งเดียว ต้องไม่ทำให้จังหวัดนี้ไม่มีผลเทียบ WorldCover ไปตลอด"""
+        import routers.ndvi.endpoints as ndvi_mod
+
+        def unreadable(_province):
+            raise RuntimeError("supabase down")
+
+        monkeypatch.setattr(ndvi_mod, "_worldcover_reference_pct", unreadable)
+        first = env.client.get(self.URL)
+        assert first.status_code == 200 and first.json()["validation"] is None
+        monkeypatch.setattr(ndvi_mod, "_worldcover_reference_pct", lambda _province: None)
+        second = env.client.get(self.URL).json()
+        assert second["from_cache"] is False and second["validation"]["available"] is False
+        assert env.client.get(self.URL).json()["from_cache"] is True
+
 
 @needs_districts
 class TestDistrictNdviAnnualDenseThresholdCache:

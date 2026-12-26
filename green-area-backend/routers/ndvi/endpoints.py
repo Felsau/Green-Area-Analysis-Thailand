@@ -230,16 +230,11 @@ def _worldcover_reference_pct(province_name: str) -> float | None:
     """% พื้นที่สีเขียวตาม WorldCover ที่ backfill ไว้ — None ถ้ายังไม่ได้เติม.
 
     None = ข้ามการ validate ไปเงียบ ๆ (ไม่ใช่ error) เพื่อให้ระบบยังใช้งานได้ปกติ
-    ก่อนรัน backfill_worldcover_reference.py · ดู migration 016
+    ก่อนรัน backfill_worldcover_reference.py · ดู migration 016 · อ่านฐานข้อมูลไม่ได้ → โยน error
     """
-    try:
-        result = supa_call(lambda s: s.table("provinces")
-                           .select("worldcover_green_pct")
-                           .eq("name_en", province_name).limit(1).execute())
-    except Exception:
-        logger.warning("อ่านค่าอ้างอิง WorldCover ไม่สำเร็จ (%s) — ข้าม NFR-08",
-                       province_name, exc_info=True)
-        return None
+    result = supa_call(lambda s: s.table("provinces")
+                       .select("worldcover_green_pct")
+                       .eq("name_en", province_name).limit(1).execute())
     return result.data[0].get("worldcover_green_pct") if result.data else None
 
 
@@ -319,7 +314,12 @@ def get_ndvi(province_name: str, year: OptionalYearParam = None):
         try:
             # NFR-08 — ค่าอ้างอิง WorldCover คงที่ต่อจังหวัด อ่านจากที่ backfill ไว้
             # (ไม่คิดสด — ~17.5 วิ จะดัน compute ทะลุงบ 60 วิ ของ NFR-01)
-            wc_ref_pct = _worldcover_reference_pct(province_name)
+            try:
+                wc_ref_pct, reference_read = _worldcover_reference_pct(province_name), True
+            except Exception:
+                logger.warning("อ่านค่าอ้างอิง WorldCover ไม่สำเร็จ (%s) — ข้าม NFR-08",
+                               province_name, exc_info=True)
+                wc_ref_pct, reference_read = None, False
             result = _compute_ndvi_annual(
                 ee.Geometry(raw_geom), year, scale=500,
                 extra_sums_fn=disagreement_sums if wc_ref_pct is not None else None)
@@ -331,6 +331,8 @@ def get_ndvi(province_name: str, year: OptionalYearParam = None):
             population, population_year = get_population(province_name, year)
             m2_per_person, _who_status = compute_who_status(green_area_m2, population)
             validation = _validation_for_cache(result, wc_ref_pct, year)
+            if not reference_read:
+                validation = None  # อ่านไม่ได้ ไม่ใช่ไม่มี: ให้รอบหน้าคำนวณใหม่ ไม่จำไปตลอดว่าไม่มีค่าอ้างอิง
 
             full = {**result,
                     "green_area_m2_per_person": m2_per_person,
