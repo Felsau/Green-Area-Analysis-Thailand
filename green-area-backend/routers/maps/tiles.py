@@ -72,6 +72,10 @@ def _lst_image(geom: ee.Geometry, year: int):
     return col.median().clip(geom).select('LST')
 
 
+# ชื่อชั้นข้อมูลในข้อความที่ผู้ใช้เห็น
+_LAYER_TH = {"ndvi": "แผนที่ NDVI ", "lst": "แผนที่อุณหภูมิผิวพื้น", "landuse": "แผนที่การใช้ที่ดิน"}
+
+
 def _serve_tiles(kind: str, province_name: str, district_name: str | None,
                  year: int, image_fn, vis: dict, palette: list, missing: str,
                  variant: str = ""):
@@ -102,8 +106,8 @@ def _serve_tiles(kind: str, province_name: str, district_name: str | None,
                     logger.warning("⚠️  %s tiles GEE compute failed [%s/%d]: %s",
                                    kind, province_name, year, ee_err)
                     raise HTTPException(status_code=422, detail=(
-                        f"คำนวณ {kind.upper()} ปี {year} ไม่สำเร็จ — "
-                        "ภาพถ่ายดาวเทียมอาจไม่ครอบคลุมพื้นที่/ช่วงเวลานี้ ลองเลือกปีก่อนหน้า"
+                        f"แสดง{_LAYER_TH[kind]}ปี {year} ไม่สำเร็จ — "
+                        "ภาพดาวเทียมอาจไม่ครอบคลุมพื้นที่หรือช่วงเวลานี้ ลองเลือกปีก่อนหน้านี้"
                     ))
                 except Exception:
                     logger.error("❌ %s tiles error [%s/%d]", kind, province_name, year, exc_info=True)
@@ -151,14 +155,14 @@ def landuse_tiles(province_name: str, year: OptionalYearParam = None,
     if source == "ldd":
         if not ldd_available():
             raise HTTPException(status_code=404,
-                detail="ยังไม่ได้ตั้งค่าข้อมูล LDD (LDD_LANDUSE_ASSET) ในระบบ")
+                detail="ข้อมูลของกรมพัฒนาที่ดินยังไม่พร้อมใช้งาน — เลือก Dynamic World แทน")
         if not ldd_covers(province_name):
             raise HTTPException(status_code=404, detail=(
                 f"ข้อมูล LDD มีเฉพาะ {', '.join(LDD_COVERAGE_PROVINCES)} — "
                 f"ยังไม่มี {province_name} ในระบบ"))
         resp = _serve_tiles("landuse", province_name, district_name, year,
                             ldd_landuse_image_checked, LANDUSE_VIS, LANDUSE_PALETTE,
-                            f"ไม่พบ polygon การใช้ที่ดิน LDD ใน {province_name}",
+                            "ไม่พบข้อมูลการใช้ที่ดินของกรมพัฒนาที่ดินในพื้นที่นี้",
                             variant="ldd")
         meta = ldd_meta()
     else:
@@ -201,8 +205,8 @@ def _serve_diff(kind: str, province_name: str, district_name: str | None,
                     logger.warning("⚠️  %s diff GEE failed [%s/%d→%d]: %s",
                                    kind, province_name, year_a, year_b, ee_err)
                     raise HTTPException(status_code=422, detail=(
-                        f"คำนวณผลต่าง {kind.upper()} ({year_a}→{year_b}) ไม่สำเร็จ — "
-                        "ภาพถ่ายดาวเทียมอาจไม่ครอบคลุมบางปี ลองเปลี่ยนปี"
+                        f"เทียบ{_LAYER_TH[kind]}ปี {year_a} กับปี {year_b} ไม่สำเร็จ — "
+                        "ภาพดาวเทียมอาจไม่ครอบคลุมบางปี ลองเปลี่ยนปี"
                     ))
                 except Exception:
                     logger.error("❌ %s diff error [%s/%d→%d]", kind, province_name, year_a, year_b, exc_info=True)

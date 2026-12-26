@@ -4,10 +4,15 @@ Mock ทุกอย่างที่แตะ Supabase จริง (SUPABASE_
 get_supabase()/supa_call ปลอมด้วย SimpleNamespace) — ไม่มี test ไหนยิง network จริง
 รัน: cd green-area-backend && pytest tests/test_auth_dependencies.py -v
 """
+import logging
+import time
 from types import SimpleNamespace
 
+import jwt
 import pytest
+from cryptography.hazmat.primitives.asymmetric import ec
 from fastapi import HTTPException
+from supabase_auth.errors import AuthApiError, AuthRetryableError
 
 import dependencies
 from dependencies import require_admin, require_user
@@ -47,16 +52,26 @@ class TestRequireUser:
         user = require_user("Bearer sometoken")
         assert user == {"id": "uid-42", "email": "a@b.com"}
 
-    def test_network_call_raising_returns_401(self, monkeypatch):
+    # ติดต่อ Supabase ไม่ได้ ≠ token ใช้ไม่ได้ — เดิมตอบ 401 เหมือนกันหมด หน้าเว็บจึงไม่ลองซ้ำ
+    # และบอกผู้ใช้ให้เข้าสู่ระบบใหม่ทั้งที่ไม่ช่วย
+    @pytest.mark.parametrize("err, status", [
+        (RuntimeError("network down"), 503),
+        (AuthRetryableError("connect timeout", 0), 503),
+        (AuthApiError("over_request_rate_limit", 429, None), 503),
+        (AuthApiError("server error", 500, None), 503),
+        (AuthApiError("invalid JWT", 403, None), 401),
+    ])
+    def test_network_error_is_503_but_refused_token_is_401(self, monkeypatch, err, status):
         monkeypatch.setattr(dependencies, "SUPABASE_URL", None)
 
-        def _boom():
-            raise RuntimeError("network down")
-        monkeypatch.setattr(dependencies, "get_supabase", _boom)
+        def _raise(token):
+            raise err
+        monkeypatch.setattr(dependencies, "get_supabase",
+                            lambda: SimpleNamespace(auth=SimpleNamespace(get_user=_raise)))
 
         with pytest.raises(HTTPException) as exc:
             require_user("Bearer sometoken")
-        assert exc.value.status_code == 401
+        assert exc.value.status_code == status
 
     def test_network_no_user_returns_401(self, monkeypatch):
         monkeypatch.setattr(dependencies, "SUPABASE_URL", None)
@@ -67,6 +82,60 @@ class TestRequireUser:
         with pytest.raises(HTTPException) as exc:
             require_user("Bearer sometoken")
         assert exc.value.status_code == 401
+
+
+class TestLocalJwt:
+    """ตรวจ token ในเครื่องด้วยกุญแจจริง (ES256 เหมือน Supabase) — ไม่ยิง network"""
+
+    KEY = ec.generate_private_key(ec.SECP256R1())
+
+    @pytest.fixture(autouse=True)
+    def _local_key(self, monkeypatch):
+        monkeypatch.setattr(dependencies, "SUPABASE_URL", "https://project.test")
+        monkeypatch.setattr(dependencies, "_jwks_client", lambda: SimpleNamespace(
+            get_signing_key_from_jwt=lambda token: SimpleNamespace(key=self.KEY.public_key())))
+        # มาถึงตรงนี้แปลว่าตรวจในเครื่องไม่จบ ซึ่งไม่ควรเกิดในชุดนี้
+        monkeypatch.setattr(dependencies, "get_supabase", lambda: pytest.fail("ไม่ควรถาม Supabase"))
+
+    def _token(self, iat=-5, exp=3600, aud="authenticated", key=None):
+        now = int(time.time())
+        return jwt.encode({"sub": "uid-1", "email": "user@example.com", "aud": aud,
+                           "iat": now + iat, "exp": now + exp}, key or self.KEY, algorithm="ES256")
+
+    def test_valid_token(self):
+        assert require_user(f"Bearer {self._token()}") == {"id": "uid-1", "email": "user@example.com"}
+
+    # นาฬิกาเซิร์ฟเวอร์ช้ากว่า Supabase → token ที่เพิ่งออกดูเหมือนออกในอนาคต ต้องไม่โดน 401
+    @pytest.mark.parametrize("ahead", [2, 180, 900])
+    def test_token_issued_ahead_of_server_clock_is_accepted(self, ahead):
+        assert require_user(f"Bearer {self._token(iat=ahead, exp=ahead + 3600)}")["id"] == "uid-1"
+
+    def test_just_expired_token_is_accepted_within_leeway(self):
+        assert require_user(f"Bearer {self._token(iat=-3610, exp=-10)}")["id"] == "uid-1"
+
+    @pytest.mark.parametrize("token_args, reason", [
+        ({"iat": -3900, "exp": -300}, "ExpiredSignatureError"),
+        ({"aud": "anon"}, "InvalidAudienceError"),
+        ({"key": ec.generate_private_key(ec.SECP256R1())}, "InvalidSignatureError"),
+    ])
+    def test_bad_token_is_401_and_reason_is_logged(self, caplog, token_args, reason):
+        token = self._token(**token_args)
+        with caplog.at_level(logging.WARNING), pytest.raises(HTTPException) as exc:
+            require_user(f"Bearer {token}")
+        assert exc.value.status_code == 401
+        assert reason in caplog.text
+        assert "exp" in caplog.text                      # เห็นเวลาเทียบนาฬิกาเครื่อง
+        assert token not in caplog.text and "user@example.com" not in caplog.text
+
+    def test_keys_and_supabase_both_unreachable_is_503(self, monkeypatch):
+        def _down(*_):
+            raise ConnectionError("no route")
+        monkeypatch.setattr(dependencies, "_jwks_client",
+                            lambda: SimpleNamespace(get_signing_key_from_jwt=_down))
+        monkeypatch.setattr(dependencies, "get_supabase", _down)
+        with pytest.raises(HTTPException) as exc:
+            require_user(f"Bearer {self._token()}")
+        assert exc.value.status_code == 503
 
 
 class TestRequireAdminOrUser:
