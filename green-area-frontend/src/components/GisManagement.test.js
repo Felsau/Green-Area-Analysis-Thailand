@@ -29,6 +29,12 @@ async function openProcessingForm() {
   await waitFor(() => expect(button).toBeEnabled());
   fireEvent.click(button);
 }
+// The button stays disabled until /provinces resolves; a click before that is lost.
+async function openCreateDataset() {
+  const button = await screen.findByRole('button', { name: 'สร้างชุดข้อมูล' });
+  await waitFor(() => expect(button).toBeEnabled());
+  fireEvent.click(button);
+}
 async function openJob() { switchTab('งานและรายงาน'); fireEvent.click(await screen.findByRole('button', { name: 'ดูงานตรวจสอบ 1' })); }
 function show(me = officer) { return render(<GisManagement access={access(me)} userId="user" onBack={vi.fn()} />); }
 async function openDataset() { fireEvent.click(await screen.findByRole('button', { name: ds.title })); await screen.findByText('ฉบับข้อมูล (หน้านี้)'); }
@@ -328,7 +334,7 @@ test('filters and opaque pagination are sent to API', async () => {
 });
 test('create dataset requires review and confirmation and uses actual contract', async () => {
   show(); await screen.findByRole('button', { name: ds.title });
-  fireEvent.click(screen.getByRole('button', { name: 'สร้างชุดข้อมูล' }));
+  await openCreateDataset();
   const form = screen.getByRole('dialog'); fireEvent.change(within(form).getByLabelText('ชื่อชุดข้อมูล'), { target: { value: 'ชุดใหม่' } });
   fireEvent.change(within(form).getByLabelText('จังหวัด'), { target: { value: ds.province } });
   fireEvent.click(within(form).getByText('ตรวจทานคำสั่ง')); expect(writes()).toHaveLength(0);
@@ -489,7 +495,7 @@ test('edition history opens inside its own edition card', async () => {
 test('creating a dataset opens the actual server-confirmed dataset', async () => {
   gisRequest.mockImplementation((path, options) => path === '/datasets' && options?.method
     ? Promise.resolve(ds) : respond(path, options));
-  show(); fireEvent.click(await screen.findByRole('button', { name: 'สร้างชุดข้อมูล' }));
+  show(); await openCreateDataset();
   fireEvent.change(await screen.findByLabelText('ชื่อชุดข้อมูล'), { target: { value: ds.title } });
   fireEvent.change(screen.getByRole('dialog').querySelector('select[name="province"]'), { target: { value: ds.province } });
   fireEvent.click(screen.getByRole('button', { name: 'ตรวจทานคำสั่ง' })); await confirm();

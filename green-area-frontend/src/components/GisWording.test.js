@@ -43,6 +43,12 @@ function respond(path, options = {}) {
   if (path === `/jobs/${job.id}/attempts`) return Promise.resolve(page([attempt]));
   return Promise.resolve(page([]));
 }
+// The button stays disabled until /provinces resolves; a click before that is lost.
+async function openCreateDataset() {
+  const button = await screen.findByRole('button', { name: 'สร้างชุดข้อมูล' });
+  await waitFor(() => expect(button).toBeEnabled());
+  fireEvent.click(button);
+}
 const FORBIDDEN = ['Dataset', 'dataset', 'Edition', 'edition', 'validated', 'Validated', 'active', 'Active', 'Manifest', 'manifest',
   'Synthetic', 'synthetic', 'Lease', 'Worker', 'worker', 'Retry', 'retry', 'Idempotency', 'Revision', 'revision', 'Field Profile', 'SHA256'];
 const OLD_WARNINGS = ['ไม่ได้เปิดใช้อัตโนมัติ', 'ไม่เปิดใช้อัตโนมัติ', 'ยังไม่เท่ากับการเปิดใช้งาน', 'ไม่เปิดใช้ข้อมูลโดยอัตโนมัติ',
@@ -325,7 +331,7 @@ test('C32-3 the page shows the four numbered steps in order, and each step label
 test('C32-3 (d) the create-dataset form hides the month for the yearly LDD profile and keeps it for GeoTIFF', async () => {
   show();
   await screen.findByRole('button', { name: ds.title });
-  fireEvent.click(screen.getByRole('button', { name: 'สร้างชุดข้อมูล' }));
+  await openCreateDataset();
   const form = await screen.findByRole('dialog');
   const profile = within(form).getByLabelText('ประเภทข้อมูล');
   expect(profile).toHaveValue('ldd_shapefile:landuse');
@@ -342,7 +348,7 @@ test('C32-3 (d) the create-dataset form hides the month for the yearly LDD profi
   await waitFor(() => expect(gisRequest).toHaveBeenCalledWith('/datasets', expect.objectContaining({ method: 'POST',
     body: expect.objectContaining({ kind: 'geotiff', purpose: 'lst', month: 3 }) })));
 
-  fireEvent.click(screen.getByRole('button', { name: 'สร้างชุดข้อมูล' }));
+  await openCreateDataset();
   const again = await screen.findByRole('dialog');
   fireEvent.change(within(again).getByLabelText('ประเภทข้อมูล'), { target: { value: 'geotiff:ndvi' } });
   expect(within(again).getByLabelText('เดือน GeoTIFF (0 = รายปี)')).toBeInTheDocument();
