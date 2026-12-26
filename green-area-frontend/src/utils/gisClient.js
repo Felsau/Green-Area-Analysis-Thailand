@@ -1,5 +1,7 @@
 import { supabase, SUPABASE_URL } from '../lib/supabaseClient';
 import { LOCAL_TARGET, gisTarget } from './gisTarget';
+import { beginRequest, endRequest, markServerAlive, serverKnownAlive } from './backendStatus';
+import { waitForServer } from './serverWake';
 
 // One message for a prepare that failed because the set changed: the API error and the job page use it.
 export const SET_CHANGED_DURING_PREPARE_MESSAGE = 'มีส่วนของชุดถูกเพิ่ม แก้ หรือถอนระหว่างที่ระบบเตรียมข้อมูล กรุณากดขอลองใหม่';
@@ -61,7 +63,7 @@ export function createGisClient({ target = gisTarget(import.meta.env, window.loc
   // `enabled` is still the switch, so a caller that forces it on without a
   // configured target gets the sandbox it must already be running against.
   const { api, issuer } = target || LOCAL_TARGET;
-  return async function request(path, { method = 'GET', body, key, query = {}, signal } = {}) {
+  async function once(path, { method = 'GET', body, key, query = {}, signal } = {}) {
     if (!enabled || !route.test(path) || !['GET', 'POST', 'PATCH'].includes(method)) throw new GisError(503);
     if (method !== 'GET' && !/^[0-9a-f-]{36}$/i.test(key || '')) throw new GisError(422);
     const binary = body instanceof Blob;
@@ -89,6 +91,7 @@ export function createGisClient({ target = gisTarget(import.meta.env, window.loc
           ...(method !== 'GET' ? { 'Idempotency-Key': key } : {}) },
         ...(body ? { body: binary ? body : JSON.stringify(body) } : {}),
       });
+      markServerAlive();   // ได้คำตอบ = เครื่องตื่น · GIS กับหน้าเว็บใช้ backend ตัวเดียวกันเสมอ (gisTarget.js)
       if (!response.ok) {
         let code = '';
         try { code = (await response.json())?.detail?.code; } catch { /* Never expose raw diagnostics. */ }
@@ -99,6 +102,22 @@ export function createGisClient({ target = gisTarget(import.meta.env, window.loc
       if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
       throw error instanceof GisError ? error : new GisError();
     } finally { clearTimeout(timer); signal?.removeEventListener('abort', abort); }
+  }
+  // เครื่องที่หลับอยู่ปฏิเสธคำขอแรกทันที (utils/serverWake.js) · wake ใช้กับคำถามแรกของหน้า คือสิทธิ์ GIS กับ LDD ฉบับ
+  // ที่เปิดใช้: รอให้เครื่องตื่นแล้วถามใหม่ครั้งเดียว ไม่อย่างนั้นแผนที่จะถอยไปใช้ Dynamic World ทั้งที่มี LDD และเมนู GIS
+  // จะหายไปจนกว่าจะโหลดหน้าใหม่ · คำขออื่นบอกทันทีว่าพลาด เพราะโหมด Published ต้องล้างแผนที่เมื่อเช็คซ้ำไม่สำเร็จ
+  // (docs/gis/a3-contracts.md) และคำสั่งแก้ไขอาจไปถึงเซิร์ฟเวอร์แล้ว
+  return async function request(path, { wake = false, ...options } = {}) {
+    try {
+      return await once(path, options);
+    } catch (error) {
+      if (!wake || (options.method ?? 'GET') !== 'GET' || error.status !== 0 || serverKnownAlive()) throw error;
+      beginRequest();   // ให้ป้าย "กำลังเริ่มระบบ" ขึ้นระหว่างรอ
+      try {
+        if (await waitForServer(options.signal)) throw error;
+        return await once(path, options);
+      } finally { endRequest(); }
+    }
   };
 }
 

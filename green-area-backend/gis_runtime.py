@@ -28,6 +28,11 @@ from gis_target import LOCAL_T0, TargetProfile
 LOCAL_URL = LOCAL_T0.api_url
 LOCAL_ISSUER = LOCAL_T0.issuer
 REQUIRED_VERSIONS = {27, 28, 29, 30}
+# Same rule as _verify_jwt_locally in dependencies.py: 60 s of clock difference for exp and nbf, and an iat in the
+# future is not a reason to refuse. PyJWT refuses an iat even one second ahead of this clock, so a slow server
+# clock locked out everyone who had just signed in (25 Dec 2026). Supabase Auth still decides on the signature
+# and the real expiry in the call that follows.
+CLOCK_LEEWAY_S = 60
 
 # One target proof per GIS read request (docs/gis/w5-ldd-publication-design.md 6.4). The ASGI scope in
 # gis_app gives each GET/HEAD /gis request its own dict. Every other request, worker and CLI call sees None
@@ -176,10 +181,10 @@ class GISRuntime:
             # These unverified claims are NOT identity proof. The trusted Auth
             # endpoint below verifies the signature and must return the same ID.
             claims = jwt.decode(token, options={"verify_signature": False,
-                "verify_exp": True, "verify_nbf": True, "verify_iat": True,
+                "verify_exp": True, "verify_nbf": True, "verify_iat": False,
                 "verify_aud": True, "verify_iss": True,
                 "require": ["iss", "aud", "exp", "iat", "sub", "role"]},
-                audience="authenticated", issuer=self.settings.issuer)
+                audience="authenticated", issuer=self.settings.issuer, leeway=CLOCK_LEEWAY_S)
             actor = str(UUID(claims["sub"]))
             if (claims["sub"] != actor or claims.get("role") != "authenticated"
                     or claims.get("aud") not in ("authenticated", ["authenticated"])

@@ -57,6 +57,23 @@ def token(**overrides):
     return jwt.encode(claims,DUMMY_KEY,algorithm="HS256")
 
 
+@pytest.mark.parametrize("ahead", [30, 300])
+def test_sign_in_is_accepted_when_this_clock_is_slow(ahead):
+    # 25 Dec 2026: every fresh sign-in was refused because its iat was ahead of the server clock.
+    instance, auth, _ = runtime()
+    now = int(time.time())
+    assert instance.verify_user_token(token(iat=now + ahead, exp=now + ahead + 3600)) == ACTOR
+    assert auth.user_calls == 1
+
+
+def test_token_just_past_its_expiry_here_is_left_to_supabase():
+    # A fast server clock must not end sessions early; Supabase Auth knows the real expiry.
+    instance, auth, _ = runtime()
+    now = int(time.time())
+    assert instance.verify_user_token(token(iat=now - 3630, exp=now - 30)) == ACTOR
+    assert auth.user_calls == 1
+
+
 def test_valid_claims_still_require_trusted_auth_response():
     instance, auth, _ = runtime()
     assert instance.verify_user_token(token()) == ACTOR
@@ -64,10 +81,10 @@ def test_valid_claims_still_require_trusted_auth_response():
 
 
 # Times are offsets from the moment the test runs, not from collection: a full suite run
-# takes longer than 300 s, which turned a "future" iat/nbf into a past one.
+# takes longer than 300 s, which turned a "future" nbf into a past one.
 @pytest.mark.parametrize('change',[
     {"iss":"https://unknown.invalid/auth/v1"},{"aud":"service_role"},{"role":"admin"},
-    {"exp":1},{"iat":("now",300)},{"nbf":("now",300)},
+    {"exp":1},{"iat":"now"},{"nbf":("now",300)},
     {"sub":"not-a-uuid"},{"is_anonymous":True},{"exp":True},{"exp":("now-str",60)}])
 def test_invalid_claims_rejected_before_auth(change):
     def resolve(value):

@@ -23,7 +23,7 @@ export function useActiveLdd(provinceEN, district, wanted) {
     if (!configured || !provinceEN) return undefined;
     const abort = new AbortController();
     (async () => {
-      const found = await gisRequest('/published-ldd/latest', { query: { province: provinceEN }, signal: abort.signal });
+      const found = await gisRequest('/published-ldd/latest', { query: { province: provinceEN }, signal: abort.signal, wake: true });
       if (abort.signal.aborted) return;
       setLatest(old => {
         const next = { province: provinceEN, status: found?.data_year ? 'active' : 'none',

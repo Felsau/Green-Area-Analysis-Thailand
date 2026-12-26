@@ -22,3 +22,7 @@ test('refreshes rights on auth change and aborts reads when unmounted', async ()
   gisRequest.mockResolvedValue({ capabilities: [] }); await act(async () => { supabase.auth.onAuthStateChange.mock.calls[0][0]('TOKEN_REFRESHED'); });
   await waitFor(() => expect(result.current.allowed).toBe(false)); const signals = gisRequest.mock.calls.map(([, o]) => o.signal); unmount(); expect(signals.every(s => s.aborted)).toBe(true);
 });
+test('the question about rights waits for a sleeping server, so the GIS menu appears without a reload', async () => {
+  gisRequest.mockResolvedValue(allowed); const { result } = renderHook(() => useGisAccess('user-a')); await waitFor(() => expect(result.current.allowed).toBe(true));
+  expect(gisRequest).toHaveBeenCalledWith('/me', expect.objectContaining({ wake: true }));
+});

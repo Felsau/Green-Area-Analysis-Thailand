@@ -10,7 +10,7 @@ export function useGisAccess(userId) {
     if (!userId || !gisConfigured()) { setState({ owner: userId, loading: false, me: null, error: null }); return; }
     const abort = new AbortController();
     setState(old => ({ owner: userId, loading: true, me: old.owner === userId ? old.me : null, error: null }));
-    gisRequest('/me', { signal: abort.signal }).then(me => {
+    gisRequest('/me', { signal: abort.signal, wake: true }).then(me => {
       if (!abort.signal.aborted) setState({ owner: userId, loading: false, me, error: null });
     }).catch(error => {
       if (!abort.signal.aborted) setState({ owner: userId, loading: false, me: null, error });

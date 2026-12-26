@@ -1,4 +1,6 @@
 import { createGisClient, GisError, gisConfigured } from './gisClient';
+import { backendHint, inFlightCount, markServerAlive, resetBackendStatus } from './backendStatus';
+import { API_BASE, API_COLD_START_HINT_MS, WAKE_LIMIT_MS } from '../constants';
 
 const subject = '10000000-0000-4000-8000-000000000001';
 const claims = { iss: 'http://127.0.0.1:55421/auth/v1', sub: subject, role: 'authenticated', exp: 9999999999 };
@@ -159,4 +161,70 @@ test('LDD set status route is allowlisted and requests no-store JSON', async () 
   expect(result).toEqual(payload);
   expect(fetcher.mock.calls[0][0]).toContain(`/gis/datasets/${subject}/ldd-set-status`);
   expect(fetcher.mock.calls[0][1].cache).toBe('no-store');
+});
+
+describe('a request sent while the server sleeps', () => {
+  const HEALTH = `${API_BASE}/health`;
+  const asked = () => fetch.mock.calls.filter(([url]) => url === HEALTH).length;
+  let awake, fetcher;
+  beforeEach(() => {
+    vi.useFakeTimers(); resetBackendStatus(); awake = false;
+    // The wake-up check uses the global fetch; '/' is our own web host, which stays reachable.
+    vi.stubGlobal('fetch', vi.fn(url => (url === HEALTH && !awake
+      ? Promise.reject(new TypeError('Failed to fetch')) : Promise.resolve({ ok: true }))));
+    fetcher = vi.fn(async () => {
+      if (!awake) throw new TypeError('Failed to fetch');
+      return { ok: true, json: async () => ({ officer: true }) };
+    });
+  });
+  afterEach(async () => { await vi.runAllTimersAsync(); vi.useRealTimers(); vi.unstubAllGlobals(); resetBackendStatus(); });
+
+  test('a read waits for the server, shows the banner and is asked once more', async () => {
+    const pending = client({ fetcher })('/me', { wake: true });
+    await vi.advanceTimersByTimeAsync(API_COLD_START_HINT_MS + 1_000);
+    expect(fetcher).toHaveBeenCalledTimes(1); expect(backendHint()).toBe('waking');
+    awake = true; await vi.advanceTimersByTimeAsync(60_000);
+    await expect(pending).resolves.toEqual({ officer: true });
+    expect(fetcher).toHaveBeenCalledTimes(2); expect(inFlightCount()).toBe(0); expect(backendHint()).toBeNull();
+  });
+  test('a write is never sent again', async () => {
+    await expect(client({ fetcher })('/datasets', { method: 'POST', key: subject, body: {}, wake: true })).rejects.toMatchObject({ status: 0 });
+    await vi.advanceTimersByTimeAsync(60_000); expect(fetcher).toHaveBeenCalledTimes(1); expect(asked()).toBe(0);
+  });
+  test('a read that fails while the server is known to be awake is reported at once', async () => {
+    markServerAlive();
+    await expect(client({ fetcher })('/me', { wake: true })).rejects.toMatchObject({ status: 0 });
+    expect(fetcher).toHaveBeenCalledTimes(1); expect(asked()).toBe(0);
+  });
+  test('an answer that refuses the request is not a sleeping server', async () => {
+    fetcher = vi.fn(async () => ({ ok: false, status: 503, json: async () => ({}) }));
+    await expect(client({ fetcher })('/me', { wake: true })).rejects.toMatchObject({ status: 503 });
+    expect(fetcher).toHaveBeenCalledTimes(1); expect(asked()).toBe(0);
+  });
+  test('a read that did not ask to wait is reported at once, so an old published map is cleared', async () => {
+    await expect(client({ fetcher })('/published-ldd')).rejects.toMatchObject({ status: 0 });
+    expect(fetcher).toHaveBeenCalledTimes(1); expect(asked()).toBe(0);
+  });
+  test('an answer that cannot be read still shows that the server is awake', async () => {
+    fetcher = vi.fn(async () => ({ ok: true, json: async () => { throw new SyntaxError('not JSON'); } }));
+    await expect(client({ fetcher })('/me', { wake: true })).rejects.toMatchObject({ status: 0 });
+    expect(fetcher).toHaveBeenCalledTimes(1); expect(asked()).toBe(0);
+  });
+  test('an ended session is reported at once, not after a wait', async () => {
+    const getSession = async () => ({ data: { session: null } });
+    await expect(client({ fetcher, getSession })('/me', { wake: true })).rejects.toMatchObject({ status: 401 });
+    expect(fetcher).not.toHaveBeenCalled(); expect(asked()).toBe(0);
+  });
+  test('leaving the page ends the wait without a second request', async () => {
+    const abort = new AbortController(); const pending = client({ fetcher })('/me', { signal: abort.signal, wake: true });
+    const outcome = expect(pending).rejects.toHaveProperty('name', 'AbortError');
+    await vi.advanceTimersByTimeAsync(5_000); abort.abort(); await outcome;
+    awake = true; await vi.advanceTimersByTimeAsync(60_000);
+    expect(fetcher).toHaveBeenCalledTimes(1); expect(inFlightCount()).toBe(0);
+  });
+  test('a server that never wakes ends in the same error as before', async () => {
+    const outcome = expect(client({ fetcher })('/me', { wake: true })).rejects.toMatchObject({ status: 0 });
+    await vi.advanceTimersByTimeAsync(WAKE_LIMIT_MS + 60_000); await outcome;
+    expect(fetcher).toHaveBeenCalledTimes(1); expect(inFlightCount()).toBe(0);
+  });
 });

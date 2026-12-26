@@ -66,3 +66,7 @@ test('changing province drops the old parcels in the same render and resets the 
   rerender({ province: 'Tak', district: null, wanted: true }); expect(result.current).toMatchObject({ status: 'checking', view: null });
   await waitFor(() => expect(result.current.status).toBe('none')); expect(result.current.preferDynamicWorld).toBe(false);
 });
+test('only the question about the active edition waits for a sleeping server', async () => {
+  const { result } = setup({ wanted: true }); await waitFor(() => expect(result.current.view).not.toBeNull());
+  expect(gisRequest.mock.calls.filter(([, options]) => options.wake).map(c => c[0])).toEqual(['/published-ldd/latest']);
+});
