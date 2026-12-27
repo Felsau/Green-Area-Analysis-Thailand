@@ -4,13 +4,18 @@ import { getNdviColor } from '../../colorUtils';
 import { exportCompareCsv } from '../../utils/exportUtils';
 import Pill from '../ui/Pill';
 import ExportBar from '../ui/ExportBar';
+import LoadErrorNote from '../ui/LoadErrorNote';
+import { Note } from '../ui/Metric';
+
+const thaiName = (p) => PROVINCE_TH[p] || p;
 
 export default function CompareTab({ data, handlers }) {
   const {
     selectedProvince, selectedProvinceEN, selectedDistrict,
     compareList, compareYear, compareData, compareLoading, compareMetric,
+    compareMissing, compareResultYear, compareError, compareFill, compareFillError,
   } = data;
-  const { onAddToCompare, onRemoveFromCompare, setCompareMetric, setCompareYear, onFetchCompare } = handlers;
+  const { onAddToCompare, onRemoveFromCompare, setCompareMetric, setCompareYear, onFetchCompare, onFillCompare } = handlers;
 
   const cantAdd = compareList.includes(selectedProvinceEN) || !!selectedDistrict;
 
@@ -79,11 +84,33 @@ export default function CompareTab({ data, handlers }) {
         </div>
       )}
 
+      {!compareLoading && (
+        <LoadErrorNote
+          message={compareError}
+          onRetry={() => onFetchCompare(compareList, compareYear)}
+          disabled={compareList.length < 2}
+        />
+      )}
+
+      {!compareLoading && compareMissing.length > 0 && (
+        <Note tone="warn" label={`ยังไม่มีข้อมูลปี ${yearLabel(compareResultYear)}`}>
+          <div>{compareMissing.map(thaiName).join(', ')}</div>
+          <div style={{ marginTop: 6 }} aria-live="polite">
+            {compareFill
+              ? `กำลังวิเคราะห์${thaiName(compareFill.province)} (${compareFill.step} จาก ${compareFill.total}) เปิดหน้านี้ค้างไว้ เสร็จแล้วผลจะขึ้นเอง`
+              : compareFillError || 'กดปุ่มข้างล่างให้ระบบวิเคราะห์จากภาพดาวเทียม ใช้เวลาประมาณ 1 นาทีต่อจังหวัด หรือเลือกปีอื่น'}
+          </div>
+          <button className="btn btn--sm" style={{ marginTop: 8 }} onClick={onFillCompare} disabled={!!compareFill}>
+            วิเคราะห์จังหวัดที่ขาด
+          </button>
+        </Note>
+      )}
+
       {!compareLoading && compareData.length > 0 && (
         <section className="section">
           <div className="section__head">
-            <span className="section__title">ผลเปรียบเทียบ ปี {compareYear}</span>
-            <span className="section__meta">{compareData.length}/{compareList.length}</span>
+            <span className="section__title">ผลเปรียบเทียบ ปี {yearLabel(compareResultYear)}</span>
+            <span className="section__meta">{compareData.length} จังหวัด</span>
           </div>
           <div style={{ border: '1px solid var(--rule)', background: 'var(--surface)', padding: '8px 4px 0' }}>
             <ResponsiveContainer width="100%" height={200}>
@@ -110,9 +137,9 @@ export default function CompareTab({ data, handlers }) {
         <ExportBar
           targetId="export-compare"
           disabled={compareLoading}
-          baseName={`compare_${compareYear}`}
-          onCsv={() => exportCompareCsv({ compareData, compareYear, compareMetric })}
-          onPdf={() => import('../../utils/reportPdf').then(m => m.buildCompareReport({ compareData, compareYear, compareMetric }))}
+          baseName={`compare_${compareResultYear}`}
+          onCsv={() => exportCompareCsv({ compareData, compareYear: compareResultYear, compareMetric })}
+          onPdf={() => import('../../utils/reportPdf').then(m => m.buildCompareReport({ compareData, compareYear: compareResultYear, compareMetric }))}
         />
       )}
     </div>

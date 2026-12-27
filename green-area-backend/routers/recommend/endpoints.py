@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field
 from dependencies import (supa_call, internal_error, RECOMMEND_CACHE_VERSION,
                           PROVINCE_GEOMETRIES, get_province_geom, get_district_geom,
                           resolve_year, YEAR_MIN, YEAR_MAX, OptionalYearParam, WeightParam,
-                          WORLDPOP_YEAR, computed_before_year_end)
+                          WORLDPOP_YEAR, computed_before_year_end, drop_unfinished)
 from impact import estimate_impact
 from landuse import build_summary
 from polygon_utils import validate_drawn_polygon
@@ -54,18 +54,18 @@ def _site_metrics(province_name: str, district_name: str | None, year: int):
     district_name=None → ระดับจังหวัด (ndvi_annual / province_lst_annual);
     มีค่า → ระดับอำเภอ (district_ndvi_annual / district_lst_annual) เพื่อให้พันธุ์ไม้
     สะท้อนสภาพอำเภอจริง ไม่ใช่ค่าเฉลี่ยทั้งจังหวัด · คืน (lst_mean, ndvi_mean) ·
-    None รายตัวถ้าไม่มีใน cache → species fallback ลำดับภาค"""
+    None รายตัวถ้าไม่มีใน cache หรือค่านั้นคำนวณก่อนปีจบ → species fallback ลำดับภาค"""
     lst_table, ndvi_table = _metric_tables(district_name)
 
     def _one(table, col):
         def _q(s):
-            q = (s.table(table).select(col)
+            q = (s.table(table).select(f"{col},year,created_at")
                  .eq("province", province_name).eq("year", year))
             if district_name is not None:
                 q = q.eq("district", district_name)
             return q.limit(1).execute()
         try:
-            rows = supa_call(_q).data
+            rows = drop_unfinished(supa_call(_q).data)
             return rows[0][col] if rows else None
         except Exception as e:
             # ยังคืน None (species fallback ลำดับภาค) แต่ต้องมี log — เดิม DB error หายเงียบ

@@ -176,11 +176,13 @@ def compare_provinces(provinces: str, year: OptionalYearParam = None):
         raise HTTPException(status_code=404, detail=f"ไม่พบจังหวัด: {', '.join(missing)}")
 
     result = supa_call(lambda s: s.table("ndvi_annual")
-                       .select("province,ndvi_mean,green_area_pct,green_area_km2,green_area_m2_per_person")
+                       .select("province,year,ndvi_mean,green_area_pct,green_area_km2,"
+                               "green_area_m2_per_person,created_at")
                        .in_("province", province_list)
                        .eq("year", year)
                        .execute())
-    found = {row["province"]: row for row in result.data}
+    # แถวที่คำนวณก่อนปีนั้นจบถือว่ายังไม่มีข้อมูล (กฎเดียวกับ ranking) หน้าเว็บบอกผู้ใช้เองว่าขาดจังหวัดไหน
+    found = {row["province"]: row for row in drop_unfinished(result.data, strip=True)}
     data = [
         {"province": p, "available": True, **found[p]} if p in found
         else {"province": p, "available": False}
@@ -236,16 +238,22 @@ def get_cache():
 
 @app.get("/cache/districts", dependencies=[Depends(require_user)])
 def get_district_cache(province: str | None = None):
+    """NDVI รายอำเภอสำหรับระบายสีแผนที่ (หน้าเว็บใช้ปีล่าสุดของแต่ละอำเภอ).
+
+    ไม่ส่งปีที่ยังไม่จบ และไม่ส่งแถวที่คำนวณก่อนปีนั้นจบ เหมือน /cache/ndvi-latest ไม่งั้น
+    อำเภอที่เคยมีคนเปิดดูปีปัจจุบันจะได้สีจากภาพไม่ครบปี ปนกับอำเภอข้าง ๆ ที่เป็นปีเต็ม
+    """
     def _query(s):
-        q = s.table("district_ndvi_annual").select(
-            "province,district,year,ndvi_mean,green_area_pct,created_at"
-        ).limit(CACHE_INSPECT_LIMIT)
+        q = (s.table("district_ndvi_annual")
+             .select("province,district,year,ndvi_mean,green_area_pct,created_at")
+             .lte("year", latest_full_year())
+             .limit(CACHE_INSPECT_LIMIT))
         if province:
             q = q.eq("province", province)
         return q.execute()
-    annual = supa_call(_query).data
-    return {"annual": annual, "limit": CACHE_INSPECT_LIMIT,
-            "truncated": len(annual) >= CACHE_INSPECT_LIMIT}
+    rows = supa_call(_query).data
+    return {"annual": drop_unfinished(rows), "limit": CACHE_INSPECT_LIMIT,
+            "truncated": len(rows) >= CACHE_INSPECT_LIMIT}
 
 
 CACHE_TABLES = (

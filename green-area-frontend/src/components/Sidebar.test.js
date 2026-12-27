@@ -40,3 +40,24 @@ test.each([
   );
   expect(screen.getByText(label)).toHaveAttribute('data-state', dot);
 });
+
+// บนมือถือทั้งแผงเลื่อนเป็นชิ้นเดียว แตะจังหวัดในตารางอันดับแล้วต้องเห็นชื่อจังหวัด ไม่ใช่กลางหน้า
+test('เปลี่ยนพื้นที่แล้วแผงกลับไปบนสุด เปลี่ยนแท็บแล้วไปต้นเนื้อหา อย่างอื่นเปลี่ยนไม่ขยับ', () => {
+  const handlers = { onReset: vi.fn(), setSidebarTab: vi.fn(), onSelectProvince: vi.fn(), setSelectedYear: vi.fn() };
+  const base = { selectedProvince: null, selectedDistrict: null, sidebarTab: 'stats', provinceList: [], selectedYear: 2025 };
+  const { container, rerender } = render(<Sidebar data={base} handlers={handlers} />);
+  const after = (patch, from = 500) => {
+    container.scrollTop = from;
+    Object.assign(base, patch);
+    rerender(<Sidebar data={{ ...base }} handlers={handlers} />);
+    return container.scrollTop;
+  };
+  expect(after({ selectedProvince: 'น่าน' })).toBe(0);
+  expect(after({ selectedDistrict: 'ปัว' })).toBe(0);
+  // jsdom ไม่คำนวณตำแหน่งให้ จึงกำหนดเอง: เนื้อหาเริ่มที่ 190 แถบแท็บสูง 40
+  Object.defineProperty(container.querySelector('.panel'), 'offsetTop', { value: 190 });
+  Object.defineProperty(container.querySelector('.tabs'), 'offsetHeight', { value: 40 });
+  expect(after({ sidebarTab: 'trend' })).toBe(150);
+  expect(after({ sidebarTab: 'stats' }, 60)).toBe(60);   // ยังไม่เลื่อนเลยหัวแผง ไม่ต้องขยับ
+  expect(after({ selectedYear: 2024, ndviLoading: true })).toBe(500);
+});

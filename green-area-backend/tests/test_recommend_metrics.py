@@ -76,6 +76,16 @@ class TestSiteMetricsRouting:
         _patch_supa(monkeypatch)   # execute() คืน data=[] เสมอ
         assert _site_metrics("Chiang Mai", None, 2024) == (None, None)
 
+    def test_ignores_values_computed_before_the_year_ended(self, monkeypatch):
+        # หลังปีจบ ค่าที่คำนวณไว้กลางปีต้องไม่ใช้จัดอันดับพันธุ์ไม้ (กฎเดียวกับตัวอ่านแคชอื่น)
+        import routers.recommend.endpoints as ep
+        def _rows(created_at):
+            row = {"lst_mean": 36.0, "ndvi_mean": 0.29, "year": 2024, "created_at": created_at}
+            monkeypatch.setattr(ep, "supa_call", lambda fn, **kw: SimpleNamespace(data=[row]))
+            return _site_metrics("Chiang Mai", None, 2024)
+        assert _rows("2024-11-14T00:00:00+00:00") == (None, None)
+        assert _rows("2025-01-02T00:00:00+00:00") == (36.0, 0.29)
+
     def test_swallows_db_errors_to_none(self, monkeypatch):
         import routers.recommend.endpoints as ep
         def _boom(fn, **kw):

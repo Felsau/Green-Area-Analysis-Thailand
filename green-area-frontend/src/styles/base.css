@@ -47,12 +47,16 @@ input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 900px) {
   .App {
     grid-template-columns: 1fr;
-    grid-template-rows: 40px 50vh 1fr;
+    /* 192px = กล่องชั้นข้อมูลบนแผนที่พร้อมขอบ ไม่งั้นตอนถือเครื่องแนวนอนปุ่มเทียบ 2 ปีจะหลุดขอบ */
+    grid-template-rows: 40px max(40vh, 192px) 1fr;
+    grid-template-rows: 40px max(40dvh, 192px) 1fr;
     grid-template-areas:
       'header'
       'map'
       'side';
   }
+  /* กำลังทำงานบนแผนที่ (วาดพื้นที่ ดูพื้นที่ที่บันทึกไว้ เทียบ 2 ปี) ให้แผนที่ใหญ่กว่าแผง */
+  .App:has(.draw-panel, .saved-panel, .swipe-control) { grid-template-rows: 40px 60vh 1fr; grid-template-rows: 40px 60dvh 1fr; }
   .topbar__brand { min-width: 0; }
   .side { border-right: none; border-top: 1px solid var(--rule); }
 }

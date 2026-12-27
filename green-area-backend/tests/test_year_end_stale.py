@@ -90,20 +90,30 @@ def test_ranking_leaves_out_unfinished_rows(jan_2027, monkeypatch):
 
 
 def _fake_tables(tables):
-    """supa_call stand-in: every query returns the rows of the table it names."""
+    """supa_call stand-in: every query returns the rows of the table it names.
+
+    Of the filters only .lte() is applied (which years a query may return matters here).
+    """
     class Q:
         def __init__(self):
             self.name = None
+            self.at_most = {}
 
         def table(self, name):
             self.name = name
+            return self
+
+        def lte(self, column, value):
+            self.at_most[column] = value
             return self
 
         def __getattr__(self, _name):
             return lambda *a, **k: self
 
         def execute(self):
-            return type("R", (), {"data": [dict(r) for r in tables.get(self.name, [])]})()
+            rows = [dict(r) for r in tables.get(self.name, [])
+                    if all(r[c] <= v for c, v in self.at_most.items())]
+            return type("R", (), {"data": rows})()
 
     return lambda fn, **kw: fn(Q())
 
@@ -154,3 +164,42 @@ def test_timelapse_frames_leave_out_unfinished_rows(jan_2027, monkeypatch):
     out = main._timelapse_provinces("ndvi_annual", "ndvi_mean", 2025, 2026)
     assert out["years"] == [2025]
     assert out["data"] == {"Nan": {"2025": 0.6}}
+
+
+def test_compare_tab_leaves_out_rows_computed_before_the_year_ended(jan_2027, monkeypatch):
+    tables = {"ndvi_annual": [
+        {"province": "Nan", "year": 2026, "ndvi_mean": 0.6, "green_area_pct": 90.0,
+         "created_at": "2026-11-14T00:00:00Z"},
+        {"province": "Tak", "year": 2026, "ndvi_mean": 0.5, "green_area_pct": 80.0,
+         "created_at": "2027-01-02T00:00:00Z"},
+    ]}
+    monkeypatch.setattr(main, "supa_call", _fake_tables(tables))
+    out = main.compare_provinces("Nan,Tak", 2026)["data"]
+    assert out[0] == {"province": "Nan", "available": False}
+    assert out[1]["available"] is True
+    assert out[1]["ndvi_mean"] == 0.5
+    assert "created_at" not in out[1]
+
+
+DISTRICT_ROWS = {"district_ndvi_annual": [
+    {"province": "Nan", "district": "Pua", "year": 2025, "ndvi_mean": 0.61, "green_area_pct": 90.0,
+     "created_at": "2026-03-01T00:00:00Z"},
+    {"province": "Nan", "district": "Pua", "year": 2026, "ndvi_mean": 0.54, "green_area_pct": 80.0,
+     "created_at": "2026-11-14T00:00:00Z"},
+]}
+
+
+def test_district_map_ignores_the_year_that_is_still_running(monkeypatch):
+    class _Dec20_2026(real_datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 20, 9, 0, 0, tzinfo=tz)
+
+    monkeypatch.setattr(dependencies, "datetime", _Dec20_2026)
+    monkeypatch.setattr(main, "supa_call", _fake_tables(DISTRICT_ROWS))
+    assert [r["year"] for r in main.get_district_cache("Nan")["annual"]] == [2025]
+
+
+def test_district_map_ignores_rows_computed_before_the_year_ended(jan_2027, monkeypatch):
+    monkeypatch.setattr(main, "supa_call", _fake_tables(DISTRICT_ROWS))
+    assert [r["year"] for r in main.get_district_cache("Nan")["annual"]] == [2025]
