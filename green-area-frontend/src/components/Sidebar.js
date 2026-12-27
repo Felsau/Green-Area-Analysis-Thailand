@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import OverviewPanel from './tabs/OverviewPanel';
 import StatsTab     from './tabs/StatsTab';
 import TrendTab     from './tabs/TrendTab';
@@ -28,6 +29,22 @@ export default function Sidebar({ data, handlers }) {
   } = data;
   const { onReset, setSidebarTab, onSelectProvince, setSelectedYear } = handlers;
 
+  // มือถือเลื่อนทั้งแผงเป็นชิ้นเดียว (.side ใน sidebar.css) จึงต้องพากลับมาต้นหน้าเอง
+  // จอกว้าง .side ไม่เลื่อน สองอันนี้จึงไม่มีผล
+  const searchBar = useRef(null);
+  const tabBar = useRef(null);
+  const panel = useRef(null);
+  // เปลี่ยนพื้นที่ → บนสุด ให้เห็นชื่อพื้นที่ใหม่
+  useEffect(() => {
+    searchBar.current.parentElement.scrollTop = 0;
+  }, [selectedProvince, selectedDistrict]);
+  // เปลี่ยนแท็บตอนที่เลื่อนลงไปแล้ว → ต้นเนื้อหาใต้แถบแท็บ แถบแท็บจึงไม่ขยับหนีนิ้ว
+  useEffect(() => {
+    if (!tabBar.current) return;
+    const side = searchBar.current.parentElement;
+    side.scrollTop = Math.min(side.scrollTop, panel.current.offsetTop - tabBar.current.offsetHeight);
+  }, [sidebarTab]);
+
   const hasProvince = !!selectedProvince;
   const dataReady   = !!(ndviStats || districtNdviStats);
   const isLoading   = ndviLoading || districtNdviLoading;
@@ -45,7 +62,7 @@ export default function Sidebar({ data, handlers }) {
 
   return (
     <>
-      <div className="psearch-bar">
+      <div className="psearch-bar" ref={searchBar}>
         <ProvinceSearch
           provinces={provinceList}
           onSelect={onSelectProvince}
@@ -55,7 +72,7 @@ export default function Sidebar({ data, handlers }) {
 
       {hasProvince ? (
         <>
-          <nav className="tabs" role="tablist">
+          <nav className="tabs" role="tablist" ref={tabBar}>
             {TABS.map(t => (
               <button
                 key={t.id}
@@ -98,7 +115,7 @@ export default function Sidebar({ data, handlers }) {
             </div>
           </div>
 
-          <div className="panel">
+          <div className="panel" ref={panel}>
             <div
               className="panel__inner"
               id="sidebar-tabpanel"

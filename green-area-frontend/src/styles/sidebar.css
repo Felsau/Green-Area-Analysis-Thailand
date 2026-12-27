@@ -136,6 +136,14 @@
   gap: var(--s-5);
 }
 
+/* มือถือ: แผงอยู่ใต้แผนที่ ถ้าตรึงช่องค้นหา ชื่อจังหวัด และแถบล่างไว้ทั้งหมด จะเหลือที่อ่านผลไม่ถึง 20px
+   (iPhone 14 ใน Safari) จึงเลื่อนทั้งแผงแทน ตรึงไว้เฉพาะแถบแท็บ */
+@media (max-width: 900px) {
+  .side { overflow-y: auto; scroll-padding-top: 56px; }
+  .panel { flex: none; overflow: visible; }
+  .tabs { position: sticky; top: 0; z-index: 1; }
+}
+
 .panel__footer {
   border-top: 1px solid var(--rule);
   padding: var(--s-3) var(--s-5);

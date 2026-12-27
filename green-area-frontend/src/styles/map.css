@@ -253,7 +253,7 @@
   transform: translateX(-50%);
   z-index: 4;
   width: min(330px, calc(100% - 24px));
-  max-height: calc(100vh - 2 * var(--s-3) - 40px);
+  max-height: calc(100% - 2 * var(--s-3));   /* นับจากแผนที่ ไม่ใช่จากจอ ไม่งั้นบนมือถือท้ายกล่องถูกตัด */
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -332,7 +332,7 @@
   right: var(--s-3);
   z-index: 4;
   width: min(270px, calc(100% - 24px));
-  max-height: calc(100vh - 2 * var(--s-3) - 120px);
+  max-height: calc(100% - 2 * var(--s-3) - 108px);
   overflow-y: auto;
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -415,4 +415,11 @@
 /* Map is short on phones — hide the key to keep it uncluttered */
 @media (max-width: 900px) {
   .legend-card { display: none; }
+  /* ใต้ปุ่มแผนที่เหลือที่ไม่พอ ย้ายไปอยู่ข้างปุ่มแทน */
+  .saved-panel { top: var(--s-3); right: calc(var(--s-3) + 40px); }
+  /* จบเหนือปุ่ม Time-lapse ที่มุมล่างขวา ไม่งั้นปุ่มท้ายกล่องอยู่ใต้ปุ่มนั้น */
+  .draw-panel, .saved-panel { max-height: calc(100% - var(--s-3) - 56px); }
+  /* แผนที่เตี้ยกว่ากล่องนี้ได้ เช่น ตอนถือเครื่องแนวนอน ให้เลื่อนในกล่องแทนการถูกตัด */
+  .overlay-toggle { max-height: calc(100% - 2 * var(--s-3)); overflow-y: auto; }
+  .overlay-toggle > * { flex-shrink: 0; }
 }
