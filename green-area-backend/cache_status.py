@@ -16,7 +16,8 @@ row for this place and year.
 """
 from urllib.parse import quote, urlencode
 
-from dependencies import CURRENT_CACHE_VERSION, RECOMMEND_CACHE_VERSION, computed_before_year_end
+from dependencies import (CURRENT_CACHE_VERSION, RECOMMEND_CACHE_VERSION, computed_before_year_end,
+                          monthly_row_outdated)
 from ldd import ldd_row_usable, ldd_source_for
 from routers.ndvi.compute import _is_stale
 
@@ -92,7 +93,8 @@ def dataset_status(ds: dict, level: int, row: dict | None, province: str) -> str
     if ds["key"] == "recommend" and not ldd_row_usable(row, ldd_source_for(province)):
         return "stale"
     # access_300m uses fixed WorldCover/WorldPop epochs, not the year's imagery
-    unfinished = ds["key"] != "access_300m" and computed_before_year_end(row)
+    outdated = monthly_row_outdated if ds["key"].endswith("_monthly") else computed_before_year_end
+    unfinished = ds["key"] != "access_300m" and outdated(row)
     return "ready" if ds["fresh"][level](row) and not unfinished else "stale"
 
 

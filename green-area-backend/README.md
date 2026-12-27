@@ -34,7 +34,8 @@ admin (`DELETE /cache`) รับได้ทั้ง `X-Admin-Token` หรื
 | GET | `/analysis/districts/{province}` | NDVI + green/person รายอำเภอทั้งจังหวัด |
 | GET | `/analysis/cooling/{province}` | ศักยภาพลดความร้อน (NDVI ↔ LST) |
 | GET | `/analysis/context/{province}` | ค่าเฉลี่ยของจังหวัดที่มี cache (ทั้งจังหวัด) + อันดับ m²/คน จาก urban subset — ใช้ในรายงาน PDF |
-| GET | `/analysis/timeseries/{province}` | NDVI+LST รายปีจาก cache + Mann-Kendall + forecast 3 ปี (95% PI) |
+| GET | `/analysis/timeseries/{province}` | NDVI+LST รายปีจาก cache + Mann-Kendall + forecast 3 ปี (95% PI) · `?years=2021,2022,2025` เลือกปีเอง (ปีที่ยังไม่จบแสดงแต่ไม่ใช้ทดสอบ) · `?month=1..12` เทียบเดือนเดียวกันข้ามปี · `?district_name=` รายอำเภอ |
+| GET | `/analysis/timeseries/{province}/images?metric=ndvi\|lst&year=2024` | ภาพที่อยู่เบื้องหลังค่าหนึ่งจุด: ภาพทั้งหมด ภาพที่ผ่านเกณฑ์เมฆ เวลาถ่ายแรก/สุดท้าย (UTC) เดือนที่ไม่มีภาพ และรายชื่อภาพพร้อมเมฆ % · เพิ่ม `&month=` / `&district_name=` ได้ · อ่านจาก GEE สด ๆ ไม่เก็บ |
 | POST | `/analysis/custom-area` | วิเคราะห์ polygon ที่วาดเอง — NDVI/green/ป่าทึบ + ประชากร (WorldPop จริง) + m²/คน เทียบค่าอ้างอิง 10 + LST |
 | GET | `/analysis/sufficiency?year=2025` | เกณฑ์ 3-30-300 รายจังหวัด — ขา "30" เรือนยอด (`ndvi_annual.canopy`) + ขา "300" ประชากรในระยะ 300 ม. จากต้นไม้ (`access_300m`) · อ่าน cache อย่างเดียว |
 | GET | `/analysis/ranking?year=2026` | อันดับจังหวัดตาม m²/คน ใน**เขต built-up** (อ่านจาก `urban_ndvi_annual`) — **ไม่ต้องล็อกอิน** (teaser หน้า Landing) |
@@ -112,11 +113,13 @@ Threshold) — ฤดูใช้นิยามกรมอุตุนิย�
 - Stale check ใน `routers/ndvi/compute.py::_is_stale` — invalidate row ที่คำนวณก่อนยุค water mask
   และ row ที่ยังไม่มี `data_quality` (ก่อน migration 014) หรือ `canopy` (ก่อน migration 015)
   → recompute เองเมื่อมีคนเปิดจังหวัด/อำเภอนั้น · **ต้องรัน migration ก่อน deploy**
+  ไม่งั้น row เดิมจะถูกลบทิ้งแล้ว insert ใหม่ไม่ผ่านเพราะยังไม่มีคอลัมน์
 - ค่าเริ่มต้นของปีคือปีล่าสุดที่ครบปี (`dependencies.latest_full_year`) · แถวของปี Y ที่คำนวณตอนปี Y
   ยังไม่จบ (ภาพไม่ครบปี) ถือว่าเก่าทันทีที่ปีนั้นจบ (`computed_before_year_end`) — endpoint ที่คำนวณได้จะคำนวณใหม่
   ส่วน endpoint ที่อ่าน cache อย่างเดียว (อันดับ, แนวโน้ม, ความชันความเย็น, สีแผนที่, 3-30-300) ข้ามแถวนั้นไป
   ยกเว้น `access_300m` ที่ใช้ WorldCover/WorldPop รุ่นคงที่ · ต้นเดือนมกราคมจึงต้องอุ่น cache ของปีที่เพิ่งจบใหม่
-  ไม่งั้น row เดิมจะถูกลบทิ้งแล้ว insert ใหม่ไม่ผ่านเพราะยังไม่มีคอลัมน์
+- แถวรายเดือนของปีที่ยังไม่จบ ถือว่าเก่าเมื่อขึ้นเดือนใหม่ (`monthly_row_outdated`) — คำนวณใหม่อย่างมากเดือนละครั้ง
+  และเฉพาะเมื่อมีคนเปิดดู ไม่งั้นเดือนล่าสุดจะว่างหรือเป็นค่าจากภาพไม่ครบเดือนไปจนสิ้นปี
 - AI Recommend + raster overlay tile URL หมดอายุพร้อม GEE session — มี in-process TTL
   cache 30 นาที (thread-safe `ttl_cache.py::TTLCache` ใช้ร่วมกันทั้ง
   `routers/recommend/tile_cache.py` และ `routers/maps/tiles.py`) ลดต้นทุน cache hit จาก ~30s → <50ms
@@ -140,7 +143,7 @@ Threshold) — ฤดูใช้นิยามกรมอุตุนิย�
 | `tests/test_ttl_cache.py` | `TTLCache` (shared tile-URL cache) — hit/miss, TTL expiry, size-bounded eviction, thread-safe concurrent `set()` |
 | `tests/test_validation.py` | NFR-08 — ความคลาดเคลื่อนของ `green_area_pct` เทียบ ESA WorldCover, เกณฑ์ ±10 จุด%, การแยกสาเหตุรายคลาส และ **การกระทบยอด** `error_pp = net_pp + reference_scale_delta_pp` |
 
-ไฟล์เทสต์อื่น: `test_admin_users.py` (จัดการบทบาท + กันแอดมินคนสุดท้าย) · `test_cache_version.py` (cache เก่าถูกคำนวณใหม่) · `test_default_year.py` + `test_year_end_stale.py` (ปีเริ่มต้น และค่าจากปีที่ยังไม่จบ) · `test_canopy.py` (เรือนยอด 30%) · `test_gee_utils.py` · `test_geodata_assets.py` (ไฟล์ขอบเขตอยู่ครบทั้งสองที่ + จำนวนรูป) · `test_shared_account.py` (ล็อกบัญชีทดสอบร่วม) · `test_species_data.py` (บัญชีพันธุ์ไม้) · `test_sufficiency.py` (`/analysis/sufficiency`)
+ไฟล์เทสต์อื่น: `test_admin_users.py` (จัดการบทบาท + กันแอดมินคนสุดท้าย) · `test_cache_version.py` (cache เก่าถูกคำนวณใหม่) · `test_default_year.py` + `test_year_end_stale.py` (ปีเริ่มต้น ค่าจากปีที่ยังไม่จบ และแถวรายเดือนที่ขึ้นเดือนใหม่แล้ว) · `test_trend_timeseries.py` (เลือกปี เดือนเดียวกันข้ามปี ผลทดสอบ และภาพของแต่ละจุด) · `test_canopy.py` (เรือนยอด 30%) · `test_gee_utils.py` · `test_geodata_assets.py` (ไฟล์ขอบเขตอยู่ครบทั้งสองที่ + จำนวนรูป) · `test_shared_account.py` (ล็อกบัญชีทดสอบร่วม) · `test_species_data.py` (บัญชีพันธุ์ไม้) · `test_sufficiency.py` (`/analysis/sufficiency`)
 
 Pure helpers ทดสอบได้โดยไม่ต้องมี credential · endpoint tests mock ทุก call ไป
 Supabase/GEE จึงไม่แตะ external service จริง

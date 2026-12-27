@@ -6,7 +6,7 @@
 // visitor is signed in. App.js still owns auth, theme, the landing gate, the
 // consent layer and the /thailand.json prefetch (so the fetch keeps starting
 // while the landing page is up, not on dashboard mount), and passes them in.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import DeckGL from '@deck.gl/react';
 import { FlyToInterpolator } from '@deck.gl/core';
 import Map from 'react-map-gl/maplibre';
@@ -279,6 +279,11 @@ export default function Dashboard({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { cooling.resetCooling(); }, [province.selectedProvinceEN]);
 
+  // แนวโน้มผูกกับพื้นที่: ล้างทุกครั้งที่เปลี่ยนจังหวัด หรือเลือก/ล้างอำเภอ ไม่ว่าจะมาจากแผนที่ ลิงก์ หรือแถบข้าง
+  // ใช้ layout effect เพื่อให้ล้างก่อนวาดจอ ค่าเก่าจึงไม่โผล่ใต้ชื่อใหม่แม้ชั่วพริบตา
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => { trend.resetTrend(); }, [province.selectedProvinceEN, district.selectedDistrictEN]);
+
   // land use composition is scope-bound (province OR district) — clear on either change
   // so the card never shows the previous scope's proportions.
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -448,6 +453,10 @@ export default function Dashboard({
     trendForecast: trend.trendForecast,
     trendError:    trend.trendError,
     trendEmpty:    trend.trendEmpty,
+    trendMonth:    trend.trendMonth,
+    trendTest:     trend.trendTest,
+    trendGaps:     trend.trendGaps,
+    trendDetail:   trend.trendDetail,
     compareList:    compare.compareList,
     compareYear:    compare.compareYear,
     compareData:    compare.compareData,
@@ -490,7 +499,10 @@ export default function Dashboard({
     setSidebarTab,
     onToggleTrendYear:  trend.toggleTrendYear,
     setTrendMetric:     trend.setTrendMetric,
-    onFetchTrend:       trend.fetchTrend,
+    setTrendMonth:      trend.setTrendMonth,
+    onFetchTrend:       (provinceEN, years) => trend.fetchTrend(provinceEN, years, district.selectedDistrictEN || null),
+    onOpenTrendDetail:  trend.openTrendDetail,
+    onCloseTrendDetail: trend.closeTrendDetail,
     onAddToCompare:     compare.addToCompare,
     onRemoveFromCompare: compare.removeFromCompare,
     setCompareMetric:   compare.setCompareMetric,

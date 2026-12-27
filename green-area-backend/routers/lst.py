@@ -5,7 +5,7 @@ import ee
 from dependencies import (supa_call, internal_error,
                           get_province_geom, get_district_geom, resolve_year,
                           MONTH_NAMES, OptionalYearParam,
-                          CURRENT_CACHE_VERSION, computed_before_year_end)
+                          CURRENT_CACHE_VERSION, computed_before_year_end, monthly_row_outdated)
 from gee_utils import get_lst_col, reduce_lst, scale_lst
 from keyed_lock import COMPUTE_LOCK
 from schemas import LSTResponse, LSTMonthlyResponse
@@ -73,7 +73,7 @@ def get_district_lst_monthly(province_name: str, district_name: str, year: Optio
                            .eq("district", district_name).eq("year", year).execute())
         if cached.data:
             row = cached.data[0]
-            if row.get("cache_version", 1) >= CURRENT_CACHE_VERSION and not computed_before_year_end(row):
+            if row.get("cache_version", 1) >= CURRENT_CACHE_VERSION and not monthly_row_outdated(row):
                 return {"province": province_name, "district": district_name, "year": year,
                         "monthly": row["monthly_data"], "from_cache": True}
             logger.info("♻️ Stale LST cache (district monthly): %s/%s/%d — recomputing",
@@ -170,7 +170,7 @@ def get_lst_monthly(province_name: str, year: OptionalYearParam = None):
                            .select("*").eq("province", province_name).eq("year", year).execute())
         if cached.data:
             row = cached.data[0]
-            if row.get("cache_version", 1) >= CURRENT_CACHE_VERSION and not computed_before_year_end(row):
+            if row.get("cache_version", 1) >= CURRENT_CACHE_VERSION and not monthly_row_outdated(row):
                 logger.info("✅ LST cache hit: %s/%d/monthly", province_name, year)
                 return {"province": province_name, "year": year,
                         "monthly": row["monthly_data"], "from_cache": True}

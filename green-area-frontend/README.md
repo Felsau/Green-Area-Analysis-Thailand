@@ -34,7 +34,7 @@ src/
     useNdviCache.js     # โหลด /cache/ndvi-latest ตอน mount
     useProvinceData.js  # NDVI + LST ระดับจังหวัด
     useDistrictData.js  # NDVI + LST ระดับอำเภอ + ขอบเขตอำเภอ
-    useTrendData.js     # trend หลายปี
+    useTrendData.js     # แนวโน้มหลายปี NDVI / พื้นที่สีเขียว / อุณหภูมิ ทั้งปีหรือเดือนเดียวกัน ผลทดสอบ คาดการณ์ และภาพของแต่ละจุด
     useCompareData.js   # เปรียบเทียบหลายจังหวัด
     useRankingData.js   # อันดับ m²/คน ในเขต built-up (urban subset)
     useRecommendData.js # AI heatmap + top spots + year picker

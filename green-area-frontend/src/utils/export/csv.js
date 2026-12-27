@@ -1,6 +1,7 @@
 // CSV exports สำหรับแต่ละแท็บ (stats / trend / compare / ranking / recommend).
 import { PROVINCE_TH } from '../../constants';
 import { WHO_REFERENCE_M2, describeVsWhoReference } from '../greenMetric';
+import { describeTrend, trendGapText, trendMetricName, trendPeriod, trendTitle } from '../trendResult';
 import { ts, downloadCsv } from './shared';
 
 // คุณภาพ composite ที่ backend ส่งมากับค่า NDVI (NFR-07) — แนบท้ายบล็อก NDVI ทุกครั้ง
@@ -171,13 +172,45 @@ export const exportStatsCsv = (data) => {
 };
 
 export const exportTrendCsv = (data) => {
-  const { selectedProvince, selectedProvinceEN, trendData, trendMetric } = data;
-  const rows = [['แนวโน้มรายปี', selectedProvince || '']];
-  rows.push(['Metric', trendMetric]);
+  const {
+    selectedProvince, selectedProvinceEN, selectedDistrict, selectedDistrictEN,
+    trendData, trendMetric, trendMonth, trendGaps = [],
+  } = data;
+  const { verdict, change, notes, test, forecast, forecastNotes, unfinished } = describeTrend(data);
+  const rows = [[trendTitle(trendMonth), selectedProvince || '']];
+  if (selectedDistrict) rows.push(['อำเภอ', selectedDistrict]);
+  rows.push(['ช่วงเวลา', trendPeriod(trendMonth)]);
+  rows.push(['Metric', trendMetricName(trendMetric)]);
   rows.push([]);
-  rows.push(['ปี', 'NDVI Mean', 'พื้นที่สีเขียว %']);
-  trendData.forEach(d => rows.push([d.year, d.ndvi_mean ?? '', d.green_area_pct ?? '']));
-  downloadCsv(rows, `trend_${selectedProvinceEN || 'province'}_${ts()}.csv`);
+
+  rows.push(['สรุปแนวโน้ม', verdict]);
+  if (test) {
+    rows.push(['ค่า p (Mann-Kendall)', test.p_value]);
+    rows.push(['จำนวนปีที่ใช้ทดสอบ', test.n]);
+  }
+  [change, ...notes].filter(Boolean).forEach(text => rows.push(['หมายเหตุ', text]));
+  rows.push([]);
+
+  // เฉพาะคอลัมน์ที่โหลดมาจริง คอลัมน์ว่างจะอ่านเป็น "ไม่มีข้อมูล"
+  const columns = trendMetric === 'lst_mean' ? [['อุณหภูมิผิวพื้น °C', 'lst_mean']]
+    : trendMonth ? [['NDVI Mean', 'ndvi_mean']]
+    : [['NDVI Mean', 'ndvi_mean'], ['พื้นที่สีเขียว %', 'green_area_pct']];
+  rows.push(['ปี', ...columns.map(([name]) => name), 'หมายเหตุ']);
+  [...trendData, ...trendGaps].sort((a, b) => a.year - b.year).forEach(d => rows.push([
+    d.year, ...columns.map(([, key]) => d[key] ?? ''),
+    d.reason ? trendGapText(d.reason) : unfinished.includes(d.year) ? 'ภาพยังไม่ครบ' : '',
+  ]));
+
+  if (forecast) {
+    rows.push([]);
+    rows.push(['ค่าที่คาดไว้', trendMetricName(trendMetric)]);
+    rows.push(['ปี', 'ค่าที่คาดไว้', 'ช่วง 95% ต่ำสุด', 'ช่วง 95% สูงสุด']);
+    forecast.points.forEach(p => rows.push([p.x, p.value, p.lo, p.hi]));
+    ['คิดจากแนวโน้มเส้นตรงในช่วงปีที่เลือก', ...forecastNotes].forEach(text => rows.push(['หมายเหตุ', text]));
+  }
+  const slug = [selectedProvinceEN || 'province', selectedDistrictEN, trendMonth && `month${trendMonth}`]
+    .filter(Boolean).join('_').replace(/\s+/g, '_');
+  downloadCsv(rows, `trend_${slug}_${ts()}.csv`);
 };
 
 export const exportCompareCsv = (data) => {

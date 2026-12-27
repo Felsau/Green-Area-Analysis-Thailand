@@ -150,6 +150,20 @@ def computed_before_year_end(row: dict) -> bool:
     return at < year_end <= datetime.now(timezone.utc)
 
 
+def monthly_row_outdated(row: dict) -> bool:
+    """แถว cache รายเดือนที่ต้องคำนวณใหม่ เพราะมีเดือนที่จบไปแล้วหลังจากที่คำนวณ.
+
+    ปีที่จบแล้วใช้กฎเดียวกับ computed_before_year_end · ปีที่ยังไม่จบ แถวที่คำนวณก่อนวันที่ 1
+    ของเดือนนี้ยังไม่มีเดือนล่าสุด หรือมีค่าจากภาพไม่ครบเดือน ถ้าไม่ทิ้งจะค้างอย่างนั้นจนสิ้นปี
+    แต่ละแถวจึงคำนวณใหม่อย่างมากเดือนละครั้ง และเฉพาะเมื่อมีคนเปิดดู
+    """
+    if computed_before_year_end(row):
+        return True
+    year, at, now = row.get("year"), row_created_at(row), datetime.now(timezone.utc)
+    return bool(year) and at is not None and int(year) == now.year and (
+        at < datetime(now.year, now.month, 1, tzinfo=timezone.utc))
+
+
 def drop_unfinished(rows: list[dict], strip: bool = False) -> list[dict]:
     """ตัดแถวที่ computed_before_year_end ออก สำหรับ endpoint ที่อ่าน cache อย่างเดียว
     (คำนวณใหม่เองไม่ได้ จึงถือเหมือนยังไม่มีค่า) · strip=True ตัด created_at ออกจาก

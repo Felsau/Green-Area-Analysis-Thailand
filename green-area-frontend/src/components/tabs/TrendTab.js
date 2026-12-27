@@ -1,45 +1,42 @@
 import { useMemo } from 'react';
-import { ComposedChart, Area, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import { AVAILABLE_YEARS, yearLabel } from '../../constants';
 import { exportTrendCsv } from '../../utils/exportUtils';
+import {
+  MONTHS_TH, describeTrend, forecastRange, formatTrendValue, trendArea, trendAxis, trendChartRows, trendInText, trendTitle,
+} from '../../utils/trendResult';
 import Pill from '../ui/Pill';
 import ExportBar from '../ui/ExportBar';
 import LoadErrorNote from '../ui/LoadErrorNote';
+import TrendChart from './trend/TrendChart';
+import TrendPoints from './trend/TrendPoints';
 
 export default function TrendTab({ data, handlers }) {
   const {
-    selectedProvince, selectedProvinceEN, selectedDistrict,
-    trendYears, trendData, trendLoading, trendProgress, trendMetric,
-    trendForecast, trendError, trendEmpty,
+    selectedProvince, selectedProvinceEN, selectedDistrict, selectedDistrictEN,
+    trendYears, trendMonth = null, trendData, trendLoading, trendProgress, trendMetric,
+    trendForecast, trendError, trendEmpty, trendTest, trendGaps = [], trendDetail,
   } = data;
-  const { onToggleTrendYear, setTrendMetric, onFetchTrend } = handlers;
+  const {
+    onToggleTrendYear, setTrendMetric, setTrendMonth, onFetchTrend, onOpenTrendDetail, onCloseTrendDetail,
+  } = handlers;
 
-  const blocked = trendYears.length === 0 || trendLoading || !!selectedDistrict;
+  const blocked = trendYears.length === 0 || trendLoading;
+  const fetchTrend = () => onFetchTrend(selectedProvinceEN, trendYears);
 
-  // ต่อจุดคาดการณ์ (เส้นประ + แถบ 95% PI) ท้าย series จริง — จุดสุดท้ายของ
-  // ข้อมูลจริงถูกใส่ค่า forecast ด้วยเพื่อให้เส้นประลากต่อจากเส้นทึบพอดี
-  const fc = trendForecast?.[trendMetric];
-  const chartData = useMemo(() => {
-    const rows = trendData.map(d => ({ ...d }));
-    if (rows.length && fc?.points?.length) {
-      rows[rows.length - 1].forecast = rows[rows.length - 1][trendMetric];
-      fc.points.forEach(p => rows.push({
-        year: p.x, forecast: p.value, band: [p.lo, p.hi],
-      }));
-    }
-    return rows;
-  }, [trendData, fc, trendMetric]);
-
-  const fmtValue = (v) => (trendMetric === 'ndvi_mean' ? v?.toFixed(3) : `${v?.toFixed(1)}%`);
+  const summary = useMemo(
+    () => describeTrend({ trendData, trendMetric, trendMonth, trendTest, trendForecast, trendGaps }),
+    [trendData, trendMetric, trendMonth, trendTest, trendForecast, trendGaps]);
+  const chartRows = useMemo(
+    () => trendChartRows({ trendData, trendMetric, summary }), [trendData, trendMetric, summary]);
+  const fcPoints = summary.forecast?.points ?? [];
+  const firstRange = fcPoints.length > 0 && forecastRange(trendMetric, fcPoints[0]);
+  const exported = {
+    selectedProvince, selectedProvinceEN, selectedDistrict, selectedDistrictEN,
+    trendData, trendMetric, trendMonth, trendTest, trendForecast, trendGaps,
+  };
 
   return (
     <div id="export-trend" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-      {selectedDistrict && (
-        <div className="note note--warn">
-          แสดงข้อมูลระดับจังหวัด · ยังไม่รองรับแนวโน้มระดับอำเภอ
-        </div>
-      )}
-
       <section className="section">
         <div className="section__head">
           <span className="section__title">ปีที่ต้องการ</span>
@@ -54,20 +51,30 @@ export default function TrendTab({ data, handlers }) {
 
       <section className="section">
         <div className="section__head section__head--quiet">
-          <span className="section__title">ตัวชี้วัด</span>
+          <span className="section__title">ช่วงเวลา</span>
         </div>
-        <div style={{ display: 'flex', gap: 6 }}>
-          <Pill active={trendMetric === 'ndvi_mean'}      onClick={() => setTrendMetric('ndvi_mean')}>NDVI</Pill>
-          <Pill active={trendMetric === 'green_area_pct'} onClick={() => setTrendMetric('green_area_pct')}>พื้นที่สีเขียว %</Pill>
-        </div>
+        <select
+          className="field" aria-label="ช่วงเวลา" value={trendMonth ?? ''}
+          onChange={e => setTrendMonth(e.target.value === '' ? null : Number(e.target.value))}
+        >
+          <option value="">ทั้งปี</option>
+          {MONTHS_TH.map((name, i) => <option key={name} value={i + 1}>เฉพาะเดือน{name}</option>)}
+        </select>
       </section>
 
-      <button
-        className="btn btn--primary btn--full"
-        onClick={() => onFetchTrend(selectedProvinceEN, trendYears)}
-        disabled={blocked}
-        title={selectedDistrict ? 'ล้างอำเภอที่เลือกก่อน' : undefined}
-      >
+      <section className="section">
+        <div className="section__head section__head--quiet">
+          <span className="section__title">ตัวชี้วัด</span>
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+          <Pill active={trendMetric === 'ndvi_mean'}      onClick={() => setTrendMetric('ndvi_mean')}>NDVI</Pill>
+          <Pill active={trendMetric === 'green_area_pct'} onClick={() => setTrendMetric('green_area_pct')} disabled={!!trendMonth}>พื้นที่สีเขียว %</Pill>
+          <Pill active={trendMetric === 'lst_mean'}       onClick={() => setTrendMetric('lst_mean')}>อุณหภูมิผิวพื้น</Pill>
+        </div>
+        {trendMonth && <div className="helper">พื้นที่สีเขียว % มีเฉพาะค่าทั้งปี ไม่มีค่ารายเดือน</div>}
+      </section>
+
+      <button className="btn btn--primary btn--full" onClick={fetchTrend} disabled={blocked}>
         {trendLoading ? 'กำลังโหลด…' : 'ดูแนวโน้ม'}
       </button>
 
@@ -75,7 +82,7 @@ export default function TrendTab({ data, handlers }) {
         <LoadErrorNote
           message={trendError}
           partial={trendData.length > 0}
-          onRetry={() => onFetchTrend(selectedProvinceEN, trendYears)}
+          onRetry={fetchTrend}
           disabled={blocked}
         />
       )}
@@ -85,61 +92,50 @@ export default function TrendTab({ data, handlers }) {
         <div className="helper">
           {trendProgress}
           {trendData.length > 0 && <> · โหลดแล้ว {trendData.length} ปี</>}
+          <div>ปีที่ยังไม่เคยเปิดดูอาจต้องรอนานกว่าหนึ่งนาที</div>
         </div>
       ) : trendData.length > 0 ? (
         <section className="section">
           <div className="section__head">
-            <span className="section__title">แนวโน้มรายปี</span>
-            <span className="section__meta">{selectedProvince}</span>
+            <span className="section__title">{trendTitle(trendMonth)}</span>
+            <span className="section__meta">{trendArea({ selectedProvince, selectedDistrict })}</span>
           </div>
-          <div style={{ border: '1px solid var(--rule)', background: 'var(--surface)', padding: '8px 4px 0' }}>
-            <ResponsiveContainer width="100%" height={180}>
-              <ComposedChart data={chartData} margin={{ top: 6, right: 8, left: -22, bottom: 0 }}>
-                <XAxis dataKey="year" tick={{ fill: '#6b736d', fontSize: 10 }} axisLine={{ stroke: '#cdd1ca' }} tickLine={false} />
-                <YAxis
-                  domain={trendMetric === 'ndvi_mean' ? [0, 1] : [0, 100]}
-                  tick={{ fill: '#6b736d', fontSize: 10 }}
-                  axisLine={false} tickLine={false}
-                />
-                <Tooltip
-                  contentStyle={{ background: '#fff', border: '1px solid #cdd1ca', borderRadius: 3, fontSize: 12, padding: '4px 8px' }}
-                  formatter={(v, name) => {
-                    if (name === 'band') return [`${fmtValue(v[0])} – ${fmtValue(v[1])}`, 'ช่วงที่น่าจะเป็น (95%)'];
-                    if (name === 'forecast') return [fmtValue(v), 'คาดการณ์'];
-                    return [fmtValue(v), trendMetric === 'ndvi_mean' ? 'NDVI' : 'พื้นที่สีเขียว'];
-                  }}
-                />
-                <Area
-                  type="monotone" dataKey="band"
-                  stroke="none" fill="#1f6f43" fillOpacity={0.10}
-                  activeDot={false} legendType="none"
-                />
-                <Line
-                  type="monotone" dataKey={trendMetric}
-                  stroke="#1f6f43" strokeWidth={1.75}
-                  dot={{ r: 3, fill: '#fff', stroke: '#1f6f43', strokeWidth: 1.5 }}
-                  activeDot={{ r: 4.5, fill: '#1f6f43' }}
-                />
-                <Line
-                  type="monotone" dataKey="forecast"
-                  stroke="#1f6f43" strokeWidth={1.5} strokeDasharray="5 4"
-                  dot={{ r: 2.5, fill: '#fff', stroke: '#6b736d', strokeWidth: 1.25 }}
-                  activeDot={{ r: 4, fill: '#6b736d' }}
-                />
-              </ComposedChart>
-            </ResponsiveContainer>
+          {/* คำตอบมาก่อนกราฟ คนที่ไม่รู้สถิติอ่านสองบรรทัดนี้ก็พอ */}
+          <div className="note" role="status">
+            <strong>{summary.verdict}</strong>
+            {summary.change && <div>{summary.change}</div>}
+            {summary.notes.map(n => <div key={n}>{n}</div>)}
+            {summary.advice && <div>{summary.advice}</div>}
           </div>
-          <div className="helper">แสดงเฉพาะปีที่มีข้อมูล รวม {trendData.length} ปี</div>
-          {fc?.points?.length > 0 && (
+          <TrendChart rows={chartRows} metric={trendMetric} />
+          <div className="helper">
+            แสดงเฉพาะปีที่มีข้อมูล รวม {trendData.length} ปี
+            {summary.unfinished.length > 0 && <div>จุดสีเทาคือค่าที่ภาพยังไม่ครบ จึงไม่ลากเส้นไปหา</div>}
+          </div>
+          {fcPoints.length > 0 && (
             <div className="helper">
-              เส้นประคือค่าที่คาดไว้ {fc.points.length} ปีข้างหน้า แถบสีจางคือช่วงที่ค่าจริงน่าจะอยู่ (โอกาส 95%){' '}
-              คิดจากแนวโน้มเส้นตรงในช่วงปีที่เลือก ค่า R² {fc.r2?.toFixed(2)}
+              <div>
+                คาดว่าปี {fcPoints[0].x} จะอยู่ราว {formatTrendValue(trendMetric, fcPoints[0].value)}
+                {firstRange && ` (ช่วง ${firstRange})`}
+              </div>
+              <div>
+                เส้นประคือค่าที่คาดไว้ของปี {fcPoints[0].x} ถึง {fcPoints[fcPoints.length - 1].x}{' '}
+                แถบสีจางคือช่วงที่ค่าจริงน่าจะอยู่ (โอกาส 95%){' '}
+                คิดจากแนวโน้มเส้นตรงในช่วงปีที่เลือก ค่า R² {summary.forecast.r2?.toFixed(2)}
+              </div>
+              {summary.forecastNotes.map(n => <div key={n}>{n}</div>)}
+              {trendAxis(chartRows, trendMetric).bandCut && <div>แถบสีจางกว้างเกินกรอบกราฟ แตะที่จุดเพื่อดูตัวเลขเต็ม</div>}
             </div>
           )}
+          <TrendPoints
+            data={trendData} unfinished={summary.unfinished} gaps={trendGaps} forecast={fcPoints}
+            metric={trendMetric} month={trendMonth}
+            detail={trendDetail} onOpen={onOpenTrendDetail} onClose={onCloseTrendDetail}
+          />
         </section>
       ) : !trendError && !trendEmpty && (
         <div className="empty">
-          เลือกปีอย่างน้อยสองปี แล้วกด <strong>ดูแนวโน้ม</strong> เพื่อดูข้อมูลย้อนหลังเปรียบเทียบกัน
+          เลือกปีอย่างน้อยสองปี แล้วกด <strong>ดูแนวโน้ม</strong> เพื่อดู{trendInText(trendMetric)}ย้อนหลังเปรียบเทียบกัน
         </div>
       )}
 
@@ -147,9 +143,9 @@ export default function TrendTab({ data, handlers }) {
         <ExportBar
           targetId="export-trend"
           disabled={trendLoading}
-          baseName={`trend_${selectedProvinceEN || 'province'}`}
-          onCsv={() => exportTrendCsv({ selectedProvince, selectedProvinceEN, trendData, trendMetric })}
-          onPdf={() => import('../../utils/reportPdf').then(m => m.buildTrendReport({ selectedProvince, selectedProvinceEN, trendData, trendMetric }))}
+          baseName={['trend', selectedProvinceEN || 'province', selectedDistrictEN].filter(Boolean).join('_')}
+          onCsv={() => exportTrendCsv(exported)}
+          onPdf={() => import('../../utils/reportPdf').then(m => m.buildTrendReport(exported))}
         />
       )}
     </div>

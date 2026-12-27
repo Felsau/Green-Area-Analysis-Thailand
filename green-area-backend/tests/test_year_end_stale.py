@@ -43,6 +43,97 @@ def test_rule(jan_2027, row, stale):
     assert dependencies.computed_before_year_end(row) is stale
 
 
+class _Jun10_2026(real_datetime):
+    @classmethod
+    def now(cls, tz=None):
+        return cls(2026, 6, 10, 9, 0, 0, tzinfo=tz)
+
+
+@pytest.mark.parametrize("row,outdated", [
+    ({"year": 2026, "created_at": "2026-05-31T23:59:59Z"}, True),          # May has ended since
+    ({"year": 2026, "created_at": "2026-06-01T06:00:00+07:00"}, True),     # still May in UTC
+    ({"year": 2026, "created_at": "2026-06-01T00:00:00Z"}, False),         # May was already over
+    ({"year": 2025, "created_at": "2025-12-31T00:00:00Z"}, True),          # the yearly rule still holds
+    ({"year": 2025, "created_at": "2026-01-02T00:00:00Z"}, False),         # a finished year stays
+    ({"year": 2026}, False),
+    ({"created_at": "2026-01-02T00:00:00Z"}, False),
+])
+def test_monthly_rows_are_refreshed_once_a_month_has_ended(monkeypatch, row, outdated):
+    """Without it the running year keeps the months known on the day somebody first asked."""
+    monkeypatch.setattr(dependencies, "datetime", _Jun10_2026)
+    assert dependencies.monthly_row_outdated(row) is outdated
+
+
+@pytest.mark.parametrize("path,table,compute,key", [
+    ("/ndvi/Nan/monthly", "ndvi_monthly", "routers.ndvi.endpoints._compute_ndvi_monthly", "ndvi"),
+    ("/ndvi/Nan/districts/Pua/monthly", "district_ndvi_monthly", "routers.ndvi.endpoints._compute_ndvi_monthly", "ndvi"),
+    ("/lst/Nan/monthly", "province_lst_monthly", "routers.lst._compute_lst_monthly", "lst"),
+    ("/lst/Nan/districts/Pua/monthly", "district_lst_monthly", "routers.lst._compute_lst_monthly", "lst"),
+])
+@pytest.mark.parametrize("created_at,computed", [("2026-05-20T00:00:00+00:00", True), ("2026-06-02T00:00:00+00:00", False)])
+def test_every_monthly_endpoint_recomputes_the_running_year(monkeypatch, path, table, compute, key, created_at, computed):
+    from fastapi.testclient import TestClient
+    monkeypatch.setattr(dependencies, "datetime", _Jun10_2026)
+    module = __import__(compute.rsplit(".", 1)[0], fromlist=["x"])
+    old = [{"month": "May", "month_num": 5, key: 0.1, "image_count": 1}]
+    new = [{"month": "May", "month_num": 5, key: 0.2, "image_count": 6}]
+    calls = _fake_monthly_table({table: [{"id": 1, "province": "Nan", "district": "Pua", "year": 2026,
+                                          "monthly_data": old, "cache_version": 99, "created_at": created_at}]})
+    monkeypatch.setattr(module, "supa_call", calls.supa_call)
+    monkeypatch.setattr(module, compute.rsplit(".", 1)[1], lambda *a, **k: new)
+    monkeypatch.setattr(module, "ee", type("E", (), {"Geometry": staticmethod(lambda g: g)}))
+    main.app.dependency_overrides[dependencies.require_user] = lambda: {"id": "u", "email": "e@x.com"}
+    try:
+        d = TestClient(main.app).get(f"{path}?year=2026").json()
+    finally:
+        main.app.dependency_overrides.pop(dependencies.require_user, None)
+    assert d["monthly"][0][key] == (0.2 if computed else 0.1)
+    assert d["from_cache"] is not computed
+    assert calls.log == ([(table, "delete"), (table, "insert")] if computed else [])
+
+
+def test_admin_page_uses_the_monthly_rule_for_monthly_tables_only(monkeypatch):
+    monkeypatch.setattr(dependencies, "datetime", _Jun10_2026)
+
+    def read_row(*_args):
+        return {"year": 2026, "cache_version": 99, "created_at": "2026-05-20T00:00:00Z"}
+    status = {r["key"]: r["status"] for r in cache_status.cache_status(read_row, "Bangkok Metropolis", 2026)}
+    assert (status["ndvi_monthly"], status["lst_monthly"], status["lst_annual"]) == ("stale", "stale", "ready")
+
+
+def _fake_monthly_table(tables):
+    """supa_call stand-in that remembers deletes and inserts, so a second read misses."""
+    log = []
+
+    class Q:
+        def __init__(self):
+            self.name, self.action = None, "select"
+
+        def table(self, name):
+            self.name = name
+            return self
+
+        def delete(self):
+            self.action = "delete"
+            return self
+
+        def insert(self, _row):
+            self.action = "insert"
+            return self
+
+        def __getattr__(self, _name):
+            return lambda *a, **k: self
+
+        def execute(self):
+            if self.action != "select":
+                log.append((self.name, self.action))
+                tables[self.name] = []
+                return type("R", (), {"data": []})()
+            return type("R", (), {"data": [dict(r) for r in tables.get(self.name, [])]})()
+
+    return type("T", (), {"supa_call": staticmethod(lambda fn, **kw: fn(Q())), "log": log})
+
+
 def test_drop_unfinished_can_strip_created_at(jan_2027):
     rows = [{"year": 2026, "created_at": "2026-07-01T00:00:00Z", "v": 1},
             {"year": 2026, "created_at": "2027-01-02T00:00:00Z", "v": 2}]

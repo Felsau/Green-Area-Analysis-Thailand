@@ -49,6 +49,8 @@ _LANDSAT_CLOUD_BITMASK = sum(1 << b for b in _LANDSAT_CLOUD_BITS)
 # คนละชุด · รวมมาไว้ที่เดียวเพื่อไม่ให้ drift อีก (ดู s2_clean_collection)
 S2_CLOUD_FILTER_PCT = 20           # เกณฑ์หลัก — รับเฉพาะภาพที่เมฆทั้งภาพ < 20%
 S2_CLOUD_FILTER_FALLBACK_PCT = 80  # เกณฑ์สำรอง เมื่อช่วงนั้นไม่มีภาพผ่านเกณฑ์หลักเลย
+# ชื่อช่อง % เมฆทั้งภาพ ไว้ให้ที่อื่น *อ่านค่า* ของแต่ละภาพ · การคัดภาพยังต้องผ่าน s2_clean_collection
+S2_CLOUD_PROPERTY = 'CLOUDY_PIXEL_PERCENTAGE'
 
 
 def _s2_scenes(geom, year: int, cloud_pct: int, month=None):

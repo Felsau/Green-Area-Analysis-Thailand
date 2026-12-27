@@ -1,5 +1,5 @@
 import { downloadCsv } from './shared';
-import { exportRankingCsv, exportCompareCsv, exportRecommendCsv, exportStatsCsv } from './csv';
+import { exportRankingCsv, exportCompareCsv, exportRecommendCsv, exportStatsCsv, exportTrendCsv } from './csv';
 
 // mock low-level shared เพื่อจับ rows ที่ส่งเข้า downloadCsv (ไม่แตะ DOM/Blob จริง)
 // jest hoist vi.mock ขึ้นเหนือ import อัตโนมัติ → downloadCsv ที่ import มาเป็น mock
@@ -114,5 +114,46 @@ describe('exportStatsCsv — m²/คน ตรงกับหน้าจอ', (
     const rows = lastCall()[0];
     expect(rowOf(rows, 'Green Area m²/คน (เขตเมือง)')).toBeUndefined();
     expect(rowOf(rows, 'Green Area m²/คน (ทั้งจังหวัด)')?.[1]).toBe(87.83);
+  });
+});
+
+describe('exportTrendCsv', () => {
+  const base = {
+    selectedProvince: 'ตาก', selectedProvinceEN: 'Tak', trendMetric: 'lst_mean', trendMonth: 9,
+    selectedDistrict: 'แม่สอด', selectedDistrictEN: 'MaeSot',
+    trendData: [33, 33.2, 33.5, 34, 34.4].map((lst_mean, i) => ({ year: 2018 + i, lst_mean })),
+    trendTest: { results: { lst_mean: { trend: 'increasing', p_value: 0.0274, n: 5 } }, missing: {}, excluded: [] },
+    trendForecast: { lst_mean: { r2: 1, points: [{ x: 2023, value: 34.7, lo: 34.1, hi: 35.3 }] } },
+  };
+
+  it('มีพื้นที่ ช่วงเวลา หน่วย ผลทดสอบ คอลัมน์อุณหภูมิ และค่าที่คาดไว้', () => {
+    exportTrendCsv(base);
+    const [rows, filename] = lastCall();
+    expect(rows).toContainEqual(['อำเภอ', 'แม่สอด']);
+    expect(rows).toContainEqual(['ช่วงเวลา', 'เฉพาะเดือนกันยายน']);
+    expect(rows).toContainEqual(['Metric', 'อุณหภูมิผิวพื้น (°C)']);
+    expect(rows).toContainEqual(['สรุปแนวโน้ม', expect.stringContaining('เพิ่มขึ้นชัดเจนทางสถิติ')]);
+    expect(rows).toContainEqual(['ค่า p (Mann-Kendall)', 0.0274]);
+    expect(rows).toContainEqual(['ปี', 'อุณหภูมิผิวพื้น °C', 'หมายเหตุ']);
+    expect(rows).toContainEqual([2022, 34.4, '']);
+    expect(rows).toContainEqual([2023, 34.7, 34.1, 35.3]);
+    expect(rows).toContainEqual(['หมายเหตุ', 'คิดจากแนวโน้มเส้นตรงในช่วงปีที่เลือก']);
+    expect(filename).toBe('trend_Tak_MaeSot_month9_20260101_0000.csv');
+  });
+
+  it('ข้อควรระวังของค่าที่คาดไว้ลงไฟล์ด้วย ไม่ใช่มีแค่บนจอ', () => {
+    exportTrendCsv({ ...base, trendTest: { results: { lst_mean: { trend: 'no trend', p_value: 0.4, n: 5 } }, missing: {}, excluded: [] } });
+    expect(lastCall()[0]).toContainEqual(['หมายเหตุ', 'ผลทดสอบยังไม่ชัดเจน ค่าที่คาดไว้จึงเป็นเพียงแนวทาง']);
+  });
+
+  it('รายปีของ NDVI ยังมีคอลัมน์เดิมครบ และปีที่ไม่มีค่าบอกเหตุผล', () => {
+    exportTrendCsv({ selectedProvince: 'ตาก', selectedProvinceEN: 'Tak', trendMetric: 'ndvi_mean',
+      trendData: [{ year: 2021, ndvi_mean: 0.4, green_area_pct: 50 }], trendGaps: [{ year: 2020, reason: 'empty' }] });
+    const [rows, filename] = lastCall();
+    expect(rows[0]).toEqual(['แนวโน้มรายปี', 'ตาก']);
+    expect(rows).toContainEqual(['ปี', 'NDVI Mean', 'พื้นที่สีเขียว %', 'หมายเหตุ']);
+    expect(rows).toContainEqual([2020, '', '', 'ไม่มีข้อมูล']);
+    expect(rows).toContainEqual([2021, 0.4, 50, '']);
+    expect(filename).toBe('trend_Tak_20260101_0000.csv');
   });
 });

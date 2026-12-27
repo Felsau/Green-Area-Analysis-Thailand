@@ -142,3 +142,19 @@
 
 .note--warn .note__label { color: var(--warn); }
 .note--crit .note__label { color: var(--crit); }
+
+/* แท็บแนวโน้ม: ค่าทีละปีกับกล่องภาพที่ใช้ */
+.trend-table { width: 100%; border-collapse: collapse; font-size: var(--t-xs); color: var(--ink-1); }
+.trend-table th, .trend-table td { padding: 4px 6px 4px 0; text-align: left; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.trend-table thead th { color: var(--ink-3); font-weight: 500; }
+.trend-table td:last-child, .trend-table thead th:last-child { text-align: right; padding-right: 0; }
+.trend-table .btn, .trend-images__head .btn { min-height: 36px; }
+.trend-images__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
+.trend-images__list { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--s-3); margin: var(--s-2) 0; }
+.trend-images__list dt { color: var(--ink-3); }
+.trend-images__list dd { margin: 0; }
+.trend-table__forecast th, .trend-table__forecast td { color: var(--ink-3); }
+.trend-images__head + *, .trend-images__scenes { margin-top: var(--s-2); }
+.trend-images__scenes { max-height: 240px; overflow-y: auto; margin-bottom: 0; padding-left: 2.4em; border-top: 1px solid var(--rule); }
+.trend-images__scenes li { padding: 4px 0; border-bottom: 1px solid var(--rule); }
+.trend-images__id { color: var(--ink-3); font-size: var(--t-xs); overflow-wrap: anywhere; }

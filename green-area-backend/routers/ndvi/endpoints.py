@@ -6,7 +6,7 @@ from dependencies import (get_population, supa_call, internal_error, ensure_prov
                           get_province_geom, get_district_geom, resolve_year,
                           OptionalYearParam, YEAR_MIN, YEAR_MAX,
                           CURRENT_CACHE_VERSION, NDVI_ANNUAL_CACHE_VERSION,
-                          computed_before_year_end, drop_unfinished)
+                          monthly_row_outdated, drop_unfinished)
 from keyed_lock import COMPUTE_LOCK
 from schemas import NDVIResponse, NDVIMonthlyResponse
 from validation import build_breakdown, build_validation, disagreement_sums
@@ -35,7 +35,7 @@ def get_district_ndvi_monthly(province_name: str, district_name: str, year: Opti
             # _compute_ndvi_monthly ใช้ clean_s2_collection เหมือน path รายปี — แถวที่
             # cache ก่อน v2 จึงมาจาก QA60 ที่เลิกใช้แล้ว ต้องเช็ค version ด้วย ไม่งั้น
             # แถวเก่าถูก serve ตลอดกาลและไม่ตรงกับค่ารายปีที่แสดงข้างกัน
-            if row.get("cache_version", 1) >= CURRENT_CACHE_VERSION and not computed_before_year_end(row):
+            if row.get("cache_version", 1) >= CURRENT_CACHE_VERSION and not monthly_row_outdated(row):
                 logger.info("✅ Supabase hit: %s/%s/%d/monthly", province_name, district_name, year)
                 return {
                     "province": province_name, "district": district_name, "year": year,
@@ -156,7 +156,7 @@ def get_ndvi_monthly(province_name: str, year: OptionalYearParam = None):
             row = cached.data[0]
             # เหตุผลเดียวกับ path รายอำเภอด้านบน — QA60 → Cloud Score+ ทำให้ค่ารายเดือน
             # ที่ cache ด้วย v1 ไม่ตรงกับวิธีคำนวณปัจจุบัน
-            if row.get("cache_version", 1) >= CURRENT_CACHE_VERSION and not computed_before_year_end(row):
+            if row.get("cache_version", 1) >= CURRENT_CACHE_VERSION and not monthly_row_outdated(row):
                 logger.info("✅ Supabase hit: %s/%d/monthly", province_name, year)
                 return {
                     "province": province_name, "year": year,
