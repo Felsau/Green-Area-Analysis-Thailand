@@ -7,6 +7,10 @@
 import { COLOR, calloutBox, note } from '../components';
 import { fmt } from '../helpers';
 
+// ผลตรวจครบทั้ง 77 จังหวัด วัดซ้ำ 26 ธ.ค. 2569 ด้วยสูตรที่เว็บใช้อยู่ (validate_green_area.py ปี 2021
+// เพราะ WorldCover เป็นภาพปีนั้น) · แก้สูตรพื้นที่สีเขียวเมื่อไร ต้องวัดใหม่ทั้งชุดแล้วแก้ที่นี่กับ REQUIREMENTS.md §5.1
+const NATIONWIDE_CHECK = { year: 2021, provinces: 77, meanError: '−1.16', mae: '5.41', passed: 60, target: 10 };
+
 const KIND_TH = {
   false_negative: 'WorldCover นับเป็นสีเขียว แต่ NDVI ไม่นับ',
   false_positive: 'NDVI นับเป็นสีเขียว แต่ WorldCover ไม่นับ',
@@ -70,7 +74,9 @@ export const validationMethodNote = (v) => {
             `error = net + reference_scale_delta (${fmt(v.error_pp, 1)} = ` +
             `${fmt(b.net_pp, 1)} + ${fmt(b.reference_scale_delta_pp, 1)} จุด%)`;
   }
-  text += ' · ผลการตรวจสอบทั้ง 77 จังหวัด: ' +
-          'ค่าเฉลี่ยความคลาดเคลื่อน −1.33 จุด% · MAE 5.53 จุด% · 60/77 จังหวัดอยู่ในเกณฑ์';
+  const n = NATIONWIDE_CHECK;
+  text += ` · ผลตรวจครบทั้ง ${n.provinces} จังหวัดทำกับภาพปี ${n.year} ซึ่งเป็นปีเดียวกับข้อมูลอ้างอิง: ` +
+          `ต่างจากค่าอ้างอิงเฉลี่ยจังหวัดละ ${n.mae} จุด% (MAE) ค่าเฉลี่ยความคลาดเคลื่อน ${n.meanError} จุด% ` +
+          `และ ${n.passed} จาก ${n.provinces} จังหวัดต่างไม่เกิน ${n.target} จุด%`;
   return note(text);
 };

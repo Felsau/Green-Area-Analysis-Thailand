@@ -6,7 +6,6 @@ import ExportBar from '../ui/ExportBar';
 import LoadErrorNote from '../ui/LoadErrorNote';
 import MonthlyChart from './stats/MonthlyChart';
 import GreenDeficitNote from './stats/GreenDeficitNote';
-import UhiRiskNote from './stats/UhiRiskNote';
 import DataQualityNote from './stats/DataQualityNote';
 import CanopyNote from './stats/CanopyNote';
 import ValidationNote from './stats/ValidationNote';
@@ -332,9 +331,6 @@ export default function StatsTab({ data, handlers }) {
           ) : null}
         </Accordion>
       )}
-
-      {/* UHI Risk */}
-      <UhiRiskNote ndviStats={ndviStats} lstStats={lstStats} selectedDistrict={selectedDistrict} />
 
       <ExportBar
         targetId="export-stats"

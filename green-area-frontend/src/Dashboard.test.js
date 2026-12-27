@@ -3,9 +3,9 @@
 // landing/sign-in screens. This mounts it directly with a fake signed-in
 // `auth`, which is what catches a broken import or a hook wired to the wrong
 // prop after the split out of App.js.
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import Dashboard from './Dashboard';
-import { INITIAL_VIEW_STATE } from './constants';
+import { INITIAL_VIEW_STATE, LATEST_FULL_YEAR } from './constants';
 
 // WebGL/mapping libs don't run under jsdom — same stubs App.test.js uses.
 // deck เก็บ props ล่าสุดที่ส่งให้แผนที่ เพื่อดูตำแหน่งและจำลองรายงานจาก deck.gl
@@ -49,6 +49,8 @@ const renderDashboard = (props = {}) => render(
   />
 );
 
+Element.prototype.scrollIntoView = () => {};  // jsdom ไม่มี แต่รายการในช่องค้นหาจังหวัดเรียกใช้
+
 beforeEach(() => {
   window.history.replaceState(null, '', '/');  // ล้าง deep-link param จากเทสต์ก่อนหน้า
 });
@@ -87,4 +89,36 @@ test('เปิดจากลิงก์ ?p=: แผนที่ไปที�
       viewState: { ...INITIAL_VIEW_STATE, ...size }, interactionState: { isDragging: false } }); });
     expect(deck.props.viewState).toMatchObject(province);
   }
+});
+
+// ผ่าน Dashboard จริงตั้งแต่ hook ถึงแท็บ: ถ้าลืมส่งค่าใดค่าหนึ่งต่อกัน กล่องหรือปุ่มจะหายไปเฉย ๆ
+test('เปรียบเทียบ: บอกจังหวัดที่ไม่มีข้อมูล แล้ววิเคราะห์ให้จากปุ่มเดียว', async () => {
+  const analysed = new Set(['Tak']);
+  const json = (body) => ({ ok: true, status: 200, headers: { get: () => null }, json: async () => body });
+  vi.spyOn(global, 'fetch').mockImplementation(async (input) => {
+    const url = new URL(String(input), 'http://localhost');
+    const province = url.pathname.match(/^\/ndvi\/([^/]+)$/)?.[1];
+    if (province) { analysed.add(decodeURIComponent(province)); return json({ year: LATEST_FULL_YEAR, ndvi_mean: 0.5 }); }
+    if (url.pathname === '/compare') {
+      const year = Number(url.searchParams.get('year'));
+      return json({ year, data: url.searchParams.get('provinces').split(',').map(q => (analysed.has(q)
+        ? { province: q, available: true, ndvi_mean: 0.5, green_area_pct: 60 } : { province: q, available: false })) });
+    }
+    return json({ type: 'FeatureCollection', features: [], annual: [], data: {} });
+  });
+  window.history.replaceState(null, '', '/?p=Tak&tab=compare');
+  renderDashboard({ thailandData: { type: 'FeatureCollection', features: ['Tak', 'Nan'].map(name => (
+    { type: 'Feature', properties: { name }, geometry: null })) } });
+  fireEvent.click(await screen.findByRole('button', { name: '+ เพิ่ม ตาก' }));
+  fireEvent.change(screen.getByPlaceholderText('ค้นหาหรือเลือกจังหวัด…'), { target: { value: 'น่าน' } });
+  fireEvent.mouseDown(await screen.findByRole('option', { name: /น่าน/ }));
+  fireEvent.click(await screen.findByRole('button', { name: '+ เพิ่ม น่าน' }));
+  analysed.delete('Nan');   // การเปิดดูจังหวัดทำให้มีข้อมูลแล้ว ย้อนให้เหมือนปีที่ยังไม่มีใครเปิดดู
+  fireEvent.click(screen.getByRole('button', { name: 'เปรียบเทียบ 2 จังหวัด' }));
+  expect(await screen.findByText(`ยังไม่มีข้อมูลปี ${LATEST_FULL_YEAR}`)).toBeInTheDocument();
+  expect(screen.getByText(`ผลเปรียบเทียบ ปี ${LATEST_FULL_YEAR}`)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'วิเคราะห์จังหวัดที่ขาด' }));
+  await waitFor(() => expect(screen.queryByText(`ยังไม่มีข้อมูลปี ${LATEST_FULL_YEAR}`)).not.toBeInTheDocument());
+  expect(analysed.has('Nan')).toBe(true);
+  global.fetch.mockRestore();
 });

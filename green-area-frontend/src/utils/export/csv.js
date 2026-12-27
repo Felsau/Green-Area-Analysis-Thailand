@@ -1,5 +1,5 @@
 // CSV exports สำหรับแต่ละแท็บ (stats / trend / compare / ranking / recommend).
-import { PROVINCE_TH } from '../../constants';
+import { PROVINCE_TH, yearLabel } from '../../constants';
 import { WHO_REFERENCE_M2, describeVsWhoReference } from '../greenMetric';
 import { ts, downloadCsv } from './shared';
 
@@ -182,7 +182,7 @@ export const exportTrendCsv = (data) => {
 
 export const exportCompareCsv = (data) => {
   const { compareData, compareYear, compareMetric } = data;
-  const rows = [['เปรียบเทียบจังหวัด', `ปี ${compareYear}`]];
+  const rows = [['เปรียบเทียบจังหวัด', `ปี ${yearLabel(compareYear)}`]];
   rows.push(['Metric', compareMetric]);
   rows.push([]);
   rows.push(['จังหวัด (EN)', 'จังหวัด (TH)', 'NDVI Mean', 'พื้นที่สีเขียว %', 'Green Area km²']);

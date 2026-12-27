@@ -1,5 +1,5 @@
 // buildCompareReport — side-by-side multi-province comparison for a single year.
-import { PROVINCE_TH } from '../../constants';
+import { PROVINCE_TH, yearLabel } from '../../constants';
 import { ts, fmt, fmtInt } from './helpers';
 import { cover, sectionTitle, table } from './components';
 import { renderSegmentsToPdf } from './layout';
@@ -14,7 +14,7 @@ export const buildCompareReport = async (data) => {
     html: cover({
       kicker: 'PROVINCE COMPARISON',
       heading: `เปรียบเทียบ ${compareData.length} จังหวัด`,
-      subheading: `ปี ${compareYear} · ${compareMetric === 'ndvi_mean' ? 'NDVI' : 'พื้นที่สีเขียว'}`,
+      subheading: `ปี ${yearLabel(compareYear)} · ${compareMetric === 'ndvi_mean' ? 'NDVI' : 'พื้นที่สีเขียว'}`,
     }),
   });
 
