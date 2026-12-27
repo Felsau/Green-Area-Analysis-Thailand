@@ -45,13 +45,13 @@
     ┌─────────────────────────────────────────┐
     │  Supabase                               │
     │  · Auth (GoTrue)  — บัญชีผู้ใช้ + JWT      │
-    │  · Postgres       — cache 16 ตาราง       │
+    │  · Postgres       — cache 17 ตาราง       │
     └─────────────────────────────────────────┘
 ```
 
 - **Frontend** ([green-area-frontend/](green-area-frontend/)) — React 19 + Vite, DeckGL choropleth + raster tiles, MapLibre GL, Turf.js (วาด polygon), Recharts, jsPDF + html2canvas (รายงาน), supabase-js (auth)
 - **Backend** ([green-area-backend/](green-area-backend/)) — FastAPI, supabase-py, earthengine-api, PyJWT (verify Supabase token ในเครื่องด้วย JWKS), matplotlib + Pillow (thumbnails), slowapi (rate limit)
-- **Database / Auth** — Supabase: Auth (GoTrue) จัดการบัญชีผู้ใช้ + ออก JWT · Postgres 16 ตาราง — cache หลีกเลี่ยง GEE compute ซ้ำ (NDVI/LST/urban/recommend รายจังหวัด+รายอำเภอ) + ตารางอ้างอิง `provinces` / `districts` / `province_population` (normalize ชื่อไทย/ภาค/พื้นที่/ประชากร) + `saved_areas` (พื้นที่ที่ผู้ใช้วาดเอง) + `profiles` (โปรไฟล์ + role ผูกกับ `auth.users`)
+- **Database / Auth** — Supabase: Auth (GoTrue) จัดการบัญชีผู้ใช้ + ออก JWT · Postgres 17 ตาราง — cache หลีกเลี่ยง GEE compute ซ้ำ (NDVI/LST/urban/recommend รายจังหวัด+รายอำเภอ) + ตารางอ้างอิง `provinces` / `districts` / `province_population` (normalize ชื่อไทย/ภาค/พื้นที่/ประชากร) + `saved_areas` (พื้นที่ที่ผู้ใช้วาดเอง) + `planting_records` (การปลูกจริงที่ผู้ใช้บันทึก) + `profiles` (โปรไฟล์ + role ผูกกับ `auth.users`)
 
 ---
 
@@ -86,6 +86,7 @@
   - `022_access_300m.sql` (ตาราง access_300m — cache ของ FR-18 ประชากรในระยะ 300 ม.)
   - `023_drop_who_urban_pass.sql` · `024_urban_unique_constraint.sql` · `025_drop_who_status.sql` (ตัดคอลัมน์ผ่าน/ไม่ผ่าน WHO + UNIQUE NULLS NOT DISTINCT)
   - `026_lst_cache_version_backfill.sql` (เลื่อน cache_version ตาราง LST 1 → 2)
+  - `060_planting_records.sql` (ตาราง planting_records — บันทึกการปลูกจริง · รันต่อจาก 026 ได้เลย ไม่ต้องรันชุด GIS 027–059 ก่อน)
 - **ตั้งค่า Supabase Auth (จำเป็นสำหรับระบบล็อกอิน)** — ในหน้า Dashboard:
   1. **Authentication → Providers → Email** — **ปิด** "Confirm email" · แอปไม่มีหน้ายืนยันอีเมล สมัครแล้วเข้าใช้งานได้ทันที ถ้าเปิดไว้ผู้ใช้จะล็อกอินไม่ได้และเจอข้อความ "บัญชีนี้ยังไม่ได้ยืนยันอีเมล"
   2. **Authentication → URL Configuration → Site URL / Redirect URLs** — ใส่ URL ของแอป (`http://localhost:3000` สำหรับ dev) ให้ลิงก์รีเซ็ตรหัสผ่านเด้งกลับมาถูก · อีเมลฉบับเดียวที่ระบบส่งคือลิงก์รีเซ็ตรหัสผ่าน

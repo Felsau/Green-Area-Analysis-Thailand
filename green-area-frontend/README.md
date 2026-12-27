@@ -38,8 +38,8 @@ src/
     useCompareData.js   # เปรียบเทียบหลายจังหวัด
     useRankingData.js   # อันดับ m²/คน ในเขต built-up (urban subset)
     useRecommendData.js # AI heatmap + top spots + year picker
-    ...                 # อีก 17 ตัว เช่น useAuth (ล็อกอิน), useAdmin (จัดการบทบาท), useSufficiencyData (3-30-300),
-                        # useCoolingData, useTimelapseData, useSavedAreas, useDrawArea, useConsent, useTheme
+    ...                 # อีก 22 ตัว เช่น useAuth (ล็อกอิน), useAdmin (จัดการบทบาท), useSufficiencyData (3-30-300),
+                        # useCoolingData, useTimelapseData, useSavedAreas, usePlantingRecords, useDrawArea, useConsent, useTheme
   utils/
     mapLayers/          # buildMapLayers() — สร้าง DeckGL layers (แยกไฟล์ตามชั้น)
     exportUtils.js      # re-export เฉพาะ CSV จาก export/csv · PNG/PDF โหลดแบบ dynamic จาก export/image และ reportPdf/ (ฟอนต์ใน public/fonts)

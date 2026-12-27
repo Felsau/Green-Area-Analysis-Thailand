@@ -7,7 +7,7 @@ FastAPI + Google Earth Engine + Supabase cache
 
 ## Auth
 
-ทุก endpoint ข้อมูล (NDVI/LST/recommend/maps/analysis/saved) ต้องแนบ
+ทุก endpoint ข้อมูล (NDVI/LST/recommend/maps/analysis/saved/planting) ต้องแนบ
 `Authorization: Bearer <supabase-access-token>` — token ออกโดย Supabase Auth ฝั่ง
 frontend (supabase-js) · backend verify ในเครื่องด้วย JWKS (ไม่ยิง network ทุก request)
 แล้ว fallback ไป `auth.get_user()` ถ้าเป็นโปรเจกต์ legacy HS256 (ดู `dependencies.py::require_user`)
@@ -46,9 +46,12 @@ admin (`DELETE /cache`) รับได้ทั้ง `X-Admin-Token` หรื
 | POST | `/saved-areas` | บันทึก polygon ที่วาด + ผลวิเคราะห์ (ผูก `user_id` ของผู้ใช้ที่ล็อกอิน) |
 | GET | `/saved-areas` · `/saved-areas/{id}` | รายการ / รายละเอียดพื้นที่ที่บันทึก (flag `mine`) |
 | DELETE | `/saved-areas/{id}` | ลบพื้นที่ — เฉพาะเจ้าของ (`user_id`) หรือ admin · `X-Owner-Token` ถูกตัดทิ้งใน migration 019 ส่งมาก็ไม่มีผล (403) |
+| POST | `/planting-records` | บันทึกการปลูกจริง (พันธุ์ไม้ จำนวนต้น วันที่ปลูกหรืออายุ ตำแหน่ง) · ตำแหน่งต้องอยู่ในจังหวัด (เผื่อ 2 กม. ถ้าไม่ได้ตกในจังหวัดอื่น หรือ 0.7 กม. ถ้าตกในจังหวัดอื่น) · อำเภอคิดจากตำแหน่งจริง · สูงสุด 1,000 รายการต่อบัญชี · ข้อมูลไม่ครบได้ 422 พร้อมข้อความไทย |
+| GET | `/planting-records?province=Nan` | ประวัติการปลูกของจังหวัด (ของทุกคน ใหม่สุดก่อน 200 รายการ รวมของตัวเองที่เก่ากว่านั้น พร้อม `total`) · ไม่ส่งตัวตนผู้บันทึก มีแค่ flag `mine` |
+| DELETE | `/planting-records/{id}` | ลบบันทึกการปลูก — เจ้าของ หรือ admin |
 | GET | `/account/me` | โปรไฟล์ผู้ใช้ปัจจุบัน (display_name, role, organization) |
 | PATCH | `/account/me` | แก้ display_name / organization · บัญชีใน `SHARED_ACCOUNT_EMAILS` ได้ 403 |
-| DELETE | `/account/me` | ลบบัญชีถาวร (auth.users + profiles + saved_areas ที่ผูกไว้) · บัญชีใน `SHARED_ACCOUNT_EMAILS` ได้ 403 |
+| DELETE | `/account/me` | ลบบัญชีถาวร (auth.users + profiles + saved_areas + planting_records ที่ผูกไว้) · บัญชีใน `SHARED_ACCOUNT_EMAILS` ได้ 403 |
 | GET | `/cache/ndvi-latest` | NDVI ปีล่าสุดต่อจังหวัด `{จังหวัด: ndvi_mean}` — ใช้ระบายสีแผนที่ (ยุบฝั่ง server ไม่ให้ browser ดึงทุกปีมาคัดเอง) |
 | GET | `/cache` · `/cache/districts` | ดูสถานะ cache (ตรวจสอบ/ดีบัก — ตัดที่ `CACHE_INSPECT_LIMIT` แถว พร้อม flag `truncated`) |
 | DELETE | `/cache` · `/cache/{province}` | ล้าง cache (`X-Admin-Token: $ADMIN_TOKEN` หรือ user role=admin) |
@@ -105,6 +108,10 @@ Threshold) — ฤดูใช้นิยามกรมอุตุนิย�
 
 (ดู `schemas.py::CanopyCover` / `CanopyTrend`)
 
+`planting_records` (migration 060) เก็บการปลูกจริงที่ผู้ใช้บันทึก เป็นข้อมูลผู้ใช้ ไม่ใช่ cache จึงไม่อยู่ใน
+`CACHE_TABLES` · ลบ cache ของคำแนะนำแล้ว `recommendation_id` เป็น NULL แต่บันทึกยังอยู่ · ไม่พึ่ง
+ตาราง GIS (027–059) · **ต้องรัน migration ก่อน deploy**
+
 ## ออกแบบ cache (สรุป)
 
 - ทุก endpoint ที่ trigger GEE compute ราคาแพง → check cache ก่อน
@@ -137,6 +144,7 @@ Threshold) — ฤดูใช้นิยามกรมอุตุนิย�
 | `tests/test_auth_dependencies.py` | `require_user` (verify JWT local/fallback, token หมดอายุ/ปลอม) + `require_admin` (admin token / role=admin) |
 | `tests/test_keyed_lock.py` | per-key compute lock — กัน GEE cache stampede (ล็อกต่อ key ไม่บล็อกทั้งระบบ) |
 | `tests/test_endpoints.py` | API endpoints (`/`, `/compare`, `/cache`, `/analysis/ranking`, `/timelapse` ทั้ง NDVI/LST, `/analysis/cooling`, POST `/analysis/custom-area` + `/recommend/custom-area` validation, `/saved-areas` CRUD + ownership/admin auth) + auth gate (endpoint ที่ต้องล็อกอิน reject anonymous · `/ranking` + `/health` ยัง public) ผ่าน FastAPI `TestClient` + mock `supa_call` |
+| `tests/test_planting.py` | บันทึกการปลูก — ตรวจฟอร์ม, ตำแหน่งเทียบขอบเขตจังหวัด/อำเภอจริง, การผูกกับคำแนะนำ, รายการไม่ส่งตัวตนผู้บันทึก, สิทธิ์ลบ, ล้าง cache ไม่แตะบันทึก + ระยะจุดถึงเส้นขอบใน `polygon_utils.py` |
 | `tests/test_ttl_cache.py` | `TTLCache` (shared tile-URL cache) — hit/miss, TTL expiry, size-bounded eviction, thread-safe concurrent `set()` |
 | `tests/test_validation.py` | NFR-08 — ความคลาดเคลื่อนของ `green_area_pct` เทียบ ESA WorldCover, เกณฑ์ ±10 จุด%, การแยกสาเหตุรายคลาส และ **การกระทบยอด** `error_pp = net_pp + reference_scale_delta_pp` |
 

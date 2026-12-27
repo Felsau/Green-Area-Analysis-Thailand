@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 from dependencies import (supa_call, require_admin, require_user, ensure_province,
                           PROVINCE_GEOMETRIES, latest_full_year, resolve_year, drop_unfinished,
                           YearParam, OptionalYearParam, WHO_STANDARD_M2)
-from routers import ndvi, lst, recommend, maps, saved, account, admin
+from routers import ndvi, lst, recommend, maps, saved, planting, account, admin
 from schemas import RankingResponse, TimelapseResponse
 from gis_app import mount_gis, gis_rate_limit_handler
 from gis_deployment import runtime_from_env
@@ -155,6 +155,7 @@ app.include_router(lst.router, dependencies=[Depends(require_user)])
 app.include_router(recommend.router, dependencies=[Depends(require_user)])
 app.include_router(maps.router, dependencies=[Depends(require_user)])
 app.include_router(saved.router, dependencies=[Depends(require_user)])
+app.include_router(planting.router, dependencies=[Depends(require_user)])
 app.include_router(account.router)
 # admin.router กั้นสิทธิ์เองรายรายการ (current_admin / require_admin)
 # จึงไม่ผูก require_user ระดับ router เหมือนตัวอื่น
@@ -271,6 +272,7 @@ def get_district_cache(province: str | None = None):
             "truncated": len(annual) >= CACHE_INSPECT_LIMIT}
 
 
+# planting_records เป็นข้อมูลผู้ใช้ ไม่ใช่ cache ห้ามใส่ในนี้
 CACHE_TABLES = (
     "ndvi_annual", "ndvi_monthly",
     "province_lst_annual", "province_lst_monthly",

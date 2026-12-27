@@ -81,6 +81,8 @@ it('clientError เก็บ detail เฉพาะที่เป็นข้�
   expect(clientError({ status: 404 }, { detail: 'ไม่พบภาพ' }).detail).toBe('ไม่พบภาพ');
   expect(clientError({ status: 422 }, { detail: [{ loc: ['year'] }] }).detail).toBeNull();
   expect(clientError({ status: 400 }, null).detail).toBeNull();
+  // ข้อความมาตรฐานของ FastAPI เป็นอังกฤษล้วน ต้องไม่ขึ้นจอ
+  expect(clientError({ status: 404 }, { detail: 'Not Found' }).detail).toBeNull();
 });
 
 describe('การยุบข้อความซ้ำ', () => {

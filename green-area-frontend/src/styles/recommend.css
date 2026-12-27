@@ -188,3 +188,95 @@
   color: inherit;
   text-decoration: underline;
 }
+
+/* จุดหนึ่งจุด = ลิงก์แผนที่ + ปุ่มบันทึกการปลูก (หรือฟอร์ม) เส้นคั่นจึงย้ายมาอยู่ที่กรอบนอก */
+.loc-item { padding-bottom: 7px; border-bottom: 1px dotted var(--rule); }
+.loc-item > .loc-row { border-bottom: none; }
+
+.plant-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  background: var(--paper);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--rad);
+}
+.plant-form:focus, .plant-history:focus { outline: none; }
+
+.plant-form__title { font-size: var(--t-md); font-weight: 600; color: var(--ink-0); }
+
+.plant-form .label {
+  margin-bottom: 4px;
+  font-size: var(--t-sm);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-1);
+}
+
+.plant-form fieldset { margin: 0; padding: 0; border: none; min-width: 0; }
+
+.plant-form__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--s-2);
+}
+.plant-form__pair > div { min-width: 0; }
+
+.plant-form .field { min-width: 0; box-sizing: border-box; }
+.plant-form .field[aria-invalid='true'] { border-color: var(--crit); }
+/* ไอคอนปฏิทินในช่องวันที่เป็นสีดำ มองไม่เห็นบนพื้นมืด */
+:root[data-theme='dark'] .plant-form .field { color-scheme: dark; }
+
+.plant-form__error { margin-top: 3px; font-size: var(--t-xs); line-height: 1.5; color: var(--crit); }
+.plant-form__problems { margin: 0; padding-left: 18px; }
+.plant-form__actions { display: flex; gap: var(--s-2); }
+.plant-form__actions .btn--primary { flex: 1; }
+
+.plant-list { list-style: none; margin: 0; padding: 0; }
+
+.plant-row {
+  padding: var(--s-2) 0;
+  border-bottom: 1px dotted var(--rule);
+  font-size: var(--t-xs);
+  line-height: 1.6;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.plant-row:last-child { border-bottom: none; }
+.plant-row a { color: inherit; }
+
+.plant-row__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-0);
+}
+
+.plant-row__foot { display: flex; justify-content: space-between; align-items: center; color: var(--ink-3); }
+.plant-row__foot .btn--text { cursor: pointer; }
+
+.plant-row__confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: var(--s-2);
+  background: var(--crit-soft);
+  border-radius: var(--rad-sm);
+}
+.plant-row__confirm > span { flex: 1 1 100%; }
+
+/* มือถือ: ช่องกรอกเล็กกว่า 16px ทำให้ iPhone ซูมหน้าเองทุกครั้งที่แตะ · ปุ่มต้องกดด้วยนิ้วได้ */
+@media (max-width: 900px) {
+  .plant-form .field { font-size: 16px; min-height: 40px; }
+  .plant-form__actions .btn, .plant-row__confirm .btn, .loc-item > .btn { min-height: 40px; }
+  .plant-row__foot .btn--text { padding: 10px 0 10px 16px; }
+  /* แผนที่กินที่จนเห็นฟอร์มทีละช่อง ย่อแผนที่ไว้ระหว่างที่ฟอร์มเปิดอยู่ (ความสูงปกติอยู่ใน base.css)
+     ยกเว้นตอนที่กำลังใช้กล่องบนแผนที่ ซึ่งต้องมีที่พอให้กดปุ่มในกล่องได้ */
+  .App:has(.plant-form):not(:has(.draw-panel, .saved-panel, .swipe-control)) { grid-template-rows: 40px 16vh 1fr; }
+}

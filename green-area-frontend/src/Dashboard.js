@@ -22,6 +22,7 @@ import { useCompareData }  from './hooks/useCompareData';
 import { useRankingData }  from './hooks/useRankingData';
 import { useSufficiencyData } from './hooks/useSufficiencyData';
 import { useRecommendData } from './hooks/useRecommendData';
+import { usePlantingRecords } from './hooks/usePlantingRecords';
 import { useTimelapseData } from './hooks/useTimelapseData';
 import { useCoolingData } from './hooks/useCoolingData';
 import { useLanduseData } from './hooks/useLanduseData';
@@ -82,6 +83,7 @@ export default function Dashboard({
   const ranking  = useRankingData(selectedYear);
   const sufficiency = useSufficiencyData();
   const recommend = useRecommendData();
+  const planting = usePlantingRecords();
   const timelapse = useTimelapseData();
   const cooling = useCoolingData();
   const landuse = useLanduseData();
@@ -126,6 +128,13 @@ export default function Dashboard({
   const selectedDistrictFeature = useMemo(() => (district.selectedDistrictEN && district.districtsData?.features.find(
     f => f.properties.province === province.selectedProvinceEN && f.properties.name === district.selectedDistrictEN)) || null,
   [district.districtsData, district.selectedDistrictEN, province.selectedProvinceEN]);
+  // ประวัติการปลูกเก็บชื่ออำเภอเป็นอังกฤษ แปลงเป็นไทยตอนแสดง
+  const districtNames = useMemo(() => Object.fromEntries((district.districtsData?.features ?? [])
+    .filter(f => f.properties.province === province.selectedProvinceEN)
+    .map(f => [f.properties.name, f.properties.name_th])),
+  [district.districtsData, province.selectedProvinceEN]);
+  // รายการของจังหวัดก่อนหน้าต้องไม่ขึ้นใต้จังหวัดใหม่ แม้แต่ตอนที่ยังไม่เริ่มโหลด
+  const plantingShown = planting.province === province.selectedProvinceEN;
   const landuseOnMap = !publishedMode && !swipe.active && raster.overlay === 'landuse';
   const activeLdd = useActiveLdd(province.selectedProvinceEN, selectedDistrictFeature,
     landuseOnMap || (landuseRequested && !publishedMode));
@@ -467,6 +476,14 @@ export default function Dashboard({
     recommendScope:   recommend.recommendScope,
     recommendYear:    recommend.recommendYear,
     recommendWeights: recommend.recommendWeights,
+    plantingRecords:  plantingShown ? planting.records : null,
+    plantingTotal:    planting.total,
+    plantingLoading:  planting.loading,
+    plantingSaving:   planting.saving,
+    plantingError:    plantingShown ? planting.error : null,
+    plantingDraft:    planting.draft,
+    districtNames,
+    isAdmin:          auth.profile?.role === 'admin',
     coolingData:    cooling.coolingData,
     coolingLoading: cooling.coolingLoading,
     coolingYear:    cooling.coolingYear,
@@ -504,6 +521,10 @@ export default function Dashboard({
     onClearRecommend:    recommend.resetRecommend,
     setRecommendYear:    recommend.setRecommendYear,
     setRecommendWeights: recommend.setRecommendWeights,
+    onLoadPlantings:     planting.load,
+    onSavePlanting:      planting.save,
+    onRemovePlanting:    planting.remove,
+    onPlantingDraft:     planting.setDraft,
     onFetchCooling:  cooling.fetchCooling,
     setCoolingYear:  cooling.setCoolingYear,
     onFetchLanduse:  () => !lddMode && activeLdd.inUse ? setLanduseRequested(true) : landuse.fetchLanduse(province.selectedProvinceEN,

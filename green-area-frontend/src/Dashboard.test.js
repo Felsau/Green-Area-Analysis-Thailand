@@ -3,7 +3,7 @@
 // landing/sign-in screens. This mounts it directly with a fake signed-in
 // `auth`, which is what catches a broken import or a hook wired to the wrong
 // prop after the split out of App.js.
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import Dashboard from './Dashboard';
 import { INITIAL_VIEW_STATE } from './constants';
 
@@ -28,6 +28,8 @@ vi.mock('@deck.gl/core', () => ({
 }));
 vi.mock('@turf/turf', () => ({ area: () => 0, bbox: () => [0, 0, 0, 0] }));
 vi.mock('react-map-gl/maplibre', () => ({ __esModule: true, default: () => null }));
+// ป้ายชื่ออำเภอวาดด้วย canvas ซึ่ง jsdom ไม่มี
+vi.mock('./utils/mapLayers/districtLayers', () => ({ districtLayers: () => [] }));
 
 const auth = {
   user: { id: 'u1', email: 'test@example.com' },
@@ -87,4 +89,35 @@ test('เปิดจากลิงก์ ?p=: แผนที่ไปที�
       viewState: { ...INITIAL_VIEW_STATE, ...size }, interactionState: { isDragging: false } }); });
     expect(deck.props.viewState).toMatchObject(province);
   }
+});
+
+test('แท็บแนะนำจุดปลูก: ประวัติการปลูกตามจังหวัดที่เลือก ชื่ออำเภอเป็นไทย ผู้ดูแลระบบลบได้', async () => {
+  window.history.replaceState(null, '', '/?p=Nan&tab=recommend');
+  Element.prototype.scrollIntoView = vi.fn();  // jsdom ไม่มี ช่องค้นหาจังหวัดเรียกใช้
+  const record = {
+    id: 1, province: 'Nan', district: 'Pua', location: { lat: 19.1, lng: 100.9 }, species: 'สัก', quantity: 20,
+    planting_date: '2026-08-12', tree_age: null, created_at: '2026-08-12T03:00:00Z', mine: false,
+  };
+  const reply = (json) => Promise.resolve({ ok: true, status: 200, json: async () => json });
+  global.fetch.mockImplementation((url) => {
+    if (url.includes('/planting-records?province=Nan')) return reply({ data: [record], total: 1 });
+    if (url.includes('/planting-records')) return reply({ data: [], total: 0 });
+    if (url === '/thailand_districts.json') {
+      return reply({ features: [{ properties: { province: 'Nan', name: 'Pua', name_th: 'ปัว' } }] });
+    }
+    return reply({ annual: [], monthly: [], count: 0, data: {} });
+  });
+  renderDashboard({
+    auth: { ...auth, profile: { ...auth.profile, role: 'admin' } },
+    thailandData: { type: 'FeatureCollection',
+                    features: ['Nan', 'Phuket'].map(name => ({ type: 'Feature', properties: { name }, geometry: null })) },
+  });
+  expect(await screen.findByText(/อำเภอปัว/)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'ลบบันทึก สัก 20 ต้น' })).toBeInTheDocument();
+
+  const search = screen.getByPlaceholderText('ค้นหาหรือเลือกจังหวัด…');
+  fireEvent.change(search, { target: { value: 'Phuket' } });
+  fireEvent.keyDown(search, { key: 'Enter' });
+  expect(await screen.findByText('ยังไม่มีบันทึกการปลูกในจังหวัดนี้')).toBeInTheDocument();
+  expect(screen.queryByText(/สัก/)).not.toBeInTheDocument();
 });

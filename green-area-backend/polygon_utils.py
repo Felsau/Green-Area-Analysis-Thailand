@@ -3,7 +3,7 @@
 ใช้ร่วมระหว่าง /analysis/custom-area และ /recommend/custom-area (polygon ที่ผู้ใช้
 วาดเอง) · ไม่พึ่ง GEE/Supabase จึง unit-test ได้ตรง (ดู tests/test_pure_helpers.py)
 """
-from math import radians, sin
+from math import cos, hypot, inf, radians, sin
 
 # Guards — กัน abuse + GEE compute แพงเกินจำเป็น
 MAX_AREA_KM2 = 20_000   # ~ จังหวัดใหญ่ที่สุด · พอสำหรับ use case จริง (เขต/เมือง/โครงการ)
@@ -79,3 +79,49 @@ def validate_drawn_polygon(geom: dict) -> float:
         raise ValueError(
             f"พื้นที่ใหญ่เกินไป ({area_km2:,.0f} km²) — สูงสุด {MAX_AREA_KM2:,} km²")
     return area_km2
+
+
+# ตำแหน่งจุดเทียบกับขอบเขตจังหวัด/อำเภอ (GeoJSON Polygon หรือ MultiPolygon)
+_KM_PER_DEGREE = radians(1) * _EARTH_RADIUS_M / 1000
+
+
+def _polygons(geom: dict) -> list:
+    """คืน list ของ polygon (แต่ละตัว = [ring นอก, รู, ...]) จากทั้งสองชนิด"""
+    coords = geom["coordinates"]
+    return [coords] if geom["type"] == "Polygon" else coords
+
+
+def _in_ring(ring: list, lat: float, lng: float) -> bool:
+    """ray casting — ยิงเส้นไปทางตะวันออกแล้วนับว่าตัดขอบกี่ครั้ง"""
+    inside = False
+    for a, b in zip(ring, ring[1:] + ring[:1]):
+        if (a[1] > lat) != (b[1] > lat):
+            if lng < a[0] + (lat - a[1]) * (b[0] - a[0]) / (b[1] - a[1]):
+                inside = not inside
+    return inside
+
+
+def point_in_geometry(geom: dict, lat: float, lng: float) -> bool:
+    """จุดอยู่ในพื้นที่หรือไม่ · อยู่ในรู = อยู่ข้างนอก"""
+    return any(
+        _in_ring(rings[0], lat, lng) and not any(_in_ring(h, lat, lng) for h in rings[1:])
+        for rings in _polygons(geom))
+
+
+def km_outside_geometry(geom: dict, lat: float, lng: float) -> float:
+    """ระยะ (กม.) จากจุดถึงเส้นขอบที่ใกล้ที่สุด · 0 เมื่อจุดอยู่ในพื้นที่
+
+    ฉายเป็นระนาบรอบจุดนั้น แม่นพอสำหรับระยะไม่กี่สิบกิโลเมตรซึ่งเป็นช่วงที่ใช้ตัดสิน"""
+    if point_in_geometry(geom, lat, lng):
+        return 0.0
+    kx = _KM_PER_DEGREE * cos(radians(lat))
+    best = inf
+    for rings in _polygons(geom):
+        for ring in rings:
+            pts = [((p[0] - lng) * kx, (p[1] - lat) * _KM_PER_DEGREE) for p in ring]
+            for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
+                dx, dy = x2 - x1, y2 - y1
+                length2 = dx * dx + dy * dy
+                t = 0.0 if length2 == 0 else max(0.0, min(1.0, -(x1 * dx + y1 * dy) / length2))
+                best = min(best, hypot(x1 + t * dx, y1 + t * dy))
+    return best

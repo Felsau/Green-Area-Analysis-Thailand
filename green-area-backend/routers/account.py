@@ -85,8 +85,8 @@ def update_me(body: ProfileUpdate, user: dict = Depends(require_user)):
 
 @router.delete("/me")
 def delete_me(user: dict = Depends(require_user)):
-    """ลบบัญชีถาวร — auth.users ถูกลบ (profiles + saved_areas ที่ผูก user_id
-    ตามไปด้วยจาก ON DELETE CASCADE — ดู migrations 010, 013)"""
+    """ลบบัญชีถาวร — auth.users ถูกลบ (profiles + saved_areas + planting_records
+    ที่ผูก user_id ตามไปด้วยจาก ON DELETE CASCADE — ดู migrations 010, 013, 060)"""
     _reject_shared(user)
     # กฎเดียวกับหน้าจัดการผู้ใช้: ต้องเหลือผู้ดูแลระบบอย่างน้อย 1 คน · ไม่งั้นแอดมินคนสุดท้าย
     # ลบบัญชีตัวเองแล้วเว็บไม่มีใครตั้งแอดมินใหม่ได้ (ต้องไปแก้ใน SQL)

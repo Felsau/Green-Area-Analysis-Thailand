@@ -1,9 +1,13 @@
-import { AVAILABLE_YEARS, yearLabel } from '../../constants';
+import { useEffect, useRef } from 'react';
+import { AVAILABLE_YEARS, PROVINCE_TH, yearLabel } from '../../constants';
 import { DEFAULT_WEIGHTS } from '../../hooks/useRecommendData';
 import { exportRecommendCsv } from '../../utils/exportUtils';
+import { emptyPlantingForm, samePosition, spotPosition } from '../../utils/plantingRecord';
 import ExportBar from '../ui/ExportBar';
 import { Note } from '../ui/Metric';
 import ImpactSection from './recommend/ImpactSection';
+import PlantingHistory from './recommend/PlantingHistory';
+import PlantingRecordForm from './recommend/PlantingRecordForm';
 import SpeciesSection from './recommend/SpeciesSection';
 
 const WEIGHT_SLIDERS = [
@@ -33,14 +37,57 @@ const factorText = (factors) =>
 export default function RecommendTab({ data, handlers }) {
   const {
     selectedProvince, selectedProvinceEN, selectedDistrict, selectedDistrictEN,
-    recommendData, recommendLoading, recommendVisible, recommendYear, recommendWeights,
+    recommendData, recommendLoading, recommendVisible, recommendScope, recommendYear, recommendWeights,
+    plantingRecords, plantingTotal, plantingLoading, plantingSaving, plantingError, plantingDraft = null,
+    districtNames, isAdmin,
   } = data;
   const {
     onFetchRecommend, onToggleRecommend, onClearRecommend,
     setRecommendYear, setRecommendWeights,
+    onLoadPlantings, onSavePlanting, onRemovePlanting, onPlantingDraft,
   } = handlers;
 
+  const recordButtons = useRef([]);
+  const openedRow = useRef(null);   // แถวที่ผู้ใช้กดเอง ใช้ตัดสินว่าจะย้ายโฟกัสหรือไม่
+  // ผลวิเคราะห์ของจังหวัดก่อนหน้ายังค้างอยู่หลังเลือกจังหวัดใหม่ บันทึกจากตรงนั้นจะไปอยู่ผิดจังหวัด
+  const canRecord = recommendScope?.province === selectedProvinceEN;
+  // ฟอร์มที่กรอกค้างไว้ของจังหวัดนี้ · จำจุดด้วยพิกัด วิเคราะห์ใหม่แล้วได้จุดเดิมฟอร์มจึงยังเปิดอยู่
+  // จุดเดิมไม่อยู่ในผลใหม่ = ฟอร์มซ่อนไป แต่สิ่งที่กรอกไว้ตามไปที่จุดถัดไปที่กด
+  const draft = canRecord && plantingDraft?.province === recommendScope.province ? plantingDraft : null;
+  const speciesNames = (recommendData?.recommended_species?.species ?? []).map(s => s.name_th).filter(Boolean);
+
+  // ปิดฟอร์มแล้วคืนโฟกัสให้ปุ่มของจุดเดิม ไม่งั้นคนใช้แป้นพิมพ์ต้องไล่จากบนสุดใหม่
+  useEffect(() => {
+    if (draft || openedRow.current == null) return;
+    recordButtons.current[openedRow.current]?.focus();
+    openedRow.current = null;
+  }, [draft]);
+
+  const openForm = (spot, row) => {
+    openedRow.current = row;
+    onPlantingDraft({
+      province: recommendScope.province, spot: { lat: spot.lat, lng: spot.lng }, error: null,
+      values: draft ? { ...draft.values, ...spotPosition(spot) } : emptyPlantingForm(spot),
+    });
+  };
+  const closeForm = (row) => { openedRow.current = row; onPlantingDraft(null); };
+
+  const savePlanting = async (spot, row, record) => {
+    const { province } = recommendScope;
+    openedRow.current = row;
+    const { ok, message } = await onSavePlanting({
+      province,
+      district: recommendScope.district || null,
+      recommendation_year: recommendScope.year,
+      spot: { lat: spot.lat, lng: spot.lng },
+      ...record,
+    });
+    onPlantingDraft(cur => (cur?.province !== province || !samePosition(cur.spot, spot) ? cur
+      : ok ? null : { ...cur, error: message }));
+  };
+
   return (
+    <>
     <div id="export-recommend" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
 
       <p className="helper" style={{ fontSize: 13, lineHeight: 1.55, color: 'var(--ink-2)' }}>
@@ -140,42 +187,68 @@ export default function RecommendTab({ data, handlers }) {
                 ระบบตัดจุดที่ไม่เหมาะจะปลูกออกให้แล้ว เช่น ถนน สนามบิน แหล่งน้ำ บ่อปลา โรงงาน ย่านการค้า เหมืองที่ยังขุดอยู่ และป่าที่มีอยู่แล้ว{recommendData.ldd_filter.outside_dropped && ' รวมถึงจุดที่เลยเขตจังหวัดออกไป'} โดยดูจากแผนที่การใช้ที่ดินของกรมพัฒนาที่ดิน ปี {recommendData.ldd_filter.edition_year}
               </div>
             )}
+            {!canRecord && recommendScope && (
+              <div className="helper helper--warn">
+                จุดชุดนี้เป็นของ{PROVINCE_TH[recommendScope.province] || recommendScope.province} กดวิเคราะห์ใหม่เพื่อดูจุดของ{selectedProvince}
+              </div>
+            )}
             <div className="rank-table">
               {recommendData.top_locations?.length > 0 ? recommendData.top_locations.map((p, i) => (
-                <a
-                  key={i}
-                  href={`https://www.google.com/maps?q=${p.lat},${p.lng}`}
-                  target="_blank" rel="noreferrer"
-                  className="loc-row"
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span className="loc-row__rank">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="loc-row__coord">{p.lat.toFixed(4)}, {p.lng.toFixed(4)}</span>
-                    <span className="loc-row__score" style={{ marginLeft: 'auto' }}>{p.score.toFixed(2)}</span>
-                  </div>
-                  {p.factors && (
-                    <div style={{ fontSize: 11, color: 'var(--ink-3)' }}>{factorText(p.factors)}</div>
-                  )}
-                  {/* ประเภทการใช้ที่ดินที่จุดนี้ (5 ประเภทหลักตามนิยาม LDD) — จุดจาก
-                      cache รุ่นก่อนยังไม่มี field นี้ จึงต้องเช็คก่อนแสดง ·
-                      guidance (แนวทางการปลูกตามประเภทที่ดิน) มาตั้งแต่ cache v8 */}
-                  {p.ldd?.name_th ? (
-                    <div style={{ fontSize: 11, color: 'var(--ink-3)' }}>
-                      การใช้ที่ดิน: {p.ldd.name_th}
-                      {/* ไม่ต่อ guidance ของ DW เพราะเขียนตามประเภทจากดาวเทียม อาจขัดกับ
-                          ประเภทจริงของ LDD (เช่น DW ว่าชุมชน แต่ LDD ว่าทุ่งหญ้า) */}
-                      {p.ldd.rule === 'prefer' && ' (ที่ว่างหรือที่ร้าง เหมาะจะปลูก)'}
+                <div key={i} className="loc-item">
+                  <a
+                    href={`https://www.google.com/maps?q=${p.lat},${p.lng}`}
+                    target="_blank" rel="noreferrer"
+                    className="loc-row"
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span className="loc-row__rank">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="loc-row__coord">{p.lat.toFixed(4)}, {p.lng.toFixed(4)}</span>
+                      <span className="loc-row__score" style={{ marginLeft: 'auto' }}>{p.score.toFixed(2)}</span>
                     </div>
-                  ) : p.landuse && (
-                    <div style={{ fontSize: 11, color: 'var(--ink-3)' }}>
-                      {/* จังหวัดที่มีแผนที่ของกรม แต่จุดนี้ไม่อยู่ในแปลงใด ต้องบอกว่ามาจากดาวเทียม */}
-                      การใช้ที่ดิน: {p.landuse.name_th}{recommendData.ldd_filter && ' (ดูจากภาพดาวเทียม)'}
-                      {p.landuse.guidance && (
-                        <span style={{ color: 'var(--ink-4)' }}> — {p.landuse.guidance}</span>
-                      )}
-                    </div>
-                  )}
-                </a>
+                    {p.factors && (
+                      <div style={{ fontSize: 11, color: 'var(--ink-3)' }}>{factorText(p.factors)}</div>
+                    )}
+                    {/* ประเภทการใช้ที่ดินที่จุดนี้ (5 ประเภทหลักตามนิยาม LDD) — จุดจาก
+                        cache รุ่นก่อนยังไม่มี field นี้ จึงต้องเช็คก่อนแสดง ·
+                        guidance (แนวทางการปลูกตามประเภทที่ดิน) มาตั้งแต่ cache v8 */}
+                    {p.ldd?.name_th ? (
+                      <div style={{ fontSize: 11, color: 'var(--ink-3)' }}>
+                        การใช้ที่ดิน: {p.ldd.name_th}
+                        {/* ไม่ต่อ guidance ของ DW เพราะเขียนตามประเภทจากดาวเทียม อาจขัดกับ
+                            ประเภทจริงของ LDD (เช่น DW ว่าชุมชน แต่ LDD ว่าทุ่งหญ้า) */}
+                        {p.ldd.rule === 'prefer' && ' (ที่ว่างหรือที่ร้าง เหมาะจะปลูก)'}
+                      </div>
+                    ) : p.landuse && (
+                      <div style={{ fontSize: 11, color: 'var(--ink-3)' }}>
+                        {/* จังหวัดที่มีแผนที่ของกรม แต่จุดนี้ไม่อยู่ในแปลงใด ต้องบอกว่ามาจากดาวเทียม */}
+                        การใช้ที่ดิน: {p.landuse.name_th}{recommendData.ldd_filter && ' (ดูจากภาพดาวเทียม)'}
+                        {p.landuse.guidance && (
+                          <span style={{ color: 'var(--ink-4)' }}> — {p.landuse.guidance}</span>
+                        )}
+                      </div>
+                    )}
+                  </a>
+                  {canRecord && (samePosition(draft?.spot, p) ? (
+                    <PlantingRecordForm
+                      spotNumber={i + 1}
+                      values={draft.values}
+                      onChange={values => onPlantingDraft(cur => ({ ...cur, values }))}
+                      focusOnOpen={openedRow.current === i}
+                      suggestions={speciesNames}
+                      saving={plantingSaving}
+                      saveError={draft.error}
+                      onSubmit={record => savePlanting(p, i, record)}
+                      onCancel={() => closeForm(i)}
+                    />
+                  ) : (
+                    <button
+                      className="btn btn--sm" data-html2canvas-ignore="true"
+                      ref={el => { recordButtons.current[i] = el; }}
+                      onClick={() => openForm(p, i)} disabled={plantingSaving}
+                      aria-label={`บันทึกการปลูก จุดที่ ${i + 1}`}
+                    >บันทึกการปลูก</button>
+                  ))}
+                </div>
               )) : (
                 <div className="helper">ไม่พบจุดที่เหมาะสม</div>
               )}
@@ -210,5 +283,19 @@ export default function RecommendTab({ data, handlers }) {
         />
       )}
     </div>
+
+    {/* อยู่นอก #export-recommend: ไฟล์ที่ส่งออกเป็นผลแนะนำจุดปลูก ไม่ใช่รายการที่ผู้ใช้คนอื่นบันทึก */}
+    <PlantingHistory
+      province={selectedProvinceEN}
+      records={plantingRecords}
+      total={plantingTotal}
+      loading={plantingLoading}
+      error={plantingError}
+      isAdmin={isAdmin}
+      districtNames={districtNames}
+      onLoad={onLoadPlantings}
+      onRemove={onRemovePlanting}
+    />
+    </>
   );
 }

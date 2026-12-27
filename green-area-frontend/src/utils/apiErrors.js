@@ -39,7 +39,8 @@ export const isApiError = (err) => err instanceof ApiError;
 // เอาเฉพาะ detail ที่เป็นข้อความ เพราะ 422 ของ FastAPI ส่ง detail เป็น array ที่ผู้ใช้อ่านไม่ได้
 export const clientError = (res, body) => new ApiError(API_ERROR.CLIENT, `HTTP ${res.status}`, {
   status: res.status,
-  detail: typeof body?.detail === 'string' ? body.detail : null,
+  // ข้อความที่เราเขียนเป็นไทยทั้งหมด ที่เป็นอังกฤษล้วน เช่น "Not Found" มาจาก FastAPI ห้ามขึ้นจอ
+  detail: typeof body?.detail === 'string' && /[ก-๙]/.test(body.detail) ? body.detail : null,
 });
 
 // เช็คด้วย name ไม่ใช่ instanceof — AbortError มาได้ทั้งจาก DOMException ของเบราว์เซอร์

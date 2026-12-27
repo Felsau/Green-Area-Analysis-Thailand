@@ -205,7 +205,7 @@ export default function AccountModal({ open, onClose, auth }) {
             {deleteErr && <div className="auth-note auth-note--err account__feedback" style={{ marginBottom: 'var(--s-3)' }}>{deleteErr}</div>}
             {!confirmingDelete ? (
               <div className="account__danger-box">
-                <p>ลบบัญชีถาวร — พื้นที่ที่บันทึกไว้ทั้งหมดจะถูกลบและกู้คืนไม่ได้</p>
+                <p>ลบบัญชีถาวร — พื้นที่ที่บันทึกไว้และบันทึกการปลูกทั้งหมดของคุณจะถูกลบและกู้คืนไม่ได้</p>
                 <button className="account__btn--danger" onClick={() => setConfirmingDelete(true)}>ลบบัญชี</button>
               </div>
             ) : (
